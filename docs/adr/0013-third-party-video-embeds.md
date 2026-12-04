@@ -1,6 +1,6 @@
 # 0013. Third-party video embeds
 
-Status: accepted 2026-11-28. The plan and build checklist are in [bibleproject.md](../bibleproject.md). Built and merged the same day (#188). Nothing is shown to visitors until `VIDEOS_ENABLED` is set in Production.
+Status: accepted 2026-11-28. The plan and build checklist are in [bibleproject.md](../bibleproject.md). Built and merged the same day (#188). Released with `VIDEOS_ENABLED` set in Production (confirmed 4 December).
 
 ## Context
 The site will show BibleProject's four Advent word study videos on `/videos`. BibleProject's terms allow embedding their video streams, with a credit and a link beside each video, no charge or required sign-up, and no copying or changing; they can ask for removal at any time. Until now the only third-party frame on the site is Cloudflare Turnstile, and nothing a visitor reads or watches contacts another company's player. A video player changes that: it adds a new third party (Google, through YouTube), a content security policy change and a privacy disclosure (CLAUDE.md section 14).
@@ -23,8 +23,8 @@ The site will show BibleProject's four Advent word study videos on `/videos`. Bi
 - **Hosting or downloading the files:** the terms forbid it.
 
 ## Consequences
-- Google receives data such as the IP address and device details when a visitor plays a video. Whether tapping Play with the notice is enough consent under POPIA and the GDPR still needs a qualified check before release.
-- The pages depend on videos we do not control: one can be removed, replaced or restricted. They are checked before release.
+- Google receives data such as the IP address and device details when a visitor plays a video. Whether tapping Play with the notice is enough consent under POPIA and the GDPR still needs a qualified check (none recorded at release).
+- The pages depend on videos we do not control: one can be removed, replaced or restricted. They were to be watched through before release; no result is recorded.
 - The player shows YouTube's own controls, logo and "More videos", which can lead a visitor away. We do not cover them.
 - The use must stay free and without a required sign-up. Adding donations, advertising or sponsorship means reviewing BibleProject's terms again.
 - Without JavaScript there is no player, only the links to BibleProject.

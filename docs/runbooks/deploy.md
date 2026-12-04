@@ -92,7 +92,7 @@ Set for **Preview and Production only**. Development is empty: local work uses t
 |---|---|---|---|
 | `BIBLE_ENABLED` | web | the Bible reader | the phone bottom bar needs this and the chat |
 | `CHAT_ENABLED` | web and api | Ask the Word | [chat.md](chat.md) |
-| `VIDEOS_ENABLED` | web | the videos pages, their links, the cookie banner, the video part of the privacy policy and YouTube in `frame-src` | **keep it unset in Production** until the release steps in [bibleproject.md](../bibleproject.md) are done. For phone tests set it for Preview only. Unset it and redeploy at once if BibleProject asks |
+| `VIDEOS_ENABLED` | web | the videos pages, their links, the cookie banner, the video part of the privacy policy and YouTube in `frame-src` | **on in Production** (released; confirmed 4 December), so keep it set there. Open checks are in [bibleproject.md](../bibleproject.md). Unset it, redeploy and promote at once if BibleProject asks |
 
 `DB_MIGRATOR_PASSWORD` is never given to the deployed API: the runtime has no DDL credentials.
 
