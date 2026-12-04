@@ -8,3 +8,5 @@ allowBuilds:
 
 overrides:
   basic-ftp: ">=6.2.4"
+  cross-spawn@7: "^7.1.0"
+  minimatch@10: "^11.0.8"
