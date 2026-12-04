@@ -24,7 +24,7 @@ Written 2026-11-21. "Who" says whose hands the step needs: **Hendrik** (dashboar
 
 ## 2. Accepted risks that lapse or need a second look
 
-- [ ] **Accepted advisory** (Claude, with Hendrik's go-ahead): `GHSA-g3hv-75wg-m249` (minimatch 10.2.6, dev tooling), accepted in `osv-scanner.toml` until **2026-12-31**: re-check before then, and remove the entry when a fixed version is in use. (The glob and picomatch entries were removed in #185, checked 28 November: glob's installed versions were not affected, and the picomatch advisory had been withdrawn.)
+- [x] **Accepted advisory** closed on 4 December: `minimatch` raised to 11.0.8, so `GHSA-g3hv-75wg-m249` was removed from `osv-scanner.toml`. Remove the overrides in `pnpm-workspace.yaml` once the dev tooling asks for fixed versions itself.
 - [ ] **Two weeks after launch: DMARC** (Hendrik): read the DMARC reports (they go to the two `rua` addresses in the record, at `dmarc.mailgun.org` and `ondmarc.com`) and confirm Kit's mail passes. The record is already `p=reject` with strict alignment, so the older plan to start at `p=none` and move to `p=quarantine` no longer applies: keep `p=reject` if Kit and the forwarded mail pass, and only relax it if real mail is being rejected.
 - [ ] **Revisit the accepted risks** (Hendrik): delivery through Squarespace forwards (test mail landed in Gmail spam once, with SPF, DKIM and DMARC passing; a Gmail filter "never send to spam" for `hello@` and `prayer@` helps), and the Squarespace forwarding itself.
 - [ ] **Playwright 1.65** (Claude): `@playwright/test` is held at 1.64.1 because 1.65.0's Firefox crashed four tests. When a newer release passes, restore the caret range and remove the Dependabot ignore for 1.65.x ([CLAUDE.md](../CLAUDE.md) section 14).
