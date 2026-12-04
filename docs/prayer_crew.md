@@ -31,7 +31,7 @@ Built on the live header and liquid glass bar ([nav_new.md](nav_new.md)). All of
 - The site bar has four tabs, each sized to its words (decision 21), for **every** visitor: Devotional, Bible, **Prayer** (praying hands icon), Ask the Word.
 - A signed-out visitor who opens Prayer gets a public welcome page that explains crews, with one button, **Sign in or create an account**. It is not a form straight away.
 - The hamburger menu and the desktop header have a Prayer link after Bible.
-  - **Since 28 November the videos also add a link there** (Videos, after Bible, while `VIDEOS_ENABLED` is on; merged, not released). The order of Prayer and Videos is not decided.
+  - **Since 28 November the videos also add a link there** (Videos, after Bible, while `VIDEOS_ENABLED` is on; released). The order of Prayer and Videos is not decided.
 - The chat bar and the Bible reader bar do not change. From the reader, Prayer is in the header menu. From the chat it is one step further: Shore, then Prayer.
 
 **Also in the mockups.** Shore on Prayer pages is decided (22). The other rows are proposals:

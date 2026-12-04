@@ -1,6 +1,6 @@
 # BibleProject videos
 
-Status: **built and merged, not released** (2026-11-28, #188). Behind `VIDEOS_ENABLED`, to be set in Production only at release (Vercel's settings were not checked when this was written). Open: steps 1a, 8a, 10 and 11 of the build checklist. Pages were read on this date; check the terms again before release.
+Status: **released** (built and merged 2026-11-28, #188; Hendrik confirmed the release on 4 December, and both pages answered 200 on the live site that day). Behind `VIDEOS_ENABLED`. Steps 1a, 8a, 10 and 11 of the build checklist have no recorded result. Pages were read on 28 November; check the terms again.
 
 **Decided:** videos are **embedded** on a **new `/videos` page**. The first series is the **Advent word studies** (option A below), laid out as **concept C, a series shelf and then a weekly path**: all four weeks are listed in order, with the current week's open. Mockups: [design/bible_project_advent.html](design/bible_project_advent.html): C first, with its date states and tablet and desktop screens; A and B at the end.
 
