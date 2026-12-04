@@ -6,24 +6,32 @@ import { reportRows } from "@/lib/devotionals/report";
 import type { Series } from "@/lib/devotionals/series";
 import type { SeriesItem } from "@/lib/devotionals/series-view";
 
+const linkedRow =
+  "group transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] focus-within:bg-[color-mix(in_srgb,var(--accent)_14%,transparent)]";
+
+/** One week of the series. A published week highlights as a whole row. */
 function Item({ item }: { item: SeriesItem }) {
   const detail = item.current ? item.passage : `${item.passage} · ${formatDateShort(item.date)}`;
   return (
     <li
       aria-current={item.current ? "page" : undefined}
-      className={`grid grid-cols-[24px_minmax(0,1fr)] gap-2 border-t border-line py-[7px] text-sm ${
+      className={`relative -mx-2 grid grid-cols-[24px_minmax(0,1fr)] gap-2 border-t border-line px-2 py-[7px] text-sm ${
         item.current ? "font-semibold text-ink" : "text-muted"
-      }`}
+      } ${item.href ? linkedRow : ""}`}
     >
       <span
         aria-hidden="true"
-        className={`font-display font-semibold ${item.current ? "text-accent-ink" : ""}`}
+        className={`font-display font-semibold ${item.current ? "text-accent-ink" : "group-hover:text-accent-ink"}`}
       >
         {item.number}
       </span>
       <div>
         {item.href ? (
-          <Link href={item.href} className="hover:underline">
+          // The link's after layer covers the row, so all of it can be pressed.
+          <Link
+            href={item.href}
+            className="after:absolute after:inset-0 group-hover:text-ink group-hover:underline"
+          >
             {item.title}
           </Link>
         ) : (
