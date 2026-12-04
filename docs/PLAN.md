@@ -518,7 +518,7 @@ From the retired chat documents; none is in scope until decided.
 ## Ongoing (every phase)
 
 - [ ] Review Dependabot PRs weekly; keep lockfiles committed
-- [ ] Re-check the accepted vulnerabilities when they expire: `GHSA-g3hv-75wg-m249` (minimatch, 2026-12-31) in `osv-scanner.toml`. (28 November: the glob and picomatch entries were no longer needed and #185 removes them.)
+- [x] Re-check the accepted vulnerabilities: none are accepted since 4 December (`minimatch` and `cross-spawn` raised to fixed versions by overrides in `pnpm-workspace.yaml`).
 - [ ] Test backup restore quarterly
 - [ ] Rotate secrets per runbook; review access and 2FA
 - [ ] Review DMARC reports; tighten policy
