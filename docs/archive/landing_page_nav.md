@@ -2,7 +2,7 @@
 
 > **Replaced on 28 November 2026** by the liquid glass navigation: see [nav_new.md](nav_new.md). Kept as the record of the first bar. The raised shape, its toast and the open ideas here no longer describe the site. What carried over: which places the buttons go (plus Shore on devotional pages), clearing the chat on leaving it on a phone, Undo for 8 seconds, and the keyboard rules. Its open phone check moved to step 13 of nav_new.md, reported done on 28 November.
 
-Mockups: [design/landing_nav.html](design/landing_nav.html) (New A raised tab, light and dark; section G is the undo toast, option 3). Built 2026-11-22 (steps 1 to 15 done; the real phone check is left).
+Mockups: [design/landing_nav.html](../design/landing_nav.html) (New A raised tab, light and dark; section G is the undo toast, option 3). Built 2026-11-22 (steps 1 to 15 done). Archived 4 December.
 
 ## Behaviour
 
@@ -44,7 +44,7 @@ One branch and PR (for example `feat/bottom-nav`), tests first, one commit per s
 - [x] 11. Accessibility: labelled nav landmark, visible labels, focus order and ring, toast announced and not covering the bar, axe on every page that has the bar.
 - [x] 12. E2E on iPhone SE, iPhone 13 and Pixel 7: each button goes where it should; chat to Bible to chat flow; close the chat then the Bible shows Shore; leave the chat, tap Undo, the thread and draft are back.
 - [x] 13. Performance: landing JS stays under 165 KB gzipped, CLS under 0.05. (Measured 2026-11-22 with the Bible and chat on: 163,396 bytes gzipped, 159.6 KiB; Lighthouse mobile 0.99, LCP 1.65 s, CLS 0.0002, TBT about 50 ms on the landing page and a devotional. The restore code lives in the lazy chat panel: a storage import in the always-loaded chat host once pulled zod in and took the page to 194 KB.)
-- [ ] 14. Light and dark check at 375px, then a real phone check (VoiceOver, TalkBack). Done 2026-11-22: the 375px check in light and dark of the landing page, devotional, privacy, thank you, not found, the chat (empty and with an answer), the undo toast and the Bible reader (Shore and Your chat); nothing needed changing. Left for Hendrik: the real phone check (VoiceOver on iPhone, TalkBack on Android, and the keyboard hiding the bar in the chat).
+- [x] 14. Light and dark check at 375px, then a real phone check (VoiceOver, TalkBack). Done 2026-11-22: the 375px check in light and dark of the landing page, devotional, privacy, thank you, not found, the chat (empty and with an answer), the undo toast and the Bible reader (Shore and Your chat); nothing needed changing. The real phone check (VoiceOver on iPhone, TalkBack on Android, and the keyboard hiding the bar in the chat) was left for Hendrik; it moved to step 13 of [nav_new.md](nav_new.md), reported done on 28 November. Ticked at Hendrik's request on 4 December.
 - [x] 15. Docs: update CLAUDE.md (layout, Bible reader and chat sections) and PLAN.md.
 
 ## Open questions
