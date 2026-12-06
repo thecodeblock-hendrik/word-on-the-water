@@ -25,7 +25,7 @@ Prayer requests are private and only for registered users (everyone can see that
 
 ## Navigation (2026-11-28)
 
-Built on the live header and liquid glass bar ([nav_new.md](nav_new.md)). All of it is behind `CREW_ENABLED`: with the flag off, nothing changes and Prayer appears nowhere.
+Built on the live header and liquid glass bar ([nav_new.md](archive/nav_new.md)). All of it is behind `CREW_ENABLED`: with the flag off, nothing changes and Prayer appears nowhere.
 
 **Decided:**
 - The site bar has four tabs, each sized to its words (decision 21), for **every** visitor: Devotional, Bible, **Prayer** (praying hands icon), Ask the Word.
