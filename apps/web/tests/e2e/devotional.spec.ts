@@ -34,6 +34,31 @@ test("from week 2 the series list goes back to week 1, which opens in full, and 
   await expect(page).toHaveURL(week2);
 });
 
+test("the whole row of an earlier week highlights on hover and opens it", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto(week2);
+  const row = page
+    .getByRole("navigation", { name: "Advent weeks" })
+    .getByRole("listitem")
+    .filter({ hasText: "More Than Watchmen" });
+  const background = () => row.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await row.scrollIntoViewIfNeeded();
+  // The date line, under the title and away from the link text.
+  const { width, height } = (await row.boundingBox())!;
+  const position = { x: width - 8, y: height - 8 };
+
+  if (!isMobile) {
+    const resting = await background();
+    await row.hover({ position });
+    await expect.poll(background).not.toBe(resting);
+  }
+
+  await row.click({ position });
+  await expect(page).toHaveURL(path);
+});
+
 test("the Previous card on week 2 opens week 1, and week 3 is shown but not a link", async ({
   page,
 }) => {

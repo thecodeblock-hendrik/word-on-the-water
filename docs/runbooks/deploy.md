@@ -86,6 +86,14 @@ Set for **Preview and Production only**. Development is empty: local work uses t
 | web | `API_BASE_URL` | Production only |
 | web | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | The site key of the same widget (Preview widget in Preview, Production widget in Production); read at build time, so redeploy after changing it |
 
+**Feature switches** (`1` is on; unset or blank is off; redeploy after a change, and promote if it is Production):
+
+| Variable | Project | Shows | Notes |
+|---|---|---|---|
+| `BIBLE_ENABLED` | web | the Bible reader | the phone bottom bar needs this and the chat |
+| `CHAT_ENABLED` | web and api | Ask the Word | [chat.md](chat.md) |
+| `VIDEOS_ENABLED` | web | the videos pages, their links, the cookie banner, the video part of the privacy policy and YouTube in `frame-src` | **on in Production** (released; confirmed 4 December), so keep it set there. Open checks are in [bibleproject.md](../bibleproject.md). Unset it, redeploy and promote at once if BibleProject asks |
+
 `DB_MIGRATOR_PASSWORD` is never given to the deployed API: the runtime has no DDL credentials.
 
 ## One-off: Neon roles
@@ -121,9 +129,9 @@ Three crons in `apps/api/vercel.json`, all sent with `Authorization: Bearer $CRO
 |---|---|---|
 | `/cron/sync-kit` | daily 03:00 UTC | Reads every subscriber's state from Kit and updates our mirror (stands in for the Kit webhook, which needs a paid plan); runs before retention so confirmed people are active and survive it; logs counts only (`kit_synced`) |
 | `/cron/retention` | daily 03:30 UTC | Deletes data past its retention period (docs/privacy.md); logs counts only |
-| `/cron/drain-outbox` | every 5 minutes | Sends queued emails and retries Kit calls; a message that fails for good logs `outbox_messages_failed` and sends Sentry one message |
+| `/cron/drain-outbox` | daily 05:00 UTC | Sends queued emails and retries Kit calls; a message that fails for good logs `outbox_messages_failed` and sends Sentry one message |
 
-The drain runs every 5 minutes (changed on the move to Pro, 2026-11-21); on Hobby a cron may run only once a day and a more frequent one fails the deploy, and the retention cron stays daily. Each project may have 100 crons on every plan. **Crons run only on the Production deployment**, never on previews. To try one on a preview, call it by hand with the cron secret and the Deployment Protection bypass (`curl -H "Authorization: Bearer $CRON_SECRET" -H "x-vercel-protection-bypass: $BYPASS" https://wotw-api-git-<branch>-thecodeblock.vercel.app/cron/retention`); the preview database is its own Neon branch, so this is safe. `tests/test_vercel_config.py` checks that each cron calls a route that exists and refuses an unauthenticated call.
+The drain runs once a day at 05:00 UTC (changed back from every 5 minutes on 2026-12-04: the team is on Hobby again, and on Hobby a cron may run only once a day, a more frequent one fails every deploy, and the run may land anywhere in that hour). The immediate best-effort send after each request still delivers email promptly; the daily run only retries what it missed, so a failed email or Kit call now waits up to a day. Go back to `*/5 * * * *` (and its test) if the team returns to Pro. Each project may have 100 crons on every plan. **Crons run only on the Production deployment**, never on previews. To try one on a preview, call it by hand with the cron secret and the Deployment Protection bypass (`curl -H "Authorization: Bearer $CRON_SECRET" -H "x-vercel-protection-bypass: $BYPASS" https://wotw-api-git-<branch>-thecodeblock.vercel.app/cron/retention`); the preview database is its own Neon branch, so this is safe. `tests/test_vercel_config.py` checks that each cron calls a route that exists and refuses an unauthenticated call.
 
 **Cron Jobs are a legacy feature (noted 2026-11-14).** Vercel's pages say they "will be migrated to Schedules in the future", with no removal date, and the dashboard shows a banner saying so. Nothing has to change yet. When we move (after launch, not before 28 November), it is a configuration change in `apps/api/vercel.json` and the routes stay as they are:
 
