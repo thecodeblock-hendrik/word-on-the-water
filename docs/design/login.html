@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login design: five options</title>
+<style>
+/* Tokens copied from apps/web/src/styles/tokens.css */
+.s{--bg:#fbf3e8;--surface:#fffaf3;--ink:#2b2d42;--muted:#5c5e70;--line:#e9dccb;--accent:#d9703a;--accent-ink:#a9501f;--deep:#2b2d42;--on-deep:#fbf3e8;--danger:#a32b20;--ok:#e3f1e4;--ok-line:#7fae86;--warn:#fff1d6;--warn-line:#d9b66f}
+body.night .s{--bg:#0f2233;--surface:#152c40;--ink:#f4f1ea;--muted:#a9b7c2;--line:#28425a;--accent:#4fa9a6;--accent-ink:#6fc0bc;--deep:#0a1825;--on-deep:#f4f1ea;--danger:#ff9d92;--ok:#1d3a2c;--ok-line:#3f7456;--warn:#3a3322;--warn-line:#6e5d2e}
+
+*{box-sizing:border-box}
+body{margin:0;background:#e7e2da;color:#2b2d42;font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 80px}
+main{max-width:1240px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:21px;margin:48px 0 4px;padding-top:12px;border-top:2px solid #cfc8bb}
+p.lead{color:#4a4c5c;margin:0 0 8px;max-width:84ch}
+ul.pc{margin:6px 0;padding-left:20px}ul.pc li{margin:3px 0;max-width:86ch}
+.controls{position:sticky;top:0;z-index:100;display:flex;flex-wrap:wrap;gap:18px;background:#fffdf9;border:1px solid #d9d0c3;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:14px}
+.controls label{display:flex;gap:6px;align-items:center;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;margin-top:14px}
+figure{margin:0;width:var(--w,375px)}
+figcaption{font-size:13px;color:#3b3d4e;margin-top:8px}figcaption b{display:block;color:#1c1d2b;font-size:14px}
+.tag{display:inline-block;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;background:#2b2d42;color:#fbf3e8;vertical-align:middle;margin-left:8px}
+.tag.alt{background:#a9501f}
+
+/* frames */
+.s{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);isolation:isolate;width:var(--w,375px);height:var(--h,700px);border:8px solid #111;border-radius:34px}
+.s.desk{border:1px solid #b9b3a8;border-radius:10px}
+.status{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font:600 12px system-ui}
+.hdr{flex:none;display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.mark{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;color:var(--accent);font:700 20px Georgia;flex:none}
+.word{font:700 13px "Barlow Condensed","Arial Narrow",system-ui;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sq{margin-left:auto;width:44px;height:44px;flex:none;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:4px}
+.body{flex:1;min-height:0;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:14px}
+.body>*{flex:none}
+.spacer{flex:1 1 auto!important}
+
+/* page parts */
+h4{font:700 32px/1.05 "Barlow Condensed","Arial Narrow",system-ui;text-transform:uppercase;margin:0}
+p{margin:0}
+.eyebrow{font:700 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.muted{color:var(--muted);font-size:15px}.small{font-size:13px;color:var(--muted)}
+.back{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font-weight:600;align-self:flex-start;margin:-8px 0 -6px}
+.btn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-weight:600;text-align:center}
+.btn.primary{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg)}
+.btn.dis{opacity:.5}
+.btn.g{border-color:var(--muted)}
+.link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent-ink);font-weight:600;text-decoration:underline}
+.field{display:flex;flex-direction:column;gap:4px}.field label{font-weight:600;font-size:14px}
+.input{min-height:48px;display:flex;align-items:center;padding:10px 12px;border:1.5px solid var(--muted);border-radius:6px;background:var(--surface);font-size:16px}
+.input.focus{outline:3px solid var(--accent);outline-offset:2px}
+.input .ph{color:var(--muted)}
+.input.err{border-color:var(--danger)}
+.codes{display:flex;gap:6px}
+.codes span{flex:1;height:56px;display:grid;place-items:center;border:1.5px solid var(--muted);border-radius:6px;background:var(--surface);font:700 26px ui-monospace,monospace}
+.codes span.cur{outline:3px solid var(--accent);outline-offset:1px}
+.codes.bad span{border-color:var(--danger)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.note{background:var(--warn);border:1px solid var(--warn-line);border-radius:10px;padding:10px 12px;font-size:14px}
+.note.ok{background:var(--ok);border-color:var(--ok-line)}
+.note.err{background:transparent;border:1.5px solid var(--danger)}
+.chk{min-height:48px;display:flex;align-items:center;gap:12px}
+.box{width:24px;height:24px;border:2px solid var(--muted);border-radius:6px;flex:none}
+.ticks{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;list-style:none}
+.ticks li{display:flex;gap:10px;font-size:15px}.ticks li::before{content:"\2713";color:var(--accent-ink);font-weight:700}
+.big{width:72px;height:72px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;font-size:34px;align-self:center}
+.center{text-align:center;align-items:center}
+.gl{width:20px;height:20px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);flex:none;position:relative}
+.gl::after{content:"";position:absolute;inset:5px;background:var(--surface);border-radius:50%}
+.key{width:20px;height:20px;flex:none;border:2.5px solid currentColor;border-radius:50%;position:relative}
+.key::after{content:"";position:absolute;left:12px;top:5px;width:10px;height:2.5px;background:currentColor}
+
+/* sheet, scrim, email, desktop */
+.dim{position:absolute;inset:0;background:rgb(10 24 37 / .6);z-index:10}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgb(0 0 0 / .25)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--muted);opacity:.5;align-self:center}
+.sheet strong{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",system-ui;text-transform:uppercase}
+.kbd{flex:none;height:210px;background:#cfd3da;color:#2b2d42;display:grid;place-items:center;font:600 14px system-ui;margin:0 -20px -22px;margin-top:4px}
+.email{background:#fff;color:#222;border:1px solid #ccc;border-radius:10px;margin:16px 12px;padding:14px;font-size:15px;display:flex;flex-direction:column;gap:12px}
+.email .eh{font-size:12px;color:#555;border-bottom:1px solid #e3e3e3;padding-bottom:8px}
+.email .go{background:#a9501f;color:#fff;border-radius:6px;padding:13px;text-align:center;font-weight:700}
+.email .num{font:700 28px ui-monospace,monospace;letter-spacing:.3em;text-align:center;padding:10px;border:1px dashed #999;border-radius:8px}
+.email small{color:#555}
+.sys{position:absolute;left:16px;right:16px;bottom:24px;z-index:30;background:#f2f2f5;color:#111;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgb(0 0 0 / .4);font-family:system-ui}
+.sys b{font-size:17px}.sys .sb{background:#0a66ff;color:#fff;border-radius:99px;text-align:center;padding:12px;font-weight:600}
+.toast{position:absolute;left:16px;right:16px;bottom:24px;background:var(--deep);color:var(--on-deep);border-radius:12px;padding:12px 14px;font-size:14px;z-index:30}
+.dlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:400px;z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgb(0 0 0 / .35)}
+.dlg strong{font:700 28px/1.1 "Barlow Condensed","Arial Narrow",system-ui;text-transform:uppercase}
+.dhdr{flex:none;display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:15px;font-weight:500}
+.dhdr .sp{margin-left:auto}
+.dbody{flex:1;padding:36px 48px;display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Login design: five options</h1>
+<p class="lead">Every option ends in the same account: a verified email address, an opaque <code>__Host-</code> session cookie, 18 and over, separate from the newsletter. They differ in how a person proves the address and where the form lives. The baseline decided in ADR 0012 is option A. Written up in <code>docs/login_plan.md</code>.</p>
+
+<div class="controls">
+<label><input type="checkbox" id="night"> Night swell (dark)</label>
+</div>
+
+<!-- ============ A ============ -->
+<h2>A. Email link and code <span class="tag">Baseline, ADR 0012</span></h2>
+<p class="lead">One email field. We send a link and a 6-digit code in the same message. Opening the link shows a Sign in button (scanners cannot use it up). The code is the fallback when a phone opens the link in the wrong browser.</p>
+<ul class="pc"><li><b>For:</b> no new third party, one flow for new and returning people, works with any email provider, already specified everywhere.</li><li><b>Against:</b> depends on email arriving fast; the wait after pressing Send is the weakest moment; needs JavaScript for Turnstile.</li></ul>
+<div class="row">
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Sign in or create an account</h4><p class="muted">We email you a link. No password to remember.</p>
+<div class="field"><label>Email address</label><div class="input focus">you@example.com</div></div>
+<div class="note">New here? After you confirm your email we ask for your first name.</div>
+<div class="btn primary">Email me a sign-in link</div>
+<p class="small">18 and over only. Creating an account does not subscribe you to the newsletter.</p></div></div>
+<figcaption><b>A1 Ask for the email</b>One field, one button. Turnstile loads on focus.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:42</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="back">&#8249; Use another email</span><h4>Check your inbox</h4><p class="muted">We sent a link to <b>you@example.com</b>. It works for 15 minutes.</p>
+<div class="or">or type the 6-digit code</div>
+<div class="field"><label>Code from the email</label><div class="codes"><span>4</span><span>8</span><span class="cur">2</span><span></span><span></span><span></span></div></div>
+<div class="btn primary dis">Sign in</div>
+<div class="link">Send a new link</div>
+<p class="small">The same message every time, whether or not you have an account.</p></div></div>
+<figcaption><b>A2 Link and code</b>Code box uses <code>autocomplete="one-time-code"</code>. Five wrong tries end both.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:43</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><div class="big">&#9993;</div><h4 style="text-align:center">Ready to sign in</h4><p class="muted" style="text-align:center">Press the button to finish. The link is used up only when you do.</p>
+<div class="btn primary">Sign in</div><div class="field"><label>First name</label><div class="input">Hendrik</div></div>
+<div class="chk"><span class="box"></span><span>I am 18 or older</span></div>
+<p class="small">The name and the box show only for a new account.</p></div></div>
+<figcaption><b>A3 After the link</b>The page the link opens. Scanners that open it change nothing.</figcaption></figure>
+
+<figure style="--w:360px"><div class="s" style="--w:360px;background:#e9e9ee"><div class="status" style="color:#222"><span>9:42</span><span>Mail</span></div>
+<div class="email"><div class="eh"><b>Word on the Water</b> &lt;hello@wordonthewater.net&gt;<br>Your sign-in link</div>
+<p>Press the button to sign in. It works for 15 minutes and only once.</p><div class="go">Sign in</div>
+<p>If the button opens the wrong browser, type this code instead:</p><div class="num">482 913</div>
+<small>Did not ask for this? Ignore it, nothing happens.</small></div></div>
+<figcaption><b>A4 The email</b>Postmark, plain-text part included.</figcaption></figure>
+</div>
+
+<!-- ============ B ============ -->
+<h2>B. Google and email <span class="tag alt">Adds Google</span></h2>
+<p class="lead">"Continue with Google" above the email field. Both end in the same account, matched on a verified email. This is the later slice already in the plan, shown here as the form it would take.</p>
+<ul class="pc"><li><b>For:</b> one tap on a phone already signed in to Google; no email to wait for; works where our mail lands in spam.</li><li><b>Against:</b> a Google Cloud project and consent screen; Google learns that the person uses this site (privacy policy change); a link out and back (CSP <code>form-action 'self'</code> blocks a form post); two paths to test.</li></ul>
+<div class="row">
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Sign in or create an account</h4>
+<div class="btn g"><span class="gl"></span>Continue with Google</div>
+<div class="or">or use your email</div>
+<div class="field"><label>Email address</label><div class="input"><span class="ph">you@example.com</span></div></div>
+<div class="btn primary">Email me a sign-in link</div>
+<p class="small">18 and over only. Signing in with Google shares only your verified email and first name.</p></div></div>
+<figcaption><b>B1 Two ways in</b>Google first because it is the quickest on a phone.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><div class="big">G</div><h4 style="text-align:center">Almost done</h4><p class="muted" style="text-align:center">Google confirmed hendrik@example.com.</p>
+<div class="field"><label>First name</label><div class="input">Hendrik</div></div>
+<div class="chk"><span class="box"></span><span>I am 18 or older</span></div>
+<div class="btn primary dis">Create my account</div>
+<p class="small">Returning people skip this step and go straight to Prayer.</p></div></div>
+<figcaption><b>B2 New account from Google</b>Age box still required for a new account.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Sign in or create an account</h4>
+<div class="note err"><b>Google did not finish.</b> You can try again, or use your email instead.</div>
+<div class="btn g"><span class="gl"></span>Try Google again</div>
+<div class="or">or use your email</div>
+<div class="field"><label>Email address</label><div class="input focus"></div></div>
+<div class="btn primary dis">Email me a sign-in link</div></div></div>
+<figcaption><b>B3 Google cancelled</b>No dead end: the email path is always there.</figcaption></figure>
+</div>
+
+<!-- ============ C ============ -->
+<h2>C. Code only, no link <span class="tag alt">Simplest to secure</span></h2>
+<p class="lead">The email holds only a 6-digit code. The person types it into the page that is already open, so the sign-in always finishes in the browser or installed app they started in.</p>
+<ul class="pc"><li><b>For:</b> no wrong-browser problem (the installed PWA and the mail app's browser differ), nothing for a scanner to open, no token in a URL (the plan's open spike A0.1 on keeping secrets out of logs and analytics disappears for sign-in), one page to build.</li><li><b>Against:</b> typing six digits (autofill on iOS and Android soften this); the code must be keyed and rate limited harder because it is short; invites by link still exist.</li></ul>
+<div class="row">
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Sign in with a code</h4><p class="muted">We email you a 6-digit code. Type it here.</p>
+<div class="field"><label>Email address</label><div class="input focus">you@example.com</div></div>
+<div class="btn primary">Send me a code</div></div></div>
+<figcaption><b>C1 Ask for the email</b>Same as A1; only the promise differs.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:42</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="back">&#8249; Use another email</span><h4>Enter your code</h4><p class="muted">Sent to <b>you@example.com</b>. It works for 15 minutes.</p>
+<div class="codes"><span>4</span><span>8</span><span>2</span><span>9</span><span class="cur">1</span><span></span></div>
+<div class="btn primary dis">Sign in</div><div class="link">Send a new code</div>
+<div class="spacer"></div><div class="kbd">Number keypad, code suggested above it</div></div></div>
+<figcaption><b>C2 Type the code</b>Submits itself on the sixth digit.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:42</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="back">&#8249; Use another email</span><h4>Enter your code</h4>
+<div class="codes bad"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>7</span></div>
+<div class="note err" role="alert"><b>That code did not work.</b> 3 tries left. Check the newest email, or ask for a new code.</div>
+<div class="btn primary">Sign in</div><div class="link">Send a new code</div></div></div>
+<figcaption><b>C3 Wrong code</b>After 5 wrong tries the code stops and a new one is needed.</figcaption></figure>
+
+<figure style="--w:360px"><div class="s" style="--w:360px;background:#e9e9ee"><div class="status" style="color:#222"><span>9:42</span><span>Mail</span></div>
+<div class="email"><div class="eh"><b>Word on the Water</b> &lt;hello@wordonthewater.net&gt;<br>Your sign-in code</div>
+<p>Type this code on the page you have open:</p><div class="num">482 913</div>
+<p>It works for 15 minutes and only once.</p><small>Did not ask for this? Ignore it, nothing happens.</small></div></div>
+<figcaption><b>C4 The email</b>No button, no link.</figcaption></figure>
+</div>
+
+<!-- ============ D ============ -->
+<h2>D. Passkey first, email as the backup <span class="tag alt">Most modern</span></h2>
+<p class="lead">A returning person signs in with Face ID, Touch ID or the phone's screen lock. First sign-ins and new devices use option A or C, and the person is then offered a passkey. The plan already names passkeys as an addition for later.</p>
+<ul class="pc"><li><b>For:</b> fastest and strongest sign-in; nothing arrives by email; nothing to phish; the same passkeys serve the Phase 2 admin login.</li><li><b>Against:</b> the most to build (WebAuthn registration and assertion, a credentials table, library choice, recovery rules); email sign-in must still exist, so it is added to A or C rather than replacing them; passkey support in the installed PWA must be tested on real phones.</li></ul>
+<div class="row">
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Welcome back</h4><p class="muted">Use the lock on this phone to sign in.</p>
+<div class="btn primary"><span class="key"></span>Sign in with passkey</div>
+<div class="or">or</div>
+<div class="btn">Email me a sign-in link</div></div></div>
+<figcaption><b>D1 Returning device</b>Shown when the browser says a passkey exists here.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Welcome back</h4><p class="muted">Use the lock on this phone to sign in.</p>
+<div class="btn primary"><span class="key"></span>Sign in with passkey</div></div>
+<div class="sys"><b>Sign in to wordonthewater.net?</b><span>Use your saved passkey for Hendrik.</span><div class="sb">Continue with Face ID</div></div></div>
+<figcaption><b>D2 The system prompt</b>The browser draws this, not us. We cannot style it.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:44</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><div class="big"><span class="key"></span></div><h4 style="text-align:center">Skip the email next time</h4><p class="muted" style="text-align:center">Save a passkey on this phone and sign in with your face or fingerprint.</p>
+<ul class="ticks"><li>Nothing to type or wait for</li><li>Stays on this device</li><li>You can remove it on your account page</li></ul>
+<div class="btn primary">Save a passkey</div><div class="link">Not now</div></div></div>
+<figcaption><b>D3 Offer after sign-in</b>Offered once after an email sign-in, then from the account page.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Sign in or create an account</h4>
+<div class="note">New phone? Your passkey may follow you through iCloud or Google Password Manager. If not, use your email.</div>
+<div class="field"><label>Email address</label><div class="input"><span class="ph">you@example.com</span></div></div>
+<div class="btn primary">Email me a sign-in link</div></div></div>
+<figcaption><b>D4 New device</b>No passkey found, so the page is option A.</figcaption></figure>
+</div>
+
+<!-- ============ E ============ -->
+<h2>E. Sheet in place <span class="tag alt">Presentation, any method</span></h2>
+<p class="lead">Not a different method but a different place: signing in opens as a bottom sheet (a dialog from <code>lg</code>) over the page the visitor was on, so they never leave Prayer or an invite. It works with A, B, C or D inside it.</p>
+<ul class="pc"><li><b>For:</b> least friction, the visitor keeps their place, matches the sheets the Bible picker and the chat already use, and the welcome page stays the public face of Prayer.</li><li><b>Against:</b> a sign-in that lives in a dialog is harder to deep link and to test; the keyboard covers half a phone sheet; password managers and autofill are less reliable inside dialogs; the plan still needs the full-page <code>/signin</code> as a fallback.</li></ul>
+<div class="row">
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Pray together, privately</h4><p class="muted">Small crews, requests shared only with the people you pick.</p><div class="card"><b>Private by design</b><span class="small">Encrypted. No one at the site can read them.</span></div><div class="btn primary">Sign in or create an account</div></div>
+<div class="dim"></div></div>
+<figcaption><b>E1 The welcome page</b>Signed-out visitors see this at <code>/prayer</code>.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:41</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Pray together, privately</h4><p class="muted">Small crews, requests shared only with the people you pick.</p></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div><strong>Sign in</strong><div class="field"><label>Email address</label><div class="input focus">you@example.com</div></div>
+<div class="btn primary">Email me a sign-in link</div><div class="small">18 and over only.</div><div class="kbd">Keyboard</div></div></div>
+<figcaption><b>E2 The sheet</b>Opens over the page; Escape or a tap outside closes it.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:42</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Pray together, privately</h4></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div><strong>Check your inbox</strong><p class="muted">Link sent to <b>you@example.com</b>. Or type the code:</p>
+<div class="codes"><span>4</span><span>8</span><span class="cur"></span><span></span><span></span><span></span></div><div class="link">Send a new link</div></div></div>
+<figcaption><b>E3 Waiting in the sheet</b>The visitor can leave to read the email and come back to the same sheet.</figcaption></figure>
+
+<figure><div class="s"><div class="status"><span>9:43</span><span>5G</span></div><div class="hdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sq">&#9776;</span></div>
+<div class="body"><span class="eyebrow">Prayer crew</span><h4>Your crews</h4><div class="card"><b>Tuesday swell</b><span class="small">4 people</span></div><div class="btn primary">Start a crew</div></div>
+<div class="toast" role="status">Signed in as hendrik@example.com.</div></div>
+<figcaption><b>E4 Back where they were</b>A status message, no separate success page.</figcaption></figure>
+</div>
+<div class="row">
+<figure style="--w:900px"><div class="s desk" style="--w:900px;--h:420px"><div class="dhdr"><span class="mark">W</span><span class="word">Word on the Water</span><span class="sp">Devotional</span><span>Bible</span><span>Prayer</span><span>Ask the Word</span></div>
+<div class="dbody"><span class="eyebrow">Prayer crew</span><h4>Pray together, privately</h4><p class="muted" style="max-width:52ch">Small crews, requests shared only with the people you pick.</p></div>
+<div class="dim"></div>
+<div class="dlg"><strong>Sign in</strong><div class="field"><label>Email address</label><div class="input focus">you@example.com</div></div><div class="btn primary">Email me a sign-in link</div><div class="small">18 and over only.</div></div></div>
+<figcaption><b>E5 Desktop dialog</b>From <code>lg</code> the sheet becomes a centred dialog. There is no bottom bar at this width.</figcaption></figure>
+</div>
+
+<!-- ============ compare ============ -->
+<h2>Side by side</h2>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:14px;background:#fffdf9;min-width:760px">
+<thead><tr><th>Option</th><th>New third party</th><th>Wrong-browser risk</th><th>Build size</th><th>Works with</th></tr></thead>
+<tbody>
+<tr><td>A Email link and code</td><td>Postmark (needed anyway)</td><td>Covered by the code</td><td>Medium</td><td>Everything</td></tr>
+<tr><td>B Google and email</td><td>Google, plus Postmark</td><td>None for Google</td><td>Medium plus</td><td>A as the second path</td></tr>
+<tr><td>C Code only</td><td>Postmark</td><td>None</td><td>Smallest</td><td>Invite links still exist</td></tr>
+<tr><td>D Passkey first</td><td>None</td><td>None</td><td>Largest</td><td>Added on top of A or C</td></tr>
+<tr><td>E Sheet in place</td><td>None</td><td>Same as inside it</td><td>Small extra</td><td>Any of A to D</td></tr>
+</tbody></table></div>
+<style>th,td{border:1px solid #d9d0c3;padding:7px 10px;text-align:left;vertical-align:top}th{background:#f0e8db}</style>
+</main>
+<script>document.getElementById("night").addEventListener("change",e=>document.body.classList.toggle("night",e.target.checked))</script>
+</body>
+</html>
