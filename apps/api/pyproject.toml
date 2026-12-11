@@ -6,22 +6,22 @@ dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
     "certifi>=2026.11.20",
-    "cryptography>=50.0.2",
-    "fastapi>=0.165.0",
+    "cryptography>=51.0.1",
+    "fastapi>=0.165.2",
     "httpx>=0.29.0",
     "pydantic[email]>=2.14.4",
-    "pydantic-settings>=2.16.3",
+    "pydantic-settings>=2.16.4",
     "redis>=8.2.0",
     "sentry-sdk>=3.0.2",
-    "sqlalchemy[asyncio]>=2.1.9",
+    "sqlalchemy[asyncio]>=2.1.10",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "httpx2>=2.17.0",
+    "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pip-audit>=2.10.1",
     "pytest>=9.2.0",
