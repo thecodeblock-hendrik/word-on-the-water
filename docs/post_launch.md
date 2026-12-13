@@ -79,7 +79,7 @@ Detailed steps are in [PLAN.md](PLAN.md) 1.4 (prayer) and 1.5 (contact); the lis
 
 Plan and compliance checks: [bible_feature.md](bible_feature.md).
 
-- [ ] **ESV from Crossway's API** (blocked on their approval of the application made 2026-11-07, PLAN.md 1.2c B7): then show Crossway's notice and the `www.esv.org` link inside the reader itself, because the reader has no footer, and add the test that no ESV text is stored.
+- [ ] **Release the ESV** (built 2026-12-13 behind `ESV_ENABLED`): step 8 of [esv_build.md](esv_build.md).
 - [ ] **B8 compliance gate and the rest of B9** (Claude).
 - [ ] **Later features, any order**: verse tap-to-select and a share-this-verse link, word search (local index for BSB and WEB), a type-it search box on the pickers, swipe between chapters, parallel view (check ESV limits with Crossway first), more public-domain versions (KJV, ASV, Darby) through the same importer, audio (ask Crossway first), red-letter words of Jesus, offline reading (the ESV part needs a Crossway licence).
 

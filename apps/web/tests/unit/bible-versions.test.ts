@@ -3,7 +3,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { ESV_NOTICE } from "@/lib/scripture";
-import { DEFAULT_VERSION, enabledVersions, findVersion, VERSIONS } from "@/lib/bible/versions";
+import {
+  DEFAULT_VERSION,
+  enabledVersions,
+  findVersion,
+  versionList,
+  VERSIONS,
+} from "@/lib/bible/versions";
 
 describe("VERSIONS", () => {
   it("lists the BSB first, the WEB second and the ESV third", () => {
@@ -46,6 +52,21 @@ describe("VERSIONS", () => {
       const folder = fileURLToPath(new URL(`../../content/bibles/${version.id}`, import.meta.url));
       expect(existsSync(folder), version.id).toBe(true);
     }
+  });
+});
+
+describe("versionList", () => {
+  const esv = (on: boolean) => findVersion("esv", versionList(on))!;
+
+  it("turns the ESV on and no longer says it is waiting", () => {
+    expect(esv(true).enabled).toBe(true);
+    expect(esv(true).description).not.toMatch(/approval|not available/i);
+    expect(enabledVersions(versionList(true)).map((v) => v.id)).toEqual(["bsb", "web", "esv"]);
+  });
+
+  it("leaves the ESV off otherwise", () => {
+    expect(esv(false).enabled).toBe(false);
+    expect(versionList(false)).toEqual(VERSIONS);
   });
 });
 

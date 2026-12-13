@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useVersions } from "@/components/bible/versions-context";
 import { findBook } from "@/lib/bible/books";
 import { lastVerseOf } from "@/lib/bible/counts";
 import {
@@ -19,6 +20,7 @@ import { passageTitle } from "@/lib/bible/reference";
  * applied until the address is used; reset() drops unfinished choices each time the picker opens.
  */
 export function usePassagePicker(current: PickerState) {
+  const versions = useVersions();
   const [state, setState] = useState(current);
   const [anchor, setAnchor] = useState<number | null>(null);
   const [query, setQuery] = useState("");
@@ -52,7 +54,7 @@ export function usePassagePicker(current: PickerState) {
       setQuery("");
       setPage(null);
     },
-    chooseVersion: (id: string) => setState(chooseVersion(state, id)),
+    chooseVersion: (id: string) => setState(chooseVersion(state, id, versions)),
     chooseBook(slug: string) {
       update(chooseBook(state, slug));
       setPage(null);

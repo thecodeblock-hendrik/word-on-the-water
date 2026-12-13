@@ -32,7 +32,8 @@ describe("robots.txt", () => {
     const rule = Array.isArray(rules) ? rules[0] : rules;
     expect(rule.userAgent).toBe("*");
     expect(rule.allow).toBe("/");
-    expect(rule.disallow).toEqual(["/api/"]);
+    // The ESV must not be crawled: Crossway limits requests and bars AI systems from the text.
+    expect(rule.disallow).toEqual(["/api/", "/bible/esv/"]);
     expect(map).toBe("https://wordonthewater.net/sitemap.xml");
   });
 });

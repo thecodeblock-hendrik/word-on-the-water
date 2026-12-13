@@ -207,3 +207,21 @@ describe("the cookies section", () => {
     expect(JSON.stringify(section("cookies"))).not.toMatch(/cookie banner/);
   });
 });
+
+describe("the ESV in the privacy policy", () => {
+  const items = (esvEnabled: boolean) =>
+    privacyPolicy({ bibleEnabled: true, esvEnabled }).sections.find(
+      (s) => s.id === "what-we-collect",
+    )!.items!;
+
+  it("says nothing about Crossway while the ESV is off", () => {
+    expect(JSON.stringify(items(false))).not.toContain("Crossway");
+  });
+
+  it("says our server fetches the chapter and nothing about the reader is sent", () => {
+    const text = items(true).find((i) => i.term === "Reading the ESV")!.text;
+    expect(text).toMatch(/our server/i);
+    expect(text).toContain("Crossway");
+    expect(text).toMatch(/nothing about you/i);
+  });
+});
