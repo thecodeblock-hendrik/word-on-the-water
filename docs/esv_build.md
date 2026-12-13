@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Step 1 done (2026-12-13). Steps 1 and 2 done (2026-12-13). Step 3 done (2026-12-13). The ESV stays off until the flag is set.
+- **Status:** Steps 1 to 4 done (2026-12-13). The ESV stays off until the flag is set.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -123,15 +123,15 @@ Confirmed on 2026-12-13: all eight chapters parsed with the expected verse count
 
 ## Step 4. API source (C)
 
-- [ ] `lib/esv/source.ts` implements `BibleSource.getChapter`: book number and last verse from our tables, header `Authorization: Token <key>`, `cache: "no-store"`, 5 second timeout, wrapped in React `cache` so one request asks once.
-- [ ] Any failure (non-200, timeout, bad JSON, parse error) gives an `unavailable` result from `getPassage`. Log the status and reference only: never the key, the body or the text. No automatic retry.
-- [ ] The six chapters give a `restricted` result and make no request.
+- [x] `lib/esv/source.ts` implements `BibleSource.getChapter`: book number and last verse from our tables, header `Authorization: Token <key>`, `cache: "no-store"`, 5 second timeout, wrapped in React `cache` so one request asks once.
+- [x] Any failure (non-200, timeout, bad JSON, parse error) gives an `unavailable` result from `getPassage`. Log the status and reference only: never the key, the body or the text. No automatic retry.
+- [x] The six chapters give a `restricted` result and make no request.
 
 Tests (`esv-source.test.ts`, stubbed `fetch`):
-- [ ] URL, parameters, header and `no-store`.
-- [ ] 401, 429, 500, timeout, invalid JSON and empty `passages` each give `unavailable`.
-- [ ] Logs hold no key and no response text.
-- [ ] `restricted` for all six, and `fetch` is not called. The list matches what `counts.json` says is over half a book.
+- [x] URL, parameters, header and `no-store`.
+- [x] 401, 429, 500, timeout, invalid JSON and empty `passages` each give `unavailable`.
+- [x] Logs hold no key and no response text.
+- [x] `restricted` for all six, and `fetch` is not called. The list matches what `counts.json` says is over half a book.
 
 **Done when:** tests pass without any network access.
 
