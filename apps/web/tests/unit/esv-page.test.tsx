@@ -95,6 +95,22 @@ describe("the ESV page", () => {
     expect((await generateMetadata(props("bsb", "john", 3))).robots).toBeUndefined();
   });
 
+  // Next asks for the metadata alone when it prefetches Previous and Next; that must cost nothing.
+  it("builds its title from the reference, without asking Crossway", async () => {
+    const title = async (v?: string) => (await generateMetadata(props("esv", "john", 3, v))).title;
+
+    expect(await title()).toBe("John 3 (ESV)");
+    expect(await title("16-18")).toBe("John 3:16–18 (ESV)");
+    expect(await title("35-99")).toBe("John 3:35–36 (ESV)");
+    expect(await title("99")).toBe("John 3 (ESV)");
+    expect(await title("zz")).toBe("John 3 (ESV)");
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("is not found for a chapter that does not exist", async () => {
+    await expect(generateMetadata(props("esv", "john", 99))).rejects.toThrow("not found");
+  });
+
   it("links to esv.org when the text cannot be fetched, with the reader's controls", async () => {
     render(await BibleChapterPage(props("esv", "john", 3, "16")));
 

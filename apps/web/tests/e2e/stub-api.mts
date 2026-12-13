@@ -63,6 +63,16 @@ function chatReply(body: Record<string, unknown>) {
   return reply({ kind: "no_answer", text: "I don't have an answer to that." });
 }
 
+// Requests to the stand-in ESV API by book and chapter (BBCCC): tests run in parallel.
+const esvRequests = new Map<string, number>();
+
+/** An invented chapter in the ESV API's markup. None of this is Bible text. */
+function esvChapter(ref: string) {
+  const num = (verse: number, kind = "verse-num") =>
+    `<b class="${kind}" id="v${ref}00${verse}-1">${verse}&nbsp;</b>`;
+  return `<h3>An invented heading</h3><p class="starts-chapter">${num(1, "chapter-num")}Invented verse one about the LORD. ${num(2)}Invented verse two. ${num(3)}Invented verse three.</p>`;
+}
+
 createServer((request, response) => {
   const chunks: Buffer[] = [];
   request.on("data", (chunk: Buffer) => chunks.push(chunk));
@@ -73,6 +83,17 @@ createServer((request, response) => {
     };
     if (request.url === "/health/live") return send(200, { status: "ok" });
     const url = new URL(request.url ?? "/", "http://stub");
+    if (url.pathname === "/__esv") {
+      return send(200, { count: esvRequests.get(url.searchParams.get("ref") ?? "") ?? 0 });
+    }
+    if (url.pathname === "/esv/") {
+      if (request.headers.authorization !== "Token e2e-esv-key") return send(401, {});
+      const ref = (url.searchParams.get("q") ?? "").slice(0, 5);
+      esvRequests.set(ref, (esvRequests.get(ref) ?? 0) + 1);
+      // Nahum 3 is always refused, as when the request limit is used up.
+      if (ref === "34003") return send(429, {});
+      return send(200, { passages: [esvChapter(ref)] });
+    }
     if (url.pathname === "/__last_signup") {
       return send(200, signups.get(url.searchParams.get("email") ?? "") ?? null);
     }

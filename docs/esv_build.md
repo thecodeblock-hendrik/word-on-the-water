@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Steps 1 to 5 done (2026-12-13). The ESV stays off until the flag is set.
+- **Status:** Steps 1 to 6 done (2026-12-13); Firefox and CI are confirmed in step 7. The ESV stays off until the flag is set.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -151,17 +151,21 @@ Tests:
 
 ## Step 6. End to end (C)
 
-- [ ] `tests/e2e/stub-api.mts` answers as the ESV API with invented text: a normal chapter, and a chapter that returns 429. It counts requests by reference (never one shared "last request").
-- [ ] The second server (port 3102) gets `ESV_ENABLED=1`, a fake key and the stub URL. The main server keeps the ESV off.
+- [x] `tests/e2e/stub-api.mts` answers as the ESV API with invented text: a normal chapter, and a chapter that returns 429. It counts requests by reference (never one shared "last request").
+- [x] The second server (port 3102) gets `ESV_ENABLED=1`, a fake key and the stub URL. The main server keeps the ESV off.
 
 `tests/e2e/esv.spec.ts`, all six projects:
-- [ ] Switch BSB to ESV and back, keeping the passage and verses.
-- [ ] Notice and link visible; no serious axe violations; no CSP errors; no horizontal overflow at 360px.
-- [ ] One page view makes exactly one request to the stub, also with Previous and Next on screen.
-- [ ] 429 shows the fallback; Obadiah shows the link and makes no request.
-- [ ] Response has `Cache-Control` with `no-store`; the page source and scripts hold no key.
+- [x] Switch BSB to ESV and back, keeping the passage and verses.
+- [x] Notice and link visible; no serious axe violations; no CSP errors; no horizontal overflow at 360px.
+- [x] One page view makes exactly one request to the stub, also with Previous and Next on screen.
+- [x] 429 shows the fallback; Obadiah shows the link and makes no request.
+- [x] Response has `Cache-Control` with `no-store`; the page source and scripts hold no key.
 
 **Done when:** `make e2e` and every CI check pass.
+
+Run on 2026-12-13: the whole suite passed on five projects. Firefox does not launch on this Mac and the CI checks run on the pull request, so both are confirmed in step 7.
+
+Found by these tests: Next prefetches Previous and Next by asking for their metadata alone, and our metadata fetched the chapter, so one view cost three requests. The ESV's title and addresses now come from the reference, with no fetch.
 
 ## Step 7. Review and merge (C, then H)
 

@@ -14,7 +14,8 @@ import { RememberPassage } from "@/components/bible/remember-passage";
 import { RememberVersion } from "@/components/bible/remember-version";
 import { VersionSwitcher } from "@/components/bible/version-switcher";
 import { VersionsProvider } from "@/components/bible/versions-context";
-import { type Book, type ChapterRef, findBook, neighbours } from "@/lib/bible/books";
+import { type Book, type ChapterRef, findBook, hasChapter, neighbours } from "@/lib/bible/books";
+import { lastVerseOf } from "@/lib/bible/counts";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { getPassage } from "@/lib/bible/get-passage";
@@ -67,8 +68,29 @@ async function fromProps({ params, searchParams }: Props) {
   return load(version, book, chapter, versesParam((await searchParams).v));
 }
 
+/**
+ * What the title and addresses need. The ESV's come from the reference alone: Next asks for only
+ * the metadata when it prefetches a link, and every fetch counts against Crossway's limits.
+ */
+async function reference(props: Props) {
+  const params = await props.params;
+  const version = findVersion(params.version, bibleVersions());
+  if (version?.source !== "esv-api") return fromProps(props);
+
+  const book = findBook(params.book);
+  const chapter = parseChapter(params.chapter);
+  if (!isBibleEnabled() || !version.enabled || !book || chapter === null) notFound();
+  if (!hasChapter(book, chapter)) notFound();
+
+  const verses = versesParam((await props.searchParams).v);
+  const asked = verses ? parseVerseRange(verses, 999) : null;
+  const last = lastVerseOf(version.id, book, chapter);
+  const range = asked && asked.from <= last ? { ...asked, to: Math.min(asked.to, last) } : null;
+  return { chapter, range, version, book };
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { chapter, range, version, book } = await fromProps(props);
+  const { chapter, range, version, book } = await reference(props);
   const title = passageTitle(book, chapter, range);
   const links = chapterLinks(version.id, book, chapter);
   return {
