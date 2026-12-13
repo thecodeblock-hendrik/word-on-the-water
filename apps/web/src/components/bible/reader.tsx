@@ -1,10 +1,12 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { PassageText } from "@/components/bible/passage-text";
 import type { Book } from "@/lib/bible/books";
 import { passageTitle, verseLabel } from "@/lib/bible/reference";
 import type { Passage } from "@/lib/bible/types";
 import type { BibleVersion } from "@/lib/bible/versions";
+import { ESV_LIMITS, ESV_URL } from "@/lib/scripture";
 
 type Props = {
   passage: Passage;
@@ -14,8 +16,49 @@ type Props = {
   invalidVerses?: boolean;
 };
 
-const note =
+export const note =
   "max-w-[62ch] rounded-md border border-line bg-surface px-4 py-3 font-ui text-[.95rem]";
+
+/** What Crossway asks for with the text. The reader has no footer, so it all goes here. */
+function EsvCredit({ credit }: { credit: string }) {
+  return (
+    <div className="grid gap-2 font-ui text-xs leading-relaxed text-muted">
+      <p className="text-sm font-semibold">(ESV)</p>
+      <p>
+        {credit} {ESV_LIMITS}
+      </p>
+      <a href={ESV_URL} className="inline-flex min-h-11 items-center justify-self-start underline">
+        www.esv.org
+      </a>
+    </div>
+  );
+}
+
+/** The Bible's name and the passage as the page title. */
+export function PassageHeading({
+  version,
+  title,
+  children,
+}: {
+  version: BibleVersion;
+  title: string;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="grid gap-3">
+      <p className="font-display text-[.88rem] font-semibold uppercase tracking-[.18em] text-accent-ink">
+        {version.name}
+      </p>
+      <h1
+        id="passage-title"
+        className="font-display text-[clamp(2.2rem,7vw,3.4rem)] font-semibold uppercase leading-[1.05] tracking-[.03em] text-balance"
+      >
+        {title}
+      </h1>
+      {children}
+    </header>
+  );
+}
 
 /** One chapter or a few verses, with the version, a note when verses are missing, and the credit. */
 export function Reader({ passage, version, book, invalidVerses = false }: Props) {
@@ -27,16 +70,7 @@ export function Reader({ passage, version, book, invalidVerses = false }: Props)
       aria-labelledby="passage-title"
       className="mx-auto grid max-w-[62ch] gap-6 pb-8 pt-8 lg:pt-0"
     >
-      <header className="grid gap-3">
-        <p className="font-display text-[.88rem] font-semibold uppercase tracking-[.18em] text-accent-ink">
-          {version.name}
-        </p>
-        <h1
-          id="passage-title"
-          className="font-display text-[clamp(2.2rem,7vw,3.4rem)] font-semibold uppercase leading-[1.05] tracking-[.03em] text-balance"
-        >
-          {passageTitle(book, passage.chapter, range)}
-        </h1>
+      <PassageHeading version={version} title={passageTitle(book, passage.chapter, range)}>
         {range && (
           <p className="flex flex-wrap items-center gap-x-4 font-ui text-[.95rem] text-muted">
             <span>
@@ -51,7 +85,7 @@ export function Reader({ passage, version, book, invalidVerses = false }: Props)
             </Link>
           </p>
         )}
-      </header>
+      </PassageHeading>
 
       {fallback && (
         <p role="note" className={note}>
@@ -70,7 +104,11 @@ export function Reader({ passage, version, book, invalidVerses = false }: Props)
         <PassageText blocks={passage.blocks} smallCapsName={version.id === "esv"} />
       </div>
 
-      <p className="font-ui text-xs leading-relaxed text-muted">{version.credit}</p>
+      {version.id === "esv" ? (
+        <EsvCredit credit={version.credit} />
+      ) : (
+        <p className="font-ui text-xs leading-relaxed text-muted">{version.credit}</p>
+      )}
     </article>
   );
 }

@@ -25,9 +25,15 @@ describe("lastVerseOf", () => {
     expect(lastVerseOf("bsb", findBook("psalms")!, 119)).toBe(176);
   });
 
-  it("falls back to the BSB for a version without counts yet (the ESV) and is 0 for a missing chapter", () => {
+  it("knows where the ESV numbers differ from the BSB", () => {
+    expect(lastVerseOf("esv", findBook("3-john")!, 1)).toBe(15);
+    expect(lastVerseOf("bsb", findBook("3-john")!, 1)).toBe(14);
+    expect(lastVerseOf("esv", findBook("revelation")!, 12)).toBe(17);
+  });
+
+  it("falls back to the BSB for a version without counts and is 0 for a missing chapter", () => {
     const john = findBook("john")!;
-    expect(lastVerseOf("esv", john, 3)).toBe(36);
+    expect(lastVerseOf("kjv", john, 3)).toBe(36);
     expect(lastVerseOf("bsb", john, 99)).toBe(0);
     expect(lastVerseOf("bsb", john, 0)).toBe(0);
   });

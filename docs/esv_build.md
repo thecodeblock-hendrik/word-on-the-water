@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Steps 1 to 4 done (2026-12-13). The ESV stays off until the flag is set.
+- **Status:** Steps 1 to 5 done (2026-12-13). The ESV stays off until the flag is set.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -137,15 +137,15 @@ Tests (`esv-source.test.ts`, stubbed `fetch`):
 
 ## Step 5. Reader (C)
 
-- [ ] ESV pages show "(ESV)" with the passage, the full notice with the usage-limit line, and a 44px link to www.esv.org (`ESV_NOTICE`, `ESV_LIMITS`, `ESV_URL`).
-- [ ] `unavailable` and `restricted` show a short message and a link, for example `https://www.esv.org/John+3/`, with the version switcher and Previous and Next still working.
-- [ ] ESV pages set `robots: noindex`; `robots.ts` disallows `/bible/esv/`.
-- [ ] Verse counts: the picker uses BSB counts for the ESV. **H** checks on esv.org where the ESV differs (3 John is expected to have 15 verses, Revelation 12 to have 17) and **C** adds only those numbers.
-- [ ] The privacy policy, `docs/privacy.md` and `docs/threat-model.md` say: our server asks Crossway for the chapter, no visitor data is sent; the key and the upstream HTML are the new risks.
+- [x] ESV pages show "(ESV)" with the passage, the full notice with the usage-limit line, and a 44px link to www.esv.org (`ESV_NOTICE`, `ESV_LIMITS`, `ESV_URL`).
+- [x] `unavailable` and `restricted` show a short message and a link, for example `https://www.esv.org/John+3/`, with the version switcher and Previous and Next still working.
+- [x] ESV pages set `robots: noindex`; `robots.ts` disallows `/bible/esv/`.
+- [x] Verse counts: the picker uses BSB counts for the ESV. **H** checks on esv.org where the ESV differs (checked on 2026-12-13: 3 John has 15 verses, added; Revelation 12 has 17, the same as the BSB) and **C** adds only those numbers.
+- [x] The privacy policy, `docs/privacy.md` and `docs/threat-model.md` say: our server asks Crossway for the chapter, no visitor data is sent; the key and the upstream HTML are the new risks.
 
 Tests:
-- [ ] Unit: notice, link and "ESV" present for the ESV and absent for BSB and WEB; both fallback states; metadata has `noindex` for the ESV only.
-- [ ] Unit: `robots.ts`, privacy content.
+- [x] Unit: notice, link and "ESV" present for the ESV and absent for BSB and WEB; both fallback states; metadata has `noindex` for the ESV only.
+- [x] Unit: `robots.ts`, privacy content.
 
 **Done when:** `make lint typecheck test` passes.
 
@@ -176,6 +176,7 @@ Tests:
 - [ ] Local test with the real key: the Step 2 chapters read correctly against esv.org (headings, poetry, verse numbers, divine name, no missing words). Do this yourself (E1).
 - [ ] Add `ESV_API_KEY` as a **Sensitive** variable on `wotw-web`, Production only. Then `ESV_ENABLED=1`.
 - [ ] Vercel Firewall: rate limit `/bible/esv/*` per IP (Log first, then 429, as for sign-up). Turn on the AI bot blocking rules for this path if the plan offers them.
+- [ ] Set `PRIVACY_UPDATED` in `apps/web/src/content/privacy.ts` to the release date: the policy gains its ESV line when the flag goes on.
 - [ ] Promote the deployment.
 - [ ] Smoke test on a real phone: John 3, Psalm 23, a verse range, a one-chapter book, the switcher.
 - [ ] After one week: check the logs for 429 and `unavailable`, and clear the Firewall Log-only settings.

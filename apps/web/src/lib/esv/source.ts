@@ -23,7 +23,7 @@ const fetchChapter = cache(async (book: string, chapter: number) => {
   try {
     const config = esvConfig();
     if (config) {
-      const lastVerse = lastVerseOf("bsb", findBook(book)!, chapter);
+      const lastVerse = lastVerseOf("esv", findBook(book)!, chapter);
       const { url, headers } = passageRequest(config.apiUrl, config.apiKey, {
         book,
         chapter,

@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/devotionals/format";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
+import { esvConfig } from "@/lib/esv/config";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -42,6 +43,7 @@ export default function PrivacyPage() {
     bibleEnabled: isBibleEnabled(),
     chatEnabled: isChatEnabled(),
     videosEnabled: isVideosEnabled(),
+    esvEnabled: esvConfig() !== null,
   });
   return (
     <article className="mx-auto max-w-[1080px] py-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:py-16">

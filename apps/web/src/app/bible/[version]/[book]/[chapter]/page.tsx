@@ -6,6 +6,7 @@ import { ArrowKeys } from "@/components/bible/arrow-keys";
 import { ShoreButton } from "@/components/bible/shore-button";
 import { ChatReturn } from "@/components/chat/chat-return";
 import { ChapterNav } from "@/components/bible/chapter-nav";
+import { EsvFallback } from "@/components/bible/esv-fallback";
 import { PassagePopover } from "@/components/bible/passage-popover";
 import { PassageSheet } from "@/components/bible/passage-sheet";
 import { Reader } from "@/components/bible/reader";
@@ -18,6 +19,7 @@ import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { getPassage } from "@/lib/bible/get-passage";
 import { parseChapter, versesParam } from "@/lib/bible/params";
+import { parseVerseRange } from "@/lib/bible/range";
 import { chapterPath, passageTitle } from "@/lib/bible/reference";
 import { findVersion } from "@/lib/bible/versions";
 import { bibleVersions } from "@/lib/esv/config";
@@ -41,9 +43,14 @@ const load = cache(
     let result = await getPassage({ version: versionId, book: bookSlug, chapter, verses });
     const invalidVerses = result.status === "invalid-range";
     if (invalidVerses) result = await getPassage({ version: versionId, book: bookSlug, chapter });
-    if (result.status !== "ok") notFound();
+    if (result.status === "not-found" || result.status === "invalid-range") notFound();
 
-    return { passage: result.passage, version, book, invalidVerses };
+    // Without the text, keep the verses asked for, so switching Bibles does not lose them.
+    const passage = result.status === "ok" ? result.passage : null;
+    const problem = result.status === "ok" ? null : result.status;
+    const range = passage ? passage.range : verses ? parseVerseRange(verses, 999) : null;
+
+    return { passage, problem, chapter, range, version, book, invalidVerses };
   },
 );
 
@@ -61,28 +68,30 @@ async function fromProps({ params, searchParams }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { passage, version, book } = await fromProps(props);
-  const title = passageTitle(book, passage.chapter, passage.range);
-  const links = chapterLinks(version.id, book, passage.chapter);
+  const { chapter, range, version, book } = await fromProps(props);
+  const title = passageTitle(book, chapter, range);
+  const links = chapterLinks(version.id, book, chapter);
   return {
     title: `${title} (${version.short})`,
     description: `Read ${title} in the ${version.name}.`,
     // A verse range points at its chapter, so the chapter is the one page search engines keep.
-    alternates: { canonical: chapterPath(version.id, book.slug, passage.chapter) },
+    alternates: { canonical: chapterPath(version.id, book.slug, chapter) },
+    // Crawlers must not collect the ESV (request limits, and no AI processing of the text).
+    robots: version.id === "esv" ? { index: false } : undefined,
     // rel="prev" and rel="next", so search engines and readers' tools can follow the chapters.
     pagination: { previous: links.previous, next: links.next },
   };
 }
 
 export default async function BibleChapterPage(props: Props) {
-  const { passage, version, book, invalidVerses } = await fromProps(props);
-  const links = chapterLinks(version.id, book, passage.chapter);
+  const { passage, problem, chapter, range, version, book, invalidVerses } = await fromProps(props);
+  const links = chapterLinks(version.id, book, chapter);
   const state = {
     version: version.id,
     book: book.slug,
-    chapter: passage.chapter,
-    from: passage.range?.from ?? null,
-    to: passage.range?.to ?? null,
+    chapter,
+    from: range?.from ?? null,
+    to: range?.to ?? null,
   };
   return (
     <VersionsProvider versions={bibleVersions()}>
@@ -108,8 +117,12 @@ export default async function BibleChapterPage(props: Props) {
           <VersionSwitcher state={state} />
         </div>
         <div className="min-w-0 lg:pt-8">
-          <Reader passage={passage} version={version} book={book} invalidVerses={invalidVerses} />
-          <ChapterNav version={version.id} book={book} chapter={passage.chapter}>
+          {passage ? (
+            <Reader passage={passage} version={version} book={book} invalidVerses={invalidVerses} />
+          ) : (
+            <EsvFallback reason={problem!} version={version} book={book} chapter={chapter} />
+          )}
+          <ChapterNav version={version.id} book={book} chapter={chapter}>
             {isChatEnabled() ? <ChatReturn /> : <ShoreButton />}
           </ChapterNav>
         </div>

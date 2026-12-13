@@ -26,17 +26,19 @@ const POSTAL = "PO Box 6055, Port Elizabeth, Eastern Cape 6001";
 /**
  * The public privacy policy, written from docs/privacy.md (keep the two in step). It says only what
  * is true today: the weekly email sign-up, and email you send us. The Bible cookies are listed only
- * while the Bible reader is switched on, and the Ask the Word chat and the videos are described only
- * while they are. The videos wording carries what YouTube's developer policies (III.A) ask for.
+ * while the Bible reader is switched on, and the ESV, the Ask the Word chat and the videos are
+ * described only while they are. The videos wording carries what YouTube's developer policies (III.A) ask for.
  */
 export function privacyPolicy({
   bibleEnabled,
   chatEnabled = false,
   videosEnabled = false,
+  esvEnabled = false,
 }: {
   bibleEnabled: boolean;
   chatEnabled?: boolean;
   videosEnabled?: boolean;
+  esvEnabled?: boolean;
 }): PrivacyPolicy {
   return {
     title: "Privacy policy",
@@ -81,6 +83,14 @@ export function privacyPolicy({
             term: "Fixing errors",
             text: "If the site breaks, an error report is sent to Sentry. Personal details are removed before it is sent.",
           },
+          ...(esvEnabled
+            ? [
+                {
+                  term: "Reading the ESV",
+                  text: "When you open a chapter in the English Standard Version, our server asks Crossway, its publisher, for that chapter. Crossway receives nothing about you or your device.",
+                },
+              ]
+            : []),
           ...(chatEnabled
             ? [
                 {
