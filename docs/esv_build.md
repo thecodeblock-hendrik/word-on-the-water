@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Step 1 built (2026-12-13). The ESV stays off until the flag is set.
+- **Status:** Step 1 done (2026-12-13). Step 2 done (2026-12-13). The ESV stays off until the flag is set.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -66,10 +66,10 @@ Tests (`esv-config.test.ts`, `bible-versions.test.ts`):
 
 The API docs show only a one-verse example, so the class names for poetry, headings and the divine name are not yet confirmed.
 
-- [ ] **C** `pnpm check:esv`: fetches a fixed list (John 3, Psalm 3, Psalm 23, Psalm 119, Matthew 17, Romans 16, Song of Solomon 2, Genesis 1) and prints **structure only**: tag and class names with counts, verse ids, and after step 3, parsed verse counts and unknown markup. It never prints or saves text.
-- [ ] **C** A test proves the output holds no text: run it on an invented response and assert that none of its words appear.
-- [ ] **C** Waits between requests, so the run stays far under 60 a minute.
-- [ ] **H** Run it in your own terminal, check the output holds no verse text, and share that summary.
+- [x] **C** `pnpm check:esv`: fetches a fixed list (John 3, Psalm 3, Psalm 23, Psalm 119, Matthew 17, Romans 16, Song of Solomon 2, Genesis 1) and prints **structure only**: element paths with tag and class names and counts, id shapes, verse numbers, non-ASCII character codes, and after step 3, parsed verse counts and unknown markup. It never prints or saves text.
+- [x] **C** A test proves the output holds no text: run it on an invented response and assert that none of its words appear.
+- [x] **C** Waits between requests, so the run stays far under 60 a minute.
+- [x] **H** Run it in your own terminal, check the output holds no verse text, and share that summary.
 
 Request parameters:
 
@@ -82,9 +82,29 @@ Request parameters:
 
 **Done when:** we have the list of tags and classes the parser must handle.
 
+### What the markup holds (run of 2026-12-13)
+
+| Markup | Meaning for the parser |
+|---|---|
+| `p`, `p.starts-chapter` | Paragraph |
+| `p.block-indent` with `span.line`, `span.indent.line`, `br` | Poetry, two indent levels; `br` only separates lines |
+| `span.begin-line-group`, `span.end-line-group` | Stanza edges, no text |
+| `h3` | Section heading |
+| `h4.psalm-title` | Psalm title |
+| `h4.psalm-acrostic-title`, `h4.speaker` | Label |
+| `b.chapter-num`, `b.verse-num`, `b.inline.verse-num` (`id="v19023001-1"`) | Verse number: take it from the id and drop the element's text |
+| `span.woc`, `b.verse-num.woc` | Words of Jesus: kept as plain text, as for BSB and WEB |
+| `span.selah` | Kept as part of its line |
+| `span.divine-name` | Only seen inside a heading |
+
+- An `h4` inside a poetry paragraph ends that paragraph in HTML, so some lines, `br`s and line groups arrive **outside any `p`** (Song of Solomon 2). The parser must treat them as poetry.
+- Line ids look like `p19023001_01-1`. A line with no verse number continues the verse before it.
+- Skipped verses seen as expected: Matthew 17:21, Romans 16:24.
+- Not yet known: how the divine name is written in verse text, where no `span.divine-name` appeared. Step 3 adds a count of "LORD" to the check.
+
 ## Step 3. Parser (C)
 
-- [ ] In `apps/web`, add the HTML parser: `pnpm add parse5`.
+- [x] In `apps/web`, add the HTML parser: `pnpm add parse5` (added in step 2, which needs it).
 - [ ] `lib/esv/parse.ts`: HTML string to `ChapterData`, using only the list from step 2.
 - [ ] Unknown markup: keep its text, never drop words, and report the class name to the check script.
 - [ ] Keep the divine name distinct: `PassageText` shows it in small capitals, as `InlineMarkdown` does.
