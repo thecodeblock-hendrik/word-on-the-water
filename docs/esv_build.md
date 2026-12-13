@@ -182,7 +182,7 @@ Found by CI's Firefox (2026-12-13): Firefox fetches a `rel="next"` page by itsel
 - [ ] Local test with the real key: the Step 2 chapters read correctly against esv.org (headings, poetry, verse numbers, divine name, no missing words). Do this yourself (E1).
 - [ ] Add `ESV_API_KEY` as a **Sensitive** variable on `wotw-web`, Production only. Then `ESV_ENABLED=1`.
 - [ ] Vercel Firewall: rate limit `/bible/esv/*` per IP (Log first, then 429, as for sign-up). Turn on the AI bot blocking rules for this path if the plan offers them.
-- [ ] Set `PRIVACY_UPDATED` in `apps/web/src/content/privacy.ts` to the release date: the policy gains its ESV line when the flag goes on.
+- [x] Set `PRIVACY_UPDATED` (2026-12-13) in `apps/web/src/content/privacy.ts` to the release date: the policy gains its ESV line when the flag goes on.
 - [ ] Promote the deployment.
 - [ ] Smoke test on a real phone: John 3, Psalm 23, a verse range, a one-chapter book, the switcher.
 - [ ] After one week: check the logs for 429 and `unavailable`, and clear the Firewall Log-only settings.

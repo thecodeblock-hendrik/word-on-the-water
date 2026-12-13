@@ -16,7 +16,7 @@ describe("the privacy page", () => {
     render(<PrivacyPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeInTheDocument();
-    expect(screen.getByText("Last updated 28 November 2026")).toBeInTheDocument();
+    expect(screen.getByText("Last updated 13 December 2026")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(9);
   });
 

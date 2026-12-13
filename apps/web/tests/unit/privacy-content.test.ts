@@ -145,8 +145,8 @@ describe("the videos in the policy", () => {
   const item = part("what-we-collect").items!.find((i) => i.term === "Watching videos");
   const text = item?.text ?? "";
 
-  it("is dated 28 November 2026", () => {
-    expect(PRIVACY_UPDATED).toBe("2026-11-28");
+  it("is dated 13 December 2026", () => {
+    expect(PRIVACY_UPDATED).toBe("2026-12-13");
   });
 
   it("changes nothing in the text while videos are off", () => {

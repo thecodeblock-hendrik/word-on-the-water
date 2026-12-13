@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from "../lib/site.ts";
 
 /** The day the policy was last changed. Change it whenever the text below changes. */
-export const PRIVACY_UPDATED = "2026-11-28";
+export const PRIVACY_UPDATED = "2026-12-13";
 
 export type PolicyItem = { term: string; text: string };
 export type PolicySection = {
