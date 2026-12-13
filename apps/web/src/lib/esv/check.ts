@@ -1,3 +1,4 @@
+import { parseEsv } from "./parse.ts";
 import { passageRequest } from "./request.ts";
 import { describeMarkup } from "./structure.ts";
 
@@ -27,6 +28,19 @@ type Check = {
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/** What the parser made of a chapter, as numbers and markup names only. */
+function summary(html: string, book: string, chapter: number): string {
+  try {
+    const { data, unknown } = parseEsv(html, { book, chapter });
+    const runs = data.blocks.flatMap((block) => ("runs" in block ? block.runs : []));
+    const verses = new Set(runs.map((run) => run.verse)).size;
+    const capitals = runs.reduce((sum, run) => sum + (run.text.match(/\bLORD\b/g)?.length ?? 0), 0);
+    return `parsed: ${verses} verses, LORD in capitals: ${capitals}, unknown markup: ${unknown.join(", ") || "none"}`;
+  } catch {
+    return "parsed: failed";
+  }
+}
+
 /**
  * Prints the structure of the API's markup for each passage, never its text (Crossway does not
  * allow AI systems to read the text, and this output is shared with one).
@@ -50,6 +64,7 @@ export async function runCheck({ apiKey, apiUrl, fetch, lastVerse, log, pause = 
       const html: unknown = (await response.json()).passages?.[0];
       if (typeof html !== "string" || !html) throw new Error("empty");
       for (const line of describeMarkup(html)) log(line);
+      log(`  ${summary(html, book, chapter)}`);
     } catch {
       log("  failed: no readable passage");
     }

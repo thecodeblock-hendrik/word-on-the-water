@@ -103,6 +103,14 @@ describe("runCheck", () => {
     expect(text.split("\n")).toContain("  verses 1 to 3, missing: 2");
   });
 
+  it("reports what the parser made of a chapter, as numbers and markup names", async () => {
+    const html = `<p><b class="verse-num" id="v01001001-1">1</b>The LORD and the <span class="rare">LORD</span></p>`;
+    const { text } = await report(ok({ passages: [html] }));
+    const genesis = text.split("psalms 3")[0];
+    expect(genesis).toContain("parsed: 1 verses, LORD in capitals: 2, unknown markup: span.rare");
+    expect(text.split("psalms 3")[1].split("psalms 23")[0]).toContain("parsed: failed");
+  });
+
   it("never prints any of the text, attribute values or the key", async () => {
     const { text } = await report(ok({ passages: [HTML] }));
     for (const word of [...WORDS, "secret-key"]) {

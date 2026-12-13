@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Step 1 done (2026-12-13). Step 2 done (2026-12-13). The ESV stays off until the flag is set.
+- **Status:** Step 1 done (2026-12-13). Steps 1 and 2 done (2026-12-13). Step 3 done (2026-12-13). The ESV stays off until the flag is set.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -100,24 +100,26 @@ Request parameters:
 - An `h4` inside a poetry paragraph ends that paragraph in HTML, so some lines, `br`s and line groups arrive **outside any `p`** (Song of Solomon 2). The parser must treat them as poetry.
 - Line ids look like `p19023001_01-1`. A line with no verse number continues the verse before it.
 - Skipped verses seen as expected: Matthew 17:21, Romans 16:24.
-- Not yet known: how the divine name is written in verse text, where no `span.divine-name` appeared. Step 3 adds a count of "LORD" to the check.
+- The divine name is plain "LORD" in verse text (confirmed in step 3); `span.divine-name` only appears in headings.
 
 ## Step 3. Parser (C)
 
 - [x] In `apps/web`, add the HTML parser: `pnpm add parse5` (added in step 2, which needs it).
-- [ ] `lib/esv/parse.ts`: HTML string to `ChapterData`, using only the list from step 2.
-- [ ] Unknown markup: keep its text, never drop words, and report the class name to the check script.
-- [ ] Keep the divine name distinct: `PassageText` shows it in small capitals, as `InlineMarkdown` does.
+- [x] `lib/esv/parse.ts`: HTML string to `ChapterData`, using only the list from step 2.
+- [x] Unknown markup: keep its text, never drop words, and report the class name to the check script.
+- [x] Keep the divine name distinct: `PassageText` shows it in small capitals, as `InlineMarkdown` does.
 
 Tests (`esv-parse.test.ts`, invented text only):
-- [ ] Verse numbers from the verse ids, including verse 1 shown as a chapter number.
-- [ ] Paragraphs, poetry and its indent levels, headings, Psalm titles, acrostic letters, speaker labels.
-- [ ] A verse split across blocks keeps one number.
-- [ ] A skipped verse number (as in Matthew 17:21) stays skipped.
-- [ ] Unknown tags keep their text; `script`, `style` and comments give none.
-- [ ] A verse from another chapter, or no verses at all, throws.
+- [x] Verse numbers from the verse ids, including verse 1 shown as a chapter number.
+- [x] Paragraphs, poetry and its indent levels, headings, Psalm titles, acrostic letters, speaker labels.
+- [x] A verse split across blocks keeps one number.
+- [x] A skipped verse number (as in Matthew 17:21) stays skipped.
+- [x] Unknown tags keep their text; `script`, `style` and comments give none.
+- [x] A verse from another chapter, or no verses at all, throws.
 
 **Done when:** tests pass and **H**'s second `pnpm check:esv` run reports no unknown markup and sensible verse counts.
+
+Confirmed on 2026-12-13: all eight chapters parsed with the expected verse counts and no unknown markup.
 
 ## Step 4. API source (C)
 

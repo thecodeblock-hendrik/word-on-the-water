@@ -149,3 +149,28 @@ describe("Reader", () => {
     expect(within(article).getByRole("heading", { level: 1 })).toBeInTheDocument();
   });
 });
+
+describe("the divine name", () => {
+  const named: Block[] = [
+    { kind: "heading", level: 2, text: "The LORD reigns" },
+    {
+      kind: "poetry",
+      indent: 1,
+      runs: [{ verse: 1, end: null, start: true, text: "The LORD GOD, the LORD’s own, LORDLY" }],
+    },
+  ];
+
+  it("is shown in small capitals when asked, as in the printed ESV", () => {
+    const { container } = render(<PassageText blocks={named} smallCapsName />);
+    const names = [...container.querySelectorAll("[data-small-caps]")];
+    expect(names.map((n) => n.textContent)).toEqual(["Lord", "Lord", "God", "Lord"]);
+    expect(names[0].className).toContain("small-caps");
+    expect(container).toHaveTextContent("LORDLY");
+  });
+
+  it("is left as written in the other Bibles", () => {
+    const { container } = render(<PassageText blocks={named} />);
+    expect(container.querySelector("[data-small-caps]")).toBeNull();
+    expect(container).toHaveTextContent("The LORD reigns");
+  });
+});

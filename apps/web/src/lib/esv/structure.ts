@@ -1,12 +1,10 @@
 import { type DefaultTreeAdapterTypes, parseFragment } from "parse5";
 
+import { markupName } from "./markup-name.ts";
+
 type Node = DefaultTreeAdapterTypes.ChildNode;
 
-// Only names that look like markup are printed; anything else could be text.
-const NAME = /^[A-Za-z][A-Za-z0-9_-]{0,39}$/;
 const VERSE_ID = /^v\d{2}\d{3}(\d{3})(?:-\d+)?$/;
-
-const named = (value: string) => (NAME.test(value) ? value : "?");
 
 /**
  * Describes the markup of one passage without any of its text: each element path with a count and
@@ -29,15 +27,19 @@ export function describeMarkup(html: string): string[] {
       }
       if (!("attrs" in node)) continue;
       const attrs = new Map(node.attrs.map((a) => [a.name, a.value]));
-      const classes = (attrs.get("class") ?? "").split(/\s+/).filter(Boolean).map(named).sort();
-      const here = [...path, [named(node.tagName), ...classes].join(".")];
+      const classes = (attrs.get("class") ?? "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(markupName)
+        .sort();
+      const here = [...path, [markupName(node.tagName), ...classes].join(".")];
       const id = attrs.get("id");
       if (id) {
         idShapes.add(/^[A-Za-z]?[\d_-]+$/.test(id) ? id.replace(/\d/g, "9") : "?");
         const verse = VERSE_ID.exec(id);
         if (verse) verses.add(Number(verse[1]));
       }
-      const others = [...attrs.keys()].filter((n) => n !== "class").map(named);
+      const others = [...attrs.keys()].filter((n) => n !== "class").map(markupName);
       const hasText = node.childNodes.some((c) => "value" in c && c.value.trim());
       const line = `${here.join(" > ")}${others.length ? ` [${others.sort().join(" ")}]` : ""}${hasText ? " (text)" : ""}`;
       paths.set(line, (paths.get(line) ?? 0) + 1);

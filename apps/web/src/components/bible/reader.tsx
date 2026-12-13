@@ -67,7 +67,7 @@ export function Reader({ passage, version, book, invalidVerses = false }: Props)
       )}
 
       <div lang="en" className="font-serif text-[1.19rem] leading-[1.8]">
-        <PassageText blocks={passage.blocks} />
+        <PassageText blocks={passage.blocks} smallCapsName={version.id === "esv"} />
       </div>
 
       <p className="font-ui text-xs leading-relaxed text-muted">{version.credit}</p>
