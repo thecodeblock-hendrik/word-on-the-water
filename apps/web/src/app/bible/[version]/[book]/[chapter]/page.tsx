@@ -49,11 +49,18 @@ const load = cache(
     // Without the text, keep the verses asked for, so switching Bibles does not lose them.
     const passage = result.status === "ok" ? result.passage : null;
     const problem = result.status === "ok" ? null : result.status;
-    const range = passage ? passage.range : verses ? parseVerseRange(verses, 999) : null;
+    const range = passage ? passage.range : askedRange(versionId, book, chapter, verses);
 
     return { passage, problem, chapter, range, version, book, invalidVerses };
   },
 );
+
+/** The verses asked for, kept inside the chapter, for when there is no text to take them from. */
+function askedRange(versionId: string, book: Book, chapter: number, verses: string | undefined) {
+  const asked = verses ? parseVerseRange(verses, 999) : null;
+  const last = lastVerseOf(versionId, book, chapter);
+  return asked && asked.from <= last ? { from: asked.from, to: Math.min(asked.to, last) } : null;
+}
 
 /** The addresses of the chapters before and after, or null at either end of the Bible. */
 function chapterLinks(versionId: string, book: Book, chapter: number) {
@@ -83,10 +90,7 @@ async function reference(props: Props) {
   if (!hasChapter(book, chapter)) notFound();
 
   const verses = versesParam((await props.searchParams).v);
-  const asked = verses ? parseVerseRange(verses, 999) : null;
-  const last = lastVerseOf(version.id, book, chapter);
-  const range = asked && asked.from <= last ? { ...asked, to: Math.min(asked.to, last) } : null;
-  return { chapter, range, version, book };
+  return { chapter, range: askedRange(version.id, book, chapter, verses), version, book };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -142,7 +146,13 @@ export default async function BibleChapterPage(props: Props) {
           {passage ? (
             <Reader passage={passage} version={version} book={book} invalidVerses={invalidVerses} />
           ) : (
-            <EsvFallback reason={problem!} version={version} book={book} chapter={chapter} />
+            <EsvFallback
+              reason={problem!}
+              version={version}
+              book={book}
+              chapter={chapter}
+              range={range}
+            />
           )}
           <ChapterNav version={version.id} book={book} chapter={chapter}>
             {isChatEnabled() ? <ChatReturn /> : <ShoreButton />}

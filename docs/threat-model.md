@@ -156,11 +156,11 @@ Our web server asks Crossway's API for a chapter when a visitor opens it. No vis
 
 | ID | Threat | Mitigation | Status |
 |---|---|---|---|
-| E1 | The API key leaks | Read only in server-only modules, sent in a header, never `NEXT_PUBLIC_`; a Sensitive Vercel variable in Production only; failures log the reason and reference, never the key or a body | Built; the Vercel variable is set at release |
-| E2 | Markup from Crossway injects script or links into our pages | Only text is taken from the HTML and React escapes it; no HTML is rendered | Done. Proof: `tests/unit/esv-parse.test.ts` |
-| E3 | Crawlers or many visitors use up the request limits (60 a minute, 5,000 a day) | ESV pages are `noindex` and disallowed in `robots.txt`; a 429 shows a link to esv.org; a Firewall rate limit per address | The Firewall rule is set at release |
-| E4 | Crossway is slow, down or cancels the key | 5 second timeout, no retry, a link to the chapter on esv.org; unsetting `ESV_ENABLED` turns the ESV off | Done. Proof: `tests/unit/esv-source.test.ts` |
-| E5 | We break Crossway's terms (storage, page limits, notice) | Nothing cached or stored; one chapter a page; six chapters over half their book are not shown; notice and link in the reader | Done. Proof: `tests/unit/esv-source.test.ts`, `esv-page.test.tsx` |
+| ESV1 | The API key leaks | Read only in server-only modules, sent in a header, never `NEXT_PUBLIC_`; a Sensitive Vercel variable in Production only; failures log the reason and reference, never the key or a body | Built; the Vercel variable is set at release |
+| ESV2 | Markup from Crossway injects script or links into our pages | Only text is taken from the HTML and React escapes it; no HTML is rendered | Done. Proof: `tests/unit/esv-parse.test.ts` |
+| ESV3 | Crawlers or many visitors use up the request limits (60 a minute, 5,000 a day) | ESV pages are `noindex` and disallowed in `robots.txt`; a 429 shows a link to esv.org; a Firewall rate limit per address | The Firewall rule is set at release |
+| ESV4 | Crossway is slow, down or cancels the key | 5 second timeout, no retry, a link to the chapter on esv.org; unsetting `ESV_ENABLED` turns the ESV off | Done. Proof: `tests/unit/esv-source.test.ts` |
+| ESV5 | We break Crossway's terms (storage, page limits, notice) | Nothing cached or stored; one chapter a page; six chapters over half their book are not shown; notice and link in the reader | Done. Proof: `tests/unit/esv-source.test.ts`, `esv-page.test.tsx` |
 
 ### Denial of service
 

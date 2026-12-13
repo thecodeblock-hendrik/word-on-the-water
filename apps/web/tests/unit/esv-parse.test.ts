@@ -89,6 +89,15 @@ describe("parseEsv: poetry", () => {
     ]);
   });
 
+  it("keeps indented paragraphs apart when they have no lines", () => {
+    const html = `<p class="block-indent">${first}Ant</p><p class="block-indent">${num(2)}Bee</p><p>Cricket</p>`;
+    expect(blocks(html)).toEqual([
+      { kind: "paragraph", indent: 0, runs: [run(1, true, "Ant")] },
+      { kind: "paragraph", indent: 0, runs: [run(2, true, "Bee")] },
+      { kind: "paragraph", indent: 0, runs: [run(2, false, "Cricket")] },
+    ]);
+  });
+
   it("works with the verse picker", () => {
     const picked = selectVerses(psalm(poem).data, "2");
     expect(picked).toMatchObject({ range: { from: 2, to: 2 }, lastVerse: 2 });

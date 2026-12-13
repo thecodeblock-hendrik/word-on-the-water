@@ -114,7 +114,7 @@ describe("the ESV page", () => {
   it("links to esv.org when the text cannot be fetched, with the reader's controls", async () => {
     render(await BibleChapterPage(props("esv", "john", 3, "16")));
 
-    expect(screen.getByRole("heading", { level: 1, name: "John 3" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "John 3:16" })).toBeInTheDocument();
     expect(screen.getByRole("note")).toHaveTextContent("not available right now");
     expect(screen.getByRole("link", { name: "Read John 3 on esv.org" })).toHaveAttribute(
       "href",
@@ -122,6 +122,13 @@ describe("the ESV page", () => {
     );
     expect(screen.getAllByRole("button", { name: "Bible version: ESV. Change" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: /John 4/ }).length).toBeGreaterThan(0);
+  });
+
+  it("does not keep verses past the end of the chapter when the text cannot be fetched", async () => {
+    render(await BibleChapterPage(props("esv", "john", 3, "99")));
+
+    expect(screen.getByRole("heading", { level: 1, name: "John 3" })).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent("3:99");
   });
 
   it("links to esv.org for a chapter the terms do not let us show", async () => {

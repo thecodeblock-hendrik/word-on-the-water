@@ -6,9 +6,9 @@ Bibles, in the order we build them:
 
 1. **BSB** (Berean Standard Bible): first and default. Public domain, stored on our side.
 2. **WEB** (World English Bible): second. Public domain, stored on our side.
-3. **ESV**: third, from the ESV API (Crossway) under its free terms. Waits for Crossway's approval of our API application (applied 2026-11-07).
+3. **ESV**: third, from the ESV API (Crossway) under its free terms. Built behind `ESV_ENABLED` (2026-12-13, [esv_build.md](esv_build.md)); not released.
 
-BSB and WEB do not depend on the ESV approval, so the reader ships first with those two. The ESV appears in the version picker as "Coming soon" until its key is live.
+BSB and WEB do not depend on the ESV approval, so the reader ships first with those two. The ESV appears in the version picker as "Coming soon" unless `ESV_ENABLED=1` and a key are set.
 
 Mockups: [design/bible_mockups.html](design/bible_mockups.html) (mobile light and dark, version picker, quick switch, open mobile menu, and the picker options: three for desktop and three for phones; the chosen ones, desktop option A and phone option M1, are built). Mockups 4, 5 and 7 are the earlier picker designs and are superseded. Open it in a browser.
 
@@ -50,7 +50,7 @@ Changing the version keeps the book, chapter and verses: the link only swaps the
 | Limits | None | None | 500 verses or half a book per page, API rate limits, 500-verse storage cap |
 | Notice | Suggested, not required: "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain." Verify the wording against berean.bible/terms.htm before use | None required. Say "World English Bible (WEB), public domain" | Full Crossway notice plus "(ESV)" per quotation and a link to www.esv.org (already in the footer) |
 | Name rule | Do not call a modified text "Berean". We do not modify it | "World English Bible" is a trademark of eBible.org: if we change the words, we may not call it the WEB. We do not modify the words | "ESV" and "English Standard Version" are Crossway trademarks |
-| Status | Build now | Build now | Blocked on API approval |
+| Status | Build now | Build now | Built, not released |
 
 Showing other Bibles next to the ESV: none of the ESV pages I read (api.esv.org, crossway.org/permissions, esv.org terms and translation page) restrict other translations on the same site, page or app. The permissions page even gives notice wording for pages that quote several translations ("Unless otherwise indicated, all Scripture quotations are from the ESV..." or "Scripture quotations marked (ESV) are from..."). So a version picker is allowed on the face of the published terms. Points to keep in mind:
 - The ESV rules (limits, caching, notice) apply only to ESV pages. BSB and WEB pages are not limited by them.
@@ -163,6 +163,8 @@ Verse rules (`selectVerses`):
 Next.js server directly, in an isolated `lib/esv/` module. It is a read-only third-party API with a server-held key and no visitor data, so a FastAPI hop adds a failure point and no security. If a native app is built (Phase 2 gate), move the ESV client behind FastAPI then.
 
 ### 4.3 ESV details (applies to step B7 only)
+
+Superseded in part by [esv_build.md](esv_build.md), which records what was built: no cache, no Redis counters and no HTML sanitiser.
 
 Base `https://api.esv.org/v3/passage/`, header `Authorization: Token <API_KEY>`.
 
@@ -300,20 +302,9 @@ One branch and PR per step, tests first (red, green, refactor), as in [PLAN.md](
 - [x] Arrow keys (`arrow-keys.tsx`, unit and E2E): left and right open the previous and next chapter. They are ignored with Alt, Ctrl, Cmd or Shift (Alt+Left is the browser's Back), when another handler already used the key, in text fields, selects, radios, sliders, menus and open dialogs, so a focused radio in the Bible switch keeps its arrow key (tested) and the passage sheet is left alone (tested)
 - [ ] Optional swipe (4.8): not built. The spec allows it only if it tests cleanly on iOS Safari and Android Chrome, and it cannot be verified on real devices here. The bottom buttons already put both directions in thumb reach, and a horizontal swipe risks clashing with the iOS back gesture and text selection. Revisit with real-device testing if readers ask for it
 
-### B7 ESV source (blocked until Crossway approves the application)
+### B7 ESV source (built 2026-12-13, not released)
 
-- [ ] Crossway approves the API application and issues the key
-- [ ] Re-read https://api.esv.org/ terms; note the date; check any conditions in the approval email
-- [ ] Add `ESV_API_KEY` as a Sensitive Vercel variable (Production and Preview), to the local `.env` and to `.env.example`; require it in `src/lib/env.ts` only when the ESV is enabled
-- [ ] Test with a fake server (never call the real API in tests): sends `Authorization: Token ...`, builds the query, maps the response
-- [ ] `EsvSource` with `import "server-only"`, `cache: "no-store"`, 5 second timeout; refuses any request over one chapter (R2)
-- [ ] Test the key never appears in logs or errors
-- [ ] Sanitiser and HTML-to-`Passage` conversion with tests: strips `script`, event attributes, `style`, unknown tags and links not to esv.org; keeps headings, verse numbers, poetry and the "(ESV)" mark; words unchanged (R6)
-- [ ] In-memory LRU: never over 400 verses, evicts oldest, expires after 1 hour (test)
-- [ ] Budget counters (60 per minute, 1,000 per hour, 5,000 per day) with a fake Redis; at 80% only cached passages; fallback when over budget or on any non-200 or timeout, never a thrown error (tests)
-- [ ] Vercel Firewall rate-limit rule on `/bible/esv/*` (Hendrik applies it; add the steps to the runbook)
-- [ ] Footer notice and esv.org link visible on ESV pages; the "(ESV)" label present
-- [ ] Switch `enabled: true` for the ESV in the registry; E2E for an ESV chapter and the fallback
+Built and tested step by step in [esv_build.md](esv_build.md), which also holds the release steps.
 
 ### B8 Compliance gate (before it goes public)
 
@@ -346,7 +337,7 @@ One branch and PR per step, tests first (red, green, refactor), as in [PLAN.md](
 ## 6. Compliance quick check (for every PR that touches the reader)
 
 1. ESV: does any page show more than one chapter or 500 verses? It must not.
-2. ESV: is any ESV text stored beyond the 400-verse memory cache? It must not be.
+2. ESV: is any ESV text stored or cached? It must not be.
 3. ESV: "(ESV)" in every quotation, and the esv.org link plus the full notice on the page?
 4. Is the text of every version unaltered (only whole verses, ellipsis for omissions)?
 5. Is the ESV key server-only?

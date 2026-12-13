@@ -257,7 +257,7 @@ Its own plan and checklist live in [bible_feature.md](bible_feature.md) (steps B
 - [x] Picker redesign: columns popover from `lg` (books with a filter, chapters in pages of 25, a verse grid where one click is one verse and a second click a range) and a tabbed bottom sheet below `lg` (Book, Chapter, Verses tabs showing the current choice); chosen from three mockups each in `design/bible_mockups.html`
 - [x] Fixed on the way: two mounted pickers shared one radio group name, so choosing in one unchecked the other (each picker now has its own name)
 - [x] `DEV_ORIGINS` in `.env` lets a phone on the same Wi-Fi open `pnpm dev`
-- [ ] B7 ESV source: blocked until Crossway approves the API application (applied 2026-11-07)
+- [x] B7 ESV source: built behind `ESV_ENABLED` (2026-12-13, [esv_build.md](esv_build.md)); not released (its step 8)
 - [ ] B8 compliance gate and B9 docs and launch (`BIBLE_ENABLED` is set in Production since 2026-11-16 and `/bible` serves there; the compliance gate and the rest of B9 remain)
 - [ ] Possible later: a type-it search box as a shortcut on top of the pickers (mockups B and M3), swipe between chapters
 

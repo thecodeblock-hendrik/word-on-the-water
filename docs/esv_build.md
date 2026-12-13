@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Steps 1 to 6 done (2026-12-13); Firefox and CI are confirmed in step 7. The ESV stays off until the flag is set.
+- **Status:** Steps 1 to 6 done and step 7 reviewed (2026-12-13); waiting for CI and the merge. The ESV stays off until the flag is set.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -169,9 +169,9 @@ Found by these tests: Next prefetches Previous and Next by asking for their meta
 
 ## Step 7. Review and merge (C, then H)
 
-- [ ] `/code-review` and `/security-review` on the branch; fix real findings.
-- [ ] Update `bible_feature.md`, `PLAN.md` (B7), `post_launch.md` and `CLAUDE.md`.
-- [ ] Pull request from `esv_build`. No key and no real ESV text in the diff (`gitleaks` green).
+- [x] `/code-review` and `/security-review` on the branch; fix real findings.
+- [x] Update `bible_feature.md`, `PLAN.md` (B7), `post_launch.md` and `CLAUDE.md`.
+- [x] Pull request from `esv_build`. No key and no real ESV text in the diff (`gitleaks` green).
 - [ ] **H** Merge. The flag is unset in Vercel, so production does not change.
 
 ## Step 8. Release (H)

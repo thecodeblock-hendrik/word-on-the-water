@@ -67,7 +67,7 @@ describe("getPassage: the ESV", () => {
     [
       "a passage it cannot read",
       () => Promise.resolve(answer({ passages: ["<p>Narwhal</p>"] })),
-      "Error",
+      "parse failed",
     ],
   ])("is unavailable after %s, and logs only why", async (_name, respond, reason) => {
     fetcher.mockImplementation(respond);

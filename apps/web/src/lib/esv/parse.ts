@@ -1,7 +1,8 @@
 import { type DefaultTreeAdapterTypes, parseFragment } from "parse5";
 
 import { BOOKS } from "../bible/books.ts";
-import type { Block, ChapterData, TextBlock } from "../bible/types.ts";
+import type { ChapterData } from "../bible/types.ts";
+import { chapterBuilder } from "./builder.ts";
 import { markupName } from "./markup-name.ts";
 
 type Node = DefaultTreeAdapterTypes.ChildNode;
@@ -30,7 +31,21 @@ const VERSE_ID = /^v(\d{2})(\d{3})(\d{3})(?:-\d+)?$/;
 
 const attr = (node: Element, name: string) => node.attrs.find((a) => a.name === name)?.value;
 const classesOf = (node: Element) => (attr(node, "class") ?? "").split(/\s+/).filter(Boolean);
-const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
+
+/** All the words inside a node, with the divine name in capitals. */
+function words(node: Element): string {
+  const inner = node.childNodes
+    .map((child) => ("value" in child ? child.value : "attrs" in child ? words(child) : ""))
+    .join("");
+  return classesOf(node).includes("divine-name") ? inner.toUpperCase() : inner;
+}
+
+/** The name of an element we have not met before, or null for the markup we know. */
+function unknownName(node: Element): string | null {
+  const classes = classesOf(node);
+  if (KNOWN_TAGS.has(node.tagName) && classes.every((c) => KNOWN_CLASSES.has(c))) return null;
+  return [node.tagName, ...classes].map(markupName).join(".");
+}
 
 /**
  * Turns the API's HTML for one chapter into our own chapter shape. Only text is taken from it.
@@ -38,76 +53,20 @@ const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
  */
 export function parseEsv(html: string, { book, chapter }: { book: string; chapter: number }) {
   const bookNumber = BOOKS.findIndex((b) => b.slug === book) + 1;
-  const blocks: Block[] = [];
+  const builder = chapterBuilder();
   const unknown = new Set<string>();
-  let open: TextBlock | null = null;
-  let verse: number | null = null;
-  let numbered = false; // The next words are the first of their verse.
-  let stanzaEnded = false;
 
-  function add(block: Block) {
-    if (stanzaEnded && block.kind === "poetry" && blocks.at(-1)?.kind === "poetry") {
-      blocks.push({ kind: "break" });
-    }
-    stanzaEnded = false;
-    blocks.push(block);
-  }
-
-  function write(text: string) {
-    if (!text.trim()) {
-      const last = open?.runs.at(-1);
-      if (last) last.text += " ";
-      return;
-    }
-    // Words outside any paragraph or line are kept in a paragraph of their own.
-    open ??= { kind: "paragraph", indent: 0, runs: [] };
-    const last = open.runs.at(-1);
-    if (last && !numbered) last.text += text;
-    else open.runs.push({ verse, end: null, start: numbered, text });
-    numbered = false;
-  }
-
-  function close() {
-    if (open?.runs.length) {
-      for (const run of open.runs) run.text = tidy(run.text);
-      add(open);
-    }
-    open = null;
-  }
-
-  function textBlock(kind: TextBlock["kind"], indent: number, node: Element) {
-    close();
-    open = { kind, indent, runs: [] };
-    walk(node.childNodes);
-    close();
-  }
-
-  function setVerse(node: Element) {
+  function verseNumber(node: Element): number {
     const id = VERSE_ID.exec(attr(node, "id") ?? "");
     if (!id || Number(id[1]) !== bookNumber || Number(id[2]) !== chapter) {
       throw new Error("A verse number is missing or belongs to another chapter.");
     }
-    verse = Number(id[3]);
-    numbered = true;
-  }
-
-  /** All the words inside a node, with the divine name in capitals. */
-  function words(node: Element): string {
-    const inner = node.childNodes
-      .map((child) => ("value" in child ? child.value : "attrs" in child ? words(child) : ""))
-      .join("");
-    return classesOf(node).includes("divine-name") ? inner.toUpperCase() : inner;
-  }
-
-  function note(node: Element) {
-    const classes = classesOf(node);
-    if (KNOWN_TAGS.has(node.tagName) && classes.every((c) => KNOWN_CLASSES.has(c))) return;
-    unknown.add([node.tagName, ...classes].map(markupName).join("."));
+    return Number(id[3]);
   }
 
   function walk(nodes: Node[]) {
     for (const node of nodes) {
-      if ("value" in node) write(node.value);
+      if ("value" in node) builder.write(node.value);
       else if ("attrs" in node) element(node);
     }
   }
@@ -115,35 +74,31 @@ export function parseEsv(html: string, { book, chapter }: { book: string; chapte
   function element(node: Element) {
     const tag = node.tagName;
     if (tag === "script" || tag === "style") return;
-    note(node);
+    const name = unknownName(node);
+    if (name) unknown.add(name);
     const classes = classesOf(node);
-    if (tag === "h3" || tag === "h4") {
-      close();
-      const text = tidy(words(node));
-      if (!text) return;
-      if (tag === "h3") add({ kind: "heading", level: 2, text });
-      else add({ kind: classes.includes("psalm-title") ? "title" : "label", text });
-    } else if (classes.includes("verse-num") || classes.includes("chapter-num")) {
-      setVerse(node);
-    } else if (classes.includes("line")) {
-      textBlock("poetry", classes.includes("indent") ? 2 : 1, node);
-    } else if (classes.includes("end-line-group")) {
-      stanzaEnded = true;
-    } else if (classes.includes("divine-name")) {
-      write(words(node));
-    } else if (tag === "br") {
-      write(" ");
-    } else if (tag === "p" && !classes.includes("block-indent")) {
-      textBlock("paragraph", 0, node);
-    } else {
+    const has = (value: string) => classes.includes(value);
+
+    if (tag === "h3") builder.heading("heading", words(node));
+    else if (tag === "h4") builder.heading(has("psalm-title") ? "title" : "label", words(node));
+    else if (has("verse-num") || has("chapter-num")) builder.verse(verseNumber(node));
+    else if (has("end-line-group")) builder.endStanza();
+    else if (has("divine-name")) builder.write(words(node));
+    else if (tag === "br") builder.write(" ");
+    else if (has("line")) {
+      builder.start("poetry", has("indent") ? 2 : 1);
       walk(node.childNodes);
-    }
+      builder.close();
+    } else if (tag === "p") {
+      // Indented paragraphs hold lines of poetry, which start their own blocks.
+      if (has("block-indent")) builder.close();
+      else builder.start("paragraph", 0);
+      walk(node.childNodes);
+      builder.close();
+    } else walk(node.childNodes);
   }
 
   walk(parseFragment(html).childNodes);
-  close();
-  if (verse === null) throw new Error("The passage has no verses.");
-
-  const data: ChapterData = { version: "esv", book, chapter, blocks };
+  const data: ChapterData = { version: "esv", book, chapter, blocks: builder.finish() };
   return { data, unknown: [...unknown].sort() };
 }

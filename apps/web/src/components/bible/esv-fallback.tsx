@@ -1,5 +1,6 @@
 import { note, PassageHeading } from "@/components/bible/reader";
 import type { Book } from "@/lib/bible/books";
+import type { VerseRange } from "@/lib/bible/range";
 import { passageTitle } from "@/lib/bible/reference";
 import type { BibleVersion } from "@/lib/bible/versions";
 import { esvPassageUrl } from "@/lib/esv/link";
@@ -15,17 +16,19 @@ type Props = {
   version: BibleVersion;
   book: Book;
   chapter: number;
+  /** The verses asked for, shown in the heading; the link opens the whole chapter. */
+  range: VerseRange | null;
 };
 
 /** Shown in place of an ESV chapter: why, and where to read it. */
-export function EsvFallback({ reason, version, book, chapter }: Props) {
+export function EsvFallback({ reason, version, book, chapter, range }: Props) {
   const title = passageTitle(book, chapter, null);
   return (
     <article
       aria-labelledby="passage-title"
       className="mx-auto grid max-w-[62ch] gap-6 pb-8 pt-8 lg:pt-0"
     >
-      <PassageHeading version={version} title={title} />
+      <PassageHeading version={version} title={passageTitle(book, chapter, range)} />
       <p role="note" className={note}>
         {MESSAGES[reason]}
       </p>

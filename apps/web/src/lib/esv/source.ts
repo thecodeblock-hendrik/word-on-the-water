@@ -38,11 +38,15 @@ const fetchChapter = cache(async (book: string, chapter: number) => {
       if (response.ok) {
         const html: unknown = (await response.json()).passages?.[0];
         reason = "no passage";
-        if (typeof html === "string" && html) return parseEsv(html, { book, chapter }).data;
+        if (typeof html === "string" && html) {
+          // A change in Crossway's markup must be told apart from other faults in the log.
+          reason = "parse failed";
+          return parseEsv(html, { book, chapter }).data;
+        }
       }
     }
   } catch (error) {
-    reason = (error as Error).name;
+    if (reason !== "parse failed") reason = (error as Error).name;
   }
   console.warn(`ESV unavailable: ${book} ${chapter} (${reason})`);
   throw new EsvUnavailable();
