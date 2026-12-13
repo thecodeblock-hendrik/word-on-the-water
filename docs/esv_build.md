@@ -2,7 +2,7 @@
 
 Add the English Standard Version (ESV) to the Bible reader, from Crossway's ESV API. This replaces the ESV parts of step B7 in [bible_feature.md](bible_feature.md) (section 4.3), where the two differ.
 
-- **Status:** Steps 1 to 6 done and step 7 reviewed (2026-12-13); waiting for CI and the merge. The ESV stays off until the flag is set.
+- **Status:** Released 2026-12-13 (steps 1 to 8). Open: any answer from Crossway, and the one-week log check.
 - **Terms read:** [api.esv.org](https://api.esv.org/) on 2026-12-13. Read them again before release.
 - **How we work:** one step at a time. Write the test, see it fail for the right reason, write the code, see it pass, tick the box. Do not start the next step before "Done when" is true.
 - **Who:** **H** = Hendrik only, **C** = Claude can do it.
@@ -179,12 +179,12 @@ Found by CI's Firefox (2026-12-13): Firefox fetches a `rel="next"` page by itsel
 ## Step 8. Release (H)
 
 - [ ] Any answer from Crossway is reflected in the code.
-- [ ] Local test with the real key: the Step 2 chapters read correctly against esv.org (headings, poetry, verse numbers, divine name, no missing words). Do this yourself (E1).
-- [ ] Add `ESV_API_KEY` as a **Sensitive** variable on `wotw-web`, Production only. Then `ESV_ENABLED=1`.
-- [ ] Vercel Firewall: rate limit `/bible/esv/*` per IP (Log first, then 429, as for sign-up). Turn on the AI bot blocking rules for this path if the plan offers them.
+- [x] Local test with the real key: the Step 2 chapters read correctly against esv.org (headings, poetry, verse numbers, divine name, no missing words). Do this yourself (E1).
+- [x] Add `ESV_API_KEY` as a **Sensitive** variable on `wotw-web`, Production only. Then `ESV_ENABLED=1`.
+- [x] Vercel Firewall: rate limit `/bible/esv/*` per IP (Log first, then 429, as for sign-up). Turn on the AI bot blocking rules for this path if the plan offers them.
 - [x] Set `PRIVACY_UPDATED` (2026-12-13) in `apps/web/src/content/privacy.ts` to the release date: the policy gains its ESV line when the flag goes on.
-- [ ] Promote the deployment.
-- [ ] Smoke test on a real phone: John 3, Psalm 23, a verse range, a one-chapter book, the switcher.
+- [x] Promote the deployment.
+- [x] Smoke test on a real phone: John 3, Psalm 23, a verse range, a one-chapter book, the switcher.
 - [ ] After one week: check the logs for 429 and `unavailable`, and clear the Firewall Log-only settings.
 
 **Rollback:** remove `ESV_ENABLED` and redeploy, or use Instant Rollback.

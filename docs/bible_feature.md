@@ -6,9 +6,9 @@ Bibles, in the order we build them:
 
 1. **BSB** (Berean Standard Bible): first and default. Public domain, stored on our side.
 2. **WEB** (World English Bible): second. Public domain, stored on our side.
-3. **ESV**: third, from the ESV API (Crossway) under its free terms. Built behind `ESV_ENABLED` (2026-12-13, [esv_build.md](esv_build.md)); not released.
+3. **ESV**: third, from the ESV API (Crossway) under its free terms. Released 2026-12-13 behind `ESV_ENABLED` ([esv_build.md](esv_build.md)).
 
-BSB and WEB do not depend on the ESV approval, so the reader ships first with those two. The ESV appears in the version picker as "Coming soon" unless `ESV_ENABLED=1` and a key are set.
+BSB and WEB do not depend on the ESV approval, so the reader ships first with those two. It is on in Production; without `ESV_ENABLED=1` and a key the version picker shows it as "Coming soon".
 
 Mockups: [design/bible_mockups.html](design/bible_mockups.html) (mobile light and dark, version picker, quick switch, open mobile menu, and the picker options: three for desktop and three for phones; the chosen ones, desktop option A and phone option M1, are built). Mockups 4, 5 and 7 are the earlier picker designs and are superseded. Open it in a browser.
 
@@ -22,7 +22,7 @@ The site stays free ([site-is-free decision in CLAUDE.md](../CLAUDE.md)).
 
 | Need | Answer |
 |---|---|
-| Choose a Bible | Version picker: BSB, WEB, ESV (coming soon). Step 1 of the picker, plus a one-tap version chip in the reader header that opens a quick-switch sheet |
+| Choose a Bible | Version picker: BSB, WEB, ESV. Step 1 of the picker, plus a one-tap version chip in the reader header that opens a quick-switch sheet |
 | Choose book, chapter, verses | Picker steps 2 to 4. Verses are optional (empty = whole chapter) |
 | Mobile | Previous and next chapter buttons at the bottom, in thumb reach, naming the target ("← John 2", "John 4 →"). Optional swipe |
 | Desktop (from 1024px) | A passage button above the text opens a three-column picker (books, chapters, verses) with a version control at the top; click a verse, then a second for a range; left and right arrow keys change chapter |
@@ -50,7 +50,7 @@ Changing the version keeps the book, chapter and verses: the link only swaps the
 | Limits | None | None | 500 verses or half a book per page, API rate limits, 500-verse storage cap |
 | Notice | Suggested, not required: "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain." Verify the wording against berean.bible/terms.htm before use | None required. Say "World English Bible (WEB), public domain" | Full Crossway notice plus "(ESV)" per quotation and a link to www.esv.org (already in the footer) |
 | Name rule | Do not call a modified text "Berean". We do not modify it | "World English Bible" is a trademark of eBible.org: if we change the words, we may not call it the WEB. We do not modify the words | "ESV" and "English Standard Version" are Crossway trademarks |
-| Status | Build now | Build now | Built, not released |
+| Status | Build now | Build now | Live (2026-12-13) |
 
 Showing other Bibles next to the ESV: none of the ESV pages I read (api.esv.org, crossway.org/permissions, esv.org terms and translation page) restrict other translations on the same site, page or app. The permissions page even gives notice wording for pages that quote several translations ("Unless otherwise indicated, all Scripture quotations are from the ESV..." or "Scripture quotations marked (ESV) are from..."). So a version picker is allowed on the face of the published terms. Points to keep in mind:
 - The ESV rules (limits, caching, notice) apply only to ESV pages. BSB and WEB pages are not limited by them.
@@ -302,7 +302,7 @@ One branch and PR per step, tests first (red, green, refactor), as in [PLAN.md](
 - [x] Arrow keys (`arrow-keys.tsx`, unit and E2E): left and right open the previous and next chapter. They are ignored with Alt, Ctrl, Cmd or Shift (Alt+Left is the browser's Back), when another handler already used the key, in text fields, selects, radios, sliders, menus and open dialogs, so a focused radio in the Bible switch keeps its arrow key (tested) and the passage sheet is left alone (tested)
 - [ ] Optional swipe (4.8): not built. The spec allows it only if it tests cleanly on iOS Safari and Android Chrome, and it cannot be verified on real devices here. The bottom buttons already put both directions in thumb reach, and a horizontal swipe risks clashing with the iOS back gesture and text selection. Revisit with real-device testing if readers ask for it
 
-### B7 ESV source (built 2026-12-13, not released)
+### B7 ESV source (built and released 2026-12-13)
 
 Built and tested step by step in [esv_build.md](esv_build.md), which also holds the release steps.
 
