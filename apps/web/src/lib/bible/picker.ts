@@ -1,6 +1,6 @@
 import { type Book, findBook, hasChapter } from "./books.ts";
 import { lastVerseOf } from "./counts.ts";
-import { findVersion } from "./versions.ts";
+import { findVersion, VERSIONS } from "./versions.ts";
 
 export type PickerState = {
   version: string;
@@ -12,8 +12,8 @@ export type PickerState = {
 };
 
 /** Changing the Bible keeps the passage. Unknown and disabled versions are ignored. */
-export function chooseVersion(state: PickerState, id: string): PickerState {
-  return findVersion(id)?.enabled ? { ...state, version: id } : state;
+export function chooseVersion(state: PickerState, id: string, versions = VERSIONS): PickerState {
+  return findVersion(id, versions)?.enabled ? { ...state, version: id } : state;
 }
 
 /** A new book starts at chapter 1 with no verses chosen. */

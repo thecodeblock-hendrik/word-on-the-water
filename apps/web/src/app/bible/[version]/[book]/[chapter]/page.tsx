@@ -12,6 +12,7 @@ import { Reader } from "@/components/bible/reader";
 import { RememberPassage } from "@/components/bible/remember-passage";
 import { RememberVersion } from "@/components/bible/remember-version";
 import { VersionSwitcher } from "@/components/bible/version-switcher";
+import { VersionsProvider } from "@/components/bible/versions-context";
 import { type Book, type ChapterRef, findBook, neighbours } from "@/lib/bible/books";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
@@ -19,6 +20,7 @@ import { getPassage } from "@/lib/bible/get-passage";
 import { parseChapter, versesParam } from "@/lib/bible/params";
 import { chapterPath, passageTitle } from "@/lib/bible/reference";
 import { findVersion } from "@/lib/bible/versions";
+import { bibleVersions } from "@/lib/esv/config";
 
 type Props = {
   params: Promise<{ version: string; book: string; chapter: string }>;
@@ -32,7 +34,7 @@ const gutters =
 const load = cache(
   async (versionId: string, bookSlug: string, chapterParam: string, verses: string | undefined) => {
     const chapter = parseChapter(chapterParam);
-    const version = findVersion(versionId);
+    const version = findVersion(versionId, bibleVersions());
     const book = findBook(bookSlug);
     if (!isBibleEnabled() || chapter === null || !version || !book) notFound();
 
@@ -83,28 +85,35 @@ export default async function BibleChapterPage(props: Props) {
     to: passage.range?.to ?? null,
   };
   return (
-    <div className={`mx-auto max-w-[1080px] ${gutters}`}>
-      <RememberVersion id={version.id} />
-      <RememberPassage book={state.book} chapter={state.chapter} from={state.from} to={state.to} />
-      <ArrowKeys previous={links.previous} next={links.next} />
-      <div className="flex items-center gap-2 border-b border-line py-2 lg:hidden">
-        <PassageSheet state={state} />
-        <VersionSwitcher state={state} />
-      </div>
-      <div className="hidden items-center gap-3 border-b border-line py-3 lg:flex">
-        {/* Remount for each passage, so the picker never holds the choices of the one before. */}
-        <PassagePopover
-          key={`${state.version}/${state.book}/${state.chapter}/${state.from}-${state.to}`}
-          state={state}
+    <VersionsProvider versions={bibleVersions()}>
+      <div className={`mx-auto max-w-[1080px] ${gutters}`}>
+        <RememberVersion id={version.id} />
+        <RememberPassage
+          book={state.book}
+          chapter={state.chapter}
+          from={state.from}
+          to={state.to}
         />
-        <VersionSwitcher state={state} />
+        <ArrowKeys previous={links.previous} next={links.next} />
+        <div className="flex items-center gap-2 border-b border-line py-2 lg:hidden">
+          <PassageSheet state={state} />
+          <VersionSwitcher state={state} />
+        </div>
+        <div className="hidden items-center gap-3 border-b border-line py-3 lg:flex">
+          {/* Remount for each passage, so the picker never holds the choices of the one before. */}
+          <PassagePopover
+            key={`${state.version}/${state.book}/${state.chapter}/${state.from}-${state.to}`}
+            state={state}
+          />
+          <VersionSwitcher state={state} />
+        </div>
+        <div className="min-w-0 lg:pt-8">
+          <Reader passage={passage} version={version} book={book} invalidVerses={invalidVerses} />
+          <ChapterNav version={version.id} book={book} chapter={passage.chapter}>
+            {isChatEnabled() ? <ChatReturn /> : <ShoreButton />}
+          </ChapterNav>
+        </div>
       </div>
-      <div className="min-w-0 lg:pt-8">
-        <Reader passage={passage} version={version} book={book} invalidVerses={invalidVerses} />
-        <ChapterNav version={version.id} book={book} chapter={passage.chapter}>
-          {isChatEnabled() ? <ChatReturn /> : <ShoreButton />}
-        </ChapterNav>
-      </div>
-    </div>
+    </VersionsProvider>
   );
 }

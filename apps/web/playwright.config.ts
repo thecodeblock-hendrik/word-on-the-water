@@ -30,6 +30,7 @@ export default defineConfig({
         // Absolute links in the pages (canonical, prev and next) point back at this server.
         SITE_URL: `http://localhost:${port}`,
         BIBLE_ENABLED: "1",
+        ESV_ENABLED: "0",
         // This is the chat-off server (the mail-link fallback). Say so, or a CHAT_ENABLED in the shell
         // or the root .env (the dev setup) turns it on here and not in CI.
         CHAT_ENABLED: "0",
@@ -49,6 +50,7 @@ export default defineConfig({
         DEVOTIONAL_TODAY: "2026-12-05",
         SITE_URL: `http://localhost:${chatPort}`,
         BIBLE_ENABLED: "1",
+        ESV_ENABLED: "0",
         CHAT_ENABLED: "1",
         VIDEOS_ENABLED: "1",
         API_BASE_URL: "http://localhost:3101",

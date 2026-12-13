@@ -1,3 +1,4 @@
+import { versionList } from "@/lib/bible/versions";
 import { describe, expect, it } from "vitest";
 
 import { findBook } from "@/lib/bible/books";
@@ -35,6 +36,10 @@ describe("lastVerseOf", () => {
 describe("chooseVersion", () => {
   it("keeps book, chapter and verses", () => {
     expect(chooseVersion(start, "web")).toEqual({ ...start, version: "web" });
+  });
+
+  it("can choose the ESV when the list has it turned on", () => {
+    expect(chooseVersion(start, "esv", versionList(true))).toEqual({ ...start, version: "esv" });
   });
 
   it("cannot choose the disabled ESV or a version that does not exist", () => {

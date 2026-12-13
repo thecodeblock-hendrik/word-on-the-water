@@ -48,10 +48,20 @@ export const VERSIONS: readonly BibleVersion[] = [
 
 export const DEFAULT_VERSION = "bsb";
 
-export function findVersion(id: string): BibleVersion | undefined {
-  return VERSIONS.find((version) => version.id === id);
+/** VERSIONS as they are, or with the ESV turned on. */
+export function versionList(esvOn: boolean): readonly BibleVersion[] {
+  if (!esvOn) return VERSIONS;
+  return VERSIONS.map((version) =>
+    version.id === "esv"
+      ? { ...version, enabled: true, description: "Modern English, close to the original wording." }
+      : version,
+  );
 }
 
-export function enabledVersions(): BibleVersion[] {
-  return VERSIONS.filter((version) => version.enabled);
+export function findVersion(id: string, versions = VERSIONS): BibleVersion | undefined {
+  return versions.find((version) => version.id === id);
+}
+
+export function enabledVersions(versions = VERSIONS): BibleVersion[] {
+  return versions.filter((version) => version.enabled);
 }

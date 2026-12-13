@@ -1,8 +1,8 @@
 import { useId } from "react";
 
 import { scrollToCurrent } from "@/components/bible/scroll-to-current";
+import { useVersions } from "@/components/bible/versions-context";
 import { BOOKS } from "@/lib/bible/books";
-import { VERSIONS } from "@/lib/bible/versions";
 
 const GROUPS = [
   { testament: "old", title: "Old Testament" },
@@ -26,13 +26,14 @@ export function VersionSegments({
 }) {
   // Its own radio name: two pickers can be mounted at once and must not share a group.
   const name = useId();
+  const versions = useVersions();
   return (
     <div
       role="radiogroup"
       aria-label="Bible version"
       className={`flex overflow-hidden rounded-sm border-[1.5px] border-line bg-bg ${className}`}
     >
-      {VERSIONS.map((version) => (
+      {versions.map((version) => (
         <label
           key={version.id}
           className="flex min-h-11 flex-1 cursor-pointer items-center justify-center font-ui text-[14px] font-bold text-ink has-[:checked]:bg-accent-ink has-[:checked]:text-bg has-[:disabled]:cursor-not-allowed has-[:disabled]:text-muted has-[:disabled]:opacity-70 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-accent"

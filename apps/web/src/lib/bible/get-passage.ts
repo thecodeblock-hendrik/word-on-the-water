@@ -1,5 +1,6 @@
 import "server-only";
 
+import { bibleVersions } from "../esv/config.ts";
 import { findBook, hasChapter } from "./books.ts";
 import { localSource } from "./local-source.ts";
 import { selectVerses } from "./passage.ts";
@@ -21,7 +22,7 @@ const SOURCES: Partial<Record<string, BibleSource>> = { files: localSource() };
 
 /** The one entry point for the reader. Version, book and chapter are checked against our own lists first. */
 export async function getPassage(request: PassageRequest): Promise<PassageResult> {
-  const version = findVersion(request.version);
+  const version = findVersion(request.version, bibleVersions());
   const book = findBook(request.book);
   const source = version && SOURCES[version.source];
   if (!version?.enabled || !source || !book || !hasChapter(book, request.chapter)) {

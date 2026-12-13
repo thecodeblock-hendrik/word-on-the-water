@@ -5,8 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { VersionList } from "@/components/bible/version-list";
 import { VersionSwitcher } from "@/components/bible/version-switcher";
+import { VersionSegments } from "@/components/bible/picker-parts";
+import { VersionsProvider } from "@/components/bible/versions-context";
 import type { PickerState } from "@/lib/bible/picker";
-import { VERSIONS } from "@/lib/bible/versions";
+import { versionList, VERSIONS } from "@/lib/bible/versions";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
@@ -132,5 +134,24 @@ describe("VersionSwitcher", () => {
     for (const radio of screen.getAllByRole("radio")) {
       expect(radio.closest("label")!.className).toMatch(/min-h-16|min-h-14|min-h-11/);
     }
+  });
+});
+
+describe("with the ESV turned on", () => {
+  const withEsv = (ui: React.ReactNode) =>
+    render(<VersionsProvider versions={versionList(true)}>{ui}</VersionsProvider>);
+
+  it("opens the same passage in the ESV from the switcher", async () => {
+    withEsv(<VersionSwitcher state={state} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Bible version: BSB. Change" }));
+    await user.click(screen.getByRole("radio", { name: /English Standard Version/ }));
+    expect(push).toHaveBeenCalledWith("/bible/esv/john/3?v=16-18");
+  });
+
+  it("can be chosen in the pickers' segmented control", () => {
+    withEsv(<VersionSegments value="bsb" onChange={() => {}} />);
+    expect(screen.getByRole("radio", { name: "ESV" })).toBeEnabled();
+    expect(screen.queryByText("ESV soon")).not.toBeInTheDocument();
   });
 });

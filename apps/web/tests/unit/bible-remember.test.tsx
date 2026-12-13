@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { RememberPassage } from "@/components/bible/remember-passage";
 import { RememberVersion } from "@/components/bible/remember-version";
+import { VersionsProvider } from "@/components/bible/versions-context";
+import { versionList } from "@/lib/bible/versions";
 import {
   FIRST_PASSAGE,
   parsePassage,
@@ -41,6 +43,18 @@ describe("parseVersion", () => {
     ]) {
       expect(parseVersion(value), String(value)).toBe("bsb");
     }
+  });
+});
+
+describe("with the ESV turned on", () => {
+  it("accepts and remembers it", () => {
+    expect(parseVersion("esv", versionList(true))).toBe("esv");
+    render(
+      <VersionsProvider versions={versionList(true)}>
+        <RememberVersion id="esv" />
+      </VersionsProvider>,
+    );
+    expect(document.cookie).toContain("bible-version=esv");
   });
 });
 

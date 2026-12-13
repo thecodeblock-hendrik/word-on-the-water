@@ -5,8 +5,9 @@ import { Dialog } from "radix-ui";
 import { useState } from "react";
 
 import { VersionList } from "@/components/bible/version-list";
+import { useVersions } from "@/components/bible/versions-context";
 import { chooseVersion, type PickerState, readHref } from "@/lib/bible/picker";
-import { findVersion, VERSIONS } from "@/lib/bible/versions";
+import { findVersion } from "@/lib/bible/versions";
 
 /**
  * A chip with the current Bible that opens a bottom sheet to switch. Choosing a Bible opens the
@@ -15,11 +16,12 @@ import { findVersion, VERSIONS } from "@/lib/bible/versions";
 export function VersionSwitcher({ state }: { state: PickerState }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const current = findVersion(state.version);
+  const versions = useVersions();
+  const current = findVersion(state.version, versions);
 
   function choose(id: string) {
     setOpen(false);
-    if (id !== state.version) router.push(readHref(chooseVersion(state, id)));
+    if (id !== state.version) router.push(readHref(chooseVersion(state, id, versions)));
   }
 
   return (
@@ -58,7 +60,7 @@ export function VersionSwitcher({ state }: { state: PickerState }) {
               </svg>
             </Dialog.Close>
           </div>
-          <VersionList versions={VERSIONS} value={state.version} onChange={choose} />
+          <VersionList versions={versions} value={state.version} onChange={choose} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
