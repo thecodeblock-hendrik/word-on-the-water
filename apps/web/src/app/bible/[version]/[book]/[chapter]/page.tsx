@@ -96,6 +96,7 @@ async function reference(props: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { chapter, range, version, book } = await reference(props);
   const title = passageTitle(book, chapter, range);
+  const esv = version.source === "esv-api";
   const links = chapterLinks(version.id, book, chapter);
   return {
     title: `${title} (${version.short})`,
@@ -103,9 +104,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     // A verse range points at its chapter, so the chapter is the one page search engines keep.
     alternates: { canonical: chapterPath(version.id, book.slug, chapter) },
     // Crawlers must not collect the ESV (request limits, and no AI processing of the text).
-    robots: version.id === "esv" ? { index: false } : undefined,
+    robots: esv ? { index: false } : undefined,
     // rel="prev" and rel="next", so search engines and readers' tools can follow the chapters.
-    pagination: { previous: links.previous, next: links.next },
+    // Not for the ESV: Firefox fetches a rel="next" page by itself, a second request to Crossway.
+    pagination: esv ? undefined : { previous: links.previous, next: links.next },
   };
 }
 

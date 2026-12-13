@@ -167,6 +167,8 @@ Run on 2026-12-13: the whole suite passed on five projects. Firefox does not lau
 
 Found by these tests: Next prefetches Previous and Next by asking for their metadata alone, and our metadata fetched the chapter, so one view cost three requests. The ESV's title and addresses now come from the reference, with no fetch.
 
+Found by CI's Firefox (2026-12-13): Firefox fetches a `rel="next"` page by itself (`sec-purpose: prefetch` in the trace), so ESV pages name no previous or next page in their metadata.
+
 ## Step 7. Review and merge (C, then H)
 
 - [x] `/code-review` and `/security-review` on the branch; fix real findings.

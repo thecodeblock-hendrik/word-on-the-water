@@ -95,6 +95,15 @@ describe("the ESV page", () => {
     expect((await generateMetadata(props("bsb", "john", 3))).robots).toBeUndefined();
   });
 
+  // Firefox fetches a rel="next" page by itself, which would cost a second request every view.
+  it("names no next or previous page, unlike the others", async () => {
+    expect((await generateMetadata(props("esv", "john", 3))).pagination).toBeUndefined();
+    expect((await generateMetadata(props("bsb", "john", 3))).pagination).toEqual({
+      previous: "/bible/bsb/john/2",
+      next: "/bible/bsb/john/4",
+    });
+  });
+
   // Next asks for the metadata alone when it prefetches Previous and Next; that must cost nothing.
   it("builds its title from the reference, without asking Crossway", async () => {
     const title = async (v?: string) => (await generateMetadata(props("esv", "john", 3, v))).title;

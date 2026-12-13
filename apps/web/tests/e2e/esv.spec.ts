@@ -83,6 +83,8 @@ test("one page view asks Crossway once, and never for the chapters beside it", a
   await expect(page.getByRole("link", { name: /^Next chapter:/ })).toBeVisible();
   await page.waitForLoadState("networkidle");
 
+  // Firefox would fetch a rel="next" page by itself; no browser should be offered one.
+  await expect(page.locator("link[rel='next'], link[rel='prev']")).toHaveCount(0);
   expect((await asked(page, ref(psalm))) - before).toBe(1);
   expect(await asked(page, ref(psalm - 1))).toBe(0);
   expect(await asked(page, ref(psalm + 1))).toBe(0);
@@ -112,7 +114,10 @@ test("a chapter over half its book is linked, not asked for", async ({ page }) =
 test("the page is not stored, and neither it nor its scripts hold the key", async ({ page }) => {
   const scripts: Promise<string>[] = [];
   page.on("response", (response) => {
-    if (response.request().resourceType() === "script") scripts.push(response.text());
+    // Loaded scripts only: the Vercel ones are 404 here and Firefox keeps no body to read.
+    if (response.request().resourceType() === "script" && response.ok()) {
+      scripts.push(response.text());
+    }
   });
   const response = await page.goto(JOHN3);
   await page.waitForLoadState("networkidle");
