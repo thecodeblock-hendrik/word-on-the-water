@@ -36,7 +36,7 @@ Vercel does not proxy the data services. The Neon and Upstash integrations put e
 
 **Neon lineage** (since the restore on 2026-11-08): `main_old_...` (backup, root), then `preview-base` (the Default branch), then `main` (production) and every `preview/<git branch>`. `preview-base` is the data-free base that previews copy: it has the schema and its own passwords but no production data, so a preview never holds production data or a working production credential (threat model R-1 to R-3). A change to `preview-base` does not reach previews that already exist, which is why each migration is applied there first (see Migrations). Never use "Reset from parent" on `main`.
 
-`/api/health` on the web app calls the API's `/health/ready`, which checks Neon and Redis, so `{"status":"ok"}` proves the whole chain for that deployment.
+`/api/health` on the web app calls the API's `/health/live`, so `{"status":"ok"}` proves the web app reaches the API. The API's `/health/ready` checks Neon and Redis; call it by hand only, never from a monitor, because it wakes the database.
 
 ## Layout
 
@@ -170,7 +170,8 @@ Two rate-limit rules on the web project, set up by Hendrik on 2026-11-21 (Vercel
 ## Checks after a deploy
 
 ```
-vercel curl /api/health --deployment <web deployment URL>   # {"status":"ok"} means web, API, Neon and Upstash are all reachable
+vercel curl /api/health --deployment <web deployment URL>   # {"status":"ok"} means the web app reaches the API
+vercel curl /health/ready --deployment <api deployment URL>   # {"status":"ok"} means Neon and Upstash are reachable
 vercel logs --deployment <api deployment URL>                # readiness_failed names the failing dependency
 ```
 

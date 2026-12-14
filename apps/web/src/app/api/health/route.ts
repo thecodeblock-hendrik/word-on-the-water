@@ -2,16 +2,16 @@ import { connection } from "next/server";
 
 import { apiFetch } from "@/lib/api-client";
 
-/** Reports ok only when the API, and through it the database and Redis, is ready. */
+/** Reports ok when the web app can reach the API. No database query, so uptime checks let Neon sleep. */
 export async function GET() {
   // Without this the response is prerendered at build time and would not prove the function is alive.
   await connection();
-  const ready = await apiFetch("/health/ready").then(
+  const alive = await apiFetch("/health/live").then(
     (response) => response.ok,
     () => false,
   );
   return Response.json(
-    { status: ready ? "ok" : "unavailable" },
-    { status: ready ? 200 : 503, headers: { "Cache-Control": "no-store" } },
+    { status: alive ? "ok" : "unavailable" },
+    { status: alive ? 200 : 503, headers: { "Cache-Control": "no-store" } },
   );
 }

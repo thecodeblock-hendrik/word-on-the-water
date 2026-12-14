@@ -33,7 +33,7 @@ Set new values in Vercel as **Sensitive** variables, separately for Preview and 
 
 ## Checks
 
-After rotating, run `vercel curl /api/health --deployment <web deployment URL>` (see the deploy runbook): `{"status":"ok"}` means the service token, the bypass secret, the database and Redis all work. Then check that the next cron run succeeds in the Vercel logs.
+After rotating, run `vercel curl /api/health --deployment <web deployment URL>` and `vercel curl /health/ready --deployment <api deployment URL>` (see the deploy runbook): the first proves the web app reaches the API (bypass secret), the second that the database and Redis work. Then check that the next cron run succeeds in the Vercel logs.
 
 ## Gotchas
 
