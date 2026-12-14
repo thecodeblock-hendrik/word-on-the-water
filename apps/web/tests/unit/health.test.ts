@@ -13,16 +13,16 @@ describe("GET /api/health", () => {
     apiFetchMock.mockReset();
   });
 
-  it("checks API readiness through the BFF client", async () => {
+  it("checks the API is alive without touching the database", async () => {
     apiFetchMock.mockResolvedValue(new Response('{"status":"ok"}', { status: 200 }));
     const response = await GET();
-    expect(apiFetchMock).toHaveBeenCalledWith("/health/ready");
+    expect(apiFetchMock).toHaveBeenCalledWith("/health/live");
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: "ok" });
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
-  it("reports unavailable when the API is not ready", async () => {
+  it("reports unavailable when the API fails", async () => {
     apiFetchMock.mockResolvedValue(new Response("{}", { status: 503 }));
     const response = await GET();
     expect(response.status).toBe(503);

@@ -315,7 +315,7 @@ Comply with **GDPR and POPIA** (and similar) by default: data minimisation, clea
 ### 6.8 Logging, monitoring, incident response
 
 - Structured JSON logs (`structlog` in API) with request IDs; **never log request bodies, emails, or prayer text**. Sentry's collection of personal data is off in both SDKs (web: `dataCollection` without user info, cookies, headers, bodies or query strings, and no local variables; API: `data_collection` without user info, bodies or stack variables, log lines never sent as Sentry logs, no request bodies), and `before_send` scrubs what is left, including addresses in messages, log entries and extra data.
-- Alerts: error-rate spike, 5xx, failed email sends, DB connection failures, certificate expiry, uptime check (e.g. Better Stack/UptimeRobot on `/api/health`), Vercel Log Drains to a log store (e.g. Better Stack or Axiom) since Vercel's built-in log retention is short.
+- Alerts: error-rate spike, 5xx, failed email sends, DB connection failures, certificate expiry, uptime check (e.g. Better Stack/UptimeRobot on `/api/health`, which must not query the database, or Neon never sleeps), Vercel Log Drains to a log store (e.g. Better Stack or Axiom) since Vercel's built-in log retention is short.
 - `SECURITY.md` with a contact address (`hello@wordonthewater.net` until a dedicated `security@` alias exists); `/.well-known/security.txt` with the same `Contact:` and a `Canonical:` of `https://wordonthewater.net/.well-known/security.txt`.
 - `docs/runbooks/incident.md`: contain, assess, notify (data-breach notification duties under GDPR/POPIA), fix, review.
 
