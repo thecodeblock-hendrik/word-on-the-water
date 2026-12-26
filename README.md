@@ -13,7 +13,7 @@ Christian ministry web app publishing devotionals and Bible teaching for surfers
 Phase 0 (foundations) is complete. Phase 1 (the public landing page) is built and the site has been **live on `wordonthewater.net` since 2026-11-21** and launched on **Saturday 28 November 2026**. What the launch checklist still has open is in [docs/production_checklist.md](docs/production_checklist.md), and what we decided to do afterwards is in [docs/post_launch.md](docs/post_launch.md).
 
 Built and checked on the live domain:
-- the landing page with its real copy, light and dark themes, the privacy page and the devotional pages (five Advent devotionals, one a week from launch day; the last on 26 December);
+- the landing page with its real copy, light and dark themes, the privacy page and the devotional pages (five Advent devotionals, one a week from launch day; the last on 26 December). Next: the Wind & Sea series from 2 January 2027 and a series archive at `/series` (in review), with the year's plan in [docs/devotionals_series_year_outline.md](docs/devotionals_series_year_outline.md);
 - email sign-up with Kit double opt-in (Turnstile, rate limits, an outbox with retries, `/thank-you`) and a daily sync of the Kit list into our database (Kit's webhooks need a paid plan, so none is registered);
 - the Ask the Word chat, answering from our own knowledge base with nothing stored on the server;
 - on phones and tablets, a floating "liquid glass" bottom bar that hides while you scroll, with "Chat cleared" and Undo as a shelf on it (live since 2026-11-28, checked on real phones; [docs/archive/nav_new.md](docs/archive/nav_new.md));
