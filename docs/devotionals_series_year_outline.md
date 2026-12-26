@@ -2,9 +2,9 @@
 
 *Anchor verse: "Who then is this, that even the wind and the sea obey him?" (Mark 4:41, ESV)*
 
-This is the working plan for the first year of weekly devotionals, **launching Saturday 28 November 2026**, the day before Advent Sunday. Wind & Sea is set. Every other breakdown is a suggestion to adjust as you study. Use it to build the key scriptures list and the content calendar (see [devotional-content-plan.md](devotional-content-plan.md), Step 5).
+This is the working plan for the first year of weekly devotionals, **launching Saturday 28 November 2026**, the day before Advent Sunday. Wind & Sea is set. Every other breakdown is a suggestion to adjust as you study. Use it to build the key scriptures list and the content calendar (see the content plan, Step 5, kept outside the repository).
 
-Status key: **Set** = agreed, **Suggested** = draft for Hendrik to adjust.
+Status key: **Published** = live on the site, **Set** = agreed, **Suggested** = draft for Hendrik to adjust.
 
 **One devotional a week, every Saturday, starting on launch day (Saturday 28 November 2026).**
 
@@ -43,7 +43,7 @@ The content plan recommends 6 to 8 finished devotionals before launch. Wind & Se
 
 ## 1. Advent: waiting for the light
 
-**Weeks 1 to 5 · 28 Nov to 26 Dec 2026 · Suggested**
+**Weeks 1 to 5 · 28 Nov to 26 Dec 2026 · Published**
 Waiting in the dark for the light, like sitting in the lineup before sunrise. Two of the weeks follow the men in the Christmas story.
 
 | Wk | Dev | Date | Passage | Working idea |
@@ -72,7 +72,7 @@ The main launch series. Six storms, one question: who is this, that even the win
 | wk10 | dev5 | 30 Jan | Jonah 1 | Running from God into the storm |
 | wk11 | dev6 | 6 Feb | Acts 27 | Shipwrecked, but not lost: God keeps His word |
 
-*Note: week 2 is drafted as "Paddling into the Wind" in [wind-and-sea-02.md](wind-and-sea-02.md). The sample publish date in [wind-and-sea-01.md](wind-and-sea-01.md) (Saturday 2 January 2027) is now the real date.*
+*Note: week 2 is drafted as "Paddling into the Wind". The sample publish date in the week 1 draft (Saturday 2 January 2027) is now the real date. The published devotionals live in `apps/web/content/devotionals`, see [devotional_format.md](devotional_format.md).*
 
 ---
 
