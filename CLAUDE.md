@@ -396,6 +396,7 @@ Settings via `pydantic-settings`, failing fast at startup if required secrets ar
 - Server Components by default; `"use client"` only for interactive islands (forms, menu, theme toggle).
 - Pages render **per request** (required by the nonce-based CSP, see ADR 0007); static assets are still CDN-cached. Forms post via Server Actions with progressive enhancement (they work before JS hydrates).
 - `src/lib/env.ts` validates env vars with Zod at build/start.
+- **Add to Home Screen banner:** `InstallHost` in the layout (phones and tablets, never when opened from the home screen) loads the banner only after a little scrolling, to protect the landing page budget. The rules are in `src/lib/install/notice.ts`, the steps also live at `/install` (linked from the phone menu), and e2e tests start with it marked as added (`playwright.config.ts`).
 - SEO: `generateMetadata`, Open Graph image, `sitemap.ts`, `robots.ts`, JSON-LD (`Organization`, later `Article` for devotionals), canonical URLs.
 - PWA: `app/manifest.ts`, icons and `viewport.themeColor` are part of the shell and are tested (manifest, icon and metadata unit tests; `tests/e2e/pwa.spec.ts` checks the manifest and icons load under the CSP). See section 5.
 - Feature flags (simple env-based to start) gate Phase 2 routes so the framework exists but isn't public.

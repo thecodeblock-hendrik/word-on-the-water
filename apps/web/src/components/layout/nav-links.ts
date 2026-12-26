@@ -17,6 +17,13 @@ export const NAV_LINKS: readonly NavItem[] = [
 
 const BIBLE_LINK: NavItem = { label: "Bible", href: "/bible", match: "/bible", prefetch: false };
 
+/** For the phone menu only. Hidden by CSS once the site is opened from the home screen. */
+export const INSTALL_LINK: NavItem = {
+  label: "Add to Home Screen",
+  href: "/install",
+  match: "/install",
+};
+
 const VIDEOS_LINK: NavItem = { label: "Videos", href: "/videos", match: "/videos" };
 
 /** The section links, with Bible and then Videos after Devotionals, each while it is on, then Series. */

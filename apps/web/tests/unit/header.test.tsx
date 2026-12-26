@@ -70,7 +70,11 @@ describe("mobile menu", () => {
     await user.click(button);
     expect(button).toHaveAttribute("aria-expanded", "true");
     const menu = screen.getByTestId("mobile-menu");
-    expect(within(menu).getAllByRole("link")).toHaveLength(NAV_LINKS.length);
+    expect(within(menu).getAllByRole("link")).toHaveLength(NAV_LINKS.length + 1);
+    expect(within(menu).getByRole("link", { name: "Add to Home Screen" })).toHaveAttribute(
+      "href",
+      "/install",
+    );
   });
 
   it("closes on Escape and returns focus to the button", async () => {

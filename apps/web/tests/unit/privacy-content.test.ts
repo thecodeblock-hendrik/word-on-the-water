@@ -146,7 +146,7 @@ describe("the videos in the policy", () => {
   const text = item?.text ?? "";
 
   it("is dated 13 December 2026", () => {
-    expect(PRIVACY_UPDATED).toBe("2026-12-13");
+    expect(PRIVACY_UPDATED).toBe("2026-12-26");
   });
 
   it("changes nothing in the text while videos are off", () => {

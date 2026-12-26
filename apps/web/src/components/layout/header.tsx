@@ -4,7 +4,7 @@ import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { NavLink } from "@/components/layout/nav-link";
-import { navLinks } from "@/components/layout/nav-links";
+import { INSTALL_LINK, navLinks } from "@/components/layout/nav-links";
 import { SubscribeCta } from "@/components/layout/subscribe-cta";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { chat } from "@/content/chat";
@@ -50,7 +50,7 @@ export function Header() {
           <ThemeToggle saveTheme={setTheme} />
         </div>
         <MobileMenu
-          links={links}
+          links={[...links, INSTALL_LINK]}
           chat={chatEnabled}
           themeToggle={<ThemeToggle saveTheme={setTheme} />}
         />

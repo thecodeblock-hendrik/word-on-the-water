@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 import { ChatHost } from "@/components/chat/chat-host";
 import { UndoToast } from "@/components/chat/undo-toast";
 import { CspNonce } from "@/components/csp-nonce";
+import { InstallHost } from "@/components/install/install-host";
 import { LogoSprite } from "@/components/logo";
 import { BottomNavHost } from "@/components/layout/bottom-nav-host";
 import { HideBarOnScroll } from "@/components/layout/hide-bar-on-scroll";
@@ -83,6 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             devotionalHref={bottomNav ? devotionalHref : undefined}
           />
         )}
+        <InstallHost />
         <Analytics />
         <SpeedInsights />
       </body>
