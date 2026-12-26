@@ -36,7 +36,8 @@ How the site picks what to show on a given day:
 
 - **Landing card:** the devotional with the latest `publishAt` that is today or earlier. Before the first `publishAt`, the first devotional is shown, so the page is never empty.
 - **A devotional's page:** published devotionals only (plus the first one before launch). Anything else is a 404.
-- **Series list and Previous and Next cards:** every planned week is listed. A week is a link once it is published; earlier weeks of the series are always links to full devotionals.
+- **Series list and Previous and Next cards:** every planned week is listed. A week is a link once it is published; earlier weeks of the series are always links to full devotionals. A date says when a week arrives, so only a week not yet out shows one: the Previous and Next cards read "Week 2" for a published week and "Coming 12 December" for one still to come, and the side list drops its dates once every week is out.
+- **Series archive:** `/series` lists every series that has a published devotional (the newest as "This season" or "Latest series", the rest under "Past series"), and `/series/<slug>` shows one series with all its weeks, the ones to come dimmed. A series with nothing published is not listed and its page is a 404.
 - **The day changes at midnight UTC** (02:00 in South Africa). There is no time of day yet.
 
 ## The file: `devotional.md`
@@ -83,7 +84,8 @@ Unknown header fields are rejected, so a typo such as `autor` is caught.
 A series is described once, in `apps/web/content/series/<name>/`, not in every devotional:
 
 - `series.yml`: the title, a tagline, the illustration's alt text, a description (one or two sentences, up to 160 characters, shown with the art on the weekly devotional card on the landing page), and the outline, one entry per planned week (number, working title, passage, date).
-- `art-dawn-patrol.png` and `art-night-swell.png`: the series illustration for each colour scheme (the Advent files are tall portraits, 2833 by 4533; the site crops them to a banner).
+- `art-dawn-patrol.png` and `art-night-swell.png`: the series illustration for each colour scheme (the Advent files are tall portraits, 2833 by 4533; the site crops them to a banner). Save them as JPEG data under 1.5 MB each (`sips -s format jpeg -s formatOptions 55 <file>.png --out <file>.jpg`, then rename to `.png`, as Advent's are): the first Wind & Sea files were about 9 MB.
+- `artFocus` (optional): `low` keeps the lower part of tall art in view when it is cropped wide. Without it the crop is centred. Wind & Sea uses `low` because its boat sits 70% of the way down.
 - The weekly email banner is **not** kept in the series folder: it is `apps/web/public/email/<series>-banner.jpg`, named by `emailBanner` in `series.yml` (see [kit_email_devotional.md](kit_email_devotional.md)). It is a wide crop (about 16:9) of the Night swell art, 1200 px wide, JPEG, under 100 KB. On macOS: `sips -c <height> <width> --cropOffset <y> <x> art-night-swell.png --out crop.png`, then `sips -s format jpeg -s formatOptions 78 -Z 1200 crop.png --out advent-banner.jpg` (Advent used a 2833 by 1600 crop starting 1800 px from the top, which keeps the lamp in the upper third and shows the tower down to the hills). Without `emailBanner` the email has no banner.
 
 Copy `content/series/_template/` to start a new series. The outline drives "Advent 1 of 5", the series list beside the article and the Next link. Once a week's `devotional.md` exists, its own title, passage and date replace the outline's working title. A week only becomes a link once it is published.
