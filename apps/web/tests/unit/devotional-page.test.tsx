@@ -129,7 +129,7 @@ describe("devotional page", () => {
       "href",
       "/#start",
     );
-    expect(nav).toHaveTextContent("Next · 5 December");
+    expect(nav).toHaveTextContent("Next · Coming 5 December");
     expect(nav).toHaveTextContent("The Long Wait");
     expect(within(nav).queryByRole("link", { name: /The Long Wait/ })).toBeNull();
   });

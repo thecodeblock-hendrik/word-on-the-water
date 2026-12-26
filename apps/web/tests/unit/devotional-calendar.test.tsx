@@ -78,7 +78,7 @@ describe("going back through the series", () => {
     render(await DevotionalPage(props(two.slug)));
     const items = weeks().querySelectorAll("li");
     expect(within(items[2] as HTMLElement).queryByRole("link")).toBeNull();
-    expect(seriesNav()).toHaveTextContent("Next · 12 December");
+    expect(seriesNav()).toHaveTextContent("Next · Coming 12 December");
     expect(within(seriesNav()).queryAllByRole("link", { name: /Next/ })).toHaveLength(0);
   });
 

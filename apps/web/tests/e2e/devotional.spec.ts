@@ -64,7 +64,7 @@ test("the Previous card on week 2 opens week 1, and week 3 is shown but not a li
 }) => {
   await page.goto(week2);
   const nav = page.getByRole("navigation", { name: "Series" });
-  await expect(nav).toContainText("Next · 12 December");
+  await expect(nav).toContainText("Next · Coming 12 December");
   await expect(nav.getByRole("link", { name: /Next/ })).toHaveCount(0);
   const weeks = page.getByRole("navigation", { name: "Advent weeks" });
   await expect(weeks.getByRole("link")).toHaveCount(1);
