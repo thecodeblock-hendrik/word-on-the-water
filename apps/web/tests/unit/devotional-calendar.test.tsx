@@ -7,7 +7,8 @@ import Home from "@/app/page";
 import { loadContent } from "@/lib/devotionals/load";
 
 const { devotionals } = loadContent();
-const bySeriesNumber = (n: number) => devotionals.find((d) => d.meta.seriesNumber === n)!;
+const bySeriesNumber = (n: number) =>
+  devotionals.find((d) => d.meta.series === "advent" && d.meta.seriesNumber === n)!;
 const one = bySeriesNumber(1);
 const two = bySeriesNumber(2);
 const three = bySeriesNumber(3);

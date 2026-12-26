@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { parseSeries } from "@/lib/devotionals/series";
+import { artFocusClass, parseSeries } from "@/lib/devotionals/series";
 import { loadSeries } from "@/lib/devotionals/series-load";
 
 const source = `title: Advent
@@ -22,6 +22,13 @@ describe("parseSeries", () => {
     expect(s.title).toBe("Advent");
     expect(s.outline.map((o) => o.title)).toEqual(["More Than Watchmen", "The Long Wait"]);
     expect(s.outline[1].date).toBe("2026-12-12");
+  });
+
+  it("reads an optional art focus and maps it to a class", () => {
+    expect(artFocusClass(parseSeries(source, "advent"))).toBe("object-center");
+    const low = parseSeries(`artFocus: low\n${source}`, "wind-and-sea");
+    expect(artFocusClass(low)).toBe("object-[center_90%]");
+    expect(() => parseSeries(`artFocus: sideways\n${source}`, "x")).toThrow(/artFocus/);
   });
 
   it("reads the description, which every series must have", () => {
