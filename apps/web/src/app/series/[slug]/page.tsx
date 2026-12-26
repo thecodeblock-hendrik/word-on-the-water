@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const startButton =
-  "min-h-11 items-center justify-center rounded-md bg-accent px-5 font-ui font-bold text-bg hover:opacity-90";
+  "min-h-11 items-center justify-center rounded-md bg-accent-ink px-5 font-ui font-bold text-bg hover:opacity-90";
 
 /** One series: its picture and introduction, then every week as a numbered path. */
 export default async function SeriesDetailPage({ params }: Props) {

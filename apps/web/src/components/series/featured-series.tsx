@@ -27,7 +27,7 @@ export function FeaturedSeries({ entry }: { entry: SeriesEntry }) {
           className="absolute inset-0 -z-10 bg-[linear-gradient(transparent_35%,rgb(10_24_37/.85))]"
         />
         <div className="absolute inset-x-0 bottom-0 grid justify-items-start gap-1 p-5">
-          <span className="rounded-full bg-accent px-2.5 py-0.5 font-ui text-[11px] font-bold uppercase tracking-[.06em] text-bg">
+          <span className="rounded-full bg-accent-ink px-2.5 py-0.5 font-ui text-[11px] font-bold uppercase tracking-[.06em] text-bg">
             {ongoing ? "This season" : "Latest series"}
           </span>
           <h2
@@ -47,7 +47,7 @@ export function FeaturedSeries({ entry }: { entry: SeriesEntry }) {
         </p>
         <Link
           href={`/devotionals/${newest.slug}`}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 font-ui font-bold text-bg hover:opacity-90"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent-ink px-5 font-ui font-bold text-bg hover:opacity-90"
         >
           {ongoing ? "Read this week" : "Read the latest"}
         </Link>

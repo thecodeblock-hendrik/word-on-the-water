@@ -18,7 +18,7 @@ export function Header() {
   const chatEnabled = isChatEnabled();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex max-w-[1120px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] py-3 min-[420px]:gap-3 min-[520px]:gap-5">
+      <div className="mx-auto flex max-w-[1120px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] py-3 min-[420px]:gap-3 min-[520px]:gap-5 lg:gap-4 xl:gap-5">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-[.875rem] font-bold uppercase tracking-[.06em] text-ink min-[420px]:text-[1.1rem] min-[420px]:tracking-[.12em]"
@@ -28,7 +28,7 @@ export function Header() {
         </Link>
         <nav
           aria-label="Main"
-          className="ml-auto hidden gap-4 whitespace-nowrap font-ui text-[15px] lg:flex xl:gap-[22px]"
+          className="ml-auto hidden gap-3 whitespace-nowrap font-ui text-[15px] lg:flex xl:gap-[22px]"
         >
           {links.map((link) => (
             <NavLink

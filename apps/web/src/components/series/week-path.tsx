@@ -15,7 +15,11 @@ function Week({ week }: { week: SeriesWeek }) {
       <span className="font-ui text-xs font-semibold uppercase tracking-[.08em] text-accent-ink">
         {label}
       </span>
-      <h3 className="mt-1 font-ui text-lg font-semibold leading-tight">{week.title}</h3>
+      <h3
+        className={`mt-1 font-ui text-lg font-semibold leading-tight ${week.href ? "" : "text-muted"}`}
+      >
+        {week.title}
+      </h3>
       <p className="mt-1 font-ui text-sm text-muted">
         {week.passage}
         {week.summary ? `. ${week.summary}` : ""}
@@ -23,7 +27,7 @@ function Week({ week }: { week: SeriesWeek }) {
     </>
   );
   if (!week.href)
-    return <div className={`${card} border-dashed border-line opacity-60`}>{body}</div>;
+    return <div className={`${card} border-dashed border-line bg-transparent`}>{body}</div>;
   return (
     <Link
       href={week.href}
