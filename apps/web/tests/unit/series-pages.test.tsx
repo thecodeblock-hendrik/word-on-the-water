@@ -63,7 +63,7 @@ describe("a past series cover", () => {
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/series/advent");
     expect(link).toHaveTextContent("Advent");
-    expect(link).toHaveTextContent("5 weeks · 28 Nov – 26 Dec 2026");
+    expect(link).toHaveTextContent("5 weeks · Nov–Dec 2026");
     expect(link.querySelectorAll("img")).toHaveLength(2);
   });
 });

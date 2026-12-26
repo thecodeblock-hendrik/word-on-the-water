@@ -10,8 +10,9 @@ const linkedRow =
   "group transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] focus-within:bg-[color-mix(in_srgb,var(--accent)_14%,transparent)]";
 
 /** One week of the series. A published week highlights as a whole row. */
-function Item({ item }: { item: SeriesItem }) {
-  const detail = item.current ? item.passage : `${item.passage} · ${formatDateShort(item.date)}`;
+function Item({ item, showDate }: { item: SeriesItem; showDate: boolean }) {
+  const detail =
+    item.current || !showDate ? item.passage : `${item.passage} · ${formatDateShort(item.date)}`;
   return (
     <li
       aria-current={item.current ? "page" : undefined}
@@ -70,6 +71,8 @@ export function SurfReport({ devotional, series }: { devotional: Devotional; ser
 
 /** The weeks of the series. Below the article on a phone, under the surf report on a wide screen. */
 export function SeriesList({ series, items }: { series: Series; items: SeriesItem[] }) {
+  // Dates tell a reader when the next week arrives; once every week is out they say nothing.
+  const finished = items.every((item) => item.current || item.href);
   return (
     <nav
       aria-label={`${series.title} weeks`}
@@ -80,7 +83,7 @@ export function SeriesList({ series, items }: { series: Series; items: SeriesIte
       </h3>
       <ol className="m-0 grid list-none gap-0.5 p-0">
         {items.map((item) => (
-          <Item key={item.number} item={item} />
+          <Item key={item.number} item={item} showDate={!finished} />
         ))}
       </ol>
     </nav>
