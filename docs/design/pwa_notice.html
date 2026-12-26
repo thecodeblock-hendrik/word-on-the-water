@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add to Home Screen notice: three options</title>
+<style>
+:root[data-scheme="dawn"]{--bg:#FBF3E8;--surface:#FFFAF3;--ink:#2B2D42;--muted:#5C5E70;--line:#E9DCCB;--accent:#D9703A;--btn:#A9501F;--btn-text:#fff;--note:#7A4A12;--note-bg:#FFF0D9}
+:root[data-scheme="night"]{--bg:#0F2233;--surface:#152C40;--ink:#F4F1EA;--muted:#A9B7C2;--line:#28425A;--accent:#4FA9A6;--btn:#6FC0BC;--btn-text:#0A1825;--note:#F2C287;--note-bg:#2A2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,.head{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.1}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.toggle{font:inherit;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+section{border-top:1px solid var(--line);padding:28px 0}
+.phones{display:flex;gap:24px;flex-wrap:wrap}
+figure{margin:0;width:300px}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--ink)}
+.phone{width:300px;height:600px;border:9px solid #111;border-radius:40px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column;font-size:14px}
+.body{flex:1;padding:36px 16px 0}
+.head{font-size:28px;font-weight:700;margin:0 0 8px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--btn)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.card p{margin:4px 0 10px;color:var(--muted);font-size:13px}
+.btn{display:block;text-align:center;min-height:44px;padding:11px;border-radius:12px;background:var(--btn);color:var(--btn-text);font-weight:600}
+.link{display:block;text-align:center;min-height:44px;padding:11px;color:var(--muted);text-decoration:underline}
+.row{display:flex;gap:10px;align-items:center}
+.icon{width:44px;height:44px;border-radius:11px;background:#0F2233;flex:0 0 44px;display:grid;place-items:center}
+.x{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:var(--muted);flex:0 0 44px}
+.bar{margin:8px 14px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;display:flex;justify-content:space-around;padding:12px 6px;font-size:12px}
+.dim{position:absolute;inset:0;background:rgba(10,24,37,.5);display:flex;align-items:flex-end}
+.sheet{width:100%;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 18px 16px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+ol{list-style:none;padding:0;margin:10px 0 14px}
+li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+li b.n{width:26px;height:26px;border-radius:50%;background:var(--note-bg);color:var(--note);display:grid;place-items:center;font-size:13px;flex:0 0 26px}
+.warn{background:var(--note-bg);color:var(--note);border-radius:12px;padding:8px 10px;font-size:12.5px;margin-bottom:10px}
+svg{vertical-align:-3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Add to Home Screen: three options</h1>
+<p>A website cannot make anyone install it. It can offer at a good moment, explain why, and take no for an answer. Nothing is downloaded from a store, so the wording is "Add to Home Screen", not "Download the app".</p>
+<button class="toggle" type="button">Switch Dawn patrol / Night swell</button>
+
+<section>
+<h2>Chosen: site-wide banner (26 December 2026)</h2>
+<p>Option C, extended. Shown from the first visit to anyone who has not added the site, on phones and tablets only. The card after a study session (option A) is kept as well.</p>
+<div class="phones">
+<figure>
+<div class="phone"><div class="body"><div class="eyebrow">Word on the Water</div><div class="head">Who then is this?</div><div class="card"><p>The landing page reads as normal. The banner appears after a little scrolling.</p></div></div>
+<div class="card" style="margin:0 14px;padding:10px 12px">
+<div class="row"><span class="icon"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 17q5-8 11-3t11-2" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Add to Home Screen</b><br><small>Opens like an app</small></div><span class="x" role="button" aria-label="Close">×</span></div>
+<span class="btn">Add</span><span class="link">I've already added it</span></div>
+<div class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></div></div>
+<figcaption><b>Android:</b> Add opens the phone's own install box.</figcaption>
+</figure>
+<figure>
+<div class="phone"><div class="body"><div class="eyebrow">Word on the Water</div><div class="head">Who then is this?</div><div class="card"><p>The landing page reads as normal. The banner appears after a little scrolling.</p></div></div>
+<div class="card" style="margin:0 14px;padding:10px 12px">
+<div class="row"><span class="icon"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 17q5-8 11-3t11-2" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Add to Home Screen</b><br><small>Opens like an app</small></div><span class="x" role="button" aria-label="Close">×</span></div>
+<span class="btn">Show me how</span><span class="link">I've already added it</span></div>
+<div class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></div></div>
+<figcaption><b>iPhone:</b> opens the three steps shown under option A.</figcaption>
+</figure>
+<figure>
+<div class="phone"><div class="body"><div class="eyebrow">Menu</div><div class="card">Devotionals</div><div class="card">Bible</div><div class="card">Series</div><div class="card"><b>Add to Home Screen</b></div></div></div>
+<figcaption><b>Menu link:</b> always there until the site is opened from the home screen.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Close: the banner returns after 7 days.</li>
+<li>"I've already added it": it does not return in that browser.</li>
+<li>Opened from the home screen: nothing is shown.</li>
+<li>iPhone Safari cannot tell the site it was added, so someone who has it may see the banner until they say so.</li>
+</ul>
+</section>
+
+<section>
+<h2>A. Quiet card after finishing a session (also chosen, for the study)</h2>
+<p>Part of the page, at the moment the reader has had something of value. Nothing covers the screen. Also shown on the study home after the first finished session.</p>
+<div class="phones">
+<figure>
+<div class="phone"><div class="body">
+<div class="head">You paddled out.</div>
+<p>Session 1 is done.</p>
+<div class="card"><div class="eyebrow">This week</div><b>Name one "net" that keeps you on the beach.</b></div>
+<div class="card">
+<div class="row"><span class="icon"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 17q5-8 11-3t11-2" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Keep the study one tap away</b><br><small>Add Word on the Water to your home screen.</small></div></div>
+<p>It opens full screen, like an app. No app store.</p>
+<span class="btn">Add to Home Screen</span><span class="link">Not now</span>
+</div>
+</div></div>
+<figcaption><b>Android (Chrome):</b> the button opens the phone's own install box.</figcaption>
+</figure>
+<figure>
+<div class="phone"><div class="body">
+<div class="head">You paddled out.</div>
+<p>Session 1 is done.</p>
+<div class="card"><div class="eyebrow">This week</div><b>Name one "net" that keeps you on the beach.</b></div>
+<div class="card"><b>Keep the study one tap away</b><p>Put Word on the Water on your home screen. No app store.</p><span class="btn">Show me how</span><span class="link">Not now</span></div>
+</div></div>
+<figcaption><b>iPhone:</b> Apple gives websites no install button, so this opens the steps (below).</figcaption>
+</figure>
+<figure>
+<div class="phone"><div class="body"><div class="head">You paddled out.</div></div>
+<div class="dim"><div class="sheet">
+<div class="grab"></div><div class="head">Add to your home screen</div>
+<ol>
+<li><b class="n">1</b><span>Tap <b>...</b> beside the address bar, then <b>Share</b> <svg width="16" height="18" viewBox="0 0 16 18" aria-label="Share icon"><path d="M8 12V2M4.500 5L8 1.500 11.500 5M4 8H2v9h12V8h-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></li>
+<li><b class="n">2</b><span>Choose <b>Add to Home Screen</b></span></li>
+<li><b class="n">3</b><span>Leave <b>Open as Web App</b> on, then tap <b>Add</b></span></li>
+</ol>
+<div class="warn">Answers you typed here stay in Safari and will not appear in the home screen version.</div>
+<span class="btn">Copy my answers</span><span class="link">Close</span>
+</div></div></div>
+<figcaption><b>iPhone steps.</b> Wording differs between iOS versions, so check on real phones.</figcaption>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>B. Bottom sheet, once, before the study starts</h2>
+<p>Asks before anything is typed, so no answers are left behind in Safari. It interrupts a newcomer who has not yet seen the study.</p>
+<div class="phones">
+<figure>
+<div class="phone"><div class="body"><div class="eyebrow">Bible study · Mark</div><div class="head">Who Then Is This?</div></div>
+<div class="dim"><div class="sheet">
+<div class="grab"></div><div class="eyebrow">Before you start</div><div class="head">Studying on your phone?</div>
+<p>Add Word on the Water to your home screen first, and keep your answers in one place.</p>
+<ol><li><b class="n">1</b><span>One tap to your next session</span></li><li><b class="n">2</b><span>Full screen, no browser bars</span></li><li><b class="n">3</b><span>Your answers stay on this phone</span></li></ol>
+<span class="btn">Add to Home Screen</span><span class="link">Carry on in the browser</span>
+</div></div></div>
+<figcaption>Shown on the first visit to the study only.</figcaption>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>C. Slim banner above the bottom bar</h2>
+<p>Seen on any page from the second visit. Easy to close, and easy to ignore.</p>
+<div class="phones">
+<figure>
+<div class="phone"><div class="body"><div class="head">This week's devotional</div><div class="card"><p>Page content carries on as normal above the banner.</p></div></div>
+<div class="card" style="margin:0 14px"><div class="row"><span class="icon"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 17q5-8 11-3t11-2" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Add to Home Screen</b><br><small>Opens like an app</small></div><span class="x" aria-label="Close">×</span></div></div>
+<div class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></div></div>
+<figcaption>Tapping it opens the install box or the iPhone steps.</figcaption>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>Compare</h2>
+<div class="scroll"><table>
+<tr><th></th><th>A. Card</th><th>B. Sheet</th><th>C. Banner</th></tr>
+<tr><th>Interrupts</th><td>No</td><td>Yes</td><td>A little</td></tr>
+<tr><th>Likely uptake (judgement, not measured)</th><td>Medium</td><td>Higher, with more annoyance</td><td>Low</td></tr>
+<tr><th>iPhone answers left in Safari</th><td>Yes, warned</td><td>No</td><td>Possible</td></tr>
+<tr><th>Fits the landing page budget</th><td>Yes, study pages only</td><td>Yes, study pages only</td><td>Needs care</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Rules for any option</h2>
+<ul>
+<li>Never covering the first screen of the landing page: the banner waits for a little scrolling.</li>
+<li>Hidden when already opened from the home screen.</li>
+<li>"Not now" and Close hide it for 7 days.</li>
+<li>On Android, shown only when the browser says the site can be installed.</li>
+<li>One notice at a time: no banner on study session pages.</li>
+<li>Inside another app's browser (Instagram, Facebook) installing is not possible: show nothing.</li>
+<li>Keyboard and screen reader friendly, 44px targets.</li>
+</ul>
+</section>
+</main>
+<script>
+document.querySelector(".toggle").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.scheme = root.dataset.scheme === "dawn" ? "night" : "dawn";
+};
+</script>
+</body>
+</html>

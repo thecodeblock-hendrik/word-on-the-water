@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Then Is This? · Mark study prototype · Word on the Water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root[data-scheme="dawn"]{
+  --bg:#FBF3E8; --surface:#FFFAF3; --ink:#2B2D42; --muted:#5C5E70; --line:#E9DCCB;
+  --accent:#D9703A; --accent-ink:#A9501F; --btn-text:#FFFFFF; --note:#7A4A12; --note-bg:#FFF0D9;
+  --sky1:#F7C9A0; --sky2:#E58F6A; --sea1:#3E4563; --sea2:#2B2D42; --page:#EFE5D6; color-scheme:light;
+}
+:root[data-scheme="night"]{
+  --bg:#0F2233; --surface:#152C40; --ink:#F4F1EA; --muted:#A9B7C2; --line:#28425A;
+  --accent:#4FA9A6; --accent-ink:#6FC0BC; --btn-text:#0A1825; --note:#F2C287; --note-bg:#2A2A22;
+  --sky1:#1C3B55; --sky2:#13314A; --sea1:#0E2A3D; --sea2:#0A1825; --page:#08131E; color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent-ink)}
+.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+.serif{font-family:Lora,Georgia,serif}
+
+/* page chrome (desktop only) */
+.chrome{width:100%;max-width:1100px;display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap}
+.chrome strong{font-family:"Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;font-size:18px}
+.chrome .sp{flex:1}
+.cbtn{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.cbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.stage{display:flex;gap:28px;align-items:flex-start;padding:0 20px 40px;max-width:1100px;width:100%;justify-content:center}
+.side{max-width:300px;font-size:14px;color:var(--muted);padding-top:30px}
+.side h2{font-family:"Barlow Condensed";color:var(--ink);font-size:24px;margin:0 0 8px;line-height:1.1}
+.side ol{padding-left:18px;margin:8px 0}
+.side li{margin-bottom:6px}
+
+.phone{width:390px;height:800px;border-radius:48px;background:#111;padding:11px;box-shadow:0 24px 60px rgba(0,0,0,.3);flex:0 0 auto}
+.app{width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+@media (max-width:760px){
+  .chrome,.side{display:none}
+  .stage{padding:0;display:block}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+  .app{border-radius:0}
+}
+
+/* app parts */
+.view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pad{padding:0 20px}
+.status{height:44px;flex:0 0 44px}
+.appbar{display:flex;align-items:center;gap:10px;padding:4px 14px 8px;flex:0 0 auto}
+.appbar .ttl{flex:1;text-align:center;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:16px;flex:0 0 40px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.h1{font-family:"Barlow Condensed";font-weight:700;font-size:34px;line-height:1.02;margin:4px 0 6px}
+.h2{font-family:"Barlow Condensed";font-weight:600;font-size:26px;line-height:1.1;margin:4px 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+p{margin:0 0 12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;padding:12px 16px;font-weight:600;font-size:16px;background:var(--accent-ink);color:var(--btn-text);border:0;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:40px;font-size:14px;padding:8px 12px;border-radius:12px}
+.btn:focus-visible,.icon:focus-visible,.node-btn:focus-visible,textarea:focus-visible,.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.foot{display:flex;gap:10px;padding:12px 16px calc(16px + env(safe-area-inset-bottom));flex:0 0 auto;border-top:1px solid var(--line);background:var(--bg)}
+.foot .back{flex:0 0 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.quote{font-family:Lora;font-style:italic;border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:12px 0}
+.quote .ref{font-family:Barlow;font-style:normal;font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.think{background:var(--note-bg);color:var(--note);border-radius:14px;padding:12px 14px;margin:14px 0 8px;font-weight:600}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px;font:15px/1.5 Barlow,sans-serif;resize:vertical}
+textarea::placeholder{color:var(--muted)}
+.saved{font-size:12px;color:var(--muted);height:16px;margin-top:4px}
+.prose p{font-size:16.5px}
+.prose b{font-weight:600}
+.toast{position:absolute;left:16px;right:16px;bottom:100px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:14px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:none}
+
+/* segmented switch: Steps / One page */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
+.seg button{border:0;background:transparent;font-size:13px;padding:6px 12px;border-radius:999px;color:var(--muted);min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+
+/* home: tide chart */
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:0 0 64px}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.path{position:relative;padding-left:40px;margin:8px 0 20px}
+.path:before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.set{margin:18px 0 4px -40px;position:relative;background:var(--bg);padding:4px 0}
+.set .eyebrow{color:var(--muted)}
+.set .small{color:var(--muted)}
+.node-btn{position:relative;display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;min-height:44px}
+.node-btn .dot{position:absolute;left:-35px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:11px;color:#fff}
+.node-btn.done .dot{background:var(--accent);border-color:var(--accent)}
+.node-btn.cur .dot{background:var(--bg);border:3px solid var(--accent)}
+.node-btn .nt{font-weight:600;font-size:15px}
+.node-btn .np{font-size:13px;color:var(--muted)}
+.node-btn.cur .box{background:var(--surface);border:1.5px solid var(--accent);border-radius:14px;padding:10px 12px}
+.node-btn.later .nt{color:var(--muted);font-weight:500}
+.tabbar{display:flex;justify-content:space-around;padding:8px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--muted);min-width:60px}
+.tabbar b{font-size:18px;font-weight:400}
+.tabbar .on{color:var(--accent-ink);font-weight:600}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 46%,var(--sea1) 54%,var(--sea2));color:#fff;flex:0 0 auto}
+.hero .in{position:relative;z-index:2;padding:104px 20px 44px}
+.hero svg{position:absolute;left:0;bottom:-1px;width:100%;height:40px;display:block}
+.hero .top{display:flex;justify-content:space-between;align-items:center;position:absolute;top:50px;left:14px;right:14px;z-index:3}
+.hero .icon{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .h1{color:#fff;font-size:38px;margin-top:4px}
+.hero .meta{opacity:.92;font-size:14px}
+
+/* step list on intro */
+.steps .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps .row:last-child{border-bottom:0}
+.steps .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--note-bg);color:var(--note);font-size:15px;flex:0 0 32px}
+.steps .row.done .ico{background:var(--accent);color:#fff}
+.steps .nm{font-weight:600}
+.steps .tm{font-size:13px;color:var(--muted)}
+
+/* swell progress */
+.swell{display:flex;align-items:center;padding:0 20px 6px}
+.swell i{flex:1;height:4px;background:var(--line)}
+.swell i.done{background:var(--accent)}
+.swell b{width:12px;height:12px;border-radius:50%;background:var(--line);flex:0 0 12px}
+.swell b.done{background:var(--accent)}
+.swell b.cur{width:16px;height:16px;flex:0 0 16px;background:var(--bg);border:3px solid var(--accent)}
+
+/* one page */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 10px;flex:0 0 auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:34px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{padding:18px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+.sec:last-child{border-bottom:0}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline}
+
+/* sheet */
+.dim{position:absolute;inset:0;background:rgba(10,24,37,.45);z-index:30;display:flex;align-items:flex-end}
+.sheet{background:var(--bg);width:100%;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;border-top:1px solid var(--line)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.banner{background:var(--note-bg);color:var(--note);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px;font-weight:600}
+
+/* group guide (print) */
+#guide{display:none}
+.guide-wrap{position:fixed;inset:0;background:var(--page);z-index:100;overflow-y:auto;padding:20px}
+.guide-doc{max-width:760px;margin:0 auto;background:#fff;color:#2B2D42;padding:40px 48px;border-radius:8px;font-size:14px;line-height:1.55}
+.guide-doc h1{font-family:"Barlow Condensed";font-size:32px;margin:0 0 4px;line-height:1.05}
+.guide-doc h2{font-family:"Barlow Condensed";font-size:20px;margin:18px 0 6px;color:#A9501F;text-transform:uppercase;letter-spacing:.06em}
+.guide-doc .bar{display:flex;gap:10px;justify-content:flex-end;max-width:760px;margin:0 auto 12px}
+.guide-doc blockquote{font-family:Lora;font-style:italic;border-left:3px solid #D9703A;margin:8px 0;padding-left:12px}
+.guide-doc .lines{border-bottom:1px solid #E9DCCB;height:28px}
+.guide-doc .groups{background:#FFF0D9;border-radius:10px;padding:12px 16px;margin-top:16px}
+@media print{
+  body *{visibility:hidden}
+  .guide-doc,.guide-doc *{visibility:visible}
+  .guide-wrap{position:absolute;inset:0;padding:0;background:#fff}
+  .guide-doc{padding:0;max-width:none}
+  .noprint{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <strong>Word on the Water</strong><span class="muted small">Mark study prototype · session 1</span>
+  <span class="sp"></span>
+  <button class="cbtn" data-scheme="dawn" aria-pressed="true">Dawn patrol</button>
+  <button class="cbtn" data-scheme="night" aria-pressed="false">Night swell</button>
+  <button class="cbtn" id="reset">Reset prototype</button>
+</div>
+
+<div class="stage">
+  <div class="phone"><div class="app" id="app"></div></div>
+  <aside class="side">
+    <h2>Try the flow</h2>
+    <ol>
+      <li>The welcome appears the first time. Tap <b>Start session 1</b>.</li>
+      <li>Go through the steps with <b>Next</b>. Type an answer or two: they save as you type.</li>
+      <li>Use <b>Steps / One page</b> at the top of a session to switch views at any time. You stay on the same section.</li>
+      <li>Finish with <b>Amen</b> to see the completion screen, then go back to the study home to see the tick.</li>
+      <li>Open session 1 again to see a completed session with your saved answers.</li>
+      <li><b>Group guide</b> opens the printable version (use Print, then Save as PDF).</li>
+    </ol>
+    <p>Only session 1 is built. Other sessions open a preview. <b>Reset prototype</b> clears your progress. The palette switch shows Dawn patrol and Night swell.</p>
+    <p class="small">On a phone this page fills the screen like the app.</p>
+  </aside>
+</div>
+
+<div id="guide"></div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const SETS = [
+  {n:1,title:"By the Lake",blurb:"Jesus calls, heals and teaches around the Sea of Galilee.",ids:["01","02","03","04"]},
+  {n:2,title:"Across the Water",blurb:"Hopeless cases, a storm at night and the heart of the matter.",ids:["05","06","07"]},
+  {n:3,title:"On the Road",blurb:"Who do you say I am? The turn toward the cross.",ids:["08","09","10"]},
+  {n:4,title:"Into the City",blurb:"The King arrives in Jerusalem.",ids:["11","12","13"]},
+  {n:5,title:"The Cross and the Dawn",blurb:"The last night, the cross and the empty tomb.",ids:["14a","14b","15","16"]}
+];
+const SESSIONS = {
+  "01":["Called from the Water's Edge","Mark 1"],"02":["Not for the Strong Swimmers","Mark 2"],"03":["Your True Crew","Mark 3"],
+  "04":["Reading the Conditions","Mark 4"],"05":["Held Under","Mark 5"],"06":["Straining at the Oars","Mark 6"],"07":["Waterlogged","Mark 7"],
+  "08":["The Turn of the Tide","Mark 8"],"09":["Glassy Morning, Messy Afternoon","Mark 9"],"10":["Giving the Wave Away","Mark 10"],
+  "11":["The Swell Arrives","Mark 11"],"12":["All In","Mark 12"],"13":["Watching the Horizon","Mark 13"],
+  "14a":["Bailing, Part 1: Big Talk on the Beach","Mark 14:1–31"],"14b":["Bailing, Part 2: When the Set Comes","Mark 14:32–72"],
+  "15":["The Question Answered","Mark 15"],"16":["First Light","Mark 16"]
+};
+const ORDER = SETS.flatMap(s=>s.ids);
+
+const S1 = {
+  id:"01", n:"1", title:"Called from the Water's Edge", passage:"Mark 1",
+  keyVerse:{ref:"Mark 1:17 (ESV)",text:"And Jesus said to them, \u2018Follow me, and I will make you become fishers of men.\u2019"},
+  step:"Name one \u201cnet\u201d that keeps you on the beach, and tell God about it in one honest sentence.",
+  steps:[
+    {key:"lineup",name:"The Lineup",help:"A story to start",ico:"◐",time:"2 min",
+     html:`<p>You're standing on the sand, board under one arm, watching the water. Too cold. Too big. Everyone out there looks like they know what they're doing. Then a friend jogs past, already wet: <i>\u201cCome on. I'll paddle out with you.\u201d</i> You either go, or you stay on the beach.</p>
+           <p>Mark's Gospel opens at a shoreline too. Some fishermen are at work, and Jesus walks up and says, \u201cFollow me.\u201d</p>`,
+     q:[{id:"l1",text:"When have you stood \u201con the beach\u201d of something new and had to decide whether to go in?"}]},
+    {key:"read",name:"Read It",help:"Read the chapter",ico:"❡",time:"5 min",
+     html:`<div class="card" style="text-align:center;padding:22px 16px"><div class="eyebrow">Read</div><div class="h1" style="font-size:46px;margin:2px 0">Mark 1</div><div class="muted small">45 verses · about 5 minutes</div></div>
+           <a class="btn" href="https://www.esv.org/Mark+1/" target="_blank" rel="noopener">❡ Read Mark 1</a>
+           <div style="height:10px"></div>
+           <a class="btn ghost" href="https://www.esv.org/Mark+1/" target="_blank" rel="noopener">▶ Listen to Mark 1</a>
+           <p class="small muted" style="margin-top:14px">In the app this opens the built-in reader. In this prototype it opens Mark 1 (ESV) on esv.org in a new tab.</p>
+           <div class="card"><div class="eyebrow" style="margin-bottom:4px">What to look out for</div><div class="small">Who Jesus calls, what people say about His teaching, and how He treats a man no one would touch.</div></div>`},
+    {key:"cond",name:"Conditions",help:"The background",ico:"≈",time:"1 min",
+     html:`<p>Mark is the shortest of the four <b>Gospels</b> (the books that tell Jesus' life), and the fastest: \u201cimmediately\u201d comes up again and again.</p>
+           <p>Most of this chapter happens around the <b>Sea of Galilee</b>, a big freshwater lake where fishing was hard, honest work.</p>
+           <p><b>Gospel</b> means \u201cgood news\u201d. <b>Repent</b> (1:15) means to turn around and change direction.</p>
+           <p>People with <b>leprosy</b> (1:40), a skin disease, had to live apart, and no one touched them.</p>`},
+    {key:"look",name:"Look Closer",help:"What does it say?",ico:"?",time:"3 min",
+     q:[{id:"q1",text:"What were Simon, Andrew, James and John doing when Jesus called them (1:16–20)? What did they leave?"},
+        {id:"q2",text:"What amazed people about the way Jesus taught (1:22, 1:27)?"},
+        {id:"q3",text:"What does Jesus do before He speaks to the man with leprosy (1:41)?"}]},
+    {key:"word",name:"The Word",help:"What does it show us about Jesus?",ico:"✦",time:"4 min",
+     html:`<p>Mark tells us in verse 1 who this is about:</p>
+           <div class="quote">\u201cThe beginning of the gospel of Jesus Christ, the Son of God.\u201d<span class="ref">Mark 1:1 (ESV)</span></div>
+           <p>Then the chapter shows it three ways.</p>
+           <p><b>His authority.</b> People were <i>\u201castonished at his teaching, for he taught them as one who had authority, and not as the scribes\u201d</i> (Mark 1:22, ESV). Even evil spirits <i>\u201cobey him\u201d</i> (Mark 1:27, ESV). Hold on to that word. In chapter 4, the wind and the sea will obey Him too.</p>
+           <p><b>His call.</b> Jesus doesn't wait for the fishermen to come to Him. He finds them at work and says, <i>\u201cFollow me, and I will make you become fishers of men\u201d</i> (Mark 1:17, ESV). The promise rests on Him: <i>I will make you.</i> They don't have to be ready. They just have to go.</p>
+           <p><b>His heart.</b> A man with leprosy begs to be made clean. Jesus, <i>\u201cmoved with pity, … stretched out his hand and touched him and said to him, \u2018I will; be clean\u2019\u201d</i> (Mark 1:41, ESV). He could have healed him with a word. He touched him first.</p>
+           <p>So who is this? Someone with God's own authority, who walks up to ordinary people at the water's edge and reaches for the person everyone else keeps away from.</p>`,
+     q:[{id:"w1",text:"Which surprises you most: His authority, His call, or His heart?"}]},
+    {key:"paddle",name:"Paddle Out",help:"One thing for this week",ico:"↗",time:"2 min",
+     html:`<p>Jesus' first words in Mark are <i>\u201crepent and believe in the gospel\u201d</i> (Mark 1:15, ESV): turn around and trust the good news. The fishermen left their nets.</p>
+           <div class="card"><div class="eyebrow">This week</div><div style="font-weight:600;font-size:17px">Name one \u201cnet\u201d that keeps you on the beach (a habit, a fear, a \u201cnot yet\u201d), and tell God about it in one honest sentence.</div></div>`,
+     q:[{id:"p1",text:"What's one thing that keeps you watching from the sand?"}]},
+    {key:"pray",name:"Pray",help:"Talk to God about it",ico:"✧",time:"1 min",
+     html:`<div class="serif" style="font-size:19px;line-height:1.6;font-style:italic;padding:8px 2px">Jesus, You have authority over everything, and You still call ordinary people by name. Thank You for meeting us where we are. Show us what we're holding on to, and give us courage to follow You. Amen.</div>
+           <div class="card" style="margin-top:16px"><div class="eyebrow">Go deeper (optional)</div>
+             <div class="small" style="margin-top:4px"><b>Memorise:</b> Mark 1:17<br><b>Read further:</b> Luke 5:1–11, Luke's longer telling of the fishermen's call<br><b>Related devotional:</b> Dawn Patrol, Mark 1:35–39</div></div>`}
+  ],
+  groups:{split:["1:1–13","1:14–20","1:21–34","1:35–45"],
+    extra:["The fishermen are called before they understand much at all. What does that say about what Jesus asks of us?",
+           "Is there anyone you'd say is \u201ctoo far gone\u201d for Jesus to touch? What does 1:41 say to that?",
+           "Who could you \u201cpaddle out with\u201d this week?"],
+    pray:"Thank God for one thing you saw about Jesus today, and pray for each other's \u201cnet\u201d.",
+    note:"\u201cFishers of men\u201d is the ESV's wording and means people, not men only (several modern translations say \u201cfish for people\u201d). Say this plainly so everyone hears the call is to them. If someone asks who wrote Mark: an early tradition says Mark wrote down Peter's memories, one of the fishermen in this chapter."}
+};
+
+/* ---------------- STATE ---------------- */
+const KEY="wotw-mark-proto";
+let st = load();
+function load(){try{return Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return def()}}
+function def(){return {welcomed:false,answers:{},stepsDone:[],completed:[],mode:"steps",pos:0,scheme:"dawn"}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* palette */
+function setScheme(s){st.scheme=s;save();document.documentElement.dataset.scheme=s;
+  document.querySelectorAll("[data-scheme]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",b.dataset.scheme===s)})}
+document.querySelectorAll("button[data-scheme]").forEach(b=>b.onclick=()=>setScheme(b.dataset.scheme));
+document.getElementById("reset").onclick=()=>{const sc=st.scheme;st=def();st.scheme=sc;save();home()};
+setScheme(st.scheme);
+
+function toast(msg){let t=app.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";app.appendChild(t)}
+  t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+
+/* ---------------- HOME (Tide Chart) ---------------- */
+function home(){
+  const done=st.completed.length, total=ORDER.length;
+  const nextId=ORDER.find(id=>!st.completed.includes(id))||"01";
+  const deg=Math.round(done/total*360);
+  let path="";
+  SETS.forEach(s=>{
+    path+=`<div class="set"><div class="eyebrow">Set ${s.n} · ${esc(s.title)}</div><div class="small">${esc(s.blurb)}</div></div>`;
+    s.ids.forEach(id=>{
+      const [t,p]=SESSIONS[id]; const isDone=st.completed.includes(id); const isCur=id===nextId;
+      const cls=isDone?"done":isCur?"cur":"later";
+      const inner=isCur?`<div class="box"><div class="eyebrow">${st.completed.length?"Up next":"Start here"} · ${esc(p)}</div><div class="nt">${esc(t)}</div><div class="np">15 to 20 min · tap to ${st.stepsDone.length&&id==="01"?"continue":"start"}</div></div>`
+                       :`<div class="nt">${id.replace(/^0/,"")} · ${esc(t)}</div><div class="np">${esc(p)}${isDone?" · completed":""}</div>`;
+      path+=`<button class="node-btn ${cls}" data-id="${id}" aria-label="Session ${id}: ${esc(t)}${isDone?", completed":""}"><span class="dot">${isDone?"✓":""}</span>${inner}</button>`;
+    });
+  });
+  app.innerHTML=`<div class="view">
+    <div class="status"></div>
+    <div class="scroll"><div class="pad">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px">
+        <div><div class="eyebrow">Bible study · Mark</div><div class="h1">Who Then<br>Is This?</div>
+          <div class="small muted">17 sessions · 15 to 20 min each · at your own pace</div></div>
+        <div class="ring" style="background:conic-gradient(var(--accent) 0 ${deg}deg,var(--line) ${deg}deg)" role="img" aria-label="${done} of ${total} sessions done"><span>${done}/${total}</span></div>
+      </div>
+      <div class="quote" style="margin:16px 0 4px">\u201cWho then is this, that even the wind and the sea obey him?\u201d<span class="ref">Mark 4:41 (ESV)</span></div>
+      <div class="path">${path}</div>
+      <button class="btn ghost sm" id="about" style="margin-bottom:24px">About this study</button>
+    </div></div>
+    <nav class="tabbar" aria-label="App"><span><b>⌂</b>Home</span><span class="on"><b>≋</b>Studies</span><span><b>✎</b>Devotionals</span><span><b>☰</b>My log</span></nav>
+  </div>`;
+  app.querySelectorAll(".node-btn").forEach(b=>b.onclick=()=>b.dataset.id==="01"?intro():preview(b.dataset.id));
+  app.querySelector("#about").onclick=welcome;
+  if(!st.welcomed) welcome();
+}
+
+function welcome(){
+  const d=document.createElement("div");d.className="dim";
+  d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="grab"></div>
+    <div class="eyebrow">Welcome</div>
+    <div class="h2" style="font-size:30px">Who then is this?</div>
+    <p>Halfway through a storm on the Sea of Galilee, Jesus' friends asked that question. The whole Gospel of Mark is the answer.</p>
+    <p>Over 17 short sessions we'll walk through it one chapter at a time. You don't need to know the Bible, and you don't need to surf. Just bring 15 to 20 minutes and an open mind.</p>
+    <div class="card small" style="line-height:1.6">
+      <b>One session at a time</b>, at your own pace. Your progress is saved.<br>
+      <b>Seven short steps</b> in each session, from The Lineup to Pray.<br>
+      <b>Your answers are private.</b> Only you can see them.<br>
+      <b>Prefer to scroll?</b> Switch to One page at any time.<br>
+      <b>With a group?</b> Every session has a group guide to download.
+    </div>
+    <button class="btn" id="w-go">Start session 1</button>
+    <div style="height:8px"></div>
+    <button class="btn ghost" id="w-look">Look around first</button>
+  </div>`;
+  app.appendChild(d);
+  const close=()=>{st.welcomed=true;save();d.remove()};
+  d.querySelector("#w-go").onclick=()=>{close();intro()};
+  d.querySelector("#w-look").onclick=close;
+  d.onclick=e=>{if(e.target===d)close()};
+}
+
+function preview(id){
+  const [t,p]=SESSIONS[id];
+  const d=document.createElement("div");d.className="dim";
+  d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>
+    <div class="eyebrow">Session ${id.replace(/^0/,"")} · ${esc(p)}</div><div class="h2">${esc(t)}</div>
+    <p class="muted">The content for this session is written. In this prototype only session 1 is built, to try out the flow.</p>
+    <button class="btn" id="pv-1">Open session 1 instead</button><div style="height:8px"></div><button class="btn ghost" id="pv-x">Close</button></div>`;
+  app.appendChild(d);
+  d.querySelector("#pv-1").onclick=()=>{d.remove();intro()};
+  d.querySelector("#pv-x").onclick=()=>d.remove();
+  d.onclick=e=>{if(e.target===d)d.remove()};
+}
+
+/* ---------------- SESSION INTRO ---------------- */
+function intro(){
+  const s=S1, completed=st.completed.includes("01"), started=st.stepsDone.length>0;
+  const rows=s.steps.map((x,i)=>`<div class="row ${st.stepsDone.includes(x.key)?"done":""}"><div class="ico">${st.stepsDone.includes(x.key)?"✓":x.ico}</div><div style="flex:1"><div class="nm">${esc(x.name)}</div><div class="tm">${esc(x.help)}</div></div><div class="tm">${esc(x.key==="look"?"3 questions":x.time)}</div></div>`).join("");
+  const answers=completed?answerSummary():"";
+  const label=completed?"Go through it again":started?"Continue · "+s.steps[firstOpen()].name:"Paddle out →";
+  app.innerHTML=`<div class="view">
+    <div class="scroll">
+      <div class="hero">
+        <div class="top"><button class="icon" id="back" aria-label="Back to study">‹</button><button class="icon" id="guideBtn" aria-label="Download group guide">⤓</button></div>
+        <div class="in"><div class="eyebrow" style="color:#fff;opacity:.9">Session 1 of 17 · Mark 1</div>
+          <div class="h1">Called from the<br>Water's Edge</div><div class="meta">⏱ 15 to 20 min · 7 steps</div></div>
+        <svg viewBox="0 0 390 40" preserveAspectRatio="none"><path d="M0 22 Q 48 4 97 22 T 195 22 T 292 22 T 390 22 V40 H0Z" fill="var(--bg)"/></svg>
+      </div>
+      <div class="pad">
+        ${completed?`<div class="banner">Completed ✓ · You can go through it again any time.</div>`:""}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px">
+          <span class="small muted">How do you want to read?</span>${segHTML()}
+        </div>
+        <div class="steps">${rows}</div>
+        ${answers}
+        <div class="card" style="margin-top:14px"><div class="eyebrow">Studying with a group?</div>
+          <div class="small" style="margin:4px 0 10px">The group guide adds a reading split, extra questions and a leader's note.</div>
+          <button class="btn ghost sm" id="guideBtn2">⤓ Download group guide (PDF)</button></div>
+      </div>
+    </div>
+    <div class="foot"><button class="btn" id="go">${esc(label)}</button></div>
+  </div>`;
+  app.querySelector("#back").onclick=home;
+  app.querySelector("#guideBtn").onclick=guide;
+  app.querySelector("#guideBtn2").onclick=guide;
+  wireSeg(()=>intro());
+  app.querySelector("#go").onclick=()=>{
+    if(completed){st.pos=0} else st.pos=started?firstOpen():0;
+    save(); st.mode==="page"?onePage(s.steps[st.pos].key):stepView();
+  };
+}
+function firstOpen(){const i=S1.steps.findIndex(x=>!st.stepsDone.includes(x.key));return i<0?0:i}
+function answerSummary(){
+  const qs=S1.steps.flatMap(x=>(x.q||[]).map(q=>({...q,step:x.name})));
+  const items=qs.map(q=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="small muted">${esc(q.step)} · ${esc(q.text)}</div><div style="margin-top:2px">${st.answers[q.id]?esc(st.answers[q.id]):'<span class="muted small">No answer</span>'}</div></div>`).join("");
+  return `<div class="card" style="margin-top:14px"><div class="eyebrow">This week</div><div style="font-weight:600;margin:2px 0 10px">${esc(S1.step)}</div>
+    <div class="eyebrow">Memory verse</div><div class="serif small" style="margin:2px 0 10px">${esc(S1.keyVerse.text)} <span class="muted">${esc(S1.keyVerse.ref)}</span></div>
+    <div class="eyebrow">Your answers (private)</div>${items}</div>`;
+}
+
+/* switch */
+function segHTML(){return `<div class="seg" role="group" aria-label="View"><button data-m="steps" aria-pressed="${st.mode==="steps"}">Steps</button><button data-m="page" aria-pressed="${st.mode==="page"}">One page</button></div>`}
+function wireSeg(after){app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();after()})}
+
+/* answer box */
+function qHTML(q){return `<label class="think" for="a-${q.id}" style="display:block">${esc(q.text)}</label>
+  <textarea id="a-${q.id}" data-q="${q.id}" placeholder="Write your thoughts (only you can see this)…">${esc(st.answers[q.id]||"")}</textarea><div class="saved" id="s-${q.id}"></div>`}
+function wireAnswers(){app.querySelectorAll("textarea[data-q]").forEach(t=>t.oninput=()=>{st.answers[t.dataset.q]=t.value;save();
+  const s=app.querySelector("#s-"+t.dataset.q);if(s){s.textContent="Saved";clearTimeout(s._h);s._h=setTimeout(()=>s.textContent="",1200)}})}
+
+/* ---------------- STEPPER ---------------- */
+let sub=0; // question index inside Look Closer
+function stepView(dir){
+  const s=S1, i=st.pos, x=s.steps[i];
+  if(x.key!=="look") sub=0; else if(dir==="back-into") sub=x.q.length-1;
+  const bar=s.steps.map((y,k)=>`<b class="${k<i||st.stepsDone.includes(y.key)&&k!==i?"done":""} ${k===i?"cur":""}"></b>${k<s.steps.length-1?`<i class="${k<i?"done":""}"></i>`:""}`).join("");
+  let body="";
+  if(x.key==="look"){
+    const q=x.q[sub];
+    body=`<div class="eyebrow">Question ${sub+1} of ${x.q.length}</div><div class="h2">${esc(q.text)}</div>
+      <textarea id="a-${q.id}" data-q="${q.id}" placeholder="Write your thoughts (only you can see this)…" aria-label="Your answer">${esc(st.answers[q.id]||"")}</textarea><div class="saved" id="s-${q.id}"></div>
+      <p class="small muted">Answering is optional. <button class="linkbtn" id="skip" style="background:none;border:0;color:var(--accent-ink);text-decoration:underline;padding:0">Skip for now</button></p>`;
+  } else {
+    body=`<div class="eyebrow">${esc(x.help)}</div><div class="h2" style="font-size:30px">${esc(x.name)}</div><div class="prose">${x.html||""}</div>${(x.q||[]).map(qHTML).join("")}`;
+  }
+  let nextLabel;
+  if(x.key==="look" && sub<x.q.length-1) nextLabel="Next question";
+  else if(i===s.steps.length-1) nextLabel="Amen · finish";
+  else nextLabel="Next: "+s.steps[i+1].name;
+  app.innerHTML=`<div class="view">
+    <div class="status"></div>
+    <div class="appbar"><button class="icon" id="close" aria-label="Close session">✕</button><div class="ttl">${esc(x.name)} · ${i+1} of ${s.steps.length}</div>${segHTML()}</div>
+    <div class="swell" aria-hidden="true">${bar}</div>
+    <div class="scroll" id="sc"><div class="pad" style="padding-top:10px;padding-bottom:20px">${body}</div></div>
+    <div class="foot"><button class="btn ghost back" id="prev" aria-label="Back" ${i===0&&sub===0?"disabled style='opacity:.4'":""}>‹</button><button class="btn" id="next">${esc(nextLabel)}</button></div>
+  </div>`;
+  wireAnswers();
+  wireSeg(()=>st.mode==="page"?onePage(x.key):stepView());
+  app.querySelector("#close").onclick=()=>{save();intro()};
+  const sk=app.querySelector("#skip"); if(sk) sk.onclick=()=>app.querySelector("#next").click();
+  app.querySelector("#prev").onclick=()=>{
+    if(x.key==="look"&&sub>0){sub--;return stepView()}
+    if(i>0){st.pos=i-1;save();stepView(s.steps[i-1].key==="look"?"back-into":undefined)}
+  };
+  app.querySelector("#next").onclick=()=>{
+    if(x.key==="look"&&sub<x.q.length-1){sub++;return stepView()}
+    if(!st.stepsDone.includes(x.key)) st.stepsDone.push(x.key);
+    if(i===s.steps.length-1){finish();return}
+    st.pos=i+1;save();stepView();
+  };
+}
+
+/* ---------------- ONE PAGE ---------------- */
+function onePage(focusKey){
+  const s=S1;
+  const chips=s.steps.map(x=>`<button class="chip" data-k="${x.key}">${esc(x.name)}${st.stepsDone.includes(x.key)?" ✓":""}</button>`).join("");
+  const secs=s.steps.map(x=>{
+    let inner=x.html||"";
+    if(x.key==="look") inner=x.q.map((q,k)=>qHTML({...q,text:(k+1)+". "+q.text})).join("");
+    else inner+=(x.q||[]).map(qHTML).join("");
+    return `<section class="sec" id="sec-${x.key}" data-k="${x.key}"><div class="sec-h"><div class="h2" style="margin:0 0 6px">${esc(x.name)}</div><span class="small muted">${esc(x.key==="look"?"3 questions":x.time)}</span></div><div class="prose">${inner}</div></section>`;
+  }).join("");
+  app.innerHTML=`<div class="view">
+    <div class="status"></div>
+    <div class="appbar"><button class="icon" id="close" aria-label="Close session">✕</button><div class="ttl">Session 1 · Mark 1</div>${segHTML()}</div>
+    <div class="chips" role="navigation" aria-label="Sections">${chips}</div>
+    <div class="scroll" id="sc"><div class="pad" style="padding-bottom:20px">${secs}
+      <div class="card" style="margin-top:16px"><div class="eyebrow">Studying with a group?</div><div class="small" style="margin:4px 0 10px">Reading split, extra questions and a leader's note.</div><button class="btn ghost sm" id="g3">⤓ Download group guide (PDF)</button></div>
+    </div></div>
+    <div class="foot"><button class="btn" id="done">${st.completed.includes("01")?"Done ✓ · back to session":"Mark session as done ✓"}</button></div>
+  </div>`;
+  wireAnswers();
+  const sc=app.querySelector("#sc");
+  wireSeg(()=>{ if(st.mode==="steps"){st.pos=Math.max(0,s.steps.findIndex(x=>x.key===currentSec()));save();stepView()} });
+  app.querySelector("#close").onclick=()=>intro();
+  app.querySelector("#g3").onclick=guide;
+  app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const el=app.querySelector("#sec-"+c.dataset.k);sc.scrollTo({top:el.offsetTop-6,behavior:"smooth"})});
+  function currentSec(){let cur=s.steps[0].key;app.querySelectorAll(".sec").forEach(el=>{if(el.offsetTop-sc.scrollTop<120)cur=el.dataset.k});return cur}
+  function onScroll(){const k=currentSec();app.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));
+    // tick sections you've scrolled past
+    const idx=s.steps.findIndex(x=>x.key===k);s.steps.slice(0,idx).forEach(x=>{if(!st.stepsDone.includes(x.key))st.stepsDone.push(x.key)});save();
+    const on=app.querySelector(".chip.on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
+  sc.addEventListener("scroll",onScroll,{passive:true});
+  if(focusKey){const el=app.querySelector("#sec-"+focusKey);if(el)sc.scrollTop=el.offsetTop-6}
+  onScroll();
+  app.querySelector("#done").onclick=()=>{s.steps.forEach(x=>{if(!st.stepsDone.includes(x.key))st.stepsDone.push(x.key)});finish()};
+}
+
+/* ---------------- FINISH ---------------- */
+function finish(){
+  const first=!st.completed.includes("01");
+  if(first) st.completed.push("01");
+  st.pos=0; save();
+  app.innerHTML=`<div class="view">
+    <div class="status"></div>
+    <div class="scroll"><div class="pad" style="text-align:center;padding-top:30px">
+      <svg width="96" height="60" viewBox="0 0 96 60" aria-hidden="true"><path d="M4 40 Q 20 10 40 30 T 76 28 Q 86 26 92 34" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><path d="M4 52 Q 24 40 48 50 T 92 48" fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="h1" style="font-size:40px">You paddled out.</div>
+      <p class="muted">Session 1 is done. ${first?"It's ticked off on the study home.":"Nice to go round again."}</p>
+      <div class="card" style="text-align:left"><div class="eyebrow">This week</div><div style="font-weight:600;font-size:16.5px;margin-top:2px">${esc(S1.step)}</div></div>
+      <div class="card" style="text-align:left"><div class="eyebrow">Memory verse</div><div class="serif" style="margin-top:2px">${esc(S1.keyVerse.text)}</div><div class="small muted">${esc(S1.keyVerse.ref)}</div></div>
+      <div class="card" style="text-align:left;display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="eyebrow">Up next</div><b>Not for the Strong Swimmers</b><div class="small muted">Mark 2 · 15 to 20 min</div></div><button class="icon" id="nx" aria-label="Open next session" style="background:var(--accent-ink);color:var(--btn-text);border:0">→</button></div>
+    </div></div>
+    <div class="foot"><button class="btn ghost" id="g4">⤓ Group guide</button><button class="btn" id="hm">Back to the study</button></div>
+  </div>`;
+  app.querySelector("#hm").onclick=home;
+  app.querySelector("#g4").onclick=guide;
+  app.querySelector("#nx").onclick=()=>{home();preview("02")};
+}
+
+/* ---------------- GROUP GUIDE (printable) ---------------- */
+function guide(){
+  const s=S1,g=s.groups; const step=k=>s.steps.find(x=>x.key===k);
+  const strip=h=>h.replace(/<a [^>]*class="btn[^"]*"[^>]*>.*?<\/a>/g,"").replace(/<p class="small muted"[^>]*>In the app.*?<\/p>/,"");
+  const lines=n=>Array(n).fill('<div class="lines"></div>').join("");
+  const box=document.getElementById("guide");
+  box.innerHTML=`<div class="guide-wrap"><div class="bar noprint" style="display:flex;gap:10px;justify-content:flex-end;max-width:760px;margin:0 auto 12px">
+      <button class="cbtn" id="gp">Print / Save as PDF</button><button class="cbtn" id="gx">Close</button></div>
+    <article class="guide-doc">
+      <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A9501F;font-weight:600">Word on the Water · Who Then Is This? · Group guide</div>
+      <h1>Session 1: Called from the Water's Edge</h1>
+      <div style="color:#5C5E70">Mark 1:1–45 · 15 to 20 minutes (30 to 45 with the extra questions)</div>
+      <blockquote>${esc(s.keyVerse.text)} (${esc(s.keyVerse.ref)})</blockquote>
+      <p style="font-size:13px;color:#5C5E70"><b>For the leader:</b> Read the chapter aloud together using the reading split. You don't need answers to every question: keep the conversation on the text and on Jesus. Let people pass on any question. Prayer is always optional.</p>
+      <h2>1 · The Lineup</h2>${step("lineup").html}<p><b>${esc(step("lineup").q[0].text)}</b></p>
+      <h2>2 · Read It: Mark 1</h2><p><b>Reading split:</b> ${g.split.join(" · ")}</p>
+      <h2>3 · Conditions</h2>${step("cond").html}
+      <h2>4 · Look Closer</h2>${step("look").q.map((q,k)=>`<p><b>${k+1}.</b> ${esc(q.text)}</p>${lines(2)}`).join("")}
+      <h2>5 · The Word</h2>${step("word").html}<p><b>${esc(step("word").q[0].text)}</b></p>
+      <h2>6 · Paddle Out</h2>${step("paddle").html.replace(/class="card"/,'style="border:1px solid #E9DCCB;border-radius:8px;padding:8px 12px"')}<p><b>${esc(step("paddle").q[0].text)}</b></p>
+      <h2>7 · Pray</h2><blockquote>Jesus, You have authority over everything, and You still call ordinary people by name. Thank You for meeting us where we are. Show us what we're holding on to, and give us courage to follow You. Amen.</blockquote>
+      <div class="groups"><h2 style="margin-top:0">For groups</h2>
+        <p><b>Extra questions</b></p><ul>${g.extra.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>
+        <p><b>Praying together:</b> ${esc(g.pray)}</p>
+        <p><b>Leader's note:</b> ${esc(g.note)}</p></div>
+      <p style="font-size:11px;color:#5C5E70;margin-top:20px">Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), copyright © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+    </article></div>`;
+  box.style.display="block";
+  box.querySelector("#gx").onclick=()=>{box.style.display="none";box.innerHTML=""};
+  box.querySelector("#gp").onclick=()=>window.print();
+}
+
+home();
+</script>
+</body>
+</html>
