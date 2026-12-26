@@ -45,6 +45,11 @@ updates:
       # try it, then remove this entry and restore the caret range in apps/web/package.json.
       - dependency-name: "@playwright/test"
         versions: ["1.65.x"]
+      # radix-ui 1.9.x adds about 2.3 KB gzipped to the landing page (measured 2026-12-26: 168,608
+      # bytes with 1.8.4, 170,875 with 1.9.1) and the budget leaves 346 bytes (ADR 0010, the
+      # "landing page JavaScript" e2e test). Held at 1.8.4; revisit when the budget or Radix changes.
+      - dependency-name: "radix-ui"
+        versions: ["1.9.x"]
 
   - package-ecosystem: docker-compose
     directory: /
