@@ -42,18 +42,30 @@ describe("sitemap.xml", () => {
   const home = "https://wordonthewater.net/";
   const privacy = "https://wordonthewater.net/privacy";
   const week = (slug: string) => `https://wordonthewater.net/devotionals/${slug}`;
+  const series = [`${home}series`, `${home}series/advent`];
 
   it("lists the home page and only the launch devotional before anything else is published", async () => {
     expect(await urls("2026-11-14")).toEqual([home, week("advent-01-more-than-watchmen"), privacy]);
   });
 
   it("grows by one devotional on each publish day, with no redeploy", async () => {
-    expect(await urls("2026-11-28")).toEqual([home, week("advent-01-more-than-watchmen"), privacy]);
-    expect(await urls("2026-12-04")).toEqual([home, week("advent-01-more-than-watchmen"), privacy]);
+    expect(await urls("2026-11-28")).toEqual([
+      home,
+      week("advent-01-more-than-watchmen"),
+      ...series,
+      privacy,
+    ]);
+    expect(await urls("2026-12-04")).toEqual([
+      home,
+      week("advent-01-more-than-watchmen"),
+      ...series,
+      privacy,
+    ]);
     expect(await urls("2026-12-05")).toEqual([
       home,
       week("advent-02-the-long-wait"),
       week("advent-01-more-than-watchmen"),
+      ...series,
       privacy,
     ]);
   });
@@ -65,6 +77,7 @@ describe("sitemap.xml", () => {
       week("advent-03-a-quiet-mans-yes"),
       week("advent-02-the-long-wait"),
       week("advent-01-more-than-watchmen"),
+      ...series,
       privacy,
     ]);
   });

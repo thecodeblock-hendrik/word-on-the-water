@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devotional series archive: three mockups</title>
+<style>
+/* Tokens copied from apps/web/src/styles/tokens.css */
+.ui{--bg:#fbf3e8;--surface:#fffaf3;--ink:#2b2d42;--muted:#5c5e70;--line:#e9dccb;--accent:#d9703a;--accent-ink:#a9501f;--on-accent:#fff;--deep:#2b2d42;--on-deep:#fbf3e8;--on-deep-muted:#c4c3cf;--accent-on-deep:#f0955f}
+.ui.night{--bg:#0f2233;--surface:#152c40;--ink:#f4f1ea;--muted:#a9b7c2;--line:#28425a;--accent:#4fa9a6;--accent-ink:#6fc0bc;--on-accent:#0a1825;--deep:#0a1825;--on-deep:#f4f1ea;--on-deep-muted:#9fb0bd;--accent-on-deep:#4fa9a6}
+
+*{box-sizing:border-box}
+body{margin:0;background:#e7e2da;color:#2b2d42;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 96px}
+main{max-width:1500px;margin:0 auto}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:22px;margin:56px 0 4px;padding-top:24px;border-top:2px solid #c9c2b6}
+h3{font-size:16px;margin:22px 0 6px}
+p.lead{color:#4a4c5c;margin:0 0 8px;max-width:88ch}
+ul.notes{margin:6px 0;padding-left:20px;max-width:88ch}ul.notes li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:14px}
+figure{margin:0}figcaption{font-size:13px;color:#3b3d4e;margin-top:8px;max-width:var(--w)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#2b2d42;color:#fbf3e8;border-radius:4px;padding:2px 8px;margin-right:8px;vertical-align:middle}
+
+/* flow strip */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;font-size:14px}
+.flow span.s{background:#fff;border:1px solid #c9c2b6;border-radius:8px;padding:6px 10px}
+.flow span.s b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a9501f}
+.flow i{font-style:normal;color:#8a8577}
+
+/* frames */
+.phone{width:375px;height:760px;border:10px solid #1b1c26;border-radius:34px;overflow:hidden;background:var(--bg);position:relative;font-size:15px;color:var(--ink)}
+.desk{width:780px;height:560px;border:1px solid #bdb6a8;border-radius:10px;overflow:hidden;background:var(--bg);position:relative;color:var(--ink);font-size:15px}
+.scroll{height:100%;overflow:hidden;position:relative}
+.ui a{color:inherit;text-decoration:none}
+
+/* site chrome */
+.hdr{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{width:26px;height:26px;border-radius:50%;border:3px solid var(--accent)}
+.hdr .name{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;flex:1}
+.hdr .btn{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;border-radius:6px;padding:8px 12px}
+.hdr .burger{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:18px;background:var(--surface)}
+.hdr nav{display:flex;gap:16px;font-size:14px;margin-right:8px}
+.hdr nav .on{color:var(--accent-ink);font-weight:700;border-bottom:2px solid var(--accent)}
+.bar{position:absolute;left:14px;right:14px;bottom:14px;height:58px;border-radius:30px;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);box-shadow:0 8px 28px rgb(43 45 66/.22);display:flex;align-items:center;justify-content:space-around;font-size:11px;font-weight:600;backdrop-filter:blur(8px)}
+.bar span{display:grid;justify-items:center;gap:1px}.bar em{font-style:normal;font-size:17px}
+
+/* type */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.disp{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.serif{font-family:Georgia,"Lora",serif}
+.muted{color:var(--muted)}
+.pad{padding:16px}
+.btn-p{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:8px;padding:12px 18px;min-height:44px}
+.btn-o{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;font-size:14px}
+.crumb{font-size:13px;color:var(--muted);padding:12px 16px 0}.crumb b{color:var(--accent-ink)}
+
+/* art */
+.art{position:relative;background:#12121c center/cover no-repeat;overflow:hidden}
+.art.ws{background-image:var(--ws);background-position:center 90%}
+.art.ad{background-image:var(--ad);background-position:center 30%}
+.art.ex1{background-image:linear-gradient(135deg,#1d6f6b,#0b3b45);}
+.art.ex2{background-image:linear-gradient(135deg,#7a3b8f,#2a1f5c)}
+.art.ex3{background-image:linear-gradient(135deg,#c2762f,#6b2b2b)}
+.art.ex4{background-image:linear-gradient(135deg,#3a6ea5,#1b2f55)}
+.art .ex{position:absolute;left:8px;top:8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgb(0 0 0/.55);color:#fff;border-radius:3px;padding:1px 6px}
+.art .exname{position:absolute;inset:0;display:grid;place-items:center;color:rgb(255 255 255/.9);font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:22px;text-align:center;padding:8px}
+.night .art.ws{background-image:var(--wsn)}.night .art.ad{background-image:var(--adn)}
+.fade{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgb(10 24 37/.85))}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px}
+.pill.now{background:var(--accent);color:var(--on-accent)}
+.pill.soon{border:1px solid var(--line);color:var(--muted)}
+.pill.done{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
+
+/* cards */
+.cover{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cover .art{aspect-ratio:16/10}
+.cover .body{padding:10px 12px 12px}
+.cover h3{margin:0;font-size:16px;line-height:1.2}
+.cover small{color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.week{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;min-height:44px}
+.week .n{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:30px;line-height:1;color:var(--accent-ink);text-align:center}
+.week h4{margin:0;font-size:16px;line-height:1.25}
+.week small{color:var(--muted);font-size:12.5px;display:block}
+.week p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.week.soon{opacity:.6;border-style:dashed}
+.progress{display:flex;gap:5px;margin:8px 0}.progress span{height:6px;width:26px;border-radius:3px;background:var(--line)}.progress span.on{background:var(--accent)}
+.snap{display:flex;gap:12px;overflow:hidden;padding:0 16px}
+.snap .cover{flex:0 0 78%}
+.row-item{display:grid;grid-template-columns:76px 1fr 18px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:64px}
+.row-item .art{width:76px;height:76px;border-radius:8px}
+.row-item h3{margin:0;font-size:16px;line-height:1.2}
+.row-item small{color:var(--muted);font-size:12.5px;display:block}
+.chips{display:flex;gap:8px;padding:0 16px;overflow:hidden}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rail{position:relative;margin-left:14px;padding-left:22px;border-left:3px solid var(--line)}
+.rail .dot{position:absolute;left:-12px;top:14px;width:21px;height:21px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);font-size:0}
+.rail .item{position:relative;margin-bottom:12px}
+.stick{position:absolute;left:12px;right:12px;bottom:84px;background:var(--deep);color:var(--on-deep);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgb(0 0 0/.3)}
+.stick b{display:block;font-size:13px}.stick small{color:var(--on-deep-muted);font-size:12px}
+.menu{position:absolute;inset:0;background:var(--bg);z-index:3}
+.menu li{list-style:none;border-bottom:1px solid var(--line);padding:14px 4px;font-weight:600;min-height:48px}
+.menu li.new{color:var(--accent-ink)}.menu li.new:after{content:"New";margin-left:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:3px;padding:1px 6px}
+.callout{background:#fff7d9;border:1px solid #e3d28a;border-radius:8px;padding:10px 14px;max-width:88ch;margin:10px 0;font-size:14px}
+table{border-collapse:collapse;background:#fff;font-size:14px}th,td{border:1px solid #c9c2b6;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f1ece3}
+.wrap{overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>Devotional series archive: three mockups</h1>
+<p class="lead">A way to browse every series, past and present, and open the devotionals inside one. Shown as it would look on 2 January 2027: Wind &amp; Sea has just started, Advent is finished. The two real series use their real art; the others are labelled examples. Phone frames are 375px wide (design this size first); desktop frames are 780px. Night swell (dark) is shown on some frames to prove both schemes.</p>
+
+<h2 style="border-top:0;margin-top:24px">Where the visitor finds it (the same in all three)</h2>
+<p class="lead">The bottom bar keeps its three tabs, because it is built and proven with real phones (nav_new.md) and a fourth tab would crowd "Ask the Word". The entry points are the menu, the landing card and the devotional page. The proposed address is <code>/series</code>, with <code>/series/advent</code> for one series.</p>
+<div class="row" id="entry"></div>
+<ul class="notes">
+  <li><b>Menu link "Series"</b> after Bible (below <code>lg</code> in the menu sheet, from <code>lg</code> in the header). It is the one permanent door.</li>
+  <li><b>Landing page:</b> a "See all series" text link under the weekly card.</li>
+  <li><b>Devotional page:</b> the series line becomes a breadcrumb: <i>Series / Wind &amp; Sea / 1 of 6</i>. This is how someone who arrived from a shared link or email discovers the rest.</li>
+  <li>Last devotional of a series: the "Next" card becomes "Finished the series? Browse all series".</li>
+</ul>
+
+<h2><span class="tag">A</span>Cover shelf (closest to your examples)</h2>
+<p class="lead">Every series is an equal cover card in a grid, newest first. Tapping a cover opens a series page with the intro, then a block for every devotional. Simplest to build and the most familiar pattern.</p>
+<div class="flow" id="flowA"></div>
+<div class="row" id="rowA"></div>
+<ul class="notes">
+  <li><b>Strength:</b> instantly understood, scales to 50 series, one component (a cover card) reused from the video shelf.</li>
+  <li><b>Weakness:</b> the current series has no priority over a series from three years ago; a returning weekly reader has to hunt for "this week" (the landing card and menu already cover that).</li>
+</ul>
+
+<h2><span class="tag">B</span>This season first, then the archive</h2>
+<p class="lead">The page opens on the series running now, big, with progress and a "Read this week" button. Past series sit below as a smaller cover grid. The series page keeps the intro short and shows the devotionals as swipeable cards on a phone (like your second example) and a grid on desktop.</p>
+<div class="flow" id="flowB"></div>
+<div class="row" id="rowB"></div>
+<ul class="notes">
+  <li><b>Strength:</b> serves the weekly habit (most visits) and the archive (occasional visits) at once, and matches what the landing page already says: "This season's series".</li>
+  <li><b>Weakness:</b> a little more to build (a featured block, plus the swipe row, which needs care: the next card must peek so people know to swipe, and every card must also be reachable by Tab; no scroll-jacking).</li>
+</ul>
+
+<h2><span class="tag">C</span>Season list with a week-by-week path</h2>
+<p class="lead">A scannable list instead of a grid: a small cover, the name, the tagline, the weeks and the dates, grouped by season. The series page opens with a full-width picture, a sticky "Start at week 1" bar, and the weeks as a numbered path down the page, each with its summary.</p>
+<div class="flow" id="flowC"></div>
+<div class="row" id="rowC"></div>
+<ul class="notes">
+  <li><b>Strength:</b> the most readable and accessible (text first, small images load fast on mobile data); the numbered path suits a devotional that is meant to be read in order. Shows dates, which a grid cannot.</li>
+  <li><b>Note on art:</b> a very wide banner crops tall art hard. The `artFocus: low` setting suits cards around 2:1; a wide desktop hero needs its own focal point (shown here at 76%), or art made for that shape.</li>
+  <li><b>Weakness:</b> the least visual; the series art, which you have taken trouble over, is small on the index. Needs more vertical scrolling.</li>
+</ul>
+
+<h2>Comparison</h2>
+<div class="wrap"><table>
+<tr><th></th><th>A. Cover shelf</th><th>B. This season first</th><th>C. Season list</th></tr>
+<tr><th>Looks like your examples</th><td>Most (first image exactly)</td><td>Both: grid and swipe row</td><td>Least</td></tr>
+<tr><th>Serves the weekly reader</th><td>Neutral</td><td>Best</td><td>Good (current group on top)</td></tr>
+<tr><th>Serves browsing a big archive</th><td>Good</td><td>Good</td><td>Best (dates, groups, filters)</td></tr>
+<tr><th>Show-off for the series art</th><td>Good</td><td>Best (hero then grid)</td><td>Least</td></tr>
+<tr><th>Build effort</th><td>Small</td><td>Medium</td><td>Medium</td></tr>
+<tr><th>Accessibility risk</th><td>Low</td><td>Medium (swipe row)</td><td>Lowest</td></tr>
+<tr><th>Works with 2 series today</th><td>Looks sparse</td><td>Looks full (featured + 1 past)</td><td>Looks fine</td></tr>
+</table></div>
+<div class="callout"><b>Recommendation: B.</b> With only two series, A looks thin and C hides the art. B looks good from day one, serves the weekly reader, and its past-series grid is the same cover shelf as A, so we can start with B and lose nothing. If the swipe row worries you, use B's index with C's numbered path on the series page; they combine cleanly.</div>
+
+<h2>Best practice applied to all three</h2>
+<ul class="notes">
+  <li><b>One tap target per card:</b> the whole card is a single link (no nested links), minimum 44x44px, 8px or more between cards. Card name is a real heading, so screen-reader users can jump between series.</li>
+  <li><b>Weeks are an ordered list</b> (<code>&lt;ol&gt;</code>); the current week is marked with text ("This week"), not colour alone. Weeks not yet published are shown, dimmed, labelled "Coming 9 Jan" and are not links (this is how the site already treats unpublished weeks).</li>
+  <li><b>Orientation:</b> breadcrumb on every level, a visible "All series" way back, and a "Start at week 1" button on every series page.</li>
+  <li><b>Performance:</b> the covers use the series art we already have (served resized by the image route); only the first row loads eagerly, the rest lazily, so the LCP budget holds. Art is cropped with a per-series focus (the boat fix).</li>
+  <li><b>No tracking and no accounts:</b> no "continue where you left off" for now. That would need a cookie or sign-in and is a later decision.</li>
+  <li><b>Both colour schemes</b> from the existing tokens; reduced motion respected (no card animation beyond a hover underline); works without JavaScript (plain links, plain server pages).</li>
+</ul>
+</main>
+
+<script>
+const base="../../apps/web/content/series/";
+const css=document.createElement("style");
+css.textContent=`.ui{--ws:url(${base}wind-and-sea/art-dawn-patrol.png);--wsn:url(${base}wind-and-sea/art-night-swell.png);--ad:url(${base}advent/art-dawn-patrol.png);--adn:url(${base}advent/art-night-swell.png)}`;
+document.head.appendChild(css);
+
+const $=(id)=>document.getElementById(id);
+const fig=(cls,w,cap,inner,night)=>`<figure style="--w:${w}px"><div class="ui ${cls}${night?" night":""}" style="width:${w}px">${inner}</div><figcaption>${cap}</figcaption></figure>`;
+const phone=(cap,inner,night,bar=true)=>fig("phone",395,cap,`<div class="scroll"><div class="hdr"><div class="logo"></div><div class="name">Word on the Water</div><a class="btn">Subscribe</a><div class="burger">&#9776;</div></div>${inner}</div>${bar?`<div class="bar"><span><em>&#9832;</em>Devotional</span><span><em>&#128214;</em>Bible</span><span><em>&#128172;</em>Ask the Word</span></div>`:""}`,night).replace('style="width:395px"','style="width:395px"');
+const desk=(cap,inner,night,on="Series")=>fig("desk",780,cap,`<div class="hdr"><div class="logo"></div><div class="name">Word on the Water</div><nav><span>Devotional</span><span>Bible</span><span class="${on==="Series"?"on":""}">Series</span><span>Ask the Word</span></nav><a class="btn">Subscribe</a></div><div class="scroll" style="height:calc(100% - 50px)">${inner}</div>`,night);
+
+const art=(k,extra="")=>`<div class="art ${k}" ${extra}></div>`;
+const ex=(k,name)=>`<div class="art ${k}"><span class="ex">Example</span><div class="exname">${name}</div></div>`;
+const cover=(k,title,meta,tagHtml="",exName)=>`<a class="cover">${exName?ex(k,exName):`<div class="art ${k}"></div>`}<div class="body"><h3>${title}</h3><small>${meta}</small>${tagHtml}</div></a>`;
+const flow=(steps)=>steps.map(([a,b])=>`<span class="s"><b>${a}</b>${b}</span>`).join("<i>&rarr;</i>");
+
+const weeksWS=[["1","Who Then Is This?","Mark 4:35–41","Sat 2 Jan","now"],["2","Paddling into the Wind","Mark 6:45–52","Sat 9 Jan","soon"],["3","Peter Steps Out","Matthew 14:22–33","Sat 16 Jan","soon"],["4","Their Desired Haven","Psalm 107:23–32","Sat 23 Jan","soon"],["5","Running into the Storm","Jonah 1","Sat 30 Jan","soon"],["6","Shipwrecked but Not Lost","Acts 27","Sat 6 Feb","soon"]];
+const weeksAD=[["1","More Than Watchmen","Psalm 130:5–6; Isaiah 9:2","28 Nov"],["2","The Long Wait","Luke 1:5–25","5 Dec"],["3","A Quiet Man's Yes","Matthew 1:18–25","12 Dec"],["4","Shepherds on the Night Shift","Luke 2:8–20","19 Dec"],["5","The Word Became Flesh","John 1:1–14","26 Dec"]];
+const wk=(w,withP)=>`<a class="week ${w[4]==="soon"?"soon":""}"><span class="n">${w[0]}</span><div><h4>${w[1]}</h4><small>${w[2]} &middot; ${w[4]==="soon"?"Coming "+w[3].slice(4):w[3].slice(4)}</small>${withP?`<p>One question under the swell: who is Jesus?</p>`:""} ${w[4]==="now"?'<span class="pill now">This week</span>':""}</div></a>`;
+const wkAD=(w)=>`<a class="week"><span class="n">${w[0]}</span><div><h4>${w[1]}</h4><small>${w[2]} &middot; ${w[3]}</small></div></a>`;
+
+/* entry points */
+$("entry").innerHTML=
+ phone("1. Menu: a new Series link after Bible.",`<div class="menu" style="top:61px"><ul style="margin:0;padding:8px 18px"><li>Devotional</li><li>Bible</li><li class="new">Series</li><li>Videos</li><li>Ask the Word</li><li>Theme</li></ul></div>`)+
+ phone("2. Landing page: a text link under the weekly card.",`<div class="pad"><div class="cover"><div class="art ws" style="aspect-ratio:2/1"><div class="fade"></div><div style="position:absolute;left:16px;bottom:12px;color:#fbf3e8"><div class="eyebrow" style="color:#f0955f">This season's series</div><div class="disp" style="font-size:34px">Wind &amp; Sea</div></div></div><div class="body"><h3>Week 1 of 6: Who Then Is This?</h3><small>A five-minute read each Saturday.</small><div class="progress"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div></div></div><p style="margin:14px 2px"><a style="color:var(--accent-ink);font-weight:700;text-decoration:underline;display:inline-block;padding:10px 0">See all series &rarr;</a></p></div>`)+
+ phone("3. Devotional page: the series line is a breadcrumb.",`<div class="crumb"><a style="text-decoration:underline">Series</a> / <a style="text-decoration:underline">Wind &amp; Sea</a> / <b>1 of 6</b></div><div class="pad"><div class="eyebrow">Saturday 2 January 2027</div><div class="disp" style="font-size:40px;margin:6px 0">Who Then Is This?</div><div class="muted" style="font-size:13px">Mark 4:35–41 &middot; 3 min read</div><div class="art ws" style="aspect-ratio:4/3;margin-top:14px;border-radius:8px"></div></div>`);
+
+/* A */
+$("flowA").innerHTML=flow([["Entry","Menu / landing / breadcrumb"],["Series shelf","/series: all covers"],["Series page","/series/wind-and-sea: intro + weeks"],["Devotional","Read; breadcrumb back"]]);
+const shelfA=(n)=>`<div class="pad"><div class="disp" style="font-size:34px">Series</div><p class="muted" style="margin:6px 0 14px;font-size:14px">Every devotional series, newest first.</p><div class="${n}">${cover("ws","Wind &amp; Sea","6 weeks &middot; from 2 Jan 2027")}${cover("ad","Advent","5 weeks &middot; Nov–Dec 2026")}${cover("ex1","Example series","8 weeks &middot; 2026","","Example")}${cover("ex2","Example series","6 weeks &middot; 2026","","Example")}${n==="grid3"?cover("ex3","Example series","5 weeks","","Example")+cover("ex4","Example series","7 weeks","","Example"):""}</div></div>`;
+const seriesA=(w,wide)=>`<div class="art ws" style="aspect-ratio:2/1"></div><div class="pad"><div class="crumb" style="padding:0 0 8px"><a style="text-decoration:underline">All series</a> / <b>Wind &amp; Sea</b></div><div class="disp" style="font-size:38px">Wind &amp; Sea</div><div class="serif muted" style="font-style:italic;margin:2px 0 8px">Jesus and the storms</div><p style="margin:0 0 12px;font-size:14.5px">Six storms at sea and one question from a boat: who is Jesus, that even the wind and the waves obey Him? Hope for whatever storm you're in.</p><a class="btn-p">Start at week 1 &rarr;</a><div class="disp" style="font-size:22px;margin:20px 0 10px">In this series (6)</div>${weeksWS.map(x=>wk(x,false)).join("")}</div>`;
+$("rowA").innerHTML=
+ phone("A1. Series shelf: two covers across, title and length under each.",shelfA("grid2"))+
+ phone("A2. Series page: picture, intro, one clear button, then a block per devotional.",seriesA())+
+ phone("A3. Night swell: same page, dark scheme.",seriesA(),true)+
+ desk("A4. Desktop shelf: three across, same cards.",shelfA("grid3"));
+
+/* B */
+$("flowB").innerHTML=flow([["Entry","Menu / landing / breadcrumb"],["Series home","/series: this season, then past"],["Series page","Intro + swipe row of weeks"],["Devotional","Read; breadcrumb back"]]);
+const featured=`<div class="cover" style="margin-bottom:6px"><div class="art ws" style="aspect-ratio:4/3"><div class="fade"></div><div style="position:absolute;left:16px;right:16px;bottom:14px;color:#fbf3e8"><span class="pill now">This season</span><div class="disp" style="font-size:40px;margin-top:6px">Wind &amp; Sea</div><div class="serif" style="font-style:italic;color:#c4c3cf">Jesus and the storms</div></div></div><div class="body" style="padding:14px"><small>Week 1 of 6 &middot; Who Then Is This?</small><div class="progress"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div><a class="btn-p" style="width:100%;justify-content:center">Read this week</a><p style="text-align:center;margin:10px 0 0"><a style="text-decoration:underline;font-weight:600;font-size:14px;display:inline-block;padding:8px">See all 6 weeks</a></p></div></div>`;
+const homeB=(cols)=>`<div class="pad"><div class="disp" style="font-size:34px;margin-bottom:12px">Series</div>${featured}<div class="disp" style="font-size:22px;margin:22px 0 10px">Past series</div><div class="${cols}">${cover("ad","Advent","5 weeks &middot; 2026")}${cover("ex1","Example series","8 weeks &middot; 2026","","Example")}${cols==="grid3"?cover("ex2","Example series","6 weeks","","Example"):""}</div></div>`;
+const snapRow=`<div class="disp" style="font-size:22px;padding:0 16px 10px">In this series (6)</div><div class="snap">${weeksWS.slice(0,3).map((w,i)=>`<a class="cover"><div class="art ws" style="aspect-ratio:16/9;background-position:center ${90-i*0}%"><span class="ex" style="background:rgb(0 0 0/.55)">Week ${w[0]}</span></div><div class="body"><h3>${w[1]}</h3><small>${w[2]} &middot; ${w[4]==="now"?"This week":"Coming "+w[3].slice(4)}</small></div></a>`).join("")}</div><p class="muted" style="font-size:12px;text-align:center;margin:8px 0">Swipe, or use Tab: every week is a link. <a style="text-decoration:underline">View as a list</a></p>`;
+const seriesB=`<div class="crumb"><a style="text-decoration:underline">All series</a> / <b>Wind &amp; Sea</b></div><div class="pad"><div class="art ws" style="aspect-ratio:2/1;border-radius:10px"></div><div class="disp" style="font-size:38px;margin-top:12px">Wind &amp; Sea</div><div class="serif muted" style="font-style:italic;margin:2px 0 8px">Jesus and the storms</div><p style="margin:0 0 12px;font-size:14.5px">Six storms at sea and one question from a boat: who is Jesus, that even the wind and the waves obey Him?</p><a class="btn-p">Start at week 1 &rarr;</a></div>${snapRow}`;
+const deskB=`<div style="display:grid;grid-template-columns:300px 1fr;gap:24px;padding:20px 24px"><div><div class="art ws" style="aspect-ratio:3/4;border-radius:10px"></div></div><div><div class="crumb" style="padding:0 0 6px"><a style="text-decoration:underline">All series</a> / <b>Wind &amp; Sea</b></div><div class="disp" style="font-size:46px">Wind &amp; Sea</div><div class="serif muted" style="font-style:italic;margin:2px 0 10px">Jesus and the storms</div><p style="margin:0 0 14px">Six storms at sea and one question from a boat: who is Jesus, that even the wind and the waves obey Him? Hope for whatever storm you're in.</p><a class="btn-p">Start at week 1 &rarr;</a><div class="disp" style="font-size:22px;margin:18px 0 8px">In this series (6)</div><div class="grid3" style="gap:10px">${weeksWS.slice(0,3).map(w=>`<a class="week" style="grid-template-columns:1fr;margin:0"><div><span class="pill ${w[4]==="now"?"now":"soon"}">Week ${w[0]}</span><h4 style="margin-top:6px">${w[1]}</h4><small>${w[2]}</small></div></a>`).join("")}</div></div></div>`;
+$("rowB").innerHTML=
+ phone("B1. Series home: this season big, with progress; past series below.",homeB("grid2"))+
+ phone("B2. Series page: intro, then weeks as swipe cards with the next one peeking, plus a list fallback.",seriesB)+
+ phone("B3. Night swell series home.",homeB("grid2"),true)+
+ desk("B4. Desktop series page: art beside the intro; weeks as a grid.",deskB);
+
+/* C */
+$("flowC").innerHTML=flow([["Entry","Menu / landing / breadcrumb"],["Season list","/series: grouped rows"],["Series page","Hero, Start week 1, numbered path"],["Devotional","Read; next week at the foot"]]);
+const row=(k,t,tag,meta,exn)=>`<a class="row-item">${exn?`<div class="art ${k}"><span class="exname" style="font-size:11px">${exn}</span></div>`:`<div class="art ${k}"></div>`}<div><h3>${t}</h3><small class="serif" style="font-style:italic">${tag}</small><small>${meta}</small></div><span class="muted">&rsaquo;</span></a>`;
+const listC=(wide)=>`<div class="pad" style="padding-bottom:0"><div class="disp" style="font-size:34px;margin-bottom:10px">Series</div></div><div class="chips"><span class="chip on">All</span><span class="chip">Gospels</span><span class="chip">Seasons</span><span class="chip">Old Testament</span></div><div class="pad"><div class="eyebrow" style="margin:4px 0">Winter 2027</div>${row("ws","Wind &amp; Sea","Jesus and the storms",'<span class="pill now">Now</span> 6 weeks &middot; 2 Jan – 6 Feb')}<div class="eyebrow" style="margin:18px 0 4px">Advent 2026</div>${row("ad","Advent","Waiting for the light","5 weeks &middot; 28 Nov – 26 Dec")}<div class="eyebrow" style="margin:18px 0 4px">Earlier</div>${row("ex1","Example series","A short tagline","8 weeks &middot; 2026","Example")}${row("ex2","Example series","A short tagline","6 weeks &middot; 2026","Example")}</div>`;
+const seriesC=`<div class="art ws" style="height:250px"><div class="fade"></div><div style="position:absolute;left:16px;right:16px;bottom:14px;color:#fbf3e8"><div class="eyebrow" style="color:#f0955f">Series &middot; 6 weeks</div><div class="disp" style="font-size:42px">Wind &amp; Sea</div><div class="serif" style="font-style:italic;color:#c4c3cf">Jesus and the storms</div></div></div><div class="pad"><p style="margin:0 0 6px;font-size:14.5px">Six storms at sea and one question from a boat: who is Jesus, that even the wind and the waves obey Him? Hope for whatever storm you're in.</p><div class="disp" style="font-size:22px;margin:16px 0 12px">The path</div><div class="rail">${weeksWS.slice(0,4).map(w=>`<div class="item"><span class="dot"></span><a class="week ${w[4]==="soon"?"soon":""}" style="grid-template-columns:1fr;margin:0"><div><small>Week ${w[0]} &middot; ${w[4]==="now"?"This week":"Coming "+w[3].slice(4)}</small><h4>${w[1]}</h4><p>${w[2]}. One question under the swell.</p></div></a></div>`).join("")}</div></div><div class="stick"><div style="flex:1"><b>Start at week 1</b><small>Who Then Is This? &middot; 3 min</small></div><a class="btn-p" style="padding:8px 14px">Read</a></div>`;
+const deskC=`<div class="art ws" style="height:240px;background-position:center 76%"><div class="fade"></div><div style="position:absolute;left:28px;bottom:16px;color:#fbf3e8"><div class="eyebrow" style="color:#f0955f">Series &middot; 6 weeks</div><div class="disp" style="font-size:52px">Wind &amp; Sea</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:20px 28px"><div><p style="margin:0 0 12px">Six storms at sea and one question from a boat: who is Jesus, that even the wind and the waves obey Him? Hope for whatever storm you're in.</p><a class="btn-p">Start at week 1 &rarr;</a></div><div class="rail">${weeksWS.slice(0,3).map(w=>`<div class="item"><span class="dot"></span><a class="week ${w[4]==="soon"?"soon":""}" style="grid-template-columns:1fr;margin:0"><div><small>Week ${w[0]}</small><h4>${w[1]}</h4></div></a></div>`).join("")}</div></div>`;
+$("rowC").innerHTML=
+ phone("C1. Season list: small cover, name, tagline, dates; filter chips for when there are many.",listC())+
+ phone("C2. Series page: full-width picture, intro, the weeks as a numbered path, a sticky start bar.",seriesC)+
+ phone("C3. Night swell season list.",listC(),true)+
+ desk("C4. Desktop series page: wide picture, intro left, path right.",deskC);
+</script>
+</body>
+</html>

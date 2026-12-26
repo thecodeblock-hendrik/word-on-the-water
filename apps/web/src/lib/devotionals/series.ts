@@ -49,7 +49,7 @@ export function parseSeries(source: string, slug: string): Series {
 
 /** The Tailwind object-position class for a series' art (a class, because the CSP blocks inline styles). */
 export function artFocusClass(series: Series): string {
-  return series.artFocus === "low" ? "object-[center_90%]" : "object-center";
+  return series.artFocus === "low" ? "object-[center_90%] lg:object-[center_76%]" : "object-center";
 }
 
 /** "Advent · 1 of 5". */

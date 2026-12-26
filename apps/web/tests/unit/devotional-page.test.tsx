@@ -38,7 +38,12 @@ describe("devotional page", () => {
   it("has the crumbs, one h1, the summary and the byline", async () => {
     await renderPage();
     const crumbs = screen.getByRole("navigation", { name: /breadcrumb/i });
-    expect(crumbs).toHaveTextContent("Devotionals / Advent / 1 of 5");
+    expect(crumbs).toHaveTextContent("Series / Advent / 1 of 5");
+    expect(within(crumbs).getByRole("link", { name: "Series" })).toHaveAttribute("href", "/series");
+    expect(within(crumbs).getByRole("link", { name: "Advent" })).toHaveAttribute(
+      "href",
+      "/series/advent",
+    );
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("More Than Watchmen");
     expect(screen.getByText("Advent · 1 of 5", { selector: "p" })).toBeInTheDocument();
@@ -124,7 +129,7 @@ describe("devotional page", () => {
       "href",
       "/#start",
     );
-    expect(nav).toHaveTextContent("Next · 5 December");
+    expect(nav).toHaveTextContent("Next · Coming 5 December");
     expect(nav).toHaveTextContent("The Long Wait");
     expect(within(nav).queryByRole("link", { name: /The Long Wait/ })).toBeNull();
   });
@@ -147,6 +152,18 @@ describe("devotional page", () => {
     expect(items[1]).toHaveTextContent("The Long Wait");
     expect(items[1]).toHaveTextContent("Luke 1:5–25 · 5 Dec");
     expect(container.querySelectorAll("[data-placeholder]")).toHaveLength(0);
+  });
+
+  it("shows each week's date while the series runs, and none once every week is out", async () => {
+    await renderPage();
+    const weeks = () => screen.getByRole("navigation", { name: "Advent weeks" });
+    expect(weeks()).toHaveTextContent("5 Dec");
+    cleanup();
+    vi.setSystemTime(new Date("2026-12-26T08:00:00Z"));
+    render(await DevotionalPage(props(slug)));
+    expect(weeks().querySelectorAll("ol li")).toHaveLength(5);
+    expect(weeks()).not.toHaveTextContent(/\b\d{1,2} (Nov|Dec)\b/);
+    expect(weeks()).toHaveTextContent("Luke 1:5–25");
   });
 
   it("ends with the sign-up form, tagged as coming from the devotional", async () => {

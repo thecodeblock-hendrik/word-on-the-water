@@ -37,7 +37,8 @@ export function seriesView(current: Devotional, series: Series, all: Devotional[
 
   const at = current.meta.seriesNumber - 1;
   const link = (item: SeriesItem, word: string): SeriesLink => ({
-    label: `${word} · ${formatDayMonth(item.date)}`,
+    // A date says when a week arrives, so only a week not yet out gets one.
+    label: `${word} · ${item.href ? `Week ${item.number}` : `Coming ${formatDayMonth(item.date)}`}`,
     title: item.title,
     passage: item.passage,
     href: item.href,

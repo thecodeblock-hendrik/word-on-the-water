@@ -99,19 +99,26 @@ describe("seriesView", () => {
   it("points back to Start here from week 1 and forward to the next week", () => {
     const view = seriesView(one, series, [one], "2026-12-05");
     expect(view.previous).toEqual({ label: "New here?", title: "Start here", href: "/#start" });
-    expect(view.next).toMatchObject({ label: "Next · 12 December", title: "Two Working" });
+    expect(view.next).toMatchObject({ label: "Next · Coming 12 December", title: "Two Working" });
     expect(view.next?.href).toBeUndefined();
   });
 
   it("points back to the previous week once it exists, and has no next after the last week", () => {
     const view = seriesView(two, series, [two, one], "2026-12-12");
     expect(view.previous).toMatchObject({
-      label: "Previous · 5 December",
+      label: "Previous · Week 1",
       title: "More Than Watchmen",
       href: "/devotionals/advent-01",
     });
     const last = devotional(3, "Quiet", "2026-12-19");
     expect(seriesView(last, series, [last, two, one], "2026-12-19").next).toBeUndefined();
+  });
+
+  it("says Week N for a published next week, and Coming <date> for one not out yet", () => {
+    const out = seriesView(one, series, [two, one], "2026-12-12");
+    expect(out.next).toMatchObject({ label: "Next · Week 2", href: "/devotionals/advent-02" });
+    const notOut = seriesView(one, series, [two, one], "2026-12-05");
+    expect(notOut.next?.label).toBe("Next · Coming 12 December");
   });
 
   it("names the next week for the Go Deeper line", () => {

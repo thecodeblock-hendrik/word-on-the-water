@@ -10,6 +10,7 @@ export type NavItem = {
 export const NAV_LINKS: readonly NavItem[] = [
   { label: "About", href: "/" },
   { label: "Devotionals", href: "/#coming" },
+  { label: "Series", href: "/series", match: "/series" },
   { label: "Start here", href: "/#start" },
   { label: "What we believe", href: "/#believe" },
 ];
@@ -18,7 +19,7 @@ const BIBLE_LINK: NavItem = { label: "Bible", href: "/bible", match: "/bible", p
 
 const VIDEOS_LINK: NavItem = { label: "Videos", href: "/videos", match: "/videos" };
 
-/** The section links, with Bible and then Videos after Devotionals, each while it is on. */
+/** The section links, with Bible and then Videos after Devotionals, each while it is on, then Series. */
 export function navLinks(bibleEnabled: boolean, videosEnabled = false): readonly NavItem[] {
   const extra = [...(bibleEnabled ? [BIBLE_LINK] : []), ...(videosEnabled ? [VIDEOS_LINK] : [])];
   const at = NAV_LINKS.findIndex((link) => link.label === "Devotionals") + 1;

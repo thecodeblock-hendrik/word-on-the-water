@@ -5,6 +5,8 @@ const pages = [
   ["landing page", "/"],
   ["devotional", "/devotionals/advent-01-more-than-watchmen"],
   ["devotional with an unpublished next week", "/devotionals/advent-02-the-long-wait"],
+  ["series home", "/series"],
+  ["series page", "/series/advent"],
   ["not found", "/no-such-page"],
 ] as const;
 
