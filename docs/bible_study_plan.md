@@ -98,17 +98,157 @@ The session files are very consistent (all 17 have the same eight sections, thre
 
 ## 6. Build steps
 
-One branch and pull request each, tests first, checked at 375px before wider screens. The flag stays off in production until step 7.
+Work through the steps in order. Tick each box as it is done, and commit the ticks with the step.
 
-| # | Step | Done when |
+**Rules for every step**
+
+- One branch and one pull request per step, Conventional Commits, branch names of 36 characters or fewer.
+- Tests first: write the test, see it fail for the right reason, then write the code.
+- Check at 375px before wider screens, in both themes.
+- `STUDIES_ENABLED` stays unset in production until step 7, so merged work is not visible.
+- Read the matching guide in `apps/web/node_modules/next/dist/docs/` before using a Next feature.
+
+| Step | Branch | Done when |
 |---|---|---|
-| 1 | ADR 0014, content in `content/studies`, schema, loader, `pnpm check:studies` | All 17 sessions load; a broken file fails with a clear message |
-| 2 | `STUDIES_ENABLED`, study list and Tide Chart (no progress yet) | Pages render in both themes; 404 with the flag off |
-| 3 | Session page, one-page view only, ESV notice, Read It and "Your study" return | All 17 readable without JavaScript |
-| 4 | Stepper, answers in `localStorage`, delete answers | Answers survive a reload; nothing is sent over the network (e2e test) |
-| 5 | Mark as done, progress cookie, completion, reopened session, welcome | Ticks and "Up next" correct after returning |
-| 6 | Guide print pages, `pnpm make:guides`, download buttons | 36 PDFs (17 sessions and the whole study, A4 and Letter) open cleanly on iPhone, Android and desktop |
-| 7 | Menu link, landing card, sitemap, metadata, privacy, threat model, budgets, release | All CI checks and budgets pass; real-phone check; flag on and promoted |
+| 0 | `bible_study` | The plan and drafts are in `main` |
+| 1 | `study/1-content` | All 17 sessions load; a broken file fails with a clear message |
+| 2 | `study/2-home` | Study list and Tide Chart render; 404 with the flag off |
+| 3 | `study/3-one-page` | All 17 sessions readable without JavaScript |
+| 4 | `study/4-stepper` | Answers survive a reload and are never sent |
+| 5 | `study/5-progress` | Ticks and "Up next" are right after returning |
+| 6 | `study/6-pdfs` | 36 PDFs open cleanly on a phone and a computer |
+| 7 | `study/7-release` | Live on `wordonthewater.net` |
+
+### Step 0: Plan and drafts
+
+- [x] Read the drafts and prototypes, write this plan
+- [x] Record Hendrik's decisions (section 8)
+- [x] Commit the drafts and plan, push `bible_study`
+- [ ] Open a pull request and merge it (Hendrik's go-ahead)
+
+### Step 1: Decision record and content
+
+- [ ] Write `docs/adr/0014-bible-study-on-device.md`: no login, answers in `localStorage`, progress in a cookie, the iPhone limit
+- [ ] Copy `study.yml` and the 17 session files to `apps/web/content/studies/who-then-is-this/`
+- [ ] Remove status lines, summary tables and "Reviewer checks" from the copies
+- [ ] Move the reviewer checks to `docs/bible_study_review.md`, one checklist per session
+- [ ] Turn "Related devotional" lines into devotional slugs; leave out those not written yet
+- [ ] Show the last session as "Session 16 (the last)"
+- [ ] Write the welcome, completion and helper text from `welcome.md` into `src/content/study.ts`
+- [ ] Failing tests: schema and loader, on good files, broken files and the real 17
+- [ ] Zod schema and loader in `src/lib/studies/` (front matter, the eight sections, the group box)
+- [ ] Check that `sets` and `sessions` in `study.yml` match the files, and `next` points to a real session
+- [ ] Add the quote count against the ESV limits (500 verses, half a book, 25% of the text)
+- [ ] Add `scripts/check-studies.mts` and `pnpm check:studies`
+- [ ] `make lint typecheck test` passes
+- [ ] Pull request green and merged
+
+### Step 2: Flag, study list and Tide Chart
+
+- [ ] Failing tests: flag on and off, both pages, set and session order
+- [ ] `isStudiesEnabled()` in `src/lib/studies/flag.ts`
+- [ ] Add `STUDIES_ENABLED` to `.env.example`
+- [ ] Set it to `0` on the first e2e server and `1` on the second, in `playwright.config.ts`
+- [ ] Add the content folder to `outputFileTracingIncludes` in `next.config.ts`
+- [ ] `/studies` page: one card for the study
+- [ ] `/studies/who-then-is-this`: header, anchor verse, five sets on a path
+- [ ] Progress ring in SVG (no inline styles), showing 0 of 17 for now
+- [ ] "About this study" text on the page
+- [ ] Bottom bar shows Shore in place of Devotional on study home pages
+- [ ] e2e: pages load with no CSP errors, 404 with the flag off, axe passes
+- [ ] `make lint typecheck test e2e` passes
+- [ ] Checked at 375px in Dawn patrol and Night swell
+- [ ] Pull request green and merged
+
+### Step 3: Session pages, one-page view
+
+- [ ] Failing tests: session page renders every section; unknown session gives 404
+- [ ] `/studies/who-then-is-this/session-NN` with all seven sections and Go Deeper
+- [ ] "For groups" text stays off this page (it belongs to the guide)
+- [ ] Section chips that jump to each section
+- [ ] Read It button to `/bible/esv/mark/N`, or the BSB when the ESV is off, with the right verses for 14a and 14b
+- [ ] "Your study" way back in the Bible reader's bar, like "Your chat"
+- [ ] Related devotional link only when that devotional is published
+- [ ] Crossway notice and esv.org link on the session page
+- [ ] Hide the bottom bar on session pages
+- [ ] Previous and next session links
+- [ ] e2e: readable without JavaScript, Read It and back, axe passes, no horizontal overflow
+- [ ] `make lint typecheck test e2e` passes
+- [ ] Checked at 375px in both themes
+- [ ] Pull request green and merged
+
+### Step 4: Stepper and private answers
+
+- [ ] Failing tests: answer storage (normal, unavailable, full, damaged data)
+- [ ] Failing tests: stepper (Next, Back, skip, step in the URL, focus on the heading)
+- [ ] Answer storage in `src/lib/studies/answers.ts`
+- [ ] Answer boxes with visible labels, "Saved" message and "Saved on this device only"
+- [ ] Session intro: the seven steps with times, and the main button
+- [ ] Stepper with the swell progress line; Look Closer shows one question at a time
+- [ ] Steps or One page switch, kept in a cookie, staying on the same section
+- [ ] Without JavaScript the one-page view still shows everything
+- [ ] "Delete my answers" button, with a confirm step on the page (no browser dialog)
+- [ ] e2e: answers survive a reload; no request carries answer text
+- [ ] e2e: the phone's Back button goes back one step
+- [ ] Reduced motion respected
+- [ ] `make lint typecheck test e2e` passes
+- [ ] Hendrik tries the preview on a phone
+- [ ] Pull request green and merged
+
+### Step 5: Progress, completion and welcome
+
+- [ ] Failing tests: progress cookie (read, write, bad values ignored), up next, reopened session
+- [ ] Progress cookie and "Mark as done" Server Action
+- [ ] Ticks, ring and "Up next" on the Tide Chart
+- [ ] Completion screen: this week's step, memory verse, next session
+- [ ] Different completion text after session 16
+- [ ] Reopened session: "Completed" banner, saved answers, "Go through it again"
+- [ ] "Copy my answers" on the completion screen
+- [ ] Welcome dialog on the first visit
+- [ ] A line suggesting "Add to Home Screen"
+- [ ] e2e: finish a session, return, see the tick and answers
+- [ ] `make lint typecheck test e2e` passes
+- [ ] Pull request green and merged
+
+### Step 6: PDF group guides
+
+- [ ] All session reviews and ESV checks are done (section 5); corrections are in the content files
+- [ ] Failing tests: guide page content, download route (flag, unknown file), stale PDF check
+- [ ] Guide page per session: full session, writing lines, group box, ESV notice
+- [ ] Whole-study guide page with a cover page
+- [ ] Print styles in the Dawn patrol palette, with sensible page breaks
+- [ ] Both guide pages are `noindex` and not linked
+- [ ] `scripts/make-guides.mts` and `pnpm make:guides` (A4 and US Letter)
+- [ ] It records a hash of each source; `check:studies` fails when a PDF is out of date
+- [ ] Generate and commit the 36 PDFs
+- [ ] Download route that respects the flag, with the files traced in `next.config.ts`
+- [ ] Download buttons on the intro, completion screen and study home
+- [ ] Open a sample on iPhone, Android and a computer; print one page on paper
+- [ ] `make lint typecheck test e2e` passes
+- [ ] Pull request green and merged
+
+### Step 7: Release
+
+- [ ] "Bible study" link in the header and menu, shown only with the flag on
+- [ ] Landing page card; measure the JavaScript budget (about 330 bytes spare)
+- [ ] Sitemap, page metadata, canonical URLs
+- [ ] Privacy policy (`src/content/privacy.ts`, new date) and `docs/privacy.md`
+- [ ] Threat model: the new cookies and device storage
+- [ ] Add the study home and one session to `lighthouserc.json`, with the flag on
+- [ ] Update `CLAUDE.md` and `README.md`
+- [ ] `make lint typecheck test e2e` and `pnpm check:studies` pass
+- [ ] Pull request green and merged
+- [ ] Set `STUDIES_ENABLED=1` in the Vercel `wotw-web` project (Hendrik)
+- [ ] Promote the production deployment (Hendrik)
+- [ ] Smoke test on the live site: finish session 1 on a real phone, download a PDF
+- [ ] VoiceOver or TalkBack pass through one session
+- [ ] Note the result here
+
+### Also due on 2 January (not part of the study)
+
+- [ ] Wind & Sea email banner (`emailBanner` in its `series.yml`)
+- [ ] Weekly Kit draft for Wind & Sea week 1
+- [ ] Confirm the series and archive pages are promoted
 
 ### Schedule to 2 January
 
