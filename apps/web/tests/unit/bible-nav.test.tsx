@@ -115,6 +115,7 @@ describe("Header with the Bible on", () => {
       "Series",
       "Start here",
       "What we believe",
+      "Add to Home Screen",
     ]);
     expect(menu.getByRole("link", { name: "Bible" })).toHaveAttribute("aria-current", "page");
   });

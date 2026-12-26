@@ -89,6 +89,7 @@ test.describe("mobile menu", () => {
       "Series",
       "Start here",
       "What we believe",
+      "Add to Home Screen",
     ]);
     const bible = menu.getByRole("link", { name: "Bible" });
     await expect(bible).toHaveAttribute("aria-current", "page");

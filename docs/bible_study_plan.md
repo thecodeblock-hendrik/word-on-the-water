@@ -245,20 +245,22 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] VoiceOver or TalkBack pass through one session
 - [ ] Note the result here
 
-### Step 8: Site-wide Add to Home Screen banner (after the study is live)
+### Step 8: Site-wide Add to Home Screen banner (built first, decided 26 December)
 
-Separate from the study, on its own branch `feat/home-screen-banner`. Design: [pwa_notice.html](design/pwa_notice.html), "Chosen".
+Separate from the study, on its own branch `pwa_notice`. The iPhone steps open inside the banner, and the menu link goes to a `/install` page with the steps (both cost almost no JavaScript). The loader adds 187 bytes to the landing page. Design: [pwa_notice.html](design/pwa_notice.html), "Chosen".
 
-- [ ] Measure the landing page JavaScript cost of a lazy-loaded banner; if it does not fit, agree a new limit (ADR 0010) before building
-- [ ] Failing tests: when the banner shows and hides
-- [ ] Never shown when opened from the home screen, on desktop, inside another app's browser, or on study session pages
-- [ ] On Android, shown only when the browser offers installing; "Add" opens its install box
-- [ ] On iPhone, "Show me how" opens the steps
-- [ ] Appears after a little scrolling, above the bottom bar, without moving the page
-- [ ] Close hides it for 7 days; "I've already added it" hides it for good in that browser
-- [ ] "Add to Home Screen" link in the menu
-- [ ] Privacy policy and `docs/privacy.md` mention the stored choice
-- [ ] e2e, axe and Lighthouse pass
+- [x] Measure the landing page JavaScript cost of a lazy-loaded banner; if it does not fit, agree a new limit (ADR 0010) before building
+- [x] Failing tests: when the banner shows and hides
+- [x] Never shown when opened from the home screen, on screens 1024px and wider, or inside another app's browser
+- [ ] Not shown on study session pages (do this with Step 3)
+- [x] On Android, shown only when the browser offers installing; "Add" opens its install box
+- [x] On iPhone, "Show me how" opens the steps
+- [x] Appears after a little scrolling, above the bottom bar, without moving the page
+- [x] Close hides it for that visit only (changed from 7 days after the phone test); "I've already added it" hides it for good in that browser
+- [x] "Add to Home Screen" link in the menu
+- [x] Privacy policy and `docs/privacy.md` mention the stored choice
+- [x] e2e and axe pass locally (Firefox runs only in CI)
+- [ ] Lighthouse and all six browsers pass in CI
 - [ ] Real-phone check of the wording, steps and detection on iPhone and Android
 - [ ] Pull request green and merged, then promoted (Hendrik)
 

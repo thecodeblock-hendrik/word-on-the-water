@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from "../lib/site.ts";
 
 /** The day the policy was last changed. Change it whenever the text below changes. */
-export const PRIVACY_UPDATED = "2026-12-13";
+export const PRIVACY_UPDATED = "2026-12-26";
 
 export type PolicyItem = { term: string; text: string };
 export type PolicySection = {
@@ -142,6 +142,9 @@ export function privacyPolicy({
                 },
               ]
             : []),
+        ],
+        closing: [
+          "If you close the Add to Home Screen banner, your browser notes that until you leave the site. If you tell it you have already added the site, it notes that on your device so that the banner stays away. Neither note is ever sent to us.",
         ],
       },
       {

@@ -12,7 +12,19 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [["list"]],
-  use: { baseURL: `http://localhost:${port}`, trace: "retain-on-failure" },
+  use: {
+    baseURL: `http://localhost:${port}`,
+    trace: "retain-on-failure",
+    // The Add to Home Screen banner would cover other tests' pages: they start as if it was
+    // already added. install.spec.ts starts without this.
+    storageState: {
+      cookies: [],
+      origins: [port, chatPort].map((p) => ({
+        origin: `http://localhost:${p}`,
+        localStorage: [{ name: "install-notice", value: "added" }],
+      })),
+    },
+  },
   webServer: [
     {
       // Stands in for the API: see the file for what it answers.

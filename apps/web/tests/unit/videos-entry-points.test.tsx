@@ -56,7 +56,7 @@ describe("the Videos link", () => {
       render(<Header />);
       await userEvent.setup().click(screen.getByRole("button", { name: /menu/i }));
       const menu = within(screen.getByTestId("mobile-menu"));
-      expect(labels(menu.getAllByRole("link"))).toEqual(WITH_VIDEOS);
+      expect(labels(menu.getAllByRole("link"))).toEqual([...WITH_VIDEOS, "Add to Home Screen"]);
       expect(menu.getByRole("link", { name: "Videos" })).toHaveAttribute("aria-current", "page");
       cleanup();
     }
