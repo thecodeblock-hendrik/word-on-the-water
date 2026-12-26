@@ -2,7 +2,7 @@ import { ContentImage } from "@/components/content-image";
 import { mediaUrl } from "@/components/devotional/media";
 import { PlaceholderText } from "@/components/placeholder-text";
 import type { Devotional } from "@/lib/devotionals/parse";
-import type { Series } from "@/lib/devotionals/series";
+import { artFocusClass, type Series } from "@/lib/devotionals/series";
 
 type Offer = { status: string; title: string; body: string };
 
@@ -45,7 +45,7 @@ export function WeeklyCard({
             width={680}
             height={340}
             sizes={sizes}
-            className={art}
+            className={`${art} ${artFocusClass(series)}`}
           />
         </div>
         <div className="when-dark absolute inset-0">
@@ -55,7 +55,7 @@ export function WeeklyCard({
             width={680}
             height={340}
             sizes={sizes}
-            className={art}
+            className={`${art} ${artFocusClass(series)}`}
           />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(transparent_35%,rgb(10_24_37/.85))]" />

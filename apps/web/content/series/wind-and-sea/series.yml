@@ -2,6 +2,8 @@
 # Series art: art-dawn-patrol.png and art-night-swell.png (real PNG, 2833x4533), photo by Wolfgang Hasselmann / Unsplash.
 title: Wind & Sea
 tagline: Jesus and the storms
+# The art is tall and the boat sits low, so keep the lower part in view when it is cropped wide.
+artFocus: low
 artAlt: A small fishing boat on a dark sea, lit by light breaking through storm clouds above it.
 # Up to 160 characters, shown on the weekly devotional card on the landing page.
 description: "Six storms at sea and one question from a boat: who is Jesus, that even the wind and the waves obey Him? Hope for whatever storm you're in."

@@ -21,6 +21,8 @@ const seriesSchema = z
       .string()
       .regex(/^[a-z0-9-]+\.jpg$/, "must be a plain lower-case .jpg file name")
       .optional(),
+    /** Which part of tall art stays in view when it is cropped wide: `low` keeps the lower part. */
+    artFocus: z.enum(["center", "low"]).optional(),
     outline: z.array(outlineEntry).min(1),
   })
   .refine((s) => s.outline.every((o, i) => o.number === i + 1), {
@@ -43,6 +45,11 @@ export function parseSeries(source: string, slug: string): Series {
     throw new Error(`Series "${slug}":\n  ${problems.join("\n  ")}`);
   }
   return { slug, ...result.data };
+}
+
+/** The Tailwind object-position class for a series' art (a class, because the CSP blocks inline styles). */
+export function artFocusClass(series: Series): string {
+  return series.artFocus === "low" ? "object-[center_90%]" : "object-center";
 }
 
 /** "Advent · 1 of 5". */

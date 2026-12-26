@@ -4,7 +4,7 @@ import { ContentImage } from "@/components/content-image";
 import { mediaUrl } from "@/components/devotional/media";
 import { formatDateLong } from "@/lib/devotionals/format";
 import type { Devotional } from "@/lib/devotionals/parse";
-import { type Series, seriesPosition } from "@/lib/devotionals/series";
+import { artFocusClass, type Series, seriesPosition } from "@/lib/devotionals/series";
 
 const art = "absolute inset-0 size-full object-cover";
 const sizes = "(min-width: 1080px) 1048px, 100vw";
@@ -47,7 +47,7 @@ export function ArticleHead({ devotional, series }: { devotional: Devotional; se
             height={686}
             priority
             sizes={sizes}
-            className={art}
+            className={`${art} ${artFocusClass(series)}`}
           />
         </div>
         <div className="when-dark absolute inset-0">
@@ -58,7 +58,7 @@ export function ArticleHead({ devotional, series }: { devotional: Devotional; se
             height={686}
             priority
             sizes={sizes}
-            className={art}
+            className={`${art} ${artFocusClass(series)}`}
           />
         </div>
         <figcaption className="absolute bottom-2 right-2.5 rounded-[3px] bg-[rgb(10_24_37/.55)] px-2 py-[3px] font-ui text-xs text-[#e9eef1]">
