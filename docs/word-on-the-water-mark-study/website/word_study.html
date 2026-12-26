@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word on the Water · Bible study flow: five mockup ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root[data-scheme="dawn"]{
+  --bg:#FBF3E8; --surface:#FFFAF3; --ink:#2B2D42; --muted:#5C5E70; --line:#E9DCCB;
+  --accent:#D9703A; --accent-ink:#A9501F; --deep:#2B2D42; --on-deep:#FBF3E8; --on-deep-muted:#C4C3CF; --accent-on-deep:#F0955F;
+  --note:#7A4A12; --note-bg:#FFF0D9; --sky1:#F7C9A0; --sky2:#E58F6A; --sea1:#3E4563; --sea2:#2B2D42; color-scheme:light;
+}
+:root[data-scheme="night"]{
+  --bg:#0F2233; --surface:#152C40; --ink:#F4F1EA; --muted:#A9B7C2; --line:#28425A;
+  --accent:#4FA9A6; --accent-ink:#6FC0BC; --deep:#0A1825; --on-deep:#F4F1EA; --on-deep-muted:#9FB0BD; --accent-on-deep:#4FA9A6;
+  --note:#F2C287; --note-bg:#2A2A22; --sky1:#1C3B55; --sky2:#13314A; --sea1:#0E2A3D; --sea2:#0A1825; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
+.serif{font-family:Lora,Georgia,serif}
+a{color:var(--accent-ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+header.top strong{font-family:"Barlow Condensed";font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+header.top nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+header.top nav a{text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.sw{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.sw[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.intro{padding:48px 0 24px}
+.intro h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 12px}
+.intro p{max-width:760px;color:var(--muted);margin:0 0 12px}
+.box{background:var(--note-bg);color:var(--note);border-radius:14px;padding:14px 18px;max-width:860px;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p,.card li{font-size:15px;color:var(--muted);margin:0}
+.card ul{margin:6px 0 0;padding-left:18px}
+
+section.concept{padding:56px 0;border-top:1px solid var(--line)}
+.c-head{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.c-num{font-family:"Barlow Condensed";font-weight:700;font-size:64px;line-height:1;color:var(--accent)}
+.c-head h2{font-size:clamp(30px,4vw,42px);margin:0;line-height:1.1}
+.c-head .tag{color:var(--muted);font-size:17px;margin:4px 0 0}
+.phones{display:flex;gap:26px;overflow-x:auto;padding:28px 4px 18px;scroll-snap-type:x mandatory}
+.phone-col{flex:0 0 auto;scroll-snap-align:start}
+.phone-col .cap{font-size:14px;color:var(--muted);max-width:290px;margin-top:10px}
+.phone-col .cap b{color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+
+/* phone */
+.phone{width:290px;height:600px;border-radius:40px;padding:10px;background:#111;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.screen{width:100%;height:100%;border-radius:31px;overflow:hidden;background:var(--bg);color:var(--ink);position:relative;display:flex;flex-direction:column;font-size:14px;line-height:1.45}
+.sb{height:30px;flex:0 0 30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600}
+.sb.light{color:#fff}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:20px;border-radius:12px;background:#111;z-index:5}
+.scr{flex:1;overflow:hidden;padding:4px 16px 0;display:flex;flex-direction:column}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px;font-size:13px;color:var(--muted)}
+.appbar .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.t-xl{font-family:"Barlow Condensed";font-weight:700;font-size:30px;line-height:1.02;margin:4px 0 6px}
+.t-l{font-family:"Barlow Condensed";font-weight:600;font-size:22px;line-height:1.1;margin:2px 0 6px}
+.mut{color:var(--muted)}
+.btn{display:block;text-align:center;border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px;background:var(--accent-ink);color:#fff;border:0;font-family:Barlow}
+:root[data-scheme="night"] .btn{color:#0A1825;background:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:8px 10px;font-size:13px;border-radius:10px}
+.foot{padding:10px 16px 16px;display:flex;gap:8px;flex:0 0 auto}
+.foot .btn{flex:1}
+.input{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:13px;min-height:74px}
+.chip{display:inline-block;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.quote{font-family:Lora;font-style:italic;font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:8px 0}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 48%,var(--sea1) 52%,var(--sea2));color:#fff;overflow:hidden}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%}
+.row{display:flex;align-items:center;gap:10px}
+.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--note-bg);color:var(--note);font-size:13px;flex:0 0 26px}
+.list .row{padding:7px 0;border-bottom:1px solid var(--line)}
+.list .row:last-child{border-bottom:0}
+.small{font-size:12px}
+.tabbar{display:flex;justify-content:space-around;padding:8px 0 14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);background:var(--surface)}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar .on{color:var(--accent-ink);font-weight:600}
+.check{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 20px;display:grid;place-items:center;font-size:11px}
+.check.done{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* concept 1 swell progress */
+.swellbar{display:flex;align-items:center;gap:0;margin:4px 0 10px}
+.swellbar i{flex:1;height:4px;background:var(--line)}
+.swellbar i.done{background:var(--accent)}
+.swellbar b{width:10px;height:10px;border-radius:50%;background:var(--line);flex:0 0 10px}
+.swellbar b.done{background:var(--accent)}
+.swellbar b.cur{width:14px;height:14px;flex:0 0 14px;background:var(--bg);border:3px solid var(--accent)}
+
+/* concept 2 tide path */
+.path{position:relative;padding-left:34px;margin-top:6px}
+.path:before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 10px)}
+.node{position:relative;padding:6px 0 8px}
+.node .dot{position:absolute;left:-30px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:10px}
+.node.done .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.node.cur .dot{border:3px solid var(--accent);background:var(--bg)}
+.node.cur .nc{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:8px 10px}
+.setlbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 2px -34px;font-weight:600}
+.ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--accent) 0 64deg,var(--line) 64deg);display:grid;place-items:center}
+.ring span{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px}
+.chips{display:flex;gap:6px;overflow:hidden;padding:6px 0 8px}
+.sec{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;background:var(--surface)}
+.sec .row{justify-content:space-between}
+
+/* concept 3 stories */
+.story{position:absolute;inset:0;color:#fff;display:flex;flex-direction:column}
+.story .bars{display:flex;gap:4px;padding:36px 14px 8px}
+.story .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.story .bars i.done{background:#fff}
+.story .bars i.half{background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,.35) 55%)}
+.story .body{flex:1;padding:8px 20px;display:flex;flex-direction:column}
+.story .sfoot{padding:0 20px 22px}
+.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;backdrop-filter:blur(6px)}
+.wbtn{display:block;text-align:center;border-radius:14px;padding:12px;font-weight:600;background:#fff;color:#2B2D42}
+
+/* concept 4 reader */
+.verse{font-family:Lora;font-size:13.5px;line-height:1.65;position:relative;padding-right:24px}
+.verse sup{font-family:Barlow;font-size:9px;color:var(--muted);font-weight:600;margin-right:2px}
+.buoy{position:absolute;right:0;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.hl{background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:3px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:22px 22px 0 0;padding:10px 16px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.25);border-top:1px solid var(--line)}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.dim{position:absolute;inset:0;background:rgba(10,24,37,.35)}
+
+/* concept 5 crew */
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;border:2px solid var(--bg);margin-left:-8px}
+.code{font-family:"Barlow Condensed";font-weight:700;font-size:34px;letter-spacing:.12em;text-align:center;padding:8px;border:2px dashed var(--accent);border-radius:14px;margin:8px 0}
+.timer{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;width:40%;background:var(--accent)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--accent-ink)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb36b}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-family:"Barlow Condensed";font-size:17px;letter-spacing:.03em}
+.cmpwrap{overflow-x:auto}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:640px){.c-num{font-size:46px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <strong>Word on the Water</strong>
+  <nav aria-label="Concepts">
+    <a href="#c1">1 Stepper</a><a href="#c2">2 Tide chart</a><a href="#c3">3 Stories</a><a href="#c4">4 Buoys</a><a href="#c5">5 Crew</a><a href="#compare">Compare</a>
+  </nav>
+  <button class="sw" data-s="dawn" aria-pressed="true">Dawn patrol</button>
+  <button class="sw" data-s="night" aria-pressed="false">Night swell</button>
+</div></header>
+
+<main class="wrap">
+<section class="intro">
+  <span class="pill">Mockups · 6 December 2026</span>
+  <h1>Who Then Is This?<br>Five ways to walk through a study in the app</h1>
+  <p>Five different designs for how someone moves through a session of the Mark study in the Word on the Water app. Each one uses the real content of Session 1 (Mark 1, "Called from the Water's Edge") and the agreed choices: 17 sessions, 15 to 20 minutes, self-paced, for personal use and groups, with a downloadable group guide.</p>
+  <p>Every concept works in both palettes. Use the Dawn patrol and Night swell buttons at the top to switch. On a phone, swipe sideways through each concept's screens.</p>
+  <div class="box"><b>About the bible.com reference:</b> the link you sent needs a signed-in account, so I couldn't open your exact page. These ideas are based on how YouVersion reading plans generally work: a row of days, a checklist of readings for each day, and a "complete" step at the end. None of the five copies that pattern. Each one is built around your own session sections (The Lineup, Read It, Conditions, Look Closer, The Word, Paddle Out, Pray) and the surf voice.</div>
+
+  <div class="grid3">
+    <div class="card"><h3>Common to all five</h3><ul><li>One clear main button on every screen</li><li>Progress is saved, so people can always pick up where they left off</li><li>Answers are private by default</li><li>"Download group guide" is always one tap away</li></ul></div>
+    <div class="card"><h3>Design principles used</h3><ul><li>Mobile first, built for one-handed use (buttons within thumb reach)</li><li>Progressive disclosure: show one thing at a time, more on request</li><li>WCAG 2.1 AA contrast and touch targets of 44px or more</li><li>Calm design: no streak pressure or badges that guilt people</li></ul></div>
+    <div class="card"><h3>What makes it yours</h3><ul><li>Your section names, which are the study's own shape</li><li>Surf language for the interface (paddle out, sets, buoys, crew)</li><li>Dawn patrol and Night swell palettes, with Barlow and Lora type</li><li>The question "Who then is this?" runs through every session</li></ul></div>
+  </div>
+</section>
+
+<!-- =============== CONCEPT 1 =============== -->
+<section class="concept" id="c1">
+  <div class="c-head"><div class="c-num">1</div><div><h2>Paddle Out: a guided stepper</h2><p class="tag">One section per screen with a big Next button. You can't get lost.</p></div></div>
+  <div class="phones">
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="hero" style="height:250px;flex:0 0 250px">
+        <div class="sb light"><span>9:41</span><span>●●● ▮</span></div>
+        <div style="padding:6px 16px;position:relative;z-index:2">
+          <div class="row" style="justify-content:space-between"><span style="font-size:13px;opacity:.9">‹ Mark study</span><span class="small" style="opacity:.9">⤓ Group guide</span></div>
+          <div style="margin-top:46px" class="eyebrow"><span style="color:#fff;opacity:.85">Session 1 of 17 · Mark 1</span></div>
+          <div class="t-xl" style="color:#fff">Called from the<br>Water's Edge</div>
+          <div class="small" style="opacity:.9">⏱ 15 to 20 min</div>
+        </div>
+        <svg viewBox="0 0 290 60" preserveAspectRatio="none" height="50"><path d="M0 30 Q 36 10 72 30 T 145 30 T 218 30 T 290 30 V60 H0Z" fill="var(--bg)"/></svg>
+      </div>
+      <div class="scr">
+        <div class="list">
+          <div class="row"><div class="ico">◐</div><div><b>The Lineup</b> <span class="mut small">· 2 min</span></div></div>
+          <div class="row"><div class="ico">❡</div><div><b>Read It</b> <span class="mut small">· Mark 1 · 5 min</span></div></div>
+          <div class="row"><div class="ico">≈</div><div><b>Conditions</b> <span class="mut small">· 1 min</span></div></div>
+          <div class="row"><div class="ico">?</div><div><b>Look Closer</b> <span class="mut small">· 3 questions</span></div></div>
+          <div class="row"><div class="ico">✦</div><div><b>The Word, Paddle Out, Pray</b></div></div>
+        </div>
+      </div>
+      <div class="foot"><span class="btn">Paddle out →</span></div>
+    </div></div><p class="cap"><b>Session start.</b> The series photo sits at the top. Below it is what's ahead, with times, so people know what they're committing to.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="x">✕</span><span>Look Closer · 4 of 7</span><span class="x">⋯</span></div>
+      <div class="scr">
+        <div class="swellbar"><b class="done"></b><i class="done"></i><b class="done"></b><i class="done"></i><b class="done"></b><i class="done"></i><b class="cur"></b><i></i><b></b><i></i><b></b><i></i><b></b></div>
+        <div class="eyebrow">Question 3 of 3</div>
+        <div class="t-l">What does Jesus do before He speaks to the man with leprosy?</div>
+        <div class="quote">"Moved with pity, he stretched out his hand and touched him…" <span class="small mut" style="font-style:normal">Mark 1:41</span></div>
+        <div class="input">Write your thoughts (only you can see this)…</div>
+        <div class="row small mut" style="margin-top:8px"><span>🎙 Voice note</span><span>·</span><span>Skip for now</span></div>
+      </div>
+      <div class="foot"><span class="btn ghost" style="flex:0 0 64px">‹</span><span class="btn">Next: The Word</span></div>
+    </div></div><p class="cap"><b>One step at a time.</b> The progress line shows each section as a dot. Answering is optional, so nobody gets stuck.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scr" style="text-align:center;justify-content:center">
+        <div style="font-size:46px;line-height:1">🌊</div>
+        <div class="t-xl">You paddled out.</div>
+        <p class="mut" style="margin:0 0 12px">Session 1 is done. This week's step: name one "net" that keeps you on the beach.</p>
+        <div class="card" style="text-align:left;padding:12px">
+          <div class="eyebrow">Memory verse</div>
+          <div class="serif" style="font-size:13.5px">"Follow me, and I will make you become fishers of men."</div>
+          <div class="small mut">Mark 1:17 (ESV) · Save as verse card</div>
+        </div>
+        <div class="card" style="text-align:left;padding:12px;margin-top:8px">
+          <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Up next</div><b>Not for the Strong Swimmers</b><div class="small mut">Mark 2 · 15 to 20 min</div></div><span class="x" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-ink);color:#fff">→</span></div>
+        </div>
+      </div>
+      <div class="foot"><span class="btn ghost">Share with a friend</span><span class="btn ghost">Group guide ⤓</span></div>
+    </div></div><p class="cap"><b>Finish.</b> A calm ending that gives the week's step, the memory verse and the next session. No streaks and no confetti.</p></div>
+  </div>
+  <div class="notes">
+    <div class="card"><h3>Why it works</h3><p>This is the same pattern good onboarding and course apps use. Each screen has one job and one main button, which is the easiest kind of design for people who are new to Bible study.</p></div>
+    <div class="card"><h3>Watch out</h3><p>Regular readers may find stepping through screens slow. A "View as one page" switch solves that.</p></div>
+    <div class="card"><h3>Best for</h3><p>Personal use and beginners. <b>Build effort: Low.</b></p></div>
+  </div>
+</section>
+
+<!-- =============== CONCEPT 2 =============== -->
+<section class="concept" id="c2">
+  <div class="c-head"><div class="c-num">2</div><div><h2>Tide Chart: the whole journey on one map</h2><p class="tag">The study home is a path through Mark, and each session is one scrolling page.</p></div></div>
+  <div class="phones">
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scr">
+        <div class="row" style="justify-content:space-between">
+          <div><div class="eyebrow">Bible study · Mark</div><div class="t-xl" style="font-size:26px">Who Then<br>Is This?</div></div>
+          <div class="ring"><span>3/17</span></div>
+        </div>
+        <div class="path">
+          <div class="setlbl">Set 1 · By the lake</div>
+          <div class="node done"><span class="dot">✓</span><b>1 · Called from the Water's Edge</b></div>
+          <div class="node done"><span class="dot">✓</span><b>2 · Not for the Strong Swimmers</b></div>
+          <div class="node cur"><span class="dot"></span><div class="nc"><div class="eyebrow">Next up · Mark 3</div><b>Your True Crew</b><div class="small mut">15 to 20 min · tap to continue</div></div></div>
+          <div class="node"><span class="dot"></span><span class="mut">4 · Reading the Conditions</span></div>
+          <div class="node"><span class="dot"></span><span class="mut">5 · Held Under</span></div>
+          <div class="setlbl">Set 2 · On the road</div>
+          <div class="node"><span class="dot"></span><span class="mut">8 · The Turn of the Tide</span></div>
+        </div>
+      </div>
+      <div class="tabbar"><span>⌂<br>Home</span><span class="on">≋<br>Studies</span><span>✎<br>Devotionals</span><span>☰<br>My log</span></div>
+    </div></div><p class="cap"><b>Study home.</b> The 17 sessions run down a coastline, grouped into "sets" (a set is a group of waves that arrives together). Everything's open, and you can jump to any session.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="x">‹</span><span>Session 1 · Mark 1</span><span class="x">⤓</span></div>
+      <div class="scr">
+        <div class="chips"><span class="chip">Lineup ✓</span><span class="chip">Read ✓</span><span class="chip on">Conditions</span><span class="chip">Look Closer</span><span class="chip">The Word</span></div>
+        <div class="sec"><div class="row"><b>The Lineup</b><span class="check done">✓</span></div></div>
+        <div class="sec"><div class="row"><b>Read It · Mark 1</b><span class="check done">✓</span></div></div>
+        <div class="sec" style="border-color:var(--accent)">
+          <div class="row"><b>Conditions</b><span class="small mut">1 min</span></div>
+          <p class="small" style="margin:6px 0 0">Mark is the shortest of the four Gospels, and the fastest. Most of this chapter happens around the <b>Sea of Galilee</b>, a big freshwater lake where fishing was hard, honest work. <b>Repent</b> (1:15) means to turn around…</p>
+        </div>
+        <div class="sec"><div class="row"><b>Look Closer</b><span class="small mut">3 questions</span></div></div>
+        <div class="sec"><div class="row"><b>The Word</b><span class="small mut">4 min</span></div></div>
+      </div>
+    </div></div><p class="cap"><b>Session page.</b> One scrolling page. The chips at the top jump to each section and tick off as you go. Regular readers can move fast.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="x">‹</span><span>Session 1 · Mark 1</span><span class="x">⤓</span></div>
+      <div class="scr">
+        <div class="sec" style="border-color:var(--accent)">
+          <div class="row"><b>Pray</b><span class="small mut">1 min</span></div>
+          <p class="serif small" style="margin:6px 0 0;font-style:italic">Jesus, You have authority over everything, and You still call ordinary people by name… Amen.</p>
+        </div>
+        <div class="sec"><div class="row"><b>Go Deeper</b><span class="small mut">optional</span></div><p class="small mut" style="margin:4px 0 0">Memorise Mark 1:17 · Luke 5:1–11</p></div>
+        <div style="margin-top:6px" class="card">
+          <div class="eyebrow">Using this with a group?</div>
+          <p class="small" style="margin:4px 0 8px">The group guide adds the reading split, extra questions and a leader's note.</p>
+          <span class="btn sm ghost">⤓ Download group guide (PDF)</span>
+        </div>
+      </div>
+      <div class="foot"><span class="btn">Mark session as done ✓</span></div>
+    </div></div><p class="cap"><b>End of the page.</b> One button marks the session as done. The group guide sits just above it.</p></div>
+  </div>
+  <div class="notes">
+    <div class="card"><h3>Why it works</h3><p>People can see the whole study at once, so they recognise where they are instead of having to remember (a core usability rule). The map also suits a self-paced study, because people dip in and out over weeks.</p></div>
+    <div class="card"><h3>Watch out</h3><p>A long page can feel like homework on a small phone. Keep sections collapsed until tapped.</p></div>
+    <div class="card"><h3>Best for</h3><p>Regular readers and self-paced study. <b>Build effort: Low to medium.</b></p></div>
+  </div>
+</section>
+
+<!-- =============== CONCEPT 3 =============== -->
+<section class="concept" id="c3">
+  <div class="c-head"><div class="c-num">3</div><div><h2>Swell Stories: tap through like Instagram stories</h2><p class="tag">Full-screen cards on photos. Tap the right side to go forward and the left to go back.</p></div></div>
+  <div class="phones">
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="story hero">
+        <div class="bars"><i class="done"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="row small" style="padding:0 20px;justify-content:space-between;opacity:.9"><span>The Lineup</span><span>✕</span></div>
+        <div class="body" style="justify-content:flex-end;padding-bottom:30px">
+          <div class="glass">
+            <p class="serif" style="margin:0;font-size:15px;line-height:1.55">You're standing on the sand, board under one arm, watching the water. Too cold. Too big. Then a friend jogs past, already wet: <i>"Come on. I'll paddle out with you."</i></p>
+          </div>
+          <p style="margin:14px 0 0;font-weight:600">When have you stood "on the beach" of something new?</p>
+        </div>
+        <div class="sfoot"><span class="wbtn">Tap to continue</span></div>
+      </div>
+    </div></div><p class="cap"><b>The Lineup card.</b> The study photo fills the screen and the story sits on a frosted panel. It's the most immersive of the five.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="story" style="background:linear-gradient(170deg,var(--sea1),var(--sea2))">
+        <div class="bars"><i class="done"></i><i class="half"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="row small" style="padding:0 20px;justify-content:space-between;opacity:.9"><span>Read It</span><span>✕</span></div>
+        <div class="body" style="justify-content:center;text-align:center">
+          <div class="cond" style="font-size:16px;letter-spacing:.14em;text-transform:uppercase;opacity:.8">Read</div>
+          <div class="t-xl" style="font-size:44px;color:#fff">Mark 1</div>
+          <p style="opacity:.85;margin:0 0 16px">45 verses · about 5 minutes</p>
+          <div class="glass" style="text-align:left">
+            <div class="row"><span style="font-size:20px">▶</span><div><b>Listen</b><div class="small" style="opacity:.8">Audio Bible, ESV</div></div></div>
+          </div>
+          <div class="glass" style="text-align:left;margin-top:8px">
+            <div class="row"><span style="font-size:20px">❡</span><div><b>Read the chapter</b><div class="small" style="opacity:.8">Opens the full-screen reader</div></div></div>
+          </div>
+        </div>
+        <div class="sfoot"><span class="wbtn">I've read it →</span></div>
+      </div>
+    </div></div><p class="cap"><b>Read It card.</b> People choose to listen or read. The study doesn't move on until they say they're done.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="story" style="background:linear-gradient(170deg,var(--sky2),var(--sea2))">
+        <div class="bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="half"></i></div>
+        <div class="row small" style="padding:0 20px;justify-content:space-between;opacity:.9"><span>Paddle Out</span><span>✕</span></div>
+        <div class="body">
+          <div class="cond" style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:24px">This week</div>
+          <div class="t-xl" style="color:#fff;font-size:30px">Name one "net" that keeps you on the beach.</div>
+          <p style="opacity:.9;margin:0 0 12px">A habit, a fear, a "not yet". Tell God about it in one honest sentence.</p>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="chip" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">A habit</span>
+            <span class="chip" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">A fear</span>
+            <span class="chip" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">"Not yet"</span>
+            <span class="chip" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">✎ Write my own</span>
+          </div>
+        </div>
+        <div class="sfoot"><span class="wbtn">Set a reminder for Wednesday</span></div>
+      </div>
+    </div></div><p class="cap"><b>Response card.</b> Quick chips make it easy to respond on a phone, and an optional reminder brings people back midweek.</p></div>
+  </div>
+  <div class="notes">
+    <div class="card"><h3>Why it works</h3><p>Everyone already knows how stories work, so nobody needs to learn the interface. Short cards suit the 15 to 20 minute length and feel fresh, nothing like a checklist.</p></div>
+    <div class="card"><h3>Watch out</h3><p>It's harder for longer reflection and for groups to follow together. Stories must never move on by themselves, and need large text options for accessibility.</p></div>
+    <div class="card"><h3>Best for</h3><p>Younger readers and the curious. <b>Build effort: Medium.</b></p></div>
+  </div>
+</section>
+
+<!-- =============== CONCEPT 4 =============== -->
+<section class="concept" id="c4">
+  <div class="c-head"><div class="c-num">4</div><div><h2>Buoys: Scripture first, questions in the margin</h2><p class="tag">The chapter is the main screen. Study "buoys" float beside the verses they're about.</p></div></div>
+  <div class="phones">
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="x">‹</span><span><b style="color:var(--ink)">Mark 1</b> · 1 of 3 buoys</span><span class="x">Aa</span></div>
+      <div class="scr">
+        <div class="card" style="padding:9px 11px;margin-bottom:10px"><div class="eyebrow">Before you read · The Lineup</div><div class="small">When have you stood "on the beach" of something new? <a href="#c4">Read the story</a></div></div>
+        <p class="verse"><sup>16</sup>Passing alongside the Sea of Galilee, he saw Simon and Andrew the brother of Simon casting a net into the sea, for they were fishermen. <sup>17</sup>And Jesus said to them, <span class="hl">"Follow me, and I will make you become fishers of men."</span><span class="buoy" style="top:110px">1</span> <sup>18</sup>And immediately they left their nets and followed him.</p>
+        <p class="verse"><sup>21</sup>And they went into Capernaum, and immediately on the Sabbath he entered the synagogue and was teaching. <sup>22</sup>And they were astonished at his teaching, for he taught them as one who had authority…<span class="buoy" style="top:44px;background:var(--surface);color:var(--accent-ink);border:2px solid var(--accent)">2</span></p>
+      </div>
+      <div class="foot" style="padding-top:6px"><span class="btn sm ghost">≡ Conditions</span><span class="btn sm ghost">▶ Listen</span></div>
+    </div></div><p class="cap"><b>The reader.</b> People read the chapter itself. Numbered buoys in the margin mark where a question sits, and Conditions is one tap away.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="x">‹</span><span><b style="color:var(--ink)">Mark 1</b> · 3 of 3 buoys</span><span class="x">Aa</span></div>
+      <div class="scr">
+        <p class="verse"><sup>40</sup>And a leper came to him, imploring him, and kneeling said to him, "If you will, you can make me clean." <sup>41</sup><span class="hl">Moved with pity, he stretched out his hand and touched him</span> and said to him, "I will; be clean."</p>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="eyebrow">Buoy 3 · Look Closer</div>
+        <div class="t-l" style="font-size:20px">What does Jesus do before He speaks to the man?</div>
+        <div class="input" style="min-height:62px">Your answer (private)…</div>
+        <div class="row" style="margin-top:10px;gap:8px"><span class="btn sm ghost" style="flex:1">Later</span><span class="btn sm" style="flex:2">Save · finish reading</span></div>
+      </div>
+    </div></div><p class="cap"><b>A buoy opens.</b> A bottom sheet (a panel that slides up from the bottom) shows the question, with the verse still visible behind it. The answer is tied to that verse.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="x">‹</span><span>After reading</span><span class="x">⤓</span></div>
+      <div class="scr">
+        <div class="eyebrow">The Word</div>
+        <div class="t-l">Who then is this?</div>
+        <p class="small" style="margin:0 0 6px">Mark 1 shows it three ways:</p>
+        <div class="list">
+          <div class="row"><div class="ico">⚓</div><div><b>His authority</b><div class="small mut">Even evil spirits "obey him" (1:27)</div></div></div>
+          <div class="row"><div class="ico">↗</div><div><b>His call</b><div class="small mut">"I will make you…" (1:17)</div></div></div>
+          <div class="row"><div class="ico">✋</div><div><b>His heart</b><div class="small mut">He touched him first (1:41)</div></div></div>
+        </div>
+        <div class="card" style="padding:10px;margin-top:8px"><div class="eyebrow">Your buoys</div><div class="small mut">3 answers saved · <a href="#c4">review</a></div></div>
+      </div>
+      <div class="foot"><span class="btn">Paddle Out & Pray →</span></div>
+    </div></div><p class="cap"><b>After reading.</b> The Word sums up what the chapter showed, linked back to the verses. Then come Paddle Out and Pray.</p></div>
+  </div>
+  <div class="notes">
+    <div class="card"><h3>Why it works</h3><p>The Bible text stays at the centre and questions appear exactly where they belong. This is the most distinctive of the five and the clearest break from a plan checklist. It shows the habit of reading the text closely.</p></div>
+    <div class="card"><h3>Watch out</h3><p>It needs a proper Bible reader in the app, and ESV licensing for showing whole chapters (check the Crossway terms or use their API). It's the most work to build.</p></div>
+    <div class="card"><h3>Best for</h3><p>Readers who want to grow in reading the Bible for themselves. <b>Build effort: High.</b></p></div>
+  </div>
+</section>
+
+<!-- =============== CONCEPT 5 =============== -->
+<section class="concept" id="c5">
+  <div class="c-head"><div class="c-num">5</div><div><h2>Crew Mode: study together, on everyone's phone</h2><p class="tag">Study on your own, or start a "crew" and everyone's phone follows the leader through the session.</p></div></div>
+  <div class="phones">
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scr">
+        <div class="eyebrow" style="margin-top:8px">Session 1 · Mark 1</div>
+        <div class="t-xl">How are you studying today?</div>
+        <div class="card" style="margin:8px 0;padding:12px"><div class="row"><div class="ico">◐</div><div><b>On my own</b><div class="small mut">15 to 20 min, at your own pace</div></div></div></div>
+        <div class="card" style="padding:12px;border-color:var(--accent)">
+          <div class="row"><div class="ico">⚑</div><div><b>With a crew</b><div class="small mut">Lead a group. Everyone follows on their phone</div></div></div>
+          <div class="code">WAVE 42</div>
+          <div class="row" style="justify-content:space-between"><div class="row" style="gap:0;padding-left:8px"><span class="av" style="background:#D9703A">AK</span><span class="av" style="background:#4FA9A6">JM</span><span class="av" style="background:#5C5E70">SR</span><span class="av" style="background:#A9501F">+2</span></div><span class="small mut">5 joined</span></div>
+        </div>
+        <p class="small mut" style="text-align:center;margin:8px 0 0">No app? <a href="#c5">Download the group guide (PDF)</a></p>
+      </div>
+      <div class="foot"><span class="btn">Start with crew</span></div>
+    </div></div><p class="cap"><b>Choose how.</b> The leader shares a short code (or a QR code), and friends join from the app or the website. The PDF is still there for groups that use paper.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="live">Leading · 5 following</span><span class="x">⋯</span></div>
+      <div class="scr">
+        <div class="eyebrow">Read It · reading split</div>
+        <div class="list" style="margin:6px 0 10px">
+          <div class="row"><span class="check done">✓</span><div><b>1:1–13</b> <span class="mut small">· AK read</span></div></div>
+          <div class="row"><span class="check done">✓</span><div><b>1:14–20</b> <span class="mut small">· JM read</span></div></div>
+          <div class="row" style="background:var(--note-bg);border-radius:8px;padding:7px 6px"><span class="check" style="border-color:var(--accent)"></span><div><b>1:21–34</b> <span class="small" style="color:var(--note)">· SR reading now</span></div></div>
+          <div class="row"><span class="check"></span><div><b>1:35–45</b> <span class="mut small">· you</span></div></div>
+        </div>
+        <div class="card" style="padding:10px"><div class="eyebrow">Leader's note</div><div class="small">"Fishers of men" means people, not men only. Say this plainly so everyone hears that the call is to them.</div></div>
+        <div style="margin-top:10px"><div class="row small mut" style="justify-content:space-between"><span>Session time</span><span>8 of 20 min</span></div><div class="timer"><i></i></div></div>
+      </div>
+      <div class="foot"><span class="btn">Move crew to Conditions →</span></div>
+    </div></div><p class="cap"><b>Leader view.</b> The leader moves everyone on together. Leader's notes and a gentle time guide appear only on the leader's phone.</p></div>
+
+    <div class="phone-col"><div class="phone"><div class="notch"></div><div class="screen">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="appbar"><span class="live">Following the leader</span><span class="x">✕</span></div>
+      <div class="scr">
+        <div class="eyebrow">Look Closer · discuss together</div>
+        <div class="t-l">What amazed people about the way Jesus taught?</div>
+        <div class="quote">"…he taught them as one who had authority, and not as the scribes." <span class="small mut" style="font-style:normal">Mark 1:22</span></div>
+        <div class="input" style="min-height:58px">Jot a note for yourself (private)…</div>
+        <div class="card" style="padding:10px;margin-top:10px"><div class="eyebrow">Pray for each other</div><div class="small mut">Add a prayer request for the crew (optional, shared with your crew only)</div></div>
+      </div>
+      <div class="foot"><span class="btn ghost">Saved to My log ✓</span></div>
+    </div></div><p class="cap"><b>Member view.</b> Everyone sees the same question at the same time. Notes stay private, and prayer requests are shared only if someone chooses to.</p></div>
+  </div>
+  <div class="notes">
+    <div class="card"><h3>Why it works</h3><p>This answers your "both" choice directly. The same session works alone or in a group, and the group guide PDF covers groups who'd rather use paper. Sharing a link or code to join, as Zoom and Kahoot do, is familiar to people.</p></div>
+    <div class="card"><h3>Watch out</h3><p>It needs live syncing between phones and some care with privacy and safeguarding for prayer requests. A sensible first version is a shared link with no syncing.</p></div>
+    <div class="card"><h3>Best for</h3><p>Small groups, youth groups and surf-club Bible studies. <b>Build effort: High</b>, or medium for the simple first version.</p></div>
+  </div>
+</section>
+
+<!-- =============== COMPARE =============== -->
+<section class="concept" id="compare">
+  <div class="c-head"><div class="c-num">≈</div><div><h2>Side by side</h2><p class="tag">You can mix concepts. They share the same content underneath.</p></div></div>
+  <div class="cmpwrap"><table class="cmp">
+    <thead><tr><th>Concept</th><th>Feels like</th><th>Best for</th><th>Group use</th><th>Build effort</th><th>How it differs from bible.com</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 Stepper</b></td><td>A guided course</td><td>Beginners, personal use</td><td>PDF guide</td><td>Low</td><td>Moves through your study sections, not a reading checklist</td></tr>
+      <tr><td><b>2 Tide Chart</b></td><td>A map of the journey</td><td>Self-paced readers</td><td>PDF guide</td><td>Low to medium</td><td>Sessions in themed "sets" on a coastline path, with no day numbers</td></tr>
+      <tr><td><b>3 Stories</b></td><td>Instagram stories</td><td>Younger readers, the curious</td><td>Weak</td><td>Medium</td><td>Full-screen photo cards, with quick-tap responses</td></tr>
+      <tr><td><b>4 Buoys</b></td><td>A study Bible</td><td>Growing readers</td><td>PDF guide</td><td>High</td><td>Questions sit inside the Scripture text itself</td></tr>
+      <tr><td><b>5 Crew</b></td><td>Studying in a room together</td><td>Groups</td><td>Built in</td><td>High (medium for the simple version)</td><td>Live group sessions that follow a leader</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box" style="margin-top:20px"><b>My suggestion:</b> use <b>2 Tide Chart</b> for the study home and <b>1 Stepper</b> inside each session, with a "view as one page" switch. Both are low effort, easy to use and fit self-paced study. Add <b>5 Crew</b> later as the group feature, and use the PDF group guide until then. Concept 4 would make a strong version 2 once the app has a Bible reader.</div>
+</section>
+</main>
+
+<footer><div class="wrap">Word on the Water · Mockup ideas for discussion, not final designs. Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), copyright © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</div></footer>
+
+<script>
+document.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){
+  document.documentElement.setAttribute('data-scheme',b.dataset.s);
+  document.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+})});
+</script>
+</body>
+</html>
