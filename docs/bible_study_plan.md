@@ -42,7 +42,7 @@ Source material, in [word-on-the-water-mark-study](word-on-the-water-mark-study/
 
 ### One limit to accept
 
-Safari on iPhone can delete `localStorage` for a site not visited in about seven days of browser use. A self-paced study is exactly that case. Installed home-screen apps are far less affected, and the server-set progress cookie is not capped in the same way. So in version 1 **ticks should survive, answers might not** (accepted 26 December). Say so beside the answer boxes ("Saved on this device only"), suggest adding the site to the home screen, and offer "Copy my answers" on the completion screen. Real durability needs accounts, which can reuse the planned magic-link sign-in ([login_plan.md](login_plan.md)). Verify the current Safari behaviour on a real phone in step 4.
+Safari on iPhone can delete `localStorage` for a site not visited in about seven days of browser use. A self-paced study is exactly that case. Installed home-screen apps are far less affected, and the server-set progress cookie is not capped in the same way. So in version 1 **ticks should survive, answers might not** (accepted 26 December). Say so beside the answer boxes ("Saved on this device only"), and offer "Copy my answers" on the completion screen. Adding the site to the home screen helps only **before** answers are written: on iPhone the home screen app gets a one-time copy of cookies but not of `localStorage`, so someone who adds it later keeps the ticks and sees empty answers. The notice must say so. Real durability needs accounts, which can reuse the planned magic-link sign-in ([login_plan.md](login_plan.md)). Verify the current Safari behaviour on a real phone in step 4.
 
 ## 3. Pages
 
@@ -205,7 +205,8 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] Reopened session: "Completed" banner, saved answers, "Go through it again"
 - [ ] "Copy my answers" on the completion screen
 - [ ] Welcome dialog on the first visit
-- [ ] A line suggesting "Add to Home Screen"
+- [ ] "Add to Home Screen" card on the completion screen and study home ([design](design/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
+- [ ] Card hidden when opened from the home screen; "Not now" hides it for 7 days
 - [ ] e2e: finish a session, return, see the tick and answers
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Pull request green and merged
@@ -244,6 +245,23 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] VoiceOver or TalkBack pass through one session
 - [ ] Note the result here
 
+### Step 8: Site-wide Add to Home Screen banner (after the study is live)
+
+Separate from the study, on its own branch `feat/home-screen-banner`. Design: [pwa_notice.html](design/pwa_notice.html), "Chosen".
+
+- [ ] Measure the landing page JavaScript cost of a lazy-loaded banner; if it does not fit, agree a new limit (ADR 0010) before building
+- [ ] Failing tests: when the banner shows and hides
+- [ ] Never shown when opened from the home screen, on desktop, inside another app's browser, or on study session pages
+- [ ] On Android, shown only when the browser offers installing; "Add" opens its install box
+- [ ] On iPhone, "Show me how" opens the steps
+- [ ] Appears after a little scrolling, above the bottom bar, without moving the page
+- [ ] Close hides it for 7 days; "I've already added it" hides it for good in that browser
+- [ ] "Add to Home Screen" link in the menu
+- [ ] Privacy policy and `docs/privacy.md` mention the stored choice
+- [ ] e2e, axe and Lighthouse pass
+- [ ] Real-phone check of the wording, steps and detection on iPhone and Android
+- [ ] Pull request green and merged, then promoted (Hendrik)
+
 ### Also due on 2 January (not part of the study)
 
 - [ ] Wind & Sea email banner (`emailBanner` in its `series.yml`)
@@ -276,6 +294,7 @@ Decided by Hendrik, 26 December 2026:
 - Ready-made PDF downloads.
 - Live by Saturday 2 January 2027, the whole study at once.
 - The drafts may be committed to the public repository.
+- Add to Home Screen: a card in the study (Step 5) and a site-wide banner for anyone who has not added the site (Step 8).
 
 Still open (the assumption applies until answered):
 
