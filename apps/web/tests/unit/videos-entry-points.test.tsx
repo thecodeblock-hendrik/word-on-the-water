@@ -25,7 +25,15 @@ afterEach(() => {
 });
 
 const labels = (links: HTMLElement[]) => links.map((link) => link.textContent);
-const WITH_VIDEOS = ["About", "Devotionals", "Bible", "Videos", "Start here", "What we believe"];
+const WITH_VIDEOS = [
+  "About",
+  "Devotionals",
+  "Bible",
+  "Videos",
+  "Series",
+  "Start here",
+  "What we believe",
+];
 
 describe("the Videos link", () => {
   it("comes after Bible, or after Devotionals while the Bible is off", () => {

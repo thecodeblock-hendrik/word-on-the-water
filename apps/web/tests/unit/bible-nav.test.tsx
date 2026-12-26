@@ -21,13 +21,20 @@ afterEach(() => {
 });
 
 describe("navLinks", () => {
-  it("is the five section links while the Bible is off", () => {
+  it("is the five section links (with Series) while the Bible is off", () => {
     expect(navLinks(false)).toEqual(NAV_LINKS);
   });
 
   it("puts Bible after Devotionals when it is on", () => {
     const labels = navLinks(true).map((l) => l.label);
-    expect(labels).toEqual(["About", "Devotionals", "Bible", "Start here", "What we believe"]);
+    expect(labels).toEqual([
+      "About",
+      "Devotionals",
+      "Bible",
+      "Series",
+      "Start here",
+      "What we believe",
+    ]);
     expect(navLinks(true)[2]).toMatchObject({ href: "/bible", match: "/bible" });
   });
 });
@@ -79,13 +86,20 @@ describe("NavLink", () => {
 });
 
 describe("Header with the Bible on", () => {
-  it("lists five links with Bible third", () => {
+  it("lists six links with Bible third", () => {
     render(<Header />);
     const nav = screen.getByRole("navigation", { name: "Main" });
     const labels = within(nav)
       .getAllByRole("link")
       .map((l) => l.textContent);
-    expect(labels).toEqual(["About", "Devotionals", "Bible", "Start here", "What we believe"]);
+    expect(labels).toEqual([
+      "About",
+      "Devotionals",
+      "Bible",
+      "Series",
+      "Start here",
+      "What we believe",
+    ]);
     expect(within(nav).getByRole("link", { name: "Bible" })).toHaveAttribute("href", "/bible");
   });
 
@@ -98,6 +112,7 @@ describe("Header with the Bible on", () => {
       "About",
       "Devotionals",
       "Bible",
+      "Series",
       "Start here",
       "What we believe",
     ]);
@@ -109,7 +124,7 @@ describe("Header with the Bible on", () => {
     render(<Header />);
     const nav = screen.getByRole("navigation", { name: "Main" });
     expect(within(nav).queryByRole("link", { name: "Bible" })).not.toBeInTheDocument();
-    expect(within(nav).getAllByRole("link")).toHaveLength(4);
+    expect(within(nav).getAllByRole("link")).toHaveLength(5);
   });
 });
 

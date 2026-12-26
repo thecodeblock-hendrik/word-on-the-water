@@ -43,6 +43,14 @@ export function Coming({
           <p className="text-muted">{coming.intro}</p>
         </div>
         <WeeklyCard offer={weekly} devotional={devotional} series={series} />
+        <p className="mt-3">
+          <Link
+            href="/series"
+            className="inline-flex min-h-11 items-center font-ui font-semibold text-accent-ink underline underline-offset-2"
+          >
+            See all series &rarr;
+          </Link>
+        </p>
         <div
           role="region"
           aria-label="Devotional preview"

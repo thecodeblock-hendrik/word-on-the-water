@@ -38,7 +38,12 @@ describe("devotional page", () => {
   it("has the crumbs, one h1, the summary and the byline", async () => {
     await renderPage();
     const crumbs = screen.getByRole("navigation", { name: /breadcrumb/i });
-    expect(crumbs).toHaveTextContent("Devotionals / Advent / 1 of 5");
+    expect(crumbs).toHaveTextContent("Series / Advent / 1 of 5");
+    expect(within(crumbs).getByRole("link", { name: "Series" })).toHaveAttribute("href", "/series");
+    expect(within(crumbs).getByRole("link", { name: "Advent" })).toHaveAttribute(
+      "href",
+      "/series/advent",
+    );
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("More Than Watchmen");
     expect(screen.getByText("Advent · 1 of 5", { selector: "p" })).toBeInTheDocument();

@@ -12,6 +12,8 @@ type Props = {
   frame: string;
   /** Places the picture in its frame. */
   className: string;
+  /** Load at once and first (the default). Pass false for pictures below the first screen. */
+  eager?: boolean;
 };
 
 /**
@@ -20,14 +22,14 @@ type Props = {
  * so both pictures load at once and first: a lazy one waits for the layout, which took the largest
  * paint from 1.7s to 2.9s. The price is fetching the hidden one too, a few kilobytes.
  */
-export function SeriesArt({ slug, sizes, frame, className }: Props) {
+export function SeriesArt({ slug, sizes, frame, className, eager = true }: Props) {
   return SERIES_ART.map((file, i) => (
     <span key={file} className={`${SCHEMES[i]} ${frame}`}>
       <ContentImage
         src={mediaUrl("series", slug, file)}
         alt=""
-        loading="eager"
-        fetchPriority="high"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         width={640}
         height={1024}
         sizes={sizes}

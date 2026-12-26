@@ -16,11 +16,13 @@ export function ArticleHead({ devotional, series }: { devotional: Devotional; se
   return (
     <>
       <nav aria-label="Breadcrumb" className="pt-[22px] font-ui text-[13px] text-muted">
-        <Link href="/#coming" className="underline">
-          Devotionals
+        <Link href="/series" className="underline">
+          Series
         </Link>
         {" / "}
-        <span>{series.title}</span>
+        <Link href={`/series/${series.slug}`} className="underline">
+          {series.title}
+        </Link>
         {" / "}
         {meta.seriesNumber} of {series.outline.length}
       </nav>

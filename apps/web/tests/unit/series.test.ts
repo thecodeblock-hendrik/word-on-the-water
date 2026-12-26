@@ -27,7 +27,7 @@ describe("parseSeries", () => {
   it("reads an optional art focus and maps it to a class", () => {
     expect(artFocusClass(parseSeries(source, "advent"))).toBe("object-center");
     const low = parseSeries(`artFocus: low\n${source}`, "wind-and-sea");
-    expect(artFocusClass(low)).toBe("object-[center_90%]");
+    expect(artFocusClass(low)).toBe("object-[center_90%] lg:object-[center_76%]");
     expect(() => parseSeries(`artFocus: sideways\n${source}`, "x")).toThrow(/artFocus/);
   });
 

@@ -10,7 +10,7 @@ const art = "absolute inset-0 size-full object-cover";
 const sizes = "(min-width: 768px) 340px, 100vw";
 
 /** One bar per week of the series: weeks read so far and this week filled in. Decorative; the text says the week. */
-function Progress({ week, weeks }: { week: number; weeks: number }) {
+export function Progress({ week, weeks }: { week: number; weeks: number }) {
   return (
     <div aria-hidden="true" className="flex gap-1.5">
       {Array.from({ length: weeks }, (_, i) => (
