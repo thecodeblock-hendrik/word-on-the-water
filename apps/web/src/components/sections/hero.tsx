@@ -46,7 +46,8 @@ export function Hero({ series }: { series: Series }) {
           className="font-display text-[clamp(3.6rem,15vw,12rem)] font-bold uppercase leading-[.86]"
         >
           <span className="block">{hero.headline[0]}</span>{" "}
-          <span className="block">{hero.headline[1]}</span>
+          {/* Kept out of the board's column, so a wider fallback font wraps instead of running under it. */}
+          <span className="block md:mr-[34%] min-[1100px]:mr-[260px]">{hero.headline[1]}</span>
         </h2>
         <div className="md:mt-8 md:grid md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-7">
           <div className="flex flex-col items-start">

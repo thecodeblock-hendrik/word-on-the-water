@@ -55,11 +55,17 @@ for (const width of [768, 1024, 1280, 1920]) {
     await expect(page.locator(`${hero} [data-board=big]`)).toBeVisible();
   });
 
-  for (const fonts of ["loaded", "blocked"]) {
+  for (const fonts of ["loaded", "blocked", "wide"]) {
     test(`at ${width}px with fonts ${fonts}, the big board is clear of the words`, async ({
       browser,
     }) => {
-      const { page } = await open(browser, width, 900, fonts === "blocked");
+      const { page } = await open(browser, width, 900, fonts !== "loaded");
+      if (fonts === "wide") {
+        // A machine without Arial (Linux, many Android phones) falls back to a much wider font.
+        await page
+          .locator(`${hero} h2`)
+          .evaluate((h2) => (h2.style.fontFamily = 'Verdana, "DejaVu Sans", sans-serif'));
+      }
       const covered = await page.locator(hero).evaluate((section) => {
         const board = section.querySelector("[data-board=big]")!.getBoundingClientRect();
         const words = section.querySelectorAll("h2 span, blockquote, [data-lede], a");
