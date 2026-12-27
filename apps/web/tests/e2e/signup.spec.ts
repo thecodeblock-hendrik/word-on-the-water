@@ -204,12 +204,10 @@ test.describe("/thank-you", () => {
     ).toHaveAttribute("href", "/privacy");
   });
 
-  test("has no Subscribe button, and the menu stays at the right edge", async ({ page }) => {
+  test("shows the Follow button, and the menu stays at the right edge", async ({ page }) => {
     await page.goto("/thank-you");
     const header = page.getByRole("banner");
-    await expect(header.getByRole("link", { name: /subscribe|get the devotional/i })).toHaveCount(
-      0,
-    );
+    await expect(header.getByRole("link", { name: "Follow on Instagram" })).toBeVisible();
     const width = page.viewportSize()!.width;
     if (width < 1024) {
       const menu = (await header.getByRole("button", { name: "Menu" }).boundingBox())!;

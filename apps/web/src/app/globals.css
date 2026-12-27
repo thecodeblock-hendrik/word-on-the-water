@@ -9,6 +9,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
   --color-deep: var(--deep);
   --color-on-deep: var(--on-deep);
   --color-on-deep-muted: var(--on-deep-muted);

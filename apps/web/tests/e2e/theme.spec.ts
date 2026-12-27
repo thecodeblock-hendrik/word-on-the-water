@@ -16,7 +16,7 @@ test("the toggle is the last item at the top right of the header from lg", async
   test.skip(page.viewportSize()!.width < 1024, "a menu row below lg");
   await page.goto("/");
   const toggle = (await (await themeToggle(page)).boundingBox())!;
-  const cta = (await page.getByRole("link", { name: /get the devotional/i }).boundingBox())!;
+  const cta = (await page.getByRole("link", { name: "Follow on Instagram" }).boundingBox())!;
   const header = (await page.getByRole("banner").boundingBox())!;
   expect(toggle.x).toBeGreaterThan(cta.x + cta.width);
   expect(toggle.y + toggle.height).toBeLessThan(header.y + header.height);

@@ -21,5 +21,6 @@ describe("the header Follow button", () => {
     expect(link).toHaveTextContent("Follow");
     expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     expect(link.className).toMatch(/min-h-11/);
+    expect(link.className).toMatch(/\brounded-full\b/);
   });
 });

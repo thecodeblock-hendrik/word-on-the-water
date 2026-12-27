@@ -1,4 +1,4 @@
-import { buttonClasses } from "@/components/ui/button";
+import { pillClasses } from "@/components/ui/pill";
 import { INSTAGRAM_URL } from "@/lib/site";
 
 /** The header's one call to action. Below 375px it is the icon alone, so the site name still fits. */
@@ -9,7 +9,7 @@ export function FollowCta() {
       target="_blank"
       rel="noopener"
       aria-label="Follow on Instagram"
-      className={`${buttonClasses("primary")} ml-auto max-[419px]:px-3.5 max-[374px]:size-11 max-[374px]:px-0 lg:ml-0`}
+      className={`${pillClasses()} ml-auto max-[419px]:px-3.5 max-[374px]:size-11 max-[374px]:px-0 lg:ml-0`}
     >
       <svg
         viewBox="0 0 24 24"

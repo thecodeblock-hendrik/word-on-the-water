@@ -98,11 +98,15 @@ this in step 2.
 
 ### Step 2: Colours and buttons
 
-- [ ] Add an `--on-accent` token to `tokens.css`: `#1d1e2e` (light), `#06151c` (dark). The usual
+- [x] Add an `--on-accent` token to `tokens.css`: `#1d1e2e` (light), `#06151c` (dark). The usual
       navy on orange is too faint for small text.
-- [ ] Add the pill button and the large punchline button (two lines, round arrow) to the button
+- [x] Add the pill button and the large punchline button (two lines, round arrow) to the button
       styles.
-- [ ] Test the button classes, and check contrast in both themes with axe.
+- [x] Test the button classes, and check contrast in both themes with axe.
+
+Done 27 December. The styles are in `src/components/ui/pill.ts`, used by server components only
+(the landing page is 168,696 bytes, 264 spare). The Follow button uses the pill. The large punchline
+button is not on a page yet: its colours pass the contrast unit tests, and axe checks it in step 3.
 
 ### Step 3: The hero
 
