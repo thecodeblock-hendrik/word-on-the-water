@@ -23,7 +23,7 @@ The page from top to bottom:
 1. Header with **Follow**
 2. Hero (the two layouts above)
 3. About: "Faith that holds when the sets roll in"
-4. The season's sticker board, with a card for the chosen week
+4. "This season's quiver", then this week's devotional
 5. "Watch this week's reel"
 6. In planning and Advent videos
 7. Start here
@@ -37,7 +37,7 @@ The page from top to bottom:
 | Hero | Navy, verse and logo | "One a week. At dawn." in two layouts, above |
 | Hero button | Get the weekly devotional | **One devotional. Every Saturday at dawn.**, goes to What's coming |
 | About, Start here, beliefs, writer | Current styles | Same words, bolder headings and new cards |
-| What's coming | Series card and preview | One surfboard with a sticker a week, and a card for the chosen week (step 8) |
+| What's coming | Series card and preview | The quiver (one board per week of the series), then the devotional |
 | Reel | None | **Watch this week's reel**, above the In planning card |
 | Email band | "One devotional. Every Saturday at dawn." | "Prefer it by email?" (landing page only) |
 | Footer | Email | Instagram and Email |
@@ -192,31 +192,16 @@ pushed. The other five projects pass. Lighthouse (median, landing and devotional
 accessibility and SEO 100, LCP about 1.75 s, CLS 0. Best practices is 96 locally, only because the
 two Vercel analytics scripts do not exist outside Vercel.
 
-### Step 8: The sticker board
+### Step 8: Swell forecast instead of the quiver
 
-Chosen 27 December, after the quiver was built: option F in
-[devotional_completed.html](design/devotional_completed.html), now part of
-[option-13b.html](design/landing_follow/option-13b.html). It replaces the quiver (step 4) and the
-devotional card under it.
+Chosen 27 December: option D, the swell forecast, in
+[devotional_completed.html](design/devotional_completed.html), so the week and its devotional sit
+together. The sticker board (F) was tried and dropped, because the board felt separate from the
+devotional.
 
-| Screen | Layout |
-|---|---|
-| Phones | The board, stickers slightly overlapping, then the card below it |
-| Tablet and desktop (768px and up) | The board on the left, the card beside it |
-
-- One sticker per week of the series. A published week can be tapped; a later week is a dashed
-  sticker with its number and date.
-- The latest week is chosen at first. Choosing another shows its card: week, date, conditions,
-  title, one line, passage, read time and the link. Radio buttons and CSS only, no JavaScript.
-- Heading "The season's board", or "A full board" once every week is out, with "N of M Saturdays are
-  on the board". A finished series also says when the next one starts.
-- Each devotional has an optional `sticker:` word (12 letters at most); without it the sticker shows
-  the week number. A series can have up to 13 weeks (a test checks this).
-
-- [x] 8a: Update the design and this plan.
-- [ ] 8b: `sticker:` field, its documentation, and a word for each devotional written so far.
-- [ ] 8c: Build the board (tests first) and remove the quiver.
-- [ ] 8d: Check all screens, themes, keyboard, no JavaScript and budgets; update `CLAUDE.md`.
+- [ ] Choose the swell graph: D, or J, K or L in the same file.
+- [ ] Update the design and this plan for the chosen graph.
+- [ ] Build it (tests first) and remove the quiver.
 
 ### Step 9: Go live
 
