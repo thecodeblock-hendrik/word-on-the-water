@@ -181,11 +181,16 @@ fixed on the way (the bar was still sliding over Undo when the test looked).
 ### Step 7: Check everything
 
 - [ ] All six browser projects pass, with no serious or critical axe findings.
-- [ ] No sideways scrolling at 320px; landscape phone checked.
-- [ ] Without JavaScript: the hero, the buttons and the links still work.
-- [ ] Lighthouse: LCP under 2.0 s, CLS under 0.05, scores as in `CLAUDE.md` section 5.
-- [ ] Videos, chat and Bible flags off: no gaps or dead links.
-- [ ] Update `CLAUDE.md` (sections 1, 5 and 9).
+- [x] No sideways scrolling at 320px; landscape phone checked.
+- [x] Without JavaScript: the hero, the buttons and the links still work.
+- [x] Lighthouse: LCP under 2.0 s, CLS under 0.05, scores as in `CLAUDE.md` section 5.
+- [x] Videos, chat and Bible flags off: no gaps or dead links.
+- [x] Update `CLAUDE.md` (sections 1, 5 and 9).
+
+Done 27 December, except Firefox, which does not launch on this Mac: CI runs it once the branch is
+pushed. The other five projects pass. Lighthouse (median, landing and devotional): performance 99,
+accessibility and SEO 100, LCP about 1.75 s, CLS 0. Best practices is 96 locally, only because the
+two Vercel analytics scripts do not exist outside Vercel.
 
 ### Step 8: Go live
 
