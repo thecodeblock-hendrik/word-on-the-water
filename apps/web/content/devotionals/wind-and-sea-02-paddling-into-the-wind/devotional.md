@@ -3,7 +3,6 @@ title: Paddling into the Wind
 publishAt: 2027-01-09
 author: H
 series: wind-and-sea
-sticker: "Wind"
 seriesNumber: 2
 passages: ["Mark 6:45–52"]
 summary: The disciples rowed all night and got nowhere. They couldn't see Jesus, but He could see them.

@@ -67,7 +67,6 @@ A header block between `---` lines, then these sections in this order. Go Deeper
 | `keyVerse` | `text` and `ref` for the social verse card |
 | `imageAlt` | Alt text for the verse card |
 | `sharePrompt` | Optional, up to 80 characters, shown beside Copy link. Default: "Know a mate who needs this?" |
-| `sticker` | Optional. One word (12 letters at most) for this week's sticker on the landing page's surfboard, such as `Wait`. Without it the sticker shows the week number |
 | `reel` | Optional. The `https://www.instagram.com/...` address of the week's reel, for "Watch this week's reel" on the landing page. Add it in a pull request once the reel is posted; until then the panel links to the Instagram profile. The panel quotes the first pull quote (a `> ` line), or the `summary` |
 
 Unknown header fields are rejected, so a typo such as `autor` is caught.

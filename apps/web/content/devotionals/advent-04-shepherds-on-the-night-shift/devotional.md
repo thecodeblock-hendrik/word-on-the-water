@@ -3,7 +3,6 @@ title: Shepherds on the Night Shift
 publishAt: 2026-12-19
 author: H
 series: advent
-sticker: "Night shift"
 seriesNumber: 4
 passages: ["Luke 2:8–20"]
 summary: The first people to hear that Jesus was born weren't priests or kings. They were shepherds working the night shift, and the news was for them.
