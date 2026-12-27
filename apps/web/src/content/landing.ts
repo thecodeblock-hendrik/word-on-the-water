@@ -55,16 +55,8 @@ export const about = {
 };
 
 export const coming = {
-  eyebrow: "What's coming",
-  heading: "Read it before the paddle out",
-  intro:
-    "The next wave is always coming. Sign up for the weekly devotional and never miss a set.",
+  heading: "This season's quiver",
   offers: [
-    {
-      status: "Rolling in consistently",
-      title: "Weekly devotional",
-      body: "A five-minute read each Saturday. One passage, one thought, one question to take into the week.",
-    },
     {
       status: "In planning",
       title: "Bible teaching series",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Progress } from "@/components/sections/weekly-card";
+import { Progress } from "@/components/series/progress";
 import { SeriesArt } from "@/components/videos/series-art";
 import { artFocusClass } from "@/lib/devotionals/series";
 import type { SeriesEntry } from "@/lib/devotionals/series-archive";

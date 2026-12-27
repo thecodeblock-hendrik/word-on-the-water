@@ -138,14 +138,18 @@ Checked in five browsers (Firefox runs in CI); real phones are checked in step 8
 
 ### Step 4: The quiver and the devotional
 
-- [ ] Tests: one board per week in the series outline; the current week painted; published weeks are
+- [x] Tests: one board per week in the series outline; the current week painted; published weeks are
       links; later weeks show their date and are not links. Cover a 5 week and a 6 week series.
-- [ ] Build `quiver.tsx` under the heading "This season's quiver" with the series description,
+- [x] Build `quiver.tsx` under the heading "This season's quiver" with the series description,
       using the logic in `src/lib/devotionals/series-view.ts`.
-- [ ] On phones the row swipes; every board can be reached with the keyboard.
-- [ ] Turn the devotional preview into one card: title, date, excerpt, passage, read time,
+- [x] On phones the row swipes; every board can be reached with the keyboard.
+- [x] Turn the devotional preview into one card: title, date, excerpt, passage, read time,
       conditions and "Read the full devotional". Keep "See all series".
-- [ ] Remove `weekly-card.tsx` once nothing uses it. Update `coming.test.tsx` and `coming.spec.ts`.
+- [x] Remove `weekly-card.tsx` once nothing uses it. Update `coming.test.tsx` and `coming.spec.ts`.
+
+Done 27 December, in `quiver.tsx` and `coming.tsx`. The old eyebrow, intro line, weekly card and
+report panel are gone; "Read it before the paddle out" is now "This season's quiver". The quiver
+follows the latest devotional, so it shows Advent until 2 January.
 
 ### Step 5: This week's reel
 

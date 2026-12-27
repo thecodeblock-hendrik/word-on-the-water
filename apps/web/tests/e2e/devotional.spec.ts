@@ -11,7 +11,7 @@ test("the landing card shows the newest published devotional and opens it in ful
   page,
 }) => {
   await page.goto("/");
-  const card = page.getByRole("region", { name: /devotional preview/i });
+  const card = page.locator("#coming article").first();
   await expect(card.getByRole("heading", { level: 3, name: "The Long Wait" })).toBeVisible();
   await page.getByRole("link", { name: "Read the full devotional" }).click();
   await expect(page).toHaveURL(week2);

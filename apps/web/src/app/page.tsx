@@ -10,6 +10,7 @@ import { Start } from "@/components/sections/start";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { today } from "@/lib/devotionals/format";
 import { featured, loadContent } from "@/lib/devotionals/load";
+import { seriesView } from "@/lib/devotionals/series-view";
 import { siteJsonLd } from "@/lib/seo";
 import { isVideosEnabled } from "@/lib/videos/flag";
 
@@ -26,7 +27,12 @@ export default function Home() {
       <Hero series={devotionalSeries} />
       <About />
       <hr className="border-0 border-t border-line max-lg:hidden" />
-      <Coming devotional={devotional} series={devotionalSeries} videos={isVideosEnabled()} />
+      <Coming
+        devotional={devotional}
+        series={devotionalSeries}
+        weeks={seriesView(devotional, devotionalSeries, devotionals, today()).items}
+        videos={isVideosEnabled()}
+      />
       <Start chatEnabled={isChatEnabled()} />
       <BeliefsFounder />
       <SubscribeBand source="landing_closing" />

@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe("the landing card follows the calendar", () => {
-  const card = () => screen.getByRole("region", { name: /devotional preview/i });
+  const card = () => screen.getAllByRole("article")[0];
 
   it.each([
     ["before launch", "2026-11-06", one],

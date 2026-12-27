@@ -2,96 +2,98 @@ import Link from "next/link";
 
 import { InlineMarkdown } from "@/components/inline-markdown";
 import { PlaceholderText } from "@/components/placeholder-text";
-import { buttonClasses } from "@/components/ui/button";
+import { Quiver } from "@/components/sections/quiver";
+import { pillClasses } from "@/components/ui/pill";
 import { coming, type Link as OfferLink } from "@/content/landing";
-import type { Devotional } from "@/lib/devotionals/parse";
-import { reportRows } from "@/lib/devotionals/report";
-import type { Series } from "@/lib/devotionals/series";
 import { formatDate } from "@/lib/devotionals/format";
-import { WeeklyCard } from "@/components/sections/weekly-card";
+import type { Devotional } from "@/lib/devotionals/parse";
+import type { Series } from "@/lib/devotionals/series";
+import type { SeriesItem } from "@/lib/devotionals/series-view";
 
-const eyebrow = "font-display text-sm font-semibold uppercase tracking-[.18em] text-accent-ink";
 const h3 = "font-display text-[1.35rem] font-semibold uppercase leading-[1.05] tracking-[.05em]";
 
-/** The weekly devotional, the latest one so readers can see what they will get, then what is planned. */
+/** The latest devotional in one card: enough to see what arrives each Saturday. */
+function DevotionalCard({ devotional, series }: { devotional: Devotional; series: Series }) {
+  const { meta, readMinutes } = devotional;
+  const facts = [
+    { term: "Passage", value: meta.passages.join("; ") },
+    { term: "Read time", value: `${readMinutes} min` },
+    { term: "Conditions", value: meta.reportConditions },
+  ];
+  return (
+    <article
+      aria-labelledby="latest-h"
+      className="mt-10 grid max-w-[820px] gap-4 rounded-3xl border border-line bg-surface p-6 md:p-9"
+    >
+      <h3
+        id="latest-h"
+        className="font-display text-[2.6rem] font-bold uppercase leading-none tracking-[.02em]"
+      >
+        {meta.title}
+      </h3>
+      <span className="font-ui text-sm text-muted">
+        {formatDate(meta.publishAt)}, by {meta.author}. {series.title}, week {meta.seriesNumber} of{" "}
+        {series.outline.length}
+      </span>
+      {devotional.sections[0].markdown.split("\n\n").map((paragraph) => (
+        <p key={paragraph}>
+          <InlineMarkdown>{paragraph}</InlineMarkdown>
+        </p>
+      ))}
+      <dl className="grid font-ui text-[.95rem]">
+        {facts.map(({ term, value }) => (
+          <div key={term} className="flex justify-between gap-4 border-b border-line py-2.5">
+            <dt className="text-muted">{term}</dt>
+            <dd className="m-0 text-right font-bold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Link href={`/devotionals/${devotional.slug}`} className={pillClasses()}>
+          Read the full devotional
+        </Link>
+        <Link
+          href="/series"
+          className="inline-flex min-h-11 items-center font-ui font-semibold underline underline-offset-4"
+        >
+          See all series
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+/** This season's series as a quiver of boards, the latest devotional, then what is planned. */
 export function Coming({
   devotional,
   series,
+  weeks,
   videos = false,
 }: {
   devotional: Devotional;
   series: Series;
+  /** Every week of the series, as seen from the latest devotional. */
+  weeks: SeriesItem[];
   /** Replace the last offer with the way in to the videos. */
   videos?: boolean;
 }) {
-  const { meta } = devotional;
-  const report = reportRows(devotional, series);
-  const excerpt = devotional.sections[0].markdown.split("\n\n");
-  const [weekly, teaching, audio] = coming.offers;
+  const [teaching, audio] = coming.offers;
   const later: Offer[] = [teaching, videos ? coming.videos : audio];
   return (
-    <section id="coming" aria-labelledby="coming-h" className="py-10 md:py-[72px]">
-      <div className="mx-auto max-w-[1120px] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
-        <div className="mb-9 grid max-w-[62ch] gap-3">
-          <p className={eyebrow}>{coming.eyebrow}</p>
-          <h2
-            id="coming-h"
-            className="font-display text-[clamp(2rem,4.5vw,2.75rem)] font-semibold uppercase leading-[1.05] tracking-[.04em] text-balance"
-          >
-            {coming.heading}
-          </h2>
-          <p className="text-muted">{coming.intro}</p>
-        </div>
-        <WeeklyCard offer={weekly} devotional={devotional} series={series} />
-        <p className="mt-3">
-          <Link
-            href="/series"
-            className="inline-flex min-h-11 items-center font-ui font-semibold text-accent-ink underline underline-offset-2"
-          >
-            See all series &rarr;
-          </Link>
-        </p>
-        <div
-          role="region"
-          aria-label="Devotional preview"
-          className="mt-7 grid overflow-hidden rounded-md border border-line bg-surface md:grid-cols-[260px_minmax(0,1fr)]"
+    <section id="coming" aria-labelledby="coming-h" className="py-12 md:py-[72px]">
+      <div className="mx-auto max-w-[1180px] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))]">
+        <h2
+          id="coming-h"
+          className="text-balance font-display text-[clamp(2.7rem,7vw,5.5rem)] font-bold uppercase leading-[.95]"
         >
-          <div className="grid content-start gap-3.5 bg-deep p-6 font-ui text-on-deep">
-            <h4 className="font-display text-[.9rem] font-semibold uppercase tracking-[.18em] text-accent-on-deep">
-              Today&apos;s report
-            </h4>
-            <dl className="grid gap-2.5">
-              {report.map(({ term, value }) => (
-                <div
-                  key={term}
-                  className="flex justify-between gap-3 border-b border-on-deep/20 pb-2 text-sm"
-                >
-                  <dt className="text-on-deep-muted">{term}</dt>
-                  <dd className="m-0 text-right font-semibold tabular-nums">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="grid max-w-[70ch] gap-3.5 p-7">
-            <span className={eyebrow}>Latest devotional</span>
-            <h3 className={`${h3} text-[1.7rem]`}>{meta.title}</h3>
-            <span className="font-ui text-[13px] tracking-[.04em] text-muted">
-              {formatDate(meta.publishAt)} · by {meta.author}
-            </span>
-            {excerpt.map((paragraph) => (
-              <p key={paragraph}>
-                <InlineMarkdown>{paragraph}</InlineMarkdown>
-              </p>
-            ))}
-            <Link
-              href={`/devotionals/${devotional.slug}`}
-              className={`${buttonClasses("primary")} justify-self-start`}
-            >
-              Read the full devotional
-            </Link>
-          </div>
-        </div>
-        <div className="mt-7 grid gap-5 md:grid-cols-2">
+          {coming.heading}
+        </h2>
+        <p className="mb-6 mt-3.5 max-w-[62ch]">
+          <strong>{series.title}.</strong> {series.description}
+        </p>
+        <Quiver series={series} weeks={weeks} currentHref={`/devotionals/${devotional.slug}`} />
+        <DevotionalCard devotional={devotional} series={series} />
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
           {later.map((offer) => (
             <OfferCard key={offer.title} offer={offer} />
           ))}
@@ -106,7 +108,7 @@ type Offer = { status: string; title: string; body: string; link?: OfferLink };
 function OfferCard({ offer }: { offer: Offer }) {
   return (
     <article
-      className={`grid content-start gap-3 rounded-md border bg-surface p-6 ${offer.link ? "border-accent" : "border-line"}`}
+      className={`grid content-start gap-3 rounded-3xl border bg-surface p-6 ${offer.link ? "border-accent" : "border-line"}`}
     >
       <span className="flex items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[.08em] text-muted">
         <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
