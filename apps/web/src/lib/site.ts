@@ -22,3 +22,7 @@ export function absoluteUrl(path: string): string {
 
 /** The public contact address: the footer, the weekly email's sender and security reports. */
 export const CONTACT_EMAIL = "hello@wordonthewater.net";
+
+/** Our Instagram profile, where each week's reel is posted. */
+export const INSTAGRAM_HANDLE = "word.onthewater";
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;

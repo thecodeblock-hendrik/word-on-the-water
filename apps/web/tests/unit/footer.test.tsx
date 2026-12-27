@@ -55,10 +55,14 @@ describe("Footer", () => {
     expect(screen.queryByRole("link", { name: "Prayer" })).toBeNull();
   });
 
-  it("only links social accounts that exist, and always offers email", () => {
+  it("links Instagram, the only social account, and always offers email", () => {
     render(<Footer year={2026} />);
     const follow = within(screen.getByRole("navigation", { name: "Follow" }));
-    expect(follow.getAllByRole("link").map((l) => l.textContent)).toEqual(["Email"]);
+    expect(follow.getAllByRole("link").map((l) => l.textContent)).toEqual(["Instagram", "Email"]);
+    expect(follow.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/word.onthewater/",
+    );
     expect(follow.getByRole("link", { name: "Email" })).toHaveAttribute("href", "/#subscribe");
     expect(screen.getByRole("contentinfo")).not.toHaveTextContent("[@");
   });

@@ -28,10 +28,10 @@ async function submit(page: Page, email: string, name = "") {
 }
 
 test.describe("the sign-up form", () => {
-  test("is the #subscribe the header button goes to, with large fields", async ({ page }) => {
+  test("is the #subscribe the hero button goes to, with large fields", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#subscribe")).toHaveCount(1);
-    await page.locator("header a[href='/#subscribe']").click();
+    await page.getByRole("link", { name: "Get the weekly devotional" }).click();
     await expect(page).toHaveURL(/#subscribe$/);
     const band = page.locator("#subscribe");
     await expect(band).toBeInViewport();

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "../lib/site.ts";
+import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../lib/site.ts";
 import type { Scripture } from "@/lib/scripture";
 
 export type Link = { label: string; href: string };
@@ -148,8 +148,12 @@ export const footer = {
       ],
     },
   ],
-  /** A social link shows in the footer only once it has an href. None exist yet: add an entry when an account does. */
-  social: [] as { label: string; handle: string; href?: string }[],
+  /** A social link shows in the footer only once it has an href: add an entry when an account exists. */
+  social: [{ label: "Instagram", handle: INSTAGRAM_HANDLE, href: INSTAGRAM_URL }] as {
+    label: string;
+    handle: string;
+    href?: string;
+  }[],
   email: { label: "Email", href: "/#subscribe" } satisfies Link,
 };
 

@@ -2,10 +2,10 @@ import Link from "next/link";
 
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { Logo } from "@/components/logo";
+import { FollowCta } from "@/components/layout/follow-cta";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { NavLink } from "@/components/layout/nav-link";
 import { INSTALL_LINK, navLinks } from "@/components/layout/nav-links";
-import { SubscribeCta } from "@/components/layout/subscribe-cta";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { chat } from "@/content/chat";
 import { setTheme } from "@/lib/actions/theme";
@@ -24,7 +24,7 @@ export function Header() {
           className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-[.875rem] font-bold uppercase tracking-[.06em] text-ink min-[420px]:text-[1.1rem] min-[420px]:tracking-[.12em]"
         >
           <Logo className="size-10 flex-none" />
-          <span className="max-[374px]:sr-only">Word on the Water</span>
+          <span>Word on the Water</span>
         </Link>
         <nav
           aria-label="Main"
@@ -45,7 +45,7 @@ export function Header() {
             <ChatLauncher className="inline-flex min-h-11 items-center font-medium text-ink hover:text-accent-ink" />
           )}
         </nav>
-        <SubscribeCta />
+        <FollowCta />
         <div className="hidden text-ink lg:block">
           <ThemeToggle saveTheme={setTheme} />
         </div>

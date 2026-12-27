@@ -68,7 +68,7 @@ These are the defaults this plan builds. Change any before the step that uses it
 - [ ] Tests first: write them, see them fail for the right reason, then build.
 - [ ] Mobile first: check at 375px, then tablet and desktop, in light and dark.
 - [ ] No `style="..."` attributes: the Content-Security-Policy blocks them. Use classes.
-- [ ] Landing page JavaScript stays under the budget (about 140 bytes spare). Server components only.
+- [ ] Landing page JavaScript stays under the budget (see step 1 for what is spare). Server components only.
 - [ ] `make lint typecheck test` passes, then the affected e2e specs.
 - [ ] Merge only when every check is green and you have agreed.
 
@@ -82,14 +82,19 @@ These are the defaults this plan builds. Change any before the step that uses it
 
 ### Step 1: Follow on Instagram
 
-- [ ] Add the Instagram address once, in `src/lib/site.ts`.
-- [ ] Tests: the header button links to Instagram, opens in a new tab, and is named "Follow on
+- [x] Add the Instagram address once, in `src/lib/site.ts`.
+- [x] Tests: the header button links to Instagram, opens in a new tab, and is named "Follow on
       Instagram". Update `header`, `subscribe-cta` and `layout-components` unit tests, and the
       `csp`, `shell`, `signup` and `bible-nav` e2e specs, which find the button by `/#subscribe`.
-- [ ] Replace `SubscribeCta` with `FollowCta` (show it on `/thank-you` too).
-- [ ] Add Instagram to `footer.social` in `src/content/landing.ts`.
-- [ ] Check the header at 320, 375, 390, 1024 and 1280px: logo, "Word on the Water" to its right,
+- [x] Replace `SubscribeCta` with `FollowCta` (show it on `/thank-you` too).
+- [x] Add Instagram to `footer.social` in `src/content/landing.ts`.
+- [x] Check the header at 320, 375, 390, 1024 and 1280px: logo, "Word on the Water" to its right,
       Follow and the menu button all at full size. Below 375px, Follow shows the icon only.
+
+Done 27 December. The landing page went 24 bytes over its JavaScript budget: without the old
+client-side button, the bundler copied the button styles into two script files. The error screen now
+writes its button out itself, which leaves the page at 168,672 bytes of 168,960 (288 spare). Watch
+this in step 2.
 
 ### Step 2: Colours and buttons
 

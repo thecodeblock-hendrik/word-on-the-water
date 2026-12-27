@@ -23,8 +23,8 @@ describe("Header", () => {
     render(<Header />);
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /word on the water/i })).toHaveAttribute("href", "/");
-    const cta = screen.getByRole("link", { name: /get the devotional/i });
-    expect(cta).toHaveAttribute("href", "/#subscribe");
+    const cta = screen.getByRole("link", { name: "Follow on Instagram" });
+    expect(cta).toHaveAttribute("href", "https://www.instagram.com/word.onthewater/");
     expect(cta.className).toMatch(/min-h-11/);
   });
 });

@@ -48,3 +48,35 @@ test("open menu fits the screen with no sideways scroll", async ({ page }) => {
   expect(box.width).toBe(page.viewportSize()!.width);
   expect(await page.evaluate(() => window.scrollX)).toBe(0);
 });
+
+test.describe("the header on every width", () => {
+  for (const width of [320, 375, 390, 1024, 1280]) {
+    test(`keeps logo, name, Follow and menu at full size at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const banner = page.getByRole("banner");
+      const home = banner.getByRole("link", { name: "Word on the Water" });
+      const logo = (await home.locator("svg").boundingBox())!;
+      const name = (await home.locator("span").boundingBox())!;
+      const follow = (await banner
+        .getByRole("link", { name: "Follow on Instagram" })
+        .boundingBox())!;
+
+      expect(Math.round(logo.width)).toBe(40);
+      expect(name.width, "the name shows").toBeGreaterThan(100);
+      expect(name.x).toBeGreaterThanOrEqual(logo.x + logo.width);
+      expect(follow.width).toBeGreaterThanOrEqual(44);
+      expect(follow.height).toBeGreaterThanOrEqual(44);
+      expect(follow.x).toBeGreaterThanOrEqual(name.x + name.width);
+      expect(follow.x + follow.width).toBeLessThanOrEqual(width);
+      // Below 375px the button is the icon alone.
+      expect(follow.width < 60).toBe(width < 375);
+
+      if (width < 1024) {
+        const menu = (await banner.getByRole("button", { name: /menu/i }).boundingBox())!;
+        expect(Math.round(menu.width)).toBe(44);
+        expect(menu.x + menu.width).toBeLessThanOrEqual(width);
+      }
+    });
+  }
+});
