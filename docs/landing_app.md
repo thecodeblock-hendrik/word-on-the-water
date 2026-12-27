@@ -222,9 +222,9 @@ Added 27 December, on the `insta_reel` branch ([ADR 0014](adr/0014-weekly-reels.
 in "Watch this week's reel" from Vercel Blob; "Watch on Instagram" appears once `reel:` is added.
 
 - [x] `reelVideo:` and `reelWords:` in the devotional header, the player and the security rule.
-- [ ] Create a public Blob store named `reels` (Vercel, `wotw-web`, Storage).
-- [ ] Shrink each reel: `swift apps/web/scripts/compress-reel.swift <in.mp4> <out.mp4>` (Mac).
-- [ ] Upload it and add its address and words to the devotional.
+- [x] Create a public Blob store named `reels` (Vercel, `wotw-web`, Storage).
+- [x] Shrink each reel: `swift apps/web/scripts/compress-reel.swift <in.mp4> <out.mp4>` (Mac).
+- [x] Upload it and add its address and words to the devotional (first one: "The Word Became Flesh", 27 December).
 - [ ] Play it on the preview on a real iPhone and Android phone.
 
 ### Step 10: Go live

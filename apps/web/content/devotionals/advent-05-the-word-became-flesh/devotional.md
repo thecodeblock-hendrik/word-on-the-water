@@ -12,6 +12,12 @@ conditions:
   - text: "^1^In the beginning was the Word, and the Word was with God, and the Word was God. ^2^He was in the beginning with God. ^3^All things were made through him, and without him was not any thing made that was made. ^4^In him was life, and the life was the light of men. ^5^The light shines in the darkness, and the darkness has not overcome it. ^6^There was a man sent from God, whose name was John. ^7^He came as a witness, to bear witness about the light, that all might believe through him. ^8^He was not the light, but came to bear witness about the light. ^9^The true light, which gives light to everyone, was coming into the world. ^10^He was in the world, and the world was made through him, yet the world did not know him. ^11^He came to his own, and his own people did not receive him. ^12^But to all who did receive him, who believed in his name, he gave the right to become children of God, ^13^who were born, not of blood nor of the will of the flesh nor of the will of man, but of God. ^14^And the Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth."
     ref: "John 1:1–14 (ESV)"
 reportConditions: First light, everyone in
+reelVideo: https://zy3sifqxdzsnerx1.public.blob.vercel-storage.com/he-got-in-the-water-reel-web.mp4
+reelWords: >-
+  Shouting from the beach doesn't get anyone up. Getting in the water does. The God who made the
+  sea didn't shout instructions from the shore. He got in the water. "And the Word became flesh and
+  dwelt among us …" John 1:14 (ESV). Jesus, full of grace and truth. Christmas is over. He is still
+  here. Word on the Water. Read "The Word Became Flesh". wordonthewater.net
 keyVerse:
   text: "And the Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth."
   ref: "John 1:14 (ESV)"
