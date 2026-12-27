@@ -82,6 +82,25 @@ describe("parseDevotional", () => {
     expect(() => parseDevotional(bad, "x")).toThrow(/autor/);
   });
 
+  it.each([
+    "https://www.instagram.com/reel/abc123/",
+    "https://www.instagram.com/reel/abc123/?igsh=xyz",
+  ])("accepts an Instagram reel address: %s", (reel) => {
+    const withReel = source.replace("author: Hendrik", `author: Hendrik\nreel: ${reel}`);
+    expect(parseDevotional(withReel, "x").meta.reel).toBe(reel);
+  });
+
+  it.each([
+    "http://www.instagram.com/reel/abc123/",
+    "https://instagram.example.com/reel/abc123/",
+    "https://www.instagram.com.example.com/reel/abc123/",
+    "javascript:alert(1)",
+    "reel/abc123",
+  ])("rejects a reel that is not on www.instagram.com: %s", (reel) => {
+    const bad = source.replace("author: Hendrik", `author: Hendrik\nreel: "${reel}"`);
+    expect(() => parseDevotional(bad, "x")).toThrow(/reel/);
+  });
+
   it("rejects a series that is not a lowercase folder name", () => {
     const bad = source.replace("series: advent", "series: Advent Calendar");
     expect(() => parseDevotional(bad, "x")).toThrow(/series/);

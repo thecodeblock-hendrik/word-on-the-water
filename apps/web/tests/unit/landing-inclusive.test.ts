@@ -6,7 +6,6 @@ const copy = JSON.stringify(landing);
 
 describe("the landing copy is for surfers of every kind, and for anyone", () => {
   it("opens with surfers, then anyone who feels the swell of life", () => {
-    expect(landing.hero.eyebrow).toBe("Devotionals and Bible teaching for surfers");
     expect(landing.hero.lede).toMatch(
       /^Word on the Water is an online ministry for surfers, and for anyone who has felt small out past the break\./,
     );

@@ -9,6 +9,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
   --color-deep: var(--deep);
   --color-on-deep: var(--on-deep);
   --color-on-deep-muted: var(--on-deep-muted);
@@ -348,4 +349,49 @@ body {
 }
 :root[data-theme="dark"] .when-dark {
   display: block;
+}
+
+/* The hero's swell draws once. A clip, not a dash: the line keeps its width as the chart stretches. */
+@media (prefers-reduced-motion: no-preference) {
+  .tide-line {
+    animation: tide-draw 1.6s ease-out both;
+  }
+}
+@keyframes tide-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The usual accent ring cannot be seen on the orange hero. */
+@media (width >= 48rem) {
+  [aria-labelledby="hero-headline"] :focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
+/* The landing page's surf report: the chosen week's report, up to a 13 week series. The others
+   stay in the same grid cell, hidden, so the card keeps one height. */
+.surf-report [data-week] {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.surf-report:has(input[value="1"]:checked) [data-week="1"],
+.surf-report:has(input[value="2"]:checked) [data-week="2"],
+.surf-report:has(input[value="3"]:checked) [data-week="3"],
+.surf-report:has(input[value="4"]:checked) [data-week="4"],
+.surf-report:has(input[value="5"]:checked) [data-week="5"],
+.surf-report:has(input[value="6"]:checked) [data-week="6"],
+.surf-report:has(input[value="7"]:checked) [data-week="7"],
+.surf-report:has(input[value="8"]:checked) [data-week="8"],
+.surf-report:has(input[value="9"]:checked) [data-week="9"],
+.surf-report:has(input[value="10"]:checked) [data-week="10"],
+.surf-report:has(input[value="11"]:checked) [data-week="11"],
+.surf-report:has(input[value="12"]:checked) [data-week="12"],
+.surf-report:has(input[value="13"]:checked) [data-week="13"] {
+  visibility: visible;
 }

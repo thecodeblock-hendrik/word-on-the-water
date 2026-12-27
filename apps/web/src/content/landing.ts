@@ -1,23 +1,30 @@
-import { CONTACT_EMAIL } from "../lib/site.ts";
+import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../lib/site.ts";
 import type { Scripture } from "@/lib/scripture";
 
 export type Link = { label: string; href: string };
 
 export const hero = {
-  eyebrow: "Devotionals and Bible teaching for surfers",
+  headline: ["One a week.", "At dawn."],
   verse: {
     text: "Who then is this, that even the wind and the sea obey him?",
     reference: { book: "Mark", chapter: 4, verses: "41" } satisfies Scripture,
   },
   lede: "Word on the Water is an online ministry for surfers, and for anyone who has felt small out past the break. Short devotionals and plain Bible teaching that point to the One the wind and waves obey.",
   ctas: {
-    primary: { label: "Get the weekly devotional", href: "/#subscribe" } satisfies Link,
+    /** The punchline, shown on two lines. */
+    primary: { lines: ["One devotional.", "Every Saturday at dawn."], href: "/#coming" },
     secondary: { label: "New to faith? Start here", href: "/#start" } satisfies Link,
   },
 };
 
+/** The hero's drawing of the week. */
+export const tide = {
+  label: "A tide chart of the week, peaking on Saturday at dawn, when the new devotional lands",
+  note: ["Saturday dawn", "new devotional"],
+  days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+};
+
 export const about = {
-  eyebrow: "Why we're here",
   heading: "Faith that holds when the sets roll in",
   paragraphs: [
     "Surfers know the ocean is not tame. Jesus' friends learned that too, on a small boat in a big storm, and then they watched Him speak and the sea went still.",
@@ -46,17 +53,16 @@ export const about = {
   ],
 };
 
+/** The surf report of one Saturday's devotional. */
+export const report = {
+  heading: "Saturday's surf report",
+  /** Followed by the week's number. */
+  read: "Read week",
+  all: "See all series",
+};
+
 export const coming = {
-  eyebrow: "What's coming",
-  heading: "Read it before the paddle out",
-  intro:
-    "The next wave is always coming. Sign up for the weekly devotional and never miss a set.",
   offers: [
-    {
-      status: "Rolling in consistently",
-      title: "Weekly devotional",
-      body: "A five-minute read each Saturday. One passage, one thought, one question to take into the week.",
-    },
     {
       status: "In planning",
       title: "Bible teaching series",
@@ -77,10 +83,16 @@ export const coming = {
   },
 };
 
+/** The panel that sends readers to the week's reel. */
+export const reel = {
+  heading: "Watch this week's reel",
+  note: `A new reel with every devotional, on @${INSTAGRAM_HANDLE}.`,
+  button: "Watch on Instagram",
+};
+
 export const start = {
-  eyebrow: "New to faith?",
   heading: "Start here",
-  intro: "The whole Bible points to one story. Here it is in four parts.",
+  intro: "New to faith? The whole Bible points to one story. Here it is in four parts.",
   steps: [
     {
       title: "God made it all",
@@ -108,7 +120,6 @@ export const start = {
 };
 
 export const beliefs = {
-  eyebrow: "What we believe",
   heading: "Simple, historic faith",
   points: [
     "The Bible is God's Word, true and trustworthy.",
@@ -119,7 +130,6 @@ export const beliefs = {
 };
 
 export const founder = {
-  eyebrow: "Who's behind this",
   heading: "Meet the writer",
   name: 'Henno (AKA "H")',
   bio: "For most of my life I was caught in addiction. The ocean was my other escape, and surfing was the one place I felt free. But nothing I chased could fill the emptiness. In 2023 I found Jesus, and He gave me what the waves and the substance abuse could never give: real freedom. I created Word on the Water to share the good news of Jesus with anyone who feels empty: He loves you and He is enough.",
@@ -148,8 +158,12 @@ export const footer = {
       ],
     },
   ],
-  /** A social link shows in the footer only once it has an href. None exist yet: add an entry when an account does. */
-  social: [] as { label: string; handle: string; href?: string }[],
+  /** A social link shows in the footer only once it has an href: add an entry when an account exists. */
+  social: [{ label: "Instagram", handle: INSTAGRAM_HANDLE, href: INSTAGRAM_URL }] as {
+    label: string;
+    handle: string;
+    href?: string;
+  }[],
   email: { label: "Email", href: "/#subscribe" } satisfies Link,
 };
 
@@ -157,6 +171,8 @@ export const footer = {
 /** The sign-up form, which sits in the closing band of the landing page and the devotional pages. */
 export const signup = {
   heading: "One devotional. Every Saturday at dawn.",
+  /** On the landing page the punchline is already in the hero. */
+  emailHeading: "Prefer it by email?",
   lede: "The full devotional lands in your inbox. Free, and you can unsubscribe anytime.",
   emailLabel: "Email",
   nameLabel: "First name (optional)",
@@ -185,4 +201,4 @@ export const thankYou = {
   body: "Your email is confirmed. The weekly devotional lands in your inbox every Saturday at dawn. Read the latest one while you wait.",
 };
 
-export const landing = { hero, about, coming, start, beliefs, founder, footer, signup, thankYou };
+export const landing = { hero, tide, about, coming, reel, start, beliefs, founder, footer, signup, thankYou };

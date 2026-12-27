@@ -51,7 +51,7 @@ test("every asset loads over the page's own protocol with no failed requests", a
 
   expect(failed).toEqual([]);
   const ctaMinHeight = await page
-    .locator("header a[href='/#subscribe']")
+    .locator("header a[href='https://www.instagram.com/word.onthewater/']")
     .evaluate((el) => getComputedStyle(el).minHeight);
   expect(ctaMinHeight).toBe("44px"); // proves the stylesheet was applied
 });

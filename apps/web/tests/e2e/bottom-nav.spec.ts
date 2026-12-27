@@ -1347,7 +1347,8 @@ test.describe("hiding while scrolling", () => {
       expect(await hairline(shelf), "no line along its bottom edge").toBe(false);
       expect(await glassOf(shelf), "it keeps its own glass").not.toEqual(NO_GLASS);
       await expect(shelf).toHaveCSS("border-radius", "32px");
-      expect(await reachable(undo)).toBe(true);
+      // Polled: the bar passes over Undo until its slide has finished.
+      await expect.poll(() => reachable(undo)).toBe(true);
 
       await scroll(page, 0); // the top shows the bar
       await expect.poll(() => place(shelf)).toEqual(JOINED);

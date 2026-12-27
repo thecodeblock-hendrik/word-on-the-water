@@ -28,10 +28,10 @@ async function submit(page: Page, email: string, name = "") {
 }
 
 test.describe("the sign-up form", () => {
-  test("is the #subscribe the header button goes to, with large fields", async ({ page }) => {
+  test("is the #subscribe the footer's Email link goes to, with large fields", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#subscribe")).toHaveCount(1);
-    await page.locator("header a[href='/#subscribe']").click();
+    await page.getByRole("contentinfo").getByRole("link", { name: "Email" }).click();
     await expect(page).toHaveURL(/#subscribe$/);
     const band = page.locator("#subscribe");
     await expect(band).toBeInViewport();
@@ -204,12 +204,10 @@ test.describe("/thank-you", () => {
     ).toHaveAttribute("href", "/privacy");
   });
 
-  test("has no Subscribe button, and the menu stays at the right edge", async ({ page }) => {
+  test("shows the Follow button, and the menu stays at the right edge", async ({ page }) => {
     await page.goto("/thank-you");
     const header = page.getByRole("banner");
-    await expect(header.getByRole("link", { name: /subscribe|get the devotional/i })).toHaveCount(
-      0,
-    );
+    await expect(header.getByRole("link", { name: "Follow on Instagram" })).toBeVisible();
     const width = page.viewportSize()!.width;
     if (width < 1024) {
       const menu = (await header.getByRole("button", { name: "Menu" }).boundingBox())!;

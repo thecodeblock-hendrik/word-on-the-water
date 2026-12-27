@@ -2,6 +2,7 @@ import { ContentImage } from "@/components/content-image";
 import { mediaUrl } from "@/components/devotional/media";
 import { Logo } from "@/components/logo";
 import { PlaceholderText } from "@/components/placeholder-text";
+import { sectionHeading } from "@/components/sections/styles";
 import { founder } from "@/content/landing";
 
 type Photo = { file: string; alt: string };
@@ -10,16 +11,11 @@ type Photo = { file: string; alt: string };
 export function Founder({ photo = founder.photo }: { photo?: Photo | null }) {
   return (
     <div id="founder" className="grid content-start gap-3">
-      <p className="font-display text-sm font-semibold uppercase tracking-[.18em] text-accent-ink">
-        {founder.eyebrow}
-      </p>
-      <h2 className="font-display text-[clamp(2rem,4.5vw,2.75rem)] font-semibold uppercase leading-[1.05] tracking-[.04em] text-balance">
-        {founder.heading}
-      </h2>
+      <h2 className={sectionHeading}>{founder.heading}</h2>
       <div className="mt-3 grid gap-5">
         <div
           data-testid="founder-photo"
-          className="relative grid aspect-[4/5] w-full max-w-[420px] place-items-center overflow-hidden rounded-sm border border-line bg-surface"
+          className="relative grid aspect-[4/5] w-full max-w-[420px] place-items-center overflow-hidden rounded-[28px] border border-line bg-surface"
         >
           {photo ? (
             <ContentImage

@@ -34,6 +34,11 @@ describe("SubscribeBand", () => {
     expect(screen.getByText(signup.lede)).toBeInTheDocument();
   });
 
+  it("can be headed differently, as on the landing page", () => {
+    render(<SubscribeBand source="landing_closing" heading="Prefer it by email?" />);
+    expect(screen.getByRole("region", { name: "Prefer it by email?" })).toBeInTheDocument();
+  });
+
   it("holds the sign-up form, with the site key from the environment", () => {
     render(<SubscribeBand source="landing_closing" />);
     expect(screen.getByLabelText(signup.emailLabel)).toBeInTheDocument();
@@ -72,5 +77,10 @@ describe("the landing page", () => {
     expect(target).not.toBeNull();
     expect(target?.tagName).toBe("SECTION");
     expect(hidden("source")).toEqual(["landing_closing"]);
+  });
+
+  it("asks there whether the reader would prefer email", () => {
+    render(<Home />);
+    expect(screen.getByRole("heading", { level: 2, name: "Prefer it by email?" })).toBeVisible();
   });
 });

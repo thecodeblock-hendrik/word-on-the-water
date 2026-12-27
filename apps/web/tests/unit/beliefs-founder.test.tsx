@@ -92,6 +92,14 @@ describe("Founder", () => {
   });
 });
 
+describe("headings", () => {
+  it("have no small labels above them", () => {
+    render(<BeliefsFounder />);
+    expect(screen.queryByText("What we believe")).toBeNull();
+    expect(screen.queryByText("Who's behind this")).toBeNull();
+  });
+});
+
 describe("BeliefsFounder", () => {
   it("is one labelled region holding both", () => {
     render(<BeliefsFounder />);

@@ -51,6 +51,21 @@ describe("Start", () => {
     });
   });
 
+  it("asks New to faith? in the introduction, with no small label", () => {
+    render(<Start />);
+    expect(
+      screen.getByText(/^New to faith\? The whole Bible points to one story/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("New to faith?")).toBeNull();
+  });
+
+  it("puts each step on its own card", () => {
+    render(<Start />);
+    for (const item of screen.getAllByRole("listitem")) {
+      expect(item.className).toMatch(/\brounded-3xl\b.*\bbg-surface\b/);
+    }
+  });
+
   it("offers a way to talk to someone", () => {
     render(<Start />);
     expect(screen.getByRole("link", { name: "Talk to someone" })).toHaveAttribute(

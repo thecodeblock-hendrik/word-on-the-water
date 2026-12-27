@@ -42,6 +42,18 @@ describe("About", () => {
     expect(screen.getByRole("heading", { level: 2, name: about.heading })).toBeInTheDocument();
   });
 
+  it("has no small label above its heading", () => {
+    render(<About />);
+    expect(screen.queryByText("Why we're here")).toBeNull();
+  });
+
+  it("rules off each audience from above", () => {
+    const { container } = render(<About />);
+    for (const row of container.querySelectorAll("dl > div")) {
+      expect(row.className).toMatch(/\bborder-t-\[3px\]/);
+    }
+  });
+
   it("lists who it is for as a description list", () => {
     const { container } = render(<About />);
     const list = container.querySelector("dl")!;

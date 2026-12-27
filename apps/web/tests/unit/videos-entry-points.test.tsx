@@ -73,11 +73,11 @@ describe("the What's coming card", () => {
   const content = loadContent();
   const devotional = content.devotionals.at(-1)!;
   const series = content.series.find((s) => s.slug === devotional.meta.series)!;
-  const lastCard = () => screen.getAllByRole("article")[2];
+  const lastCard = () => screen.getAllByRole("article").at(-1)!;
 
   it("becomes Advent videos, a way in to the videos page, while videos are on", () => {
-    render(<Coming devotional={devotional} series={series} videos />);
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+    render(<Coming devotional={devotional} series={series} weeks={[]} videos />);
+    expect(screen.getAllByRole("article")).toHaveLength(2);
     expect(within(lastCard()).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Advent videos",
     );
@@ -96,7 +96,7 @@ describe("the What's coming card", () => {
   });
 
   it("is as before while videos are off", () => {
-    render(<Coming devotional={devotional} series={series} />);
+    render(<Coming devotional={devotional} series={series} weeks={[]} />);
     expect(lastCard()).toHaveTextContent("Audio and video");
     expect(within(lastCard()).queryByRole("link")).toBeNull();
   });

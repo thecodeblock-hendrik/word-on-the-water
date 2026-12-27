@@ -87,7 +87,7 @@ describe("the button under Start here", () => {
     const button = within(screen.getByRole("region", { name: "Start here" })).getByRole("link", {
       name: "Ask the Word",
     });
-    expect(button.className).toMatch(/bg-accent-ink/);
+    expect(button.className).toMatch(/\bbg-accent\b/);
     await user.click(button);
     await chatDialog();
   });

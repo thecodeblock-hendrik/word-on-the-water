@@ -3,134 +3,141 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { Coming } from "@/components/sections/coming";
-import { coming } from "@/content/landing";
-import { formatDate } from "@/lib/devotionals/format";
-import { loadContent } from "@/lib/devotionals/load";
+import { coming, report } from "@/content/landing";
+import { formatDateShort } from "@/lib/devotionals/format";
+import { featured, loadContent } from "@/lib/devotionals/load";
+import { nextSeries, seasonWeeks } from "@/lib/devotionals/season";
 
 afterEach(cleanup);
 
 const content = loadContent();
-const devotional = content.devotionals.at(-1)!;
-const series = content.series.find((s) => s.slug === devotional.meta.series)!;
+
+/** The section as the home page builds it on a given day. */
+function on(today: string) {
+  const devotional = featured(content.devotionals, today)!;
+  const series = content.series.find((s) => s.slug === devotional.meta.series)!;
+  const view = render(
+    <Coming
+      devotional={devotional}
+      series={series}
+      weeks={seasonWeeks(series, content.devotionals, today)}
+      next={nextSeries(content.series, today)}
+    />,
+  );
+  return { ...view, devotional, series };
+}
+
+const switcher = (title: string) =>
+  within(screen.getByRole("group", { name: `Weeks in ${title}` })).getAllByRole("listitem");
+
+/** The report of one week. All are in the page; CSS shows the chosen one. */
+const card = (week: number) => document.querySelector<HTMLElement>(`article[data-week="${week}"]`)!;
 
 describe("coming content", () => {
   it("keeps to the design limits", () => {
-    expect(coming.heading.length).toBeLessThanOrEqual(40);
+    expect(report.heading.length).toBeLessThanOrEqual(40);
     for (const offer of coming.offers) {
       expect(offer.title.length).toBeLessThanOrEqual(28);
       expect(offer.body.length).toBeLessThanOrEqual(140);
     }
   });
 
-  it("has three offers in order: weekly devotional, teaching series, audio and video", () => {
-    expect(coming.offers.map((o) => o.title)).toEqual([
-      "Weekly devotional",
-      "Bible teaching series",
-      "Audio and video",
-    ]);
-  });
-
-  it("rolls in consistently and leaves out the undecided details", () => {
-    expect(coming.offers[0].status).toBe("Rolling in consistently");
-    expect(coming.offers[0].body).toContain("each Saturday.");
-    expect(coming.offers[1].body).not.toMatch(/Mark|first series/);
-    expect(coming.offers[2].body).not.toMatch(/Podcast|YouTube|decide/);
+  it("has two offers for later: teaching series, then audio and video", () => {
+    expect(coming.offers.map((o) => o.title)).toEqual(["Bible teaching series", "Audio and video"]);
+    expect(coming.offers[0].body).not.toMatch(/Mark|first series/);
+    expect(coming.offers[1].body).not.toMatch(/Podcast|YouTube|decide/);
   });
 });
 
-describe("Coming", () => {
-  it("is a section named by its h2", () => {
-    render(<Coming devotional={devotional} series={series} />);
-    const region = screen.getByRole("region", { name: coming.heading });
+describe("the surf report", () => {
+  it("is headed Saturday's surf report, with the series name and description", () => {
+    const { series } = on("2027-01-09");
+    const region = screen.getByRole("region", { name: "Saturday's surf report" });
     expect(region).toHaveAttribute("id", "coming");
+    expect(region).toHaveTextContent(`${series.title}. ${series.description}`);
+    expect(region).not.toHaveTextContent("is complete");
   });
 
-  it("shows each offer as an article with an h3 and a status", () => {
-    render(<Coming devotional={devotional} series={series} />);
-    const articles = screen.getAllByRole("article");
-    expect(articles).toHaveLength(3);
-    articles.forEach((article, i) => {
-      expect(within(article).getByRole("heading", { level: 3 })).toHaveTextContent(
-        coming.offers[i].title,
-      );
-      expect(article).toHaveTextContent(coming.offers[i].status);
-    });
-  });
-
-  it("shows the series on the weekly devotional card: name, tagline, description, week and art", () => {
-    render(<Coming devotional={devotional} series={series} />);
-    const [weekly] = screen.getAllByRole("article");
-    expect(weekly).toHaveTextContent("This season's series");
-    expect(weekly).toHaveTextContent(series.title);
-    expect(weekly).toHaveTextContent(series.tagline);
-    expect(weekly).toHaveTextContent(series.description);
-    expect(weekly).toHaveTextContent(
-      `Week ${devotional.meta.seriesNumber} of ${series.outline.length}: ${devotional.meta.title}`,
+  it("says when a finished series is complete and the next one starts", () => {
+    on("2026-12-27");
+    expect(screen.getByRole("region", { name: "Saturday's surf report" })).toHaveTextContent(
+      "Advent is complete. Wind & Sea starts on Saturday 2 January.",
     );
-    const art = within(weekly).getAllByAltText(series.artAlt);
-    const sources = art.map((img) => decodeURIComponent(img.getAttribute("src") ?? ""));
-    expect(sources.some((s) => s.includes("art-dawn-patrol.png"))).toBe(true);
-    expect(sources.some((s) => s.includes("art-night-swell.png"))).toBe(true);
   });
 
-  it("leaves the other cards without series art", () => {
-    render(<Coming devotional={devotional} series={series} />);
+  it.each([
+    ["2026-12-12", "Advent", 5],
+    ["2027-01-02", "Wind & Sea", 6],
+  ])("on %s has one place per week of %s (%i)", (today, title, weeks) => {
+    on(today);
+    expect(switcher(title)).toHaveLength(weeks);
+  });
+
+  it("offers the published weeks to choose, with the latest chosen", () => {
+    on("2026-12-12");
+    const radios = screen.getAllByRole("radio");
+    expect(radios.map((radio) => radio.getAttribute("aria-label"))).toEqual([
+      "Week 1, More Than Watchmen",
+      "Week 2, The Long Wait",
+      "Week 3, A Quiet Man's Yes",
+    ]);
+    expect(radios[2]).toBeChecked();
+  });
+
+  it("draws every week's wave with its date and number", () => {
+    on("2026-12-12");
+    const [first] = switcher("Advent");
+    expect(first).toHaveTextContent("28 Nov1");
+    for (const week of switcher("Advent")) expect(week.querySelector("svg path")).not.toBeNull();
+  });
+
+  it("shows a later week's date and number, says it is coming, and offers no choice", () => {
+    on("2026-12-12");
+    const fourth = switcher("Advent")[3];
+    expect(within(fourth).queryByRole("radio")).toBeNull();
+    expect(fourth).toHaveTextContent("Coming 19 Dec4");
+  });
+
+  it("fits the longest series the stylesheet can show", () => {
+    for (const series of content.series) expect(series.outline.length).toBeLessThanOrEqual(13);
+  });
+});
+
+describe("the week's report", () => {
+  it("shows week, date, conditions, title, line, passage and read time", () => {
+    const { devotional } = on("2027-01-09");
+    const { meta } = devotional;
+    expect(card(2)).toHaveTextContent(`Week 2 of 6, ${formatDateShort(meta.publishAt)}`);
+    expect(card(2)).toHaveTextContent(meta.reportConditions);
+    expect(within(card(2)).getByRole("heading", { level: 3 })).toHaveTextContent(meta.title);
+    expect(card(2)).toHaveTextContent("They couldn't see Him. He could see them.");
+    expect(card(2)).toHaveTextContent(
+      `${meta.passages.join("; ")}. ${devotional.readMinutes} min read.`,
+    );
+  });
+
+  it("links each published week to its devotional, and offers all series", () => {
+    const { devotional } = on("2027-01-09");
+    expect(within(card(2)).getByRole("link", { name: "Read week 2" })).toHaveAttribute(
+      "href",
+      `/devotionals/${devotional.slug}`,
+    );
+    expect(within(card(1)).getByRole("link", { name: "Read week 1" })).toHaveAttribute(
+      "href",
+      "/devotionals/wind-and-sea-01-who-then-is-this",
+    );
+    expect(card(3)).toBeNull();
+    expect(screen.getByRole("link", { name: /see all series/i })).toHaveAttribute(
+      "href",
+      "/series",
+    );
+  });
+
+  it("comes before the later offers, and nothing is a placeholder", () => {
+    const { container } = on("2027-01-02");
     const [, planning, later] = screen.getAllByRole("article");
-    expect(within(planning).queryByRole("img")).toBeNull();
-    expect(within(later).queryByRole("img")).toBeNull();
-  });
-
-  it("puts the weekly devotional first, then the latest devotional, then the later offers", () => {
-    render(<Coming devotional={devotional} series={series} />);
-    const [weekly, planning, later] = screen.getAllByRole("article");
-    const preview = screen.getByRole("region", { name: /devotional preview/i });
-    const follows = (a: Node, b: Node) =>
-      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(weekly).toHaveTextContent("Weekly devotional");
-    expect(follows(weekly, preview)).toBe(true);
-    expect(follows(preview, planning)).toBe(true);
     expect(planning).toHaveTextContent("In planning");
     expect(later).toHaveTextContent("Later");
-  });
-
-  it("shows the devotional's title, date, author and the start of the text", () => {
-    render(<Coming devotional={devotional} series={series} />);
-    const preview = screen.getByRole("region", { name: /devotional preview/i });
-    expect(screen.getByText("Latest devotional")).toBeInTheDocument();
-    expect(
-      within(preview).getByRole("heading", { level: 3, name: devotional.meta.title }),
-    ).toBeInTheDocument();
-    expect(preview).toHaveTextContent(formatDate(devotional.meta.publishAt));
-    expect(preview).toHaveTextContent(`by ${devotional.meta.author}`);
-    expect(preview).toHaveTextContent("by H");
-    expect(preview).not.toHaveTextContent("Hendrik");
-    const firstParagraph = devotional.sections[0].markdown.split("\n\n")[0];
-    expect(preview).toHaveTextContent(firstParagraph);
-  });
-
-  it("fills the surf report panel from the devotional", () => {
-    const { container } = render(<Coming devotional={devotional} series={series} />);
-    const terms = [...container.querySelector("dl")!.querySelectorAll("dt")].map(
-      (dt) => dt.textContent,
-    );
-    expect(terms).toEqual(["Passage", "Series", "Read time", "Conditions", "Topics"]);
-    const panel = container.querySelector("dl")!;
-    expect(panel).toHaveTextContent(devotional.meta.passages.join("; "));
-    expect(panel).toHaveTextContent(
-      `${series.title} · ${devotional.meta.seriesNumber}/${series.outline.length}`,
-    );
-    expect(panel).toHaveTextContent(`${devotional.readMinutes} min`);
-    expect(panel).toHaveTextContent(devotional.meta.reportConditions);
-  });
-
-  it("links to the full devotional", () => {
-    render(<Coming devotional={devotional} series={series} />);
-    const link = screen.getByRole("link", { name: /read the full devotional/i });
-    expect(link).toHaveAttribute("href", `/devotionals/${devotional.slug}`);
-  });
-
-  it("shows no placeholders", () => {
-    const { container } = render(<Coming devotional={devotional} series={series} />);
-    expect(container.querySelectorAll("[data-placeholder]").length).toBe(0);
+    expect(container.querySelectorAll("[data-placeholder]")).toHaveLength(0);
   });
 });

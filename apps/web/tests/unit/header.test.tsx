@@ -22,11 +22,11 @@ describe("Header", () => {
     expect(NAV_LINKS).toHaveLength(5);
   });
 
-  it("has one primary call to action to the subscribe section", () => {
+  it("has one primary call to action: follow on Instagram", () => {
     render(<Header />);
-    const cta = screen.getByRole("link", { name: /get the devotional/i });
-    expect(cta).toHaveAttribute("href", "/#subscribe");
-    expect(cta).toHaveTextContent("Subscribe");
+    const cta = screen.getByRole("link", { name: "Follow on Instagram" });
+    expect(cta).toHaveAttribute("href", "https://www.instagram.com/word.onthewater/");
+    expect(screen.queryByRole("link", { name: /subscribe|get the devotional/i })).toBeNull();
   });
 });
 
@@ -37,7 +37,7 @@ describe("theme toggle", () => {
     render(<Header />);
     const banner = screen.getByRole("banner");
     const toggle = within(banner).getByRole("button", { name });
-    const cta = within(banner).getByRole("link", { name: /get the devotional/i });
+    const cta = within(banner).getByRole("link", { name: "Follow on Instagram" });
     expect(cta.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

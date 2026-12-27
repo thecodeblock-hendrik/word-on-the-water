@@ -3,7 +3,6 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ErrorPage from "@/app/error";
-import { buttonClasses } from "@/components/ui/button";
 
 afterEach(cleanup);
 
@@ -16,10 +15,12 @@ describe("the error page", () => {
     expect(reset).toHaveBeenCalledOnce();
   });
 
-  it("uses the shared primary button, whose accent-ink fill has enough contrast in both schemes", () => {
+  it("fills the button with accent-ink, which has enough contrast in both schemes", () => {
     render(<ErrorPage error={new Error("boom")} reset={() => {}} />);
     const button = screen.getByRole("button", { name: "Try again" });
-    expect(button.className).toBe(buttonClasses("primary"));
+    expect(button.className).toMatch(/\bbg-accent-ink\b/);
+    expect(button.className).toMatch(/\btext-bg\b/);
+    expect(button.className).toMatch(/\bmin-h-11\b/);
     expect(button.className).not.toMatch(/bg-accent(?!-)/);
   });
 });
