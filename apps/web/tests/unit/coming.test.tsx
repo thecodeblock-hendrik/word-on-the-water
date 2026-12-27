@@ -84,11 +84,18 @@ describe("the surf report", () => {
     expect(radios[2]).toBeChecked();
   });
 
-  it("shows a later week's number, says when it comes, and offers no choice", () => {
+  it("draws every week's wave with its date and number", () => {
+    on("2026-12-12");
+    const [first] = switcher("Advent");
+    expect(first).toHaveTextContent("28 Nov1");
+    for (const week of switcher("Advent")) expect(week.querySelector("svg path")).not.toBeNull();
+  });
+
+  it("shows a later week's date and number, says it is coming, and offers no choice", () => {
     on("2026-12-12");
     const fourth = switcher("Advent")[3];
     expect(within(fourth).queryByRole("radio")).toBeNull();
-    expect(fourth).toHaveTextContent("4, coming 19 Dec");
+    expect(fourth).toHaveTextContent("Coming 19 Dec4");
   });
 
   it("fits the longest series the stylesheet can show", () => {

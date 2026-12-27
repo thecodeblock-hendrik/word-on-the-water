@@ -5,15 +5,7 @@ import { report } from "@/content/landing";
 import { formatDateShort } from "@/lib/devotionals/format";
 import { pullQuote } from "@/lib/devotionals/pull-quote";
 import type { SeasonWeek } from "@/lib/devotionals/season";
-import { smoothPath, swellHeight, wavePath } from "@/lib/devotionals/swell";
-
-/** The box the season's line is drawn in: stretched to the card's width. */
-const WIDTH = 1000;
-const HEIGHT = 96;
-const EDGE = 78;
-
-/** How far down that box a week's point sits. */
-const point = (week: number) => 72 - swellHeight(week) * 0.68;
+import { swellHeight, wavePath } from "@/lib/devotionals/swell";
 
 /** One week's report. All are in the page, stacked; globals.css shows the chosen one. */
 function Report({ week, weeks }: { week: SeasonWeek; weeks: number }) {
@@ -62,27 +54,37 @@ function Report({ week, weeks }: { week: SeasonWeek; weeks: number }) {
   );
 }
 
-/** The dot on the line for one week; the ring around it marks the chosen one. */
-function Dot({ week, out }: { week: number; out: boolean }) {
-  const cy = `${(point(week) / HEIGHT) * 100}%`;
+const day =
+  "grid min-h-11 content-end justify-items-center gap-1.5 rounded-[18px] py-3 text-center font-ui text-xs font-bold md:text-[13px]";
+
+/** A week on the graph: its date, its wave and its number. A week still to come is an outline. */
+function Day({ week }: { week: SeasonWeek }) {
+  const out = Boolean(week.devotional);
   return (
-    <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-      {out && <circle data-ring cx="50%" cy={cy} r="14" className="hidden fill-accent" />}
-      <circle
-        cx="50%"
-        cy={cy}
-        r="7"
-        strokeWidth="3"
-        strokeDasharray={out ? undefined : "4 3"}
-        className={out ? "fill-surface stroke-accent" : "fill-surface stroke-muted"}
-      />
-    </svg>
+    <>
+      <span className="whitespace-nowrap">
+        {!out && <span className="sr-only">Coming </span>}
+        {formatDateShort(week.date)}
+      </span>
+      <svg
+        viewBox="0 0 100 92"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="h-14 w-full md:h-[92px]"
+      >
+        <path
+          d={wavePath(swellHeight(week.number))}
+          strokeDasharray={out ? undefined : "5 5"}
+          vectorEffect="non-scaling-stroke"
+          className={out ? "fill-accent opacity-45" : "fill-none stroke-on-deep stroke-2"}
+        />
+      </svg>
+      <span className="font-display text-2xl font-bold leading-none">{week.number}</span>
+    </>
   );
 }
 
-const number = "relative pb-1.5 font-ui text-[13px] font-bold";
-
-/** The season's swell along the foot of the card: a published week can be chosen. */
+/** The season's swell along the foot of the card: a published week's wave can be chosen. */
 function Switcher({
   series,
   weeks,
@@ -92,74 +94,38 @@ function Switcher({
   weeks: SeasonWeek[];
   latest: number;
 }) {
-  const points: [number, number][] = [
-    [0, EDGE],
-    ...weeks.map((week, i): [number, number] => [
-      ((i + 0.5) * WIDTH) / weeks.length,
-      point(week.number),
-    ]),
-    [WIDTH, EDGE],
-  ];
-  const out = weeks.filter((week) => week.devotional).length;
   return (
-    <fieldset className="border-t border-line">
+    <fieldset className="min-w-0 bg-deep p-2 text-on-deep">
       <legend className="sr-only">Weeks in {series}</legend>
-      <div className="relative h-24 md:h-[120px]">
-        <svg
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="absolute inset-0 size-full fill-none"
-        >
-          <path
-            d={smoothPath(points.slice(0, out + 1))}
-            strokeWidth="3"
-            vectorEffect="non-scaling-stroke"
-            className="stroke-accent"
-          />
-          <path
-            d={smoothPath(points.slice(out))}
-            strokeWidth="2"
-            strokeDasharray="5 6"
-            vectorEffect="non-scaling-stroke"
-            className="stroke-muted"
-          />
-        </svg>
-        <ol className="absolute inset-0 flex list-none">
-          {weeks.map((week) => (
-            <li key={week.number} className="relative grid flex-1">
-              {week.devotional ? (
-                <>
-                  <input
-                    type="radio"
-                    name="week"
-                    id={`week-${week.number}`}
-                    value={week.number}
-                    defaultChecked={week.number === latest}
-                    aria-label={`Week ${week.number}, ${week.devotional.meta.title}`}
-                    className="peer sr-only"
-                  />
-                  <label
-                    htmlFor={`week-${week.number}`}
-                    className="grid cursor-pointer content-end justify-items-center rounded-xl peer-checked:[&_[data-ring]]:block peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:-outline-offset-[3px] peer-focus-visible:outline-accent"
-                  >
-                    <Dot week={week.number} out />
-                    <span className={number}>{week.number}</span>
-                  </label>
-                </>
-              ) : (
-                <span className="grid content-end justify-items-center text-muted">
-                  <Dot week={week.number} out={false} />
-                  <span className={number}>
-                    {week.number}
-                    <span className="sr-only">, coming {formatDateShort(week.date)}</span>
-                  </span>
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="grid list-none auto-cols-[minmax(42px,1fr)] grid-flow-col gap-0.5 overflow-x-auto md:gap-1">
+        {weeks.map((week) => (
+          <li key={week.number} className="relative grid">
+            {week.devotional ? (
+              <>
+                <input
+                  type="radio"
+                  name="week"
+                  id={`week-${week.number}`}
+                  value={week.number}
+                  defaultChecked={week.number === latest}
+                  aria-label={`Week ${week.number}, ${week.devotional.meta.title}`}
+                  className="peer sr-only"
+                />
+                <label
+                  htmlFor={`week-${week.number}`}
+                  className={`${day} cursor-pointer peer-checked:bg-on-deep peer-checked:text-deep peer-checked:[&_path]:opacity-100 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:-outline-offset-[3px] peer-focus-visible:outline-accent`}
+                >
+                  <Day week={week} />
+                </label>
+              </>
+            ) : (
+              <span className={`${day} opacity-70`}>
+                <Day week={week} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </fieldset>
   );
 }

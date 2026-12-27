@@ -194,14 +194,15 @@ two Vercel analytics scripts do not exist outside Vercel.
 
 ### Step 8: Saturday's surf report
 
-Chosen 27 December: option O in [devotional_completed.html](design/devotional_completed.html), now
+Chosen 27 December: option Ob (option O with D's swell graph) in [devotional_completed.html](design/devotional_completed.html), now
 part of [option-13b.html](design/landing_follow/option-13b.html). It replaces the quiver (step 4) and
 the devotional card under it, so the week and its devotional sit together. The sticker board (F) was
 tried first and dropped, because the board felt separate from the devotional.
 
 - The report for one Saturday: week and date, surf conditions in large type with a wave, title, one
   line, passage, read time and "Read week N".
-- Below it, the season's swell. A published week can be chosen; later weeks are dashed.
+- Below it, the season's swell: one wave a week with its date and number. A published week's wave
+  can be chosen; later weeks are dashed outlines. The waves are shorter on phones.
 - Radio buttons and CSS only, no JavaScript. All reports share one cell, so the card keeps one height
   and the switcher does not move.
 - A finished series says when the next one starts. A series can have up to 13 weeks (a test checks).
@@ -211,9 +212,9 @@ tried first and dropped, because the board felt separate from the devotional.
 - [x] Build it (tests first) and remove the quiver.
 - [x] Check phone, tablet and desktop, light and dark, keyboard, no JavaScript and budgets.
 
-Done 27 December, in `surf-report.tsx`, `season.ts` and `swell.ts`. The five browsers that run on
+Done 27 December, in `surf-report.tsx`, `season.ts` and `swell.ts`. It was built first with option O's line graph, then changed to Ob. The five browsers that run on
 this Mac pass; CI runs Firefox. On the smallest phones the chosen week's title is about 300px above
-the switcher, so a tap made in the middle of the screen changes text above the view.
+the graph, so a tap made in the middle of the screen changes text above the view.
 
 ### Step 9: Go live
 
