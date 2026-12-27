@@ -101,6 +101,22 @@ describe("parseDevotional", () => {
     expect(() => parseDevotional(bad, "x")).toThrow(/reel/);
   });
 
+  it("accepts a reel video from our Vercel Blob store", () => {
+    const url = "https://abc123.public.blob.vercel-storage.com/reels/a-reel.mp4";
+    const withVideo = source.replace("author: Hendrik", `author: Hendrik\nreelVideo: ${url}`);
+    expect(parseDevotional(withVideo, "x").meta.reelVideo).toBe(url);
+  });
+
+  it.each([
+    "http://abc123.public.blob.vercel-storage.com/a.mp4",
+    "https://example.com/a.mp4",
+    "https://abc123.public.blob.vercel-storage.com.example.com/a.mp4",
+    "https://abc123.public.blob.vercel-storage.com/a.mov",
+  ])("rejects a reel video the site could not play: %s", (url) => {
+    const bad = source.replace("author: Hendrik", `author: Hendrik\nreelVideo: "${url}"`);
+    expect(() => parseDevotional(bad, "x")).toThrow(/reelVideo/);
+  });
+
   it("rejects a series that is not a lowercase folder name", () => {
     const bad = source.replace("series: advent", "series: Advent Calendar");
     expect(() => parseDevotional(bad, "x")).toThrow(/series/);

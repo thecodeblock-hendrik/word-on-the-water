@@ -27,6 +27,8 @@ export function buildCsp({
     "connect-src 'self'",
     "img-src 'self' data:",
     "font-src 'self'",
+    // The weekly reels (ADR 0014).
+    "media-src 'self' https://*.public.blob.vercel-storage.com",
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",

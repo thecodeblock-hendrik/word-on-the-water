@@ -88,6 +88,8 @@ export const reel = {
   heading: "Watch this week's reel",
   note: `A new reel with every devotional, on @${INSTAGRAM_HANDLE}.`,
   button: "Watch on Instagram",
+  /** While the reel is only on this site. */
+  noteHere: "A new reel with every devotional.",
 };
 
 export const start = {

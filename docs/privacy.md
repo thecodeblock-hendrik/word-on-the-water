@@ -49,7 +49,7 @@ Enforced by a daily retention job (`/cron/retention`, 03:30 UTC, step 1.7). Pray
 
 | Service | Holds | Location |
 |---|---|---|
-| Vercel | Site, API, logs, analytics | `fra1` (Frankfurt) for functions; global edge network |
+| Vercel | Site, API, logs, analytics, the weekly reel videos (Vercel Blob) | `fra1` (Frankfurt) for functions; global edge network |
 | Neon | The database | `aws-eu-central-1` (Frankfurt) |
 | Upstash | Hashed rate-limit keys | Frankfurt, Germany (confirmed 2026-11-18) |
 | Kit | Newsletter subscribers and the emails sent to them | Provider's locations |

@@ -42,6 +42,42 @@ describe("this week's reel", () => {
     expect(watch()).toHaveAttribute("href", "https://www.instagram.com/word.onthewater/");
   });
 
+  const reelVideo = "https://abc123.public.blob.vercel-storage.com/reels/word-became-flesh.mp4";
+  const reelWords = "He didn't shout from the shore. He got in the water.";
+  const withVideo = (extra = {}) =>
+    show({ ...devotional, meta: { ...devotional.meta, reelVideo, ...extra } });
+
+  it("plays the devotional's video here, only when asked", () => {
+    const { container } = withVideo();
+    const video = container.querySelector("video")!;
+    expect(video).toHaveAttribute("src", reelVideo);
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video).toHaveAttribute("playsinline");
+    expect(video).not.toHaveAttribute("autoplay");
+    expect(video).toHaveAttribute("aria-label", "Reel: Who Then Is This?");
+    expect(container.querySelector("a[data-cover]")).toBeNull();
+    // The series art shows until it plays.
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+  });
+
+  it("gives the words on the video to screen readers", () => {
+    const { container } = withVideo({ reelWords });
+    const words = container.querySelector("#reel-words")!;
+    expect(words).toHaveTextContent(reelWords);
+    expect(words).toHaveClass("sr-only");
+    expect(container.querySelector("video")).toHaveAttribute("aria-describedby", "reel-words");
+  });
+
+  it("offers no Instagram button for a video until it is posted there", () => {
+    withVideo();
+    expect(screen.queryByRole("link", { name: "Watch on Instagram" })).toBeNull();
+    expect(screen.getByRole("region")).not.toHaveTextContent("@word.onthewater");
+    cleanup();
+    withVideo({ reel });
+    expect(watch()).toHaveAttribute("href", reel);
+  });
+
   it("has a tall cover that follows the same link without a second tab stop", () => {
     const { container } = show({ ...devotional, meta: { ...devotional.meta, reel } });
     const cover = container.querySelector("a[data-cover]")!;

@@ -216,7 +216,18 @@ Done 27 December, in `surf-report.tsx`, `season.ts` and `swell.ts`. It was built
 this Mac pass; CI runs Firefox. On the smallest phones the chosen week's title is about 300px above
 the graph, so a tap made in the middle of the screen changes text above the view.
 
-### Step 9: Go live
+### Step 9: The reel on the site
+
+Added 27 December, on the `insta_reel` branch ([ADR 0014](adr/0014-weekly-reels.md)). The reel plays
+in "Watch this week's reel" from Vercel Blob; "Watch on Instagram" appears once `reel:` is added.
+
+- [x] `reelVideo:` and `reelWords:` in the devotional header, the player and the security rule.
+- [ ] Create a public Blob store named `reels` (Vercel, `wotw-web`, Storage).
+- [ ] Shrink each reel: `swift apps/web/scripts/compress-reel.swift <in.mp4> <out.mp4>` (Mac).
+- [ ] Upload it and add its address and words to the devotional.
+- [ ] Play it on the preview on a real iPhone and Android phone.
+
+### Step 10: Go live
 
 - [ ] Put the Instagram profile link and this week's reel in place.
 - [ ] Check the preview on a real iPhone, an Android phone and a tablet.

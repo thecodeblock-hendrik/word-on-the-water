@@ -67,7 +67,9 @@ A header block between `---` lines, then these sections in this order. Go Deeper
 | `keyVerse` | `text` and `ref` for the social verse card |
 | `imageAlt` | Alt text for the verse card |
 | `sharePrompt` | Optional, up to 80 characters, shown beside Copy link. Default: "Know a mate who needs this?" |
-| `reel` | Optional. The `https://www.instagram.com/...` address of the week's reel, for "Watch this week's reel" on the landing page. Add it in a pull request once the reel is posted; until then the panel links to the Instagram profile. The panel quotes the first pull quote (a `> ` line), or the `summary` |
+| `reelVideo` | Optional. The address of the week's reel in Vercel Blob (`.mp4`, 720 x 1280, a few MB). It plays in "Watch this week's reel" on the landing page, only when tapped |
+| `reelWords` | Optional, with `reelVideo`. The words shown on the reel, for people who cannot see it |
+| `reel` | Optional. The `https://www.instagram.com/...` address of the week's reel. Add it once the reel is posted: it adds the "Watch on Instagram" button. With no `reelVideo`, the panel links to this address, or to the Instagram profile. The panel quotes the first pull quote (a `> ` line), or the `summary` |
 
 Unknown header fields are rejected, so a typo such as `autor` is caught.
 
