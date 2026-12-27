@@ -3,6 +3,7 @@ title: More Than Watchmen
 publishAt: 2026-11-28
 author: H
 series: advent
+sticker: "Watch"
 seriesNumber: 1
 passages: ["Psalm 130:5–6", "Isaiah 9:2"]
 summary: Every dawn patrol starts in the dark. So does Advent, and like a watchman on the wall, you can wait knowing the morning is coming.

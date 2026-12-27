@@ -101,6 +101,16 @@ describe("parseDevotional", () => {
     expect(() => parseDevotional(bad, "x")).toThrow(/reel/);
   });
 
+  it("accepts a sticker word of up to 12 letters", () => {
+    const withWord = source.replace("author: Hendrik", "author: Hendrik\nsticker: Night shift");
+    expect(parseDevotional(withWord, "x").meta.sticker).toBe("Night shift");
+  });
+
+  it("rejects a sticker word too long to fit the sticker", () => {
+    const long = source.replace("author: Hendrik", "author: Hendrik\nsticker: Thirteen chars");
+    expect(() => parseDevotional(long, "x")).toThrow(/sticker/);
+  });
+
   it("rejects a series that is not a lowercase folder name", () => {
     const bad = source.replace("series: advent", "series: Advent Calendar");
     expect(() => parseDevotional(bad, "x")).toThrow(/series/);

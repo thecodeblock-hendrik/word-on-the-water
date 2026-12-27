@@ -214,7 +214,7 @@ devotional card under it.
   the week number. A series can have up to 13 weeks (a test checks this).
 
 - [x] 8a: Update the design and this plan.
-- [ ] 8b: `sticker:` field, its documentation, and a word for each devotional written so far.
+- [x] 8b: `sticker:` field, its documentation, and a word for each devotional written so far.
 - [ ] 8c: Build the board (tests first) and remove the quiver.
 - [ ] 8d: Check all screens, themes, keyboard, no JavaScript and budgets; update `CLAUDE.md`.
 

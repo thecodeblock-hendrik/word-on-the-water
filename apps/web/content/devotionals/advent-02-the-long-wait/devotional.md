@@ -3,6 +3,7 @@ title: The Long Wait
 publishAt: 2026-12-05
 author: H
 series: advent
+sticker: "Wait"
 seriesNumber: 2
 passages: ["Luke 1:5–25"]
 summary: Long waits teach you to stop hoping. Zechariah stopped too, but God's word didn't, and his silence ended in a song about the sunrise.

@@ -3,6 +3,7 @@ title: A Quiet Man's Yes
 publishAt: 2026-12-12
 author: H
 series: advent
+sticker: "Yes"
 seriesNumber: 3
 passages: ["Matthew 1:18–25"]
 summary: Joseph never says a word in the Bible. But when God asked him to carry Mary's shame as his own, he woke up and did it.

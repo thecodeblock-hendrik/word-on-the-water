@@ -22,6 +22,8 @@ export const metaSchema = z.strictObject({
   keyVerse: quote,
   imageAlt: z.string().min(1),
   sharePrompt: z.string().min(1).max(80).optional(),
+  /** The one word on this week's sticker on the landing page board. */
+  sticker: z.string().min(1).max(12).optional(),
   reel: z
     .url({
       protocol: /^https$/,

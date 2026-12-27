@@ -22,6 +22,7 @@ keyVerse: # the verse on the social verse card
   ref: "Luke 1:13 (ESV)"
 imageAlt: Describe the verse card or illustration in one sentence.
 sharePrompt: Know a mate who needs this? # optional, up to 80 characters, shown above Copy link
+# sticker: One word # optional, 12 letters at most, shown on the landing page's surfboard
 # reel: https://www.instagram.com/reel/... # optional, added once the week's reel is posted
 ---
 

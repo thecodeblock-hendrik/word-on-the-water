@@ -3,6 +3,7 @@ title: The Word Became Flesh
 publishAt: 2026-12-26
 author: H
 series: advent
+sticker: "Word"
 seriesNumber: 5
 passages: ["John 1:1–14"]
 summary: "The day after Christmas, John tells us who was in the manger: the Word who made the sea, who didn't shout from the shore but got in the water with us."

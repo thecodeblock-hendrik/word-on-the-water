@@ -3,6 +3,7 @@ title: Who Then Is This?
 publishAt: 2027-01-02
 author: H
 series: wind-and-sea
+sticker: "Who?"
 seriesNumber: 1
 passages: ["Mark 4:35–41"]
 summary: The storm terrified the disciples, but Jesus terrified them more, and that's good news when your own storm hits.
