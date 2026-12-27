@@ -1,0 +1,180 @@
+# New landing page: design 13
+
+Plan written 27 December 2026. Nothing below is built yet. Tick each box as it is done.
+
+**The design:** option 13, "Your mix", in [option-13.html](design/landing_follow/option-13.html). Where this plan and the
+mockup disagree, this plan wins: the mockup has shortcuts (a stand-in menu and bottom bar, a short
+scripture notice, inline styles).
+
+| Screen | Hero design |
+|---|---|
+| Phones (below 768px) | 8, "Riding Saturday": navy, the surfboard riding the swell, Mark 4:41 in an orange band below |
+| Tablet and desktop (768px and up) | 7, "Poster and tide": orange, large verse, big surfboard beside it |
+
+Both are headed "One a week. At dawn." The rest of the page is the same on every screen.
+
+**Instagram:** <https://www.instagram.com/word.onthewater/>
+
+## 1. What changes
+
+The page from top to bottom:
+
+1. Header with **Follow**
+2. Hero (the two layouts above)
+3. About: "Faith that holds when the sets roll in"
+4. "This season's quiver", then this week's devotional
+5. "Watch this week's reel"
+6. In planning and Advent videos
+7. Start here
+8. Beliefs and the writer
+9. "Prefer it by email?"
+10. Footer
+
+| Part of the page | Today | New |
+|---|---|---|
+| Header button | Subscribe / Get the devotional | **Follow**, with the Instagram icon |
+| Hero | Navy, verse and logo | "One a week. At dawn." in two layouts, above |
+| Hero button | Get the weekly devotional | **One devotional. Every Saturday at dawn.**, goes to What's coming |
+| About, Start here, beliefs, writer | Current styles | Same words, bolder headings and new cards |
+| What's coming | Series card and preview | The quiver (one board per week of the series), then the devotional |
+| Reel | None | **Watch this week's reel**, above the In planning card |
+| Email band | "One devotional. Every Saturday at dawn." | "Prefer it by email?" (landing page only) |
+| Footer | Email | Instagram and Email |
+
+**Unchanged:** colours and fonts, the real phone menu and bottom bar, the theme toggle, the Add to
+Home Screen banner, the sign-up form, the full ESV notice and every other page's content.
+
+## 2. Decisions
+
+These are the defaults this plan builds. Change any before the step that uses it.
+
+- **The Follow button shows on every page**, because the header is shared.
+- **No flag.** Each step leaves a working page, and nothing is live until you promote in Vercel.
+- **Instagram is a plain link.** No embed, so no extra scripts, cookies or privacy change.
+- **The reel link** is an optional `reel:` line in each devotional's header. Without it, the section
+  links to the profile.
+- **The quiver follows the series.** It draws as many boards as the series has weeks, with full
+  titles. Published weeks are links.
+- **The chart is decoration.** It is a fixed SVG with no JavaScript; it does not track today.
+- **The headline stays "One a week. At dawn."** Mark 4:41 is set large in italic below the button
+  (decided 27 December). On phones it sits in the band under the swell.
+- **Open question:** on phones the verse is below the first screen. It could move up under the
+  headline, with the lede further down. Decide before step 3; until then the plan follows option 13.
+
+## 3. Rules for every step
+
+- [ ] All work is on the `follow` branch: one commit after each step.
+- [ ] Push and open one pull request only when the whole feature is finished (after step 7).
+- [ ] Tests first: write them, see them fail for the right reason, then build.
+- [ ] Mobile first: check at 375px, then tablet and desktop, in light and dark.
+- [ ] No `style="..."` attributes: the Content-Security-Policy blocks them. Use classes.
+- [ ] Landing page JavaScript stays under the budget (about 140 bytes spare). Server components only.
+- [ ] `make lint typecheck test` passes, then the affected e2e specs.
+- [ ] Merge only when every check is green and you have agreed.
+
+## 4. Steps
+
+### Step 0: Agree and keep the reference
+
+- [x] You approve this plan and the decisions in section 2.
+- [x] Commit this plan and the mockup (`option-13.html`, `fonts/`, `assets/`).
+- [ ] Delete the mockups you no longer want (options 1 to 12, and the two earlier pages).
+
+### Step 1: Follow on Instagram
+
+- [ ] Add the Instagram address once, in `src/lib/site.ts`.
+- [ ] Tests: the header button links to Instagram, opens in a new tab, and is named "Follow on
+      Instagram". Update `header`, `subscribe-cta` and `layout-components` unit tests, and the
+      `csp`, `shell`, `signup` and `bible-nav` e2e specs, which find the button by `/#subscribe`.
+- [ ] Replace `SubscribeCta` with `FollowCta` (show it on `/thank-you` too).
+- [ ] Add Instagram to `footer.social` in `src/content/landing.ts`.
+- [ ] Check the header at 320, 375, 390, 1024 and 1280px: logo, "Word on the Water" to its right,
+      Follow and the menu button all at full size. Below 375px, Follow shows the icon only.
+
+### Step 2: Colours and buttons
+
+- [ ] Add an `--on-accent` token to `tokens.css`: `#1d1e2e` (light), `#06151c` (dark). The usual
+      navy on orange is too faint for small text.
+- [ ] Add the pill button and the large punchline button (two lines, round arrow) to the button
+      styles.
+- [ ] Test the button classes, and check contrast in both themes with axe.
+
+### Step 3: The hero
+
+- [ ] Tests: the headline "One a week. At dawn." (once), the punchline button linking to `#coming`,
+      Start here, the verse with "(ESV)", and the lede. Update `hero.test.tsx` and `hero.spec.ts`.
+- [ ] Put the new words in `hero` in `src/content/landing.ts`; keep the hidden "Word on the Water" `h1`.
+- [ ] One hero in the page, changed by CSS at `md` (768px), not two copies: screen readers and
+      search engines should meet each line once.
+- [ ] Build `tide-chart.tsx`: the SVG swell, the sun, Sunday to Saturday, "Saturday dawn, new
+      devotional", with one text description for screen readers.
+- [ ] The line draws once on load, and not with reduced motion.
+- [ ] Phones: navy, then headline, lede, buttons, the swell with a small surfboard riding Saturday,
+      then the verse in an orange band.
+- [ ] Tablet and desktop: orange, then headline, buttons, verse, lede, with the big surfboard beside
+      them and the swell below.
+- [ ] Surfboard art through the hashed content route (dawn and night versions), a small image for
+      phones.
+- [ ] On a 375 x 667 phone, the punchline button is visible above the bottom bar without scrolling.
+- [ ] The big surfboard sits at the right edge and never covers words, from 768px to 1920px, also
+      before the web fonts have loaded.
+- [ ] Screenshot at 375, 768, 1024 and 1280px, both themes, and compare with the mockup. The bottom
+      bar shows up to 1023px, so check nothing important sits under it on a tablet.
+
+### Step 4: The quiver and the devotional
+
+- [ ] Tests: one board per week in the series outline; the current week painted; published weeks are
+      links; later weeks show their date and are not links. Cover a 5 week and a 6 week series.
+- [ ] Build `quiver.tsx` under the heading "This season's quiver" with the series description,
+      using the logic in `src/lib/devotionals/series-view.ts`.
+- [ ] On phones the row swipes; every board can be reached with the keyboard.
+- [ ] Turn the devotional preview into one card: title, date, excerpt, passage, read time,
+      conditions and "Read the full devotional". Keep "See all series".
+- [ ] Remove `weekly-card.tsx` once nothing uses it. Update `coming.test.tsx` and `coming.spec.ts`.
+
+### Step 5: This week's reel
+
+- [ ] Tests: `reel:` accepts only `https://www.instagram.com/` addresses; the section uses it, and
+      falls back to the profile without it.
+- [ ] Add `reel` to `src/lib/devotionals/schema.ts`, and to `docs/devotional_format.md`.
+- [ ] Build `reel.tsx`: a dark rounded panel with the series art as a tall cover, the devotional
+      title, one line from the devotional and "Watch on Instagram". Cover above the words on phones,
+      beside them from `md`.
+- [ ] Place it above the In planning and videos cards.
+
+### Step 6: The rest of the page
+
+- [ ] About: large heading, the three audiences with rules above them.
+- [ ] Start here: four cards with large numbers.
+- [ ] Beliefs and writer: large heading and rounded photo.
+- [ ] Email band: "Prefer it by email?" on the landing page only; devotional pages keep their heading.
+- [ ] Footer: check the full ESV notice and the www.esv.org link are still there.
+- [ ] Update each section's tests where structure changed.
+
+### Step 7: Check everything
+
+- [ ] All six browser projects pass, with no serious or critical axe findings.
+- [ ] No sideways scrolling at 320px; landscape phone checked.
+- [ ] Without JavaScript: the hero, the buttons and the links still work.
+- [ ] Lighthouse: LCP under 2.0 s, CLS under 0.05, scores as in `CLAUDE.md` section 5.
+- [ ] Videos, chat and Bible flags off: no gaps or dead links.
+- [ ] Update `CLAUDE.md` (sections 1, 5 and 9).
+
+### Step 8: Go live
+
+- [ ] Put the Instagram profile link and this week's reel in place.
+- [ ] Check the preview on a real iPhone, an Android phone and a tablet.
+- [ ] Promote the production build in Vercel.
+- [ ] On wordonthewater.net, tap Follow, the punchline button and the reel.
+
+## 5. Timing
+
+The first Wind & Sea devotional is Saturday 2 January, the same day the Bible study is due
+([bible_study_plan.md](bible_study_plan.md)). The branch is pushed only when the feature is complete,
+so nothing from this plan can go live before steps 1 to 7 are all done.
+
+## 6. Later, not part of this design
+
+- [ ] A card for visitors inside Instagram's own browser, where the site cannot be added to the
+      Home Screen (screen 3 of the `instagram.html` mockup).
+- [ ] A short address such as `/latest` for the Instagram bio, opening the newest devotional.
