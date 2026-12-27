@@ -199,7 +199,7 @@ Chosen 27 December: option D, the swell forecast, in
 together. The sticker board (F) was tried and dropped, because the board felt separate from the
 devotional.
 
-- [ ] Choose the swell graph: D, or J, K or L in the same file.
+- [ ] Choose the swell graph: D, or J to O in the same file.
 - [ ] Update the design and this plan for the chosen graph.
 - [ ] Build it (tests first) and remove the quiver.
 

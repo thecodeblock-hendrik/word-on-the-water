@@ -182,9 +182,9 @@ input:focus-visible+label.die{outline:3px solid #fff;outline-offset:4px;border-r
 .spot span.l i{background:#1b1e33;border:2px dashed #fbf3e8}
 .spot em{position:absolute;left:0;right:0;bottom:12px;font-style:normal}
 .spot b{display:block;font:700 1.5rem/1 'Barlow Condensed'}
-input:checked+label i{width:18px;height:52px;margin:-44px 0 0 -9px;border-radius:50%;background:#fbf3e8;border:3px solid var(--hot);rotate:14deg}
-input:checked+label:after{content:'';position:absolute;left:50%;top:var(--y);bottom:0;width:2px;margin:12px 0 0 -1px;background:#fbf3e8;opacity:.45}
-input:checked+label em{background:#fbf3e8;color:#2b2d42;border-radius:14px;padding:6px 0;bottom:6px}
+.line1 input:checked+label i{width:18px;height:52px;margin:-44px 0 0 -9px;border-radius:50%;background:#fbf3e8;border:3px solid var(--hot);rotate:14deg}
+.line1 input:checked+label:after{content:'';position:absolute;left:50%;top:var(--y);bottom:0;width:2px;margin:12px 0 0 -1px;background:#fbf3e8;opacity:.45}
+.line1 input:checked+label em{background:#fbf3e8;color:#2b2d42;border-radius:14px;padding:6px 0;bottom:6px}
 input:focus-visible+label{outline:3px solid #fbf3e8;outline-offset:-3px;border-radius:14px}
 .sea .report{border-top:1px solid rgb(251 243 232/.18)}
 /* K: read in the water */
@@ -216,6 +216,47 @@ input:focus-visible+label{outline:3px solid #fbf3e8;outline-offset:-3px;border-r
  .rows summary,.rows .l{grid-template-columns:70px 160px 1fr;gap:24px;padding:10px 24px}.rows svg{width:160px}
  .rows .open{padding:2px 24px 30px 302px}
 }
+
+/* M: swell bars */
+.bars{margin-top:22px}
+.bars .strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;align-items:end}
+.bars .strip label,.bars .strip span.l{display:grid;grid-template-rows:150px auto;gap:8px;justify-items:center;font:700 12px Barlow;cursor:pointer;padding-bottom:10px;border-radius:16px 16px 0 0;border:1px solid transparent;border-bottom:0}
+.bars .eq{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:150px;padding:0 3px}
+.bars .eq i{flex:1;max-width:9px;border-radius:9px;background:var(--hot);opacity:.35}
+.bars .strip b{font:700 1.5rem/1 'Barlow Condensed'}
+.bars input:checked+label{background:var(--surface);border-color:var(--line)}.bars input:checked+label i{opacity:1}
+.bars input:focus-visible+label{outline:3px solid var(--hot)}
+.bars .l{cursor:default;color:var(--muted)}.bars .l i{background:none;border:1px dashed var(--muted);opacity:.7}
+.bars .report{background:var(--surface);border:1px solid var(--line);border-radius:0 0 28px 28px;padding:24px 20px}
+/* N: swipe the swell */
+.swipe{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;border-radius:28px;list-style:none;background:#1b1e33;color:#fbf3e8}
+.swipe>li{--w:color-mix(in oklab,#1d6b76 62%,#1b1e33);flex:0 0 86%;scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr}
+.swipe .sky{position:relative;height:170px;background:linear-gradient(rgb(10 14 28/.15),rgb(10 14 28/.35)),var(--img) center var(--y,70%)/cover}
+.swipe .sky svg{position:absolute;inset:auto 0 0;width:100%;height:100%;fill:var(--w)}
+.swipe .sky span{position:absolute;left:20px;top:14px;font:700 14px Barlow;text-shadow:0 1px 8px #000}
+.swipe .words{background:var(--w);margin-top:-1px;padding:8px 20px 26px;display:grid;gap:12px;justify-items:start;align-content:start}
+.swipe q{font-style:italic;font-size:1.3rem;line-height:1.3}
+.hint{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 24px}
+/* O: surf report with a season scrubber */
+.rep{margin-top:22px;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(170deg,color-mix(in oklab,var(--hot) 22%,var(--surface)),var(--surface) 55%)}
+.rep .report{grid-template-columns:1fr;padding:24px 20px}
+.rep .top{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}
+.rep .top svg{width:120px;height:70px;flex:none;fill:var(--hot)}
+.scrub{position:relative;height:96px;border-top:1px solid var(--line)}
+.scrub>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--hot);stroke-width:3}
+.scrub>svg path{vector-effect:non-scaling-stroke}.scrub .ahead{stroke:var(--muted);stroke-width:2;stroke-dasharray:5 6}
+.knob{position:absolute;top:0;bottom:0;width:48px;transform:translateX(-50%)}
+.knob label,.knob span.l{position:absolute;inset:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:700 13px Barlow}
+.knob span.l{cursor:default;color:var(--muted)}
+.knob i{position:absolute;left:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--hot)}
+.knob span.l i{border:2px dashed var(--muted)}
+.knob input:checked+label i{width:26px;height:26px;margin:-13px;background:var(--hot);border-color:var(--surface);box-shadow:0 0 0 3px var(--hot)}
+.knob input:focus-visible+label{outline:3px solid var(--hot);outline-offset:-3px;border-radius:12px}
+@container (min-width:760px){
+ .bars .strip label,.bars .strip span.l{grid-template-rows:200px auto}.bars .eq{height:200px;gap:4px}.bars .report{padding:34px 40px}
+ .swipe>li{flex-basis:40%}.swipe .sky{height:200px}.swipe .words{padding:12px 28px 34px}
+ .rep .report{padding:40px}.rep .top svg{width:280px;height:150px}.scrub{height:120px}.knob{width:80px}
+}
 @container (min-width:760px){
  .site{padding:64px 48px 72px}
  .log{columns:2;column-gap:40px}.log li{break-inside:avoid}
@@ -224,7 +265,7 @@ input:focus-visible+label{outline:3px solid #fbf3e8;outline-offset:-3px;border-r
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="tools">
-<div data-k="option"><button data-v="a">A. Painted boards</button><button data-v="b">B. The rack</button><button data-v="c">C. Season logbook</button><button data-v="d">D. Swell forecast</button><button data-v="e">E. Sets rolling in</button><button data-v="f">F. Sticker board</button><button data-v="g">G. Die-cut board</button><button data-v="h">H. Board wall</button><button data-v="i">I. Flip stickers</button><button data-v="j">J. One swell</button><button data-v="k">K. In the water</button><button data-v="l">L. Forecast rows</button></div>
+<div data-k="option"><button data-v="a">A. Painted boards</button><button data-v="b">B. The rack</button><button data-v="c">C. Season logbook</button><button data-v="d">D. Swell forecast</button><button data-v="e">E. Sets rolling in</button><button data-v="f">F. Sticker board</button><button data-v="g">G. Die-cut board</button><button data-v="h">H. Board wall</button><button data-v="i">I. Flip stickers</button><button data-v="j">J. One swell</button><button data-v="k">K. In the water</button><button data-v="l">L. Forecast rows</button><button data-v="m">M. Swell bars</button><button data-v="n">N. Swipe the swell</button><button data-v="o">O. Surf report</button></div>
 <div data-k="day"><button data-v="dec">Today, 27 Dec</button><button data-v="jan">9 Jan</button></div>
 <div data-k="view"><button data-v="phone">Mobile</button><button data-v="desk">Desktop</button></div>
 <div data-k="theme"><button data-v="light">Dawn</button><button data-v="dark">Night</button></div>
@@ -245,9 +286,12 @@ const notes = {
  i: "No separate card: tapping a sticker flips it over to show the line and the way in. One open at a time.",
  j: "D with one continuous swell for the whole season, like the line in your hero. A board rides the chosen week and a thin line drops to its devotional, so the two read as one.",
  k: "The graph and the devotional are one shape: the wave stands tallest over the chosen week and you read the devotional in the water under it.",
- l: "The forecast turned on its side, as surf sites list it. Each week is a row with its own wave, and the devotional opens inside the row. Best for long seasons."
+ l: "The forecast turned on its side, as surf sites list it. Each week is a row with its own wave, and the devotional opens inside the row. Best for long seasons.",
+ m: "The swell drawn as bars, the way a forecast shows energy. Each week is a set of bars; the chosen one lights up and joins straight onto its devotional.",
+ n: "One sea that you swipe along. Each week has its own sky and wave, and the devotional sits in the water under it. The newest week comes first.",
+ o: "A surf report for the chosen Saturday: the conditions large, the devotional under them, and the season's swell along the bottom to move between weeks, in easy thumb reach."
 };
-const state = { option: "j", day: "dec", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
+const state = { option: "m", day: "dec", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
 const slug = { advent: "advent", wind: "wind-and-sea" };
 const img = (s) => `--crop:center ${s === "advent" ? 45 : 76}%;--img:url(../../apps/web/content/series/${slug[s]}/art-${state.theme === "dark" ? "night-swell" : "dawn-patrol"}.png)`;
 const out = () => ({ advent: 5, wind: state.day === "jan" ? 2 : 0 });
@@ -376,6 +420,33 @@ Object.assign(views, {
     const glyph = (i) => { const h = heights[i] * .42; return `<svg viewBox="0 0 86 46" aria-hidden="true"><path d="M2 ${42}C16 42 22 ${42 - h} 40 ${42 - h}C54 ${42 - h} 46 ${42 - h * .45} 56 ${42 - h * .4}S70 42 84 40"/></svg>`; };
     return head("The swell so far", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
       `<ol class="rows">${w.map((x, i) => { const top = `<span class="when"><b>${i + 1}</b>${x[1]}</span>${glyph(i)}`; return i < n ? `<li><details name="row" ${i === n - 1 ? "open" : ""}><summary>${top}<span class="t"><b>${x[0]}</b><small>${conditions[s][i]}</small></span></summary><div class="open"><q>${x[3]}</q><p class="meta">${x[2]}. 3 min read.</p><a class="btn" href="#">Read week ${i + 1}</a></div></details></li>` : `<li><div class="l">${top}<span class="t"><b>${x[0]}</b><small>Forecast for ${x[1]}</small></span></div></li>`; }).join("")}</ol>` + after(s);
+  }
+});
+const bars = (i) => `<span class="eq" aria-hidden="true">${[.3, .45, .7, .9, 1, .78, .55, .4].map((k) => `<i style="height:${Math.round(heights[i] * k)}%"></i>`).join("")}</span>`;
+const slide = `<svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">`;
+Object.assign(views, {
+  m() {
+    const { s, n, w } = season();
+    return head("The swell so far", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+      `<div class="bars choose"><div class="strip" role="radiogroup" aria-label="Weeks">${w.map((x, i) => `<div style="display:grid">${i < n ? `${radio(i, n, "m")}<label for="c${i}" aria-label="Week ${i + 1}, ${x[0]}">${bars(i)}<span><b>${i + 1}</b><br>${x[1]}</span></label>` : `<span class="l">${bars(i)}<span style="text-align:center"><b>${i + 1}</b><br>${x[1]}</span></span>`}</div>`).join("")}</div>` +
+      w.slice(0, n).map((x, i) => `<div class="panel report p${i}">${report(s, i, x)}</div>`).join("") + `</div>` + after(s);
+  },
+  n() {
+    const { s, n, w } = season();
+    const wave = (h) => `${slide}<path d="M0 150C70 150 110 ${160 - h * 1.5} 190 ${160 - h * 1.5}C250 ${160 - h * 1.5} 300 150 400 150V170H0Z"/></svg>`;
+    return head("The swell so far", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+      `<ol class="swipe" tabindex="0" style="${art(s)}">${w.slice(0, n).map((x, i) => ({ x, i })).reverse().map(({ x, i }) => `<li><div class="sky">${wave(heights[i])}<span>Week ${i + 1}, ${x[1]}</span></div><div class="words"><p class="cond" style="font-size:2rem">${conditions[s][i]}</p><h3>${x[0]}</h3><q>${x[3]}</q><p class="meta">${x[2]}. 3 min read.</p><a class="btn" href="#">Read week ${i + 1}</a></div></li>`).join("")}</ol>` +
+      `<div class="hint">${n > 1 ? `<p><strong>Swipe for earlier weeks.</strong></p>` : ""}${n < w.length ? `<p>Next swell: ${w[n][0]}, ${w[n][1]}.</p>` : ""}</div>` + after(s);
+  },
+  o() {
+    const { s, n, w } = season(), N = w.length;
+    const at = (i) => (i + .5) * 100 / N, y = (i) => 72 - heights[i] * .68;
+    const pts = [[0, 70], ...w.map((x, i) => [at(i) * 10, y(i)]), [1000, 70]];
+    const done = smooth(pts.slice(0, n + 1)), ahead = n < N ? smooth(pts.slice(n)) : smooth(pts.slice(n));
+    return head("Saturday's surf report", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+      `<div class="rep choose">${w.slice(0, n).map((x, i) => `<div class="panel report p${i}"><div class="top"><div><p class="meta">Week ${i + 1} of ${N}, ${x[1]}</p><p class="cond">${conditions[s][i]}</p></div>${wave(heights[i])}</div><h3>${x[0]}</h3><q>${x[3]}</q><p class="meta">${x[2]}. 3 min read.</p><a class="btn" href="#">Read week ${i + 1}</a></div>`).join("")}` +
+      `<div class="scrub" role="radiogroup" aria-label="Weeks"><svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true"><path d="${done}"/><path class="ahead" d="${ahead}"/></svg>` +
+      w.map((x, i) => { const inner = `<i style="top:${y(i) / 96 * 100}%"></i>${i + 1}`; return `<div class="knob" style="left:${at(i)}%">${i < n ? `${radio(i, n, "o")}<label for="c${i}" aria-label="Week ${i + 1}, ${x[0]}">${inner}</label>` : `<span class="l">${inner}</span>`}</div>`; }).join("") + `</div></div>` + after(s);
   }
 });
 function kept() {
