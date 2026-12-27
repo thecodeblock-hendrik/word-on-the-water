@@ -257,6 +257,12 @@ input:focus-visible+label{outline:3px solid #fbf3e8;outline-offset:-3px;border-r
  .swipe>li{flex-basis:40%}.swipe .sky{height:200px}.swipe .words{padding:12px 28px 34px}
  .rep .report{padding:40px}.rep .top svg{width:280px;height:150px}.scrub{height:120px}.knob{width:80px}
 }
+
+/* Ob: the surf report over D's swell graph */
+.ob .stack{display:grid}.ob .stack .panel{grid-area:1/1;display:grid;visibility:hidden}
+.ob:has(#c0:checked) .p0,.ob:has(#c1:checked) .p1,.ob:has(#c2:checked) .p2,.ob:has(#c3:checked) .p3,.ob:has(#c4:checked) .p4,.ob:has(#c5:checked) .p5{visibility:visible}
+.ob .graph{background:#1b1e33;color:#fbf3e8;padding:8px}
+[data-theme=dark] .ob .graph{background:#0a1825}
 @container (min-width:760px){
  .site{padding:64px 48px 72px}
  .log{columns:2;column-gap:40px}.log li{break-inside:avoid}
@@ -265,7 +271,7 @@ input:focus-visible+label{outline:3px solid #fbf3e8;outline-offset:-3px;border-r
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="tools">
-<div data-k="option"><button data-v="a">A. Painted boards</button><button data-v="b">B. The rack</button><button data-v="c">C. Season logbook</button><button data-v="d">D. Swell forecast</button><button data-v="e">E. Sets rolling in</button><button data-v="f">F. Sticker board</button><button data-v="g">G. Die-cut board</button><button data-v="h">H. Board wall</button><button data-v="i">I. Flip stickers</button><button data-v="j">J. One swell</button><button data-v="k">K. In the water</button><button data-v="l">L. Forecast rows</button><button data-v="m">M. Swell bars</button><button data-v="n">N. Swipe the swell</button><button data-v="o">O. Surf report</button></div>
+<div data-k="option"><button data-v="a">A. Painted boards</button><button data-v="b">B. The rack</button><button data-v="c">C. Season logbook</button><button data-v="d">D. Swell forecast</button><button data-v="e">E. Sets rolling in</button><button data-v="f">F. Sticker board</button><button data-v="g">G. Die-cut board</button><button data-v="h">H. Board wall</button><button data-v="i">I. Flip stickers</button><button data-v="j">J. One swell</button><button data-v="k">K. In the water</button><button data-v="l">L. Forecast rows</button><button data-v="m">M. Swell bars</button><button data-v="n">N. Swipe the swell</button><button data-v="o">O. Surf report</button><button data-v="ob">Ob. Report + swell</button></div>
 <div data-k="day"><button data-v="dec">Today, 27 Dec</button><button data-v="jan">9 Jan</button></div>
 <div data-k="view"><button data-v="phone">Mobile</button><button data-v="desk">Desktop</button></div>
 <div data-k="theme"><button data-v="light">Dawn</button><button data-v="dark">Night</button></div>
@@ -289,9 +295,10 @@ const notes = {
  l: "The forecast turned on its side, as surf sites list it. Each week is a row with its own wave, and the devotional opens inside the row. Best for long seasons.",
  m: "The swell drawn as bars, the way a forecast shows energy. Each week is a set of bars; the chosen one lights up and joins straight onto its devotional.",
  n: "One sea that you swipe along. Each week has its own sky and wave, and the devotional sits in the water under it. The newest week comes first.",
- o: "A surf report for the chosen Saturday: the conditions large, the devotional under them, and the season's swell along the bottom to move between weeks, in easy thumb reach."
+ o: "A surf report for the chosen Saturday: the conditions large, the devotional under them, and the season's swell along the bottom to move between weeks, in easy thumb reach.",
+ ob: "O with D's swell graph along the bottom in place of the line. Each week is a wave you can click, with its date and number."
 };
-const state = { option: "m", day: "dec", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
+const state = { option: "ob", day: "dec", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
 const slug = { advent: "advent", wind: "wind-and-sea" };
 const img = (s) => `--crop:center ${s === "advent" ? 45 : 76}%;--img:url(../../apps/web/content/series/${slug[s]}/art-${state.theme === "dark" ? "night-swell" : "dawn-patrol"}.png)`;
 const out = () => ({ advent: 5, wind: state.day === "jan" ? 2 : 0 });
@@ -449,6 +456,12 @@ Object.assign(views, {
       w.map((x, i) => { const inner = `<i style="top:${y(i) / 96 * 100}%"></i>${i + 1}`; return `<div class="knob" style="left:${at(i)}%">${i < n ? `${radio(i, n, "o")}<label for="c${i}" aria-label="Week ${i + 1}, ${x[0]}">${inner}</label>` : `<span class="l">${inner}</span>`}</div>`; }).join("") + `</div></div>` + after(s);
   }
 });
+views.ob = function () {
+  const { s, n, w } = season(), N = w.length;
+  return head("Saturday's surf report", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+    `<div class="rep ob"><div class="stack">${w.slice(0, n).map((x, i) => `<div class="panel report p${i}"><div class="top"><div><p class="meta">Week ${i + 1} of ${N}, ${x[1]}</p><p class="cond">${conditions[s][i]}</p></div>${wave(heights[i])}</div><h3>${x[0]}</h3><q>${x[3]}</q><p class="meta">${x[2]}. 3 min read.</p><a class="btn" href="#">Read week ${i + 1}</a></div>`).join("")}</div>` +
+    `<div class="graph"><div class="days" role="radiogroup" aria-label="Weeks">${w.map((x, i) => i < n ? `<div style="display:grid">${radio(i, n, "ob")}<label class="day" for="c${i}" aria-label="Week ${i + 1}, ${x[0]}"><span>${x[1]}</span>${wave(swell[i])}<span class="n">${i + 1}</span></label></div>` : `<div class="day later"><span>${x[1]}</span>${wave(swell[i])}<span class="n">${i + 1}</span></div>`).join("")}</div></div></div>` + after(s);
+};
 function kept() {
   const picked = document.querySelector("input[name=w]:checked");
   if (!picked) { const k = document.getElementById("kept"); if (k) k.remove(); return; }
