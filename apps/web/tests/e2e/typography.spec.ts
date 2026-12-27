@@ -10,7 +10,7 @@ async function family(page: import("@playwright/test").Page, selector: string) {
 test("body copy is Lora, headings Barlow Condensed, interface Barlow", async ({ page }) => {
   await page.goto("/");
   expect(await family(page, "section p[data-lede]")).toMatch(/lora/i);
-  expect(await family(page, "#coming article p")).toMatch(/lora/i);
+  expect(await family(page, "#coming article h3 + p")).toMatch(/lora/i);
   expect(await family(page, "h2")).toMatch(/barlow condensed/i);
   expect(await family(page, "header nav a")).toMatch(/barlow/i);
   expect(await family(page, "header nav a")).not.toMatch(/condensed|lora/i);

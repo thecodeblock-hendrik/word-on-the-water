@@ -28,7 +28,11 @@ afterEach(() => {
 });
 
 describe("the landing card follows the calendar", () => {
-  const card = () => screen.getAllByRole("article")[0];
+  /** The report of the chosen week: the others are in the page but not shown. */
+  const card = () => {
+    const chosen = screen.getByRole<HTMLInputElement>("radio", { checked: true });
+    return document.querySelector<HTMLElement>(`article[data-week="${chosen.value}"]`)!;
+  };
 
   it.each([
     ["before launch", "2026-11-06", one],
@@ -48,7 +52,7 @@ describe("the landing card follows the calendar", () => {
     expect(within(card()).getByRole("heading", { level: 3 })).toHaveTextContent(
       expected.meta.title,
     );
-    expect(within(card()).getByRole("link", { name: /read the full devotional/i })).toHaveAttribute(
+    expect(within(card()).getByRole("link", { name: /^read week/i })).toHaveAttribute(
       "href",
       `/devotionals/${expected.slug}`,
     );

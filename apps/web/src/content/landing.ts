@@ -53,8 +53,15 @@ export const about = {
   ],
 };
 
+/** The surf report of one Saturday's devotional. */
+export const report = {
+  heading: "Saturday's surf report",
+  /** Followed by the week's number. */
+  read: "Read week",
+  all: "See all series",
+};
+
 export const coming = {
-  heading: "This season's quiver",
   offers: [
     {
       status: "In planning",

@@ -22,9 +22,7 @@ test.describe("the landing page without JavaScript", () => {
         /^https:\/\/www\.instagram\.com\//,
       );
     }
-    await expect(page.getByRole("list", { name: /^Weeks in/ }).getByRole("link")).not.toHaveCount(
-      0,
-    );
+    await expect(page.getByRole("link", { name: /^Read week/ })).toBeVisible();
     await hero.getByRole("link", { name: punchline }).click();
     await expect(page).toHaveURL(/#coming$/);
     await expect(page.locator("#coming")).toBeInViewport();

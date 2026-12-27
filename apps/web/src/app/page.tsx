@@ -11,7 +11,7 @@ import { Start } from "@/components/sections/start";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { today } from "@/lib/devotionals/format";
 import { featured, loadContent } from "@/lib/devotionals/load";
-import { seriesView } from "@/lib/devotionals/series-view";
+import { nextSeries, seasonWeeks } from "@/lib/devotionals/season";
 import { siteJsonLd } from "@/lib/seo";
 import { isVideosEnabled } from "@/lib/videos/flag";
 
@@ -30,7 +30,8 @@ export default function Home() {
       <Coming
         devotional={devotional}
         series={devotionalSeries}
-        weeks={seriesView(devotional, devotionalSeries, devotionals, today()).items}
+        weeks={seasonWeeks(devotionalSeries, devotionals, today(), devotional)}
+        next={nextSeries(series, today())}
         videos={isVideosEnabled()}
       />
       <Start chatEnabled={isChatEnabled()} />

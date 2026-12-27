@@ -2,19 +2,11 @@ import { pillClasses } from "@/components/ui/pill";
 import { SeriesArt } from "@/components/videos/series-art";
 import { reel } from "@/content/landing";
 import type { Devotional } from "@/lib/devotionals/parse";
+import { pullQuote } from "@/lib/devotionals/pull-quote";
 import { artFocusClass, type Series } from "@/lib/devotionals/series";
 import { INSTAGRAM_URL } from "@/lib/site";
 
 const external = { target: "_blank", rel: "noopener" };
-
-/** The devotional's first pull quote (a line starting "> "), or its summary. */
-function line({ meta, sections }: Devotional): string {
-  for (const { markdown } of sections) {
-    const quote = markdown.match(/^> (.+)$/m);
-    if (quote) return quote[1];
-  }
-  return meta.summary;
-}
 
 /** The way to this week's reel: a plain link to Instagram, so nothing is embedded or tracked. */
 export function Reel({ devotional, series }: { devotional: Devotional; series: Series }) {
@@ -56,7 +48,7 @@ export function Reel({ devotional, series }: { devotional: Devotional; series: S
         >
           {reel.heading}
         </h2>
-        <p className="text-[1.35rem] italic leading-snug">“{line(devotional)}”</p>
+        <p className="text-[1.35rem] italic leading-snug">“{pullQuote(devotional)}”</p>
         <p>{reel.note}</p>
         <a href={href} {...external} className={pillClasses()}>
           {reel.button}

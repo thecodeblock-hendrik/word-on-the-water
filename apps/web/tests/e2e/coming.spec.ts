@@ -1,31 +1,64 @@
-import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
-test("Devotionals link lands on the quiver and the latest devotional", async ({ page }) => {
+import { expect, test } from "./fixtures";
+
+// The server's date is 5 December: two of Advent's five weeks are out.
+const shown = (page: Page) => page.locator("#coming article[data-week]:visible");
+const heading = (page: Page, name: string) => shown(page).getByRole("heading", { name });
+
+test("Devotionals link lands on the surf report of the latest week", async ({ page }) => {
   await page.goto("/#coming");
   await expect(
-    page.getByRole("heading", { level: 2, name: "This season's quiver" }),
+    page.getByRole("heading", { level: 2, name: "Saturday's surf report" }),
   ).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Read the full devotional" })).toBeVisible();
-  await expect(page.locator("#coming article")).toHaveCount(3);
+  await expect(shown(page)).toHaveCount(1);
+  await expect(heading(page, "The Long Wait")).toBeVisible();
 });
 
-test("the row of boards scrolls on its own, never the page", async ({ page }) => {
+async function choosesAWeek(page: Page) {
   await page.goto("/#coming");
-  const row = page.getByRole("list", { name: /^Weeks in/ });
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-  const [scrollWidth, clientWidth] = await row.evaluate((el) => [el.scrollWidth, el.clientWidth]);
-  const phone = page.viewportSize()!.width < 768;
-  expect(scrollWidth > clientWidth).toBe(phone);
+  await page.locator("label[for=week-1]").click();
+  await expect(shown(page)).toHaveCount(1);
+  await expect(heading(page, "More Than Watchmen")).toBeVisible();
+}
 
-  await row.focus();
-  await expect(row).toBeFocused();
-  if (phone) {
-    await row.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
-    await expect(row.getByRole("listitem").last()).toBeInViewport();
-  }
+test("choosing a week changes the report and leaves the switcher where it is", async ({ page }) => {
+  await page.goto("/#coming");
+  const label = page.locator("label[for=week-1]");
+  // Where a reader first meets the switcher: low on the screen, above the bottom bar.
+  await label.evaluate((el) => {
+    el.scrollIntoView({ block: "end", behavior: "instant" });
+    window.scrollBy({ top: 90, behavior: "instant" });
+  });
+  // In the page, not the window, so scrolling does not count as movement.
+  const top = () => label.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const before = await top();
+  await label.click();
+  await expect(heading(page, "More Than Watchmen")).toBeInViewport();
+  expect(await top()).toBe(before);
+});
+
+test("the arrow keys choose a week", async ({ page }) => {
+  await page.goto("/#coming");
+  await page.getByRole("radio", { name: "Week 2, The Long Wait" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("radio", { name: "Week 1, More Than Watchmen" })).toBeChecked();
+  await expect(heading(page, "More Than Watchmen")).toBeVisible();
+});
+
+test("the report changes week without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  await choosesAWeek(await context.newPage());
+});
+
+test("the report fits the screen, with a target wide enough for each week", async ({ page }) => {
+  await page.goto("/#coming");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+  const box = (await page.locator("label[for=week-1]").boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
 });
 
 test("this week's reel sits above the planned cards, with the cover first on a phone", async ({
@@ -42,7 +75,7 @@ test("this week's reel sits above the planned cards, with the cover first on a p
     return {
       cover: box(section.querySelector("a[data-cover]")!),
       heading: box(section.querySelector("#reel-h")!),
-      planned: box(section.querySelectorAll("article")[1]),
+      planned: box(section.querySelector("article:not([data-week])")!),
     };
   });
   if (page.viewportSize()!.width < 768) {

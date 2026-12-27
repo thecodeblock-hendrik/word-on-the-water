@@ -23,7 +23,7 @@ The page from top to bottom:
 1. Header with **Follow**
 2. Hero (the two layouts above)
 3. About: "Faith that holds when the sets roll in"
-4. "This season's quiver", then this week's devotional
+4. "Saturday's surf report": the chosen week's devotional over the season's swell
 5. "Watch this week's reel"
 6. In planning and Advent videos
 7. Start here
@@ -37,7 +37,7 @@ The page from top to bottom:
 | Hero | Navy, verse and logo | "One a week. At dawn." in two layouts, above |
 | Hero button | Get the weekly devotional | **One devotional. Every Saturday at dawn.**, goes to What's coming |
 | About, Start here, beliefs, writer | Current styles | Same words, bolder headings and new cards |
-| What's coming | Series card and preview | The quiver (one board per week of the series), then the devotional |
+| What's coming | Series card and preview | Saturday's surf report, with the season's swell to move between weeks (step 8) |
 | Reel | None | **Watch this week's reel**, above the In planning card |
 | Email band | "One devotional. Every Saturday at dawn." | "Prefer it by email?" (landing page only) |
 | Footer | Email | Instagram and Email |
@@ -192,16 +192,28 @@ pushed. The other five projects pass. Lighthouse (median, landing and devotional
 accessibility and SEO 100, LCP about 1.75 s, CLS 0. Best practices is 96 locally, only because the
 two Vercel analytics scripts do not exist outside Vercel.
 
-### Step 8: Swell forecast instead of the quiver
+### Step 8: Saturday's surf report
 
-Chosen 27 December: option D, the swell forecast, in
-[devotional_completed.html](design/devotional_completed.html), so the week and its devotional sit
-together. The sticker board (F) was tried and dropped, because the board felt separate from the
-devotional.
+Chosen 27 December: option O in [devotional_completed.html](design/devotional_completed.html), now
+part of [option-13b.html](design/landing_follow/option-13b.html). It replaces the quiver (step 4) and
+the devotional card under it, so the week and its devotional sit together. The sticker board (F) was
+tried first and dropped, because the board felt separate from the devotional.
 
-- [ ] Choose the swell graph: D, or J to O in the same file.
-- [ ] Update the design and this plan for the chosen graph.
-- [ ] Build it (tests first) and remove the quiver.
+- The report for one Saturday: week and date, surf conditions in large type with a wave, title, one
+  line, passage, read time and "Read week N".
+- Below it, the season's swell. A published week can be chosen; later weeks are dashed.
+- Radio buttons and CSS only, no JavaScript. All reports share one cell, so the card keeps one height
+  and the switcher does not move.
+- A finished series says when the next one starts. A series can have up to 13 weeks (a test checks).
+- The wave heights are decoration; they measure nothing.
+
+- [x] Update the design and this plan.
+- [x] Build it (tests first) and remove the quiver.
+- [x] Check phone, tablet and desktop, light and dark, keyboard, no JavaScript and budgets.
+
+Done 27 December, in `surf-report.tsx`, `season.ts` and `swell.ts`. The five browsers that run on
+this Mac pass; CI runs Firefox. On the smallest phones the chosen week's title is about 300px above
+the switcher, so a tap made in the middle of the screen changes text above the view.
 
 ### Step 9: Go live
 

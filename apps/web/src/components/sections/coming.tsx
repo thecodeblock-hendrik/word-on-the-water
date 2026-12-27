@@ -1,97 +1,61 @@
 import Link from "next/link";
 
-import { InlineMarkdown } from "@/components/inline-markdown";
 import { PlaceholderText } from "@/components/placeholder-text";
-import { Quiver } from "@/components/sections/quiver";
 import { Reel } from "@/components/sections/reel";
+import { SurfReport } from "@/components/sections/surf-report";
 import { sectionHeading, sectionSpace, sectionWrap } from "@/components/sections/styles";
-import { pillClasses } from "@/components/ui/pill";
-import { coming, type Link as OfferLink } from "@/content/landing";
-import { formatDate } from "@/lib/devotionals/format";
+import { coming, report, type Link as OfferLink } from "@/content/landing";
+import { formatDayMonth } from "@/lib/devotionals/format";
+import type { SeasonWeek } from "@/lib/devotionals/season";
 import type { Devotional } from "@/lib/devotionals/parse";
 import type { Series } from "@/lib/devotionals/series";
-import type { SeriesItem } from "@/lib/devotionals/series-view";
 
 const h3 = "font-display text-[1.35rem] font-semibold uppercase leading-[1.05] tracking-[.05em]";
 
-/** The latest devotional in one card: enough to see what arrives each Saturday. */
-function DevotionalCard({ devotional, series }: { devotional: Devotional; series: Series }) {
-  const { meta, readMinutes } = devotional;
-  const facts = [
-    { term: "Passage", value: meta.passages.join("; ") },
-    { term: "Read time", value: `${readMinutes} min` },
-    { term: "Conditions", value: meta.reportConditions },
-  ];
-  return (
-    <article
-      aria-labelledby="latest-h"
-      className="mt-10 grid max-w-[820px] gap-4 rounded-3xl border border-line bg-surface p-6 md:p-9"
-    >
-      <h3
-        id="latest-h"
-        className="font-display text-[2.6rem] font-bold uppercase leading-none tracking-[.02em]"
-      >
-        {meta.title}
-      </h3>
-      <span className="font-ui text-sm text-muted">
-        {formatDate(meta.publishAt)}, by {meta.author}. {series.title}, week {meta.seriesNumber} of{" "}
-        {series.outline.length}
-      </span>
-      {devotional.sections[0].markdown.split("\n\n").map((paragraph) => (
-        <p key={paragraph}>
-          <InlineMarkdown>{paragraph}</InlineMarkdown>
-        </p>
-      ))}
-      <dl className="grid font-ui text-[.95rem]">
-        {facts.map(({ term, value }) => (
-          <div key={term} className="flex justify-between gap-4 border-b border-line py-2.5">
-            <dt className="text-muted">{term}</dt>
-            <dd className="m-0 text-right font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <Link href={`/devotionals/${devotional.slug}`} className={pillClasses()}>
-          Read the full devotional
-        </Link>
-        <Link
-          href="/series"
-          className="inline-flex min-h-11 items-center font-ui font-semibold underline underline-offset-4"
-        >
-          See all series
-        </Link>
-      </div>
-    </article>
-  );
-}
-
-/** This season's series as a quiver of boards, the latest devotional, then what is planned. */
+/** The surf report of the season's devotionals, the latest reel, then what is planned. */
 export function Coming({
   devotional,
   series,
   weeks,
+  next,
   videos = false,
 }: {
   devotional: Devotional;
   series: Series;
-  /** Every week of the series, as seen from the latest devotional. */
-  weeks: SeriesItem[];
+  /** Every week of the latest devotional's series. */
+  weeks: SeasonWeek[];
+  /** The series that starts after this one. */
+  next?: Series;
   /** Replace the last offer with the way in to the videos. */
   videos?: boolean;
 }) {
   const [teaching, audio] = coming.offers;
   const later: Offer[] = [teaching, videos ? coming.videos : audio];
+  const full = weeks.filter((week) => week.devotional).length === series.outline.length;
   return (
     <section id="coming" aria-labelledby="coming-h" className={sectionSpace}>
       <div className={sectionWrap}>
         <h2 id="coming-h" className={sectionHeading}>
-          {coming.heading}
+          {report.heading}
         </h2>
-        <p className="mb-6 mt-3.5 max-w-[62ch]">
+        <p className="mt-3.5 max-w-[62ch]">
           <strong>{series.title}.</strong> {series.description}
         </p>
-        <Quiver series={series} weeks={weeks} currentHref={`/devotionals/${devotional.slug}`} />
-        <DevotionalCard devotional={devotional} series={series} />
+        <SurfReport series={series.title} weeks={weeks} />
+        <div className="mt-5 flex flex-wrap items-center gap-x-6">
+          {full && next && (
+            <p>
+              <strong>{series.title} is complete.</strong> {next.title} starts on Saturday{" "}
+              {formatDayMonth(next.outline[0].date)}.
+            </p>
+          )}
+          <Link
+            href="/series"
+            className="inline-flex min-h-11 items-center font-ui font-semibold underline underline-offset-4"
+          >
+            {report.all}
+          </Link>
+        </div>
         <Reel devotional={devotional} series={series} />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {later.map((offer) => (
