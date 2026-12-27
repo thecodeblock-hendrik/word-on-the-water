@@ -1,14 +1,15 @@
-# New landing page: design 13
+# New landing page: design 13b
 
 Plan written 27 December 2026. Nothing below is built yet. Tick each box as it is done.
 
-**The design:** option 13, "Your mix", in [option-13.html](design/landing_follow/option-13.html). Where this plan and the
+**The design:** option 13b, "Verse moved up", in [option-13b.html](design/landing_follow/option-13b.html)
+(chosen 27 December; it is option 13 with the verse moved up on phones). Where this plan and the
 mockup disagree, this plan wins: the mockup has shortcuts (a stand-in menu and bottom bar, a short
 scripture notice, inline styles).
 
 | Screen | Hero design |
 |---|---|
-| Phones (below 768px) | 8, "Riding Saturday": navy, the surfboard riding the swell, Mark 4:41 in an orange band below |
+| Phones (below 768px) | 8, "Riding Saturday": navy, Mark 4:41 under the headline, the surfboard riding the swell below |
 | Tablet and desktop (768px and up) | 7, "Poster and tide": orange, large verse, big surfboard beside it |
 
 Both are headed "One a week. At dawn." The rest of the page is the same on every screen.
@@ -56,10 +57,10 @@ These are the defaults this plan builds. Change any before the step that uses it
 - **The quiver follows the series.** It draws as many boards as the series has weeks, with full
   titles. Published weeks are links.
 - **The chart is decoration.** It is a fixed SVG with no JavaScript; it does not track today.
-- **The headline stays "One a week. At dawn."** Mark 4:41 is set large in italic below the button
-  (decided 27 December). On phones it sits in the band under the swell.
-- **Open question:** on phones the verse is below the first screen. It could move up under the
-  headline, with the lede further down. Decide before step 3; until then the plan follows option 13.
+- **The headline stays "One a week. At dawn."** Mark 4:41 is set large in italic (decided
+  27 December).
+- **On phones the verse sits under the headline** (decided 27 December), then the buttons, then the
+  introduction, so the punchline stays on the first screen. There is no orange band.
 
 ## 3. Rules for every step
 
@@ -77,7 +78,7 @@ These are the defaults this plan builds. Change any before the step that uses it
 ### Step 0: Agree and keep the reference
 
 - [x] You approve this plan and the decisions in section 2.
-- [x] Commit this plan and the mockup (`option-13.html`, `fonts/`, `assets/`).
+- [x] Commit this plan and the mockup (`option-13b.html`, `fonts/`, `assets/`).
 - [ ] Delete the mockups you no longer want (options 1 to 12, and the two earlier pages).
 
 ### Step 1: Follow on Instagram
@@ -118,8 +119,9 @@ button is not on a page yet: its colours pass the contrast unit tests, and axe c
 - [ ] Build `tide-chart.tsx`: the SVG swell, the sun, Sunday to Saturday, "Saturday dawn, new
       devotional", with one text description for screen readers.
 - [ ] The line draws once on load, and not with reduced motion.
-- [ ] Phones: navy, then headline, lede, buttons, the swell with a small surfboard riding Saturday,
-      then the verse in an orange band.
+- [ ] Phones: navy, then headline, verse, buttons, lede, then the swell with a small surfboard
+      riding Saturday.
+- [ ] The punchline button keeps two lines down to 320px (less padding below 390px).
 - [ ] Tablet and desktop: orange, then headline, buttons, verse, lede, with the big surfboard beside
       them and the swell below.
 - [ ] Surfboard art through the hashed content route (dawn and night versions), a small image for
