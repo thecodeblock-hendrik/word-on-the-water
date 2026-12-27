@@ -350,3 +350,25 @@ body {
 :root[data-theme="dark"] .when-dark {
   display: block;
 }
+
+/* The hero's swell draws once. A clip, not a dash: the line keeps its width as the chart stretches. */
+@media (prefers-reduced-motion: no-preference) {
+  .tide-line {
+    animation: tide-draw 1.6s ease-out both;
+  }
+}
+@keyframes tide-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The usual accent ring cannot be seen on the orange hero. */
+@media (width >= 48rem) {
+  [aria-labelledby="hero-headline"] :focus-visible {
+    outline-color: var(--on-accent);
+  }
+}

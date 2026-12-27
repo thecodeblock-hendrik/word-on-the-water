@@ -4,16 +4,24 @@ import type { Scripture } from "@/lib/scripture";
 export type Link = { label: string; href: string };
 
 export const hero = {
-  eyebrow: "Devotionals and Bible teaching for surfers",
+  headline: ["One a week.", "At dawn."],
   verse: {
     text: "Who then is this, that even the wind and the sea obey him?",
     reference: { book: "Mark", chapter: 4, verses: "41" } satisfies Scripture,
   },
   lede: "Word on the Water is an online ministry for surfers, and for anyone who has felt small out past the break. Short devotionals and plain Bible teaching that point to the One the wind and waves obey.",
   ctas: {
-    primary: { label: "Get the weekly devotional", href: "/#subscribe" } satisfies Link,
+    /** The punchline, shown on two lines. */
+    primary: { lines: ["One devotional.", "Every Saturday at dawn."], href: "/#coming" },
     secondary: { label: "New to faith? Start here", href: "/#start" } satisfies Link,
   },
+};
+
+/** The hero's drawing of the week. */
+export const tide = {
+  label: "A tide chart of the week, peaking on Saturday at dawn, when the new devotional lands",
+  note: ["Saturday dawn", "new devotional"],
+  days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
 };
 
 export const about = {
@@ -189,4 +197,4 @@ export const thankYou = {
   body: "Your email is confirmed. The weekly devotional lands in your inbox every Saturday at dawn. Read the latest one while you wait.",
 };
 
-export const landing = { hero, about, coming, start, beliefs, founder, footer, signup, thankYou };
+export const landing = { hero, tide, about, coming, start, beliefs, founder, footer, signup, thankYou };

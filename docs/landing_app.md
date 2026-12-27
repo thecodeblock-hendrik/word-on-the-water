@@ -111,26 +111,30 @@ button is not on a page yet: its colours pass the contrast unit tests, and axe c
 
 ### Step 3: The hero
 
-- [ ] Tests: the headline "One a week. At dawn." (once), the punchline button linking to `#coming`,
+- [x] Tests: the headline "One a week. At dawn." (once), the punchline button linking to `#coming`,
       Start here, the verse with "(ESV)", and the lede. Update `hero.test.tsx` and `hero.spec.ts`.
-- [ ] Put the new words in `hero` in `src/content/landing.ts`; keep the hidden "Word on the Water" `h1`.
-- [ ] One hero in the page, changed by CSS at `md` (768px), not two copies: screen readers and
+- [x] Put the new words in `hero` in `src/content/landing.ts`; keep the hidden "Word on the Water" `h1`.
+- [x] One hero in the page, changed by CSS at `md` (768px), not two copies: screen readers and
       search engines should meet each line once.
-- [ ] Build `tide-chart.tsx`: the SVG swell, the sun, Sunday to Saturday, "Saturday dawn, new
+- [x] Build `tide-chart.tsx`: the SVG swell, the sun, Sunday to Saturday, "Saturday dawn, new
       devotional", with one text description for screen readers.
-- [ ] The line draws once on load, and not with reduced motion.
-- [ ] Phones: navy, then headline, verse, buttons, lede, then the swell with a small surfboard
+- [x] The line draws once on load, and not with reduced motion.
+- [x] Phones: navy, then headline, verse, buttons, lede, then the swell with a small surfboard
       riding Saturday.
-- [ ] The punchline button keeps two lines down to 320px (less padding below 390px).
-- [ ] Tablet and desktop: orange, then headline, buttons, verse, lede, with the big surfboard beside
+- [x] The punchline button keeps two lines down to 320px (less padding below 390px).
+- [x] Tablet and desktop: orange, then headline, buttons, verse, lede, with the big surfboard beside
       them and the swell below.
-- [ ] Surfboard art through the hashed content route (dawn and night versions), a small image for
+- [x] Surfboard art through the hashed content route (dawn and night versions), a small image for
       phones.
-- [ ] On a 375 x 667 phone, the punchline button is visible above the bottom bar without scrolling.
-- [ ] The big surfboard sits at the right edge and never covers words, from 768px to 1920px, also
+- [x] On a 375 x 667 phone, the punchline button is visible above the bottom bar without scrolling.
+- [x] The big surfboard sits at the right edge and never covers words, from 768px to 1920px, also
       before the web fonts have loaded.
-- [ ] Screenshot at 375, 768, 1024 and 1280px, both themes, and compare with the mockup. The bottom
+- [x] Screenshot at 375, 768, 1024 and 1280px, both themes, and compare with the mockup. The bottom
       bar shows up to 1023px, so check nothing important sits under it on a tablet.
+
+Done 27 December, in `hero.tsx` and `tide-chart.tsx`. The old eyebrow line and large logo are gone,
+as in the design. The board art is the current series' art, so it shows Advent until 2 January.
+Checked in five browsers (Firefox runs in CI); real phones are checked in step 8.
 
 ### Step 4: The quiver and the devotional
 

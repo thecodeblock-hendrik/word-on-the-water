@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={siteJsonLd()} />
-      <Hero />
+      <Hero series={devotionalSeries} />
       <About />
       <hr className="border-0 border-t border-line max-lg:hidden" />
       <Coming devotional={devotional} series={devotionalSeries} videos={isVideosEnabled()} />
