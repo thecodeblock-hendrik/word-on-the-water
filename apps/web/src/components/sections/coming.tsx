@@ -4,6 +4,7 @@ import { InlineMarkdown } from "@/components/inline-markdown";
 import { PlaceholderText } from "@/components/placeholder-text";
 import { Quiver } from "@/components/sections/quiver";
 import { Reel } from "@/components/sections/reel";
+import { sectionHeading, sectionSpace, sectionWrap } from "@/components/sections/styles";
 import { pillClasses } from "@/components/ui/pill";
 import { coming, type Link as OfferLink } from "@/content/landing";
 import { formatDate } from "@/lib/devotionals/format";
@@ -81,12 +82,9 @@ export function Coming({
   const [teaching, audio] = coming.offers;
   const later: Offer[] = [teaching, videos ? coming.videos : audio];
   return (
-    <section id="coming" aria-labelledby="coming-h" className="py-12 md:py-[72px]">
-      <div className="mx-auto max-w-[1180px] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))]">
-        <h2
-          id="coming-h"
-          className="text-balance font-display text-[clamp(2.7rem,7vw,5.5rem)] font-bold uppercase leading-[.95]"
-        >
+    <section id="coming" aria-labelledby="coming-h" className={sectionSpace}>
+      <div className={sectionWrap}>
+        <h2 id="coming-h" className={sectionHeading}>
           {coming.heading}
         </h2>
         <p className="mb-6 mt-3.5 max-w-[62ch]">

@@ -6,6 +6,7 @@ import { Coming } from "@/components/sections/coming";
 import { SubscribeBand } from "@/components/devotional/subscribe-band";
 import { Hero } from "@/components/sections/hero";
 import { JsonLd } from "@/components/json-ld";
+import { signup } from "@/content/landing";
 import { Start } from "@/components/sections/start";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { today } from "@/lib/devotionals/format";
@@ -26,7 +27,6 @@ export default function Home() {
       <JsonLd data={siteJsonLd()} />
       <Hero series={devotionalSeries} />
       <About />
-      <hr className="border-0 border-t border-line max-lg:hidden" />
       <Coming
         devotional={devotional}
         series={devotionalSeries}
@@ -35,7 +35,7 @@ export default function Home() {
       />
       <Start chatEnabled={isChatEnabled()} />
       <BeliefsFounder />
-      <SubscribeBand source="landing_closing" />
+      <SubscribeBand source="landing_closing" heading={signup.emailHeading} />
     </>
   );
 }

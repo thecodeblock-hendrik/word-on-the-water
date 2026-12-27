@@ -166,12 +166,17 @@ summary if it has none. No devotional has a `reel:` line yet, so the panel links
 
 ### Step 6: The rest of the page
 
-- [ ] About: large heading, the three audiences with rules above them.
-- [ ] Start here: four cards with large numbers.
-- [ ] Beliefs and writer: large heading and rounded photo.
-- [ ] Email band: "Prefer it by email?" on the landing page only; devotional pages keep their heading.
-- [ ] Footer: check the full ESV notice and the www.esv.org link are still there.
-- [ ] Update each section's tests where structure changed.
+- [x] About: large heading, the three audiences with rules above them.
+- [x] Start here: four cards with large numbers.
+- [x] Beliefs and writer: large heading and rounded photo.
+- [x] Email band: "Prefer it by email?" on the landing page only; devotional pages keep their heading.
+- [x] Footer: check the full ESV notice and the www.esv.org link are still there.
+- [x] Update each section's tests where structure changed.
+
+Done 27 December. The small labels above the headings are gone, as in the design, and "New to
+faith?" now opens the Start here introduction. The email band keeps its dark background and form;
+only its heading changed. The footer was not touched. A timing race in one bottom bar test was
+fixed on the way (the bar was still sliding over Undo when the test looked).
 
 ### Step 7: Check everything
 

@@ -6,7 +6,13 @@ import { drawSignup } from "@/lib/signup-draw";
  * The closing band with the email sign-up: the `#subscribe` every Subscribe button links to. The
  * page renders per request, so the drawn time and the idempotency key are fresh for each visit.
  */
-export function SubscribeBand({ source }: { source: string }) {
+export function SubscribeBand({
+  source,
+  heading = signup.heading,
+}: {
+  source: string;
+  heading?: string;
+}) {
   const { renderedAt, idempotencyKey } = drawSignup();
   return (
     <section id="subscribe" aria-labelledby="subscribe-h" className="bg-deep text-on-deep">
@@ -16,7 +22,7 @@ export function SubscribeBand({ source }: { source: string }) {
             id="subscribe-h"
             className="font-display text-[clamp(1.8rem,4vw,2.4rem)] font-semibold uppercase leading-[1.05] tracking-[.04em]"
           >
-            {signup.heading}
+            {heading}
           </h2>
           <p className="mt-2.5 font-ui text-[15.5px] text-on-deep-muted">{signup.lede}</p>
         </div>

@@ -51,22 +51,16 @@ test("who it is for lists three groups", async ({ page }) => {
   await expect(page.getByLabel("Who this is for").getByRole("term")).toHaveCount(3);
 });
 
-test("who-it-is-for labels sit above their text until lg, then beside it", async ({ page }) => {
+test("who-it-is-for labels sit above their text at every width", async ({ page }) => {
   await page.goto("/");
-  const term = (await page.getByLabel("Who this is for").getByRole("term").first().boundingBox())!;
-  const detail = (await page
-    .getByLabel("Who this is for")
-    .getByRole("definition")
-    .first()
-    .boundingBox())!;
-  if (page.viewportSize()!.width >= 1024) expect(detail.x).toBeGreaterThan(term.x + 60);
-  else {
-    expect(detail.x).toBe(term.x);
-    expect(detail.y).toBeGreaterThan(term.y);
-  }
+  const list = page.getByLabel("Who this is for");
+  const term = (await list.getByRole("term").first().boundingBox())!;
+  const detail = (await list.getByRole("definition").first().boundingBox())!;
+  expect(detail.x).toBe(term.x);
+  expect(detail.y).toBeGreaterThan(term.y);
 });
 
-test("about body copy is regular size: only the eyebrow and heading are display type", async ({
+test("about body copy is regular size: only the heading and labels are display type", async ({
   page,
 }) => {
   await page.goto("/");
@@ -77,23 +71,10 @@ test("about body copy is regular size: only the eyebrow and heading are display 
   for (const size of sizes) expect(size).toBe("17px");
 });
 
-test("on a tablet (768px) the labels still sit above their text", async ({ page }) => {
-  await page.setViewportSize({ width: 768, height: 1000 });
+test("who it is for sits beside the words from md", async ({ page }) => {
   await page.goto("/");
-  const list = page.getByLabel("Who this is for");
-  const term = (await list.getByRole("term").first().boundingBox())!;
-  const detail = (await list.getByRole("definition").first().boundingBox())!;
-  expect(detail.x).toBe(term.x);
-  expect(detail.y).toBeGreaterThan(term.y);
-});
-
-test("below lg the full-width divider is hidden so the last row line is the only one", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const last = page.locator("#about dl > div").last();
-  const divider = page.locator("#about + hr");
-  await expect(last).toHaveCSS("border-bottom-width", "1px");
-  if (page.viewportSize()!.width < 1024) await expect(divider).toBeHidden();
-  else await expect(divider).toBeVisible();
+  const heading = (await page.locator("#about h2").boundingBox())!;
+  const list = (await page.getByLabel("Who this is for").boundingBox())!;
+  if (page.viewportSize()!.width >= 768) expect(list.x).toBeGreaterThan(heading.x + 200);
+  else expect(list.y).toBeGreaterThan(heading.y + heading.height);
 });

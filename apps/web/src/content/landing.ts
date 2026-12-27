@@ -25,7 +25,6 @@ export const tide = {
 };
 
 export const about = {
-  eyebrow: "Why we're here",
   heading: "Faith that holds when the sets roll in",
   paragraphs: [
     "Surfers know the ocean is not tame. Jesus' friends learned that too, on a small boat in a big storm, and then they watched Him speak and the sea went still.",
@@ -85,9 +84,8 @@ export const reel = {
 };
 
 export const start = {
-  eyebrow: "New to faith?",
   heading: "Start here",
-  intro: "The whole Bible points to one story. Here it is in four parts.",
+  intro: "New to faith? The whole Bible points to one story. Here it is in four parts.",
   steps: [
     {
       title: "God made it all",
@@ -115,7 +113,6 @@ export const start = {
 };
 
 export const beliefs = {
-  eyebrow: "What we believe",
   heading: "Simple, historic faith",
   points: [
     "The Bible is God's Word, true and trustworthy.",
@@ -126,7 +123,6 @@ export const beliefs = {
 };
 
 export const founder = {
-  eyebrow: "Who's behind this",
   heading: "Meet the writer",
   name: 'Henno (AKA "H")',
   bio: "For most of my life I was caught in addiction. The ocean was my other escape, and surfing was the one place I felt free. But nothing I chased could fill the emptiness. In 2023 I found Jesus, and He gave me what the waves and the substance abuse could never give: real freedom. I created Word on the Water to share the good news of Jesus with anyone who feels empty: He loves you and He is enough.",
@@ -168,6 +164,8 @@ export const footer = {
 /** The sign-up form, which sits in the closing band of the landing page and the devotional pages. */
 export const signup = {
   heading: "One devotional. Every Saturday at dawn.",
+  /** On the landing page the punchline is already in the hero. */
+  emailHeading: "Prefer it by email?",
   lede: "The full devotional lands in your inbox. Free, and you can unsubscribe anytime.",
   emailLabel: "Email",
   nameLabel: "First name (optional)",
