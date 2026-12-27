@@ -36,6 +36,12 @@ describe("buildCsp (production)", () => {
     expect(directive(csp, "connect-src")).toBe("connect-src 'self'");
   });
 
+  it("plays videos only from the site and Vercel's public Blob stores", () => {
+    expect(directive(csp, "media-src")).toBe(
+      "media-src 'self' https://*.public.blob.vercel-storage.com",
+    );
+  });
+
   it("upgrades insecure requests when asked to", () => {
     expect(csp).toContain("upgrade-insecure-requests");
   });

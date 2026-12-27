@@ -22,6 +22,8 @@ keyVerse: # the verse on the social verse card
   ref: "Luke 1:13 (ESV)"
 imageAlt: Describe the verse card or illustration in one sentence.
 sharePrompt: Know a mate who needs this? # optional, up to 80 characters, shown above Copy link
+# reelVideo: https://<store>.public.blob.vercel-storage.com/reels/<name>.mp4 # optional, plays on the site
+# reelWords: The words shown on the reel. # optional, read out by screen readers
 # reel: https://www.instagram.com/reel/... # optional, added once the week's reel is posted
 ---
 

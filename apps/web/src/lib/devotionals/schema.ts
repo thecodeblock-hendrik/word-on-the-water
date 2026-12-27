@@ -22,6 +22,16 @@ export const metaSchema = z.strictObject({
   keyVerse: quote,
   imageAlt: z.string().min(1),
   sharePrompt: z.string().min(1).max(80).optional(),
+  /** The week's reel as played on the site: an MP4 in a public Vercel Blob store. */
+  reelVideo: z
+    .string()
+    .regex(
+      /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/[\w./-]+\.mp4$/,
+      "must be the https address of an .mp4 in Vercel Blob",
+    )
+    .optional(),
+  /** The words shown on the reel, for people who cannot see it. */
+  reelWords: z.string().min(1).max(600).optional(),
   reel: z
     .url({
       protocol: /^https$/,

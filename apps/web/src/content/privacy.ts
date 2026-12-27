@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from "../lib/site.ts";
 
 /** The day the policy was last changed. Change it whenever the text below changes. */
-export const PRIVACY_UPDATED = "2026-12-26";
+export const PRIVACY_UPDATED = "2026-12-27";
 
 export type PolicyItem = { term: string; text: string };
 export type PolicySection = {
@@ -187,7 +187,7 @@ export function privacyPolicy({
         ],
         items: [
           { term: "Kit", text: "Sends the weekly email and holds the subscriber list." },
-          { term: "Vercel", text: "Hosts the site, and records visits and speed." },
+          { term: "Vercel", text: "Hosts the site and our reels, and records visits and speed." },
           { term: "Neon", text: "Holds our database, in Frankfurt, Germany." },
           {
             term: "Upstash",
