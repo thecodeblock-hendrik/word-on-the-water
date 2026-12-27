@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InlineMarkdown } from "@/components/inline-markdown";
 import { PlaceholderText } from "@/components/placeholder-text";
 import { Quiver } from "@/components/sections/quiver";
+import { Reel } from "@/components/sections/reel";
 import { pillClasses } from "@/components/ui/pill";
 import { coming, type Link as OfferLink } from "@/content/landing";
 import { formatDate } from "@/lib/devotionals/format";
@@ -93,6 +94,7 @@ export function Coming({
         </p>
         <Quiver series={series} weeks={weeks} currentHref={`/devotionals/${devotional.slug}`} />
         <DevotionalCard devotional={devotional} series={series} />
+        <Reel devotional={devotional} series={series} />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {later.map((offer) => (
             <OfferCard key={offer.title} offer={offer} />

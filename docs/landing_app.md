@@ -153,13 +153,16 @@ follows the latest devotional, so it shows Advent until 2 January.
 
 ### Step 5: This week's reel
 
-- [ ] Tests: `reel:` accepts only `https://www.instagram.com/` addresses; the section uses it, and
+- [x] Tests: `reel:` accepts only `https://www.instagram.com/` addresses; the section uses it, and
       falls back to the profile without it.
-- [ ] Add `reel` to `src/lib/devotionals/schema.ts`, and to `docs/devotional_format.md`.
-- [ ] Build `reel.tsx`: a dark rounded panel with the series art as a tall cover, the devotional
+- [x] Add `reel` to `src/lib/devotionals/schema.ts`, and to `docs/devotional_format.md`.
+- [x] Build `reel.tsx`: a dark rounded panel with the series art as a tall cover, the devotional
       title, one line from the devotional and "Watch on Instagram". Cover above the words on phones,
       beside them from `md`.
-- [ ] Place it above the In planning and videos cards.
+- [x] Place it above the In planning and videos cards.
+
+Done 27 December, in `reel.tsx`. The line quoted is the devotional's first pull quote, or its
+summary if it has none. No devotional has a `reel:` line yet, so the panel links to the profile.
 
 ### Step 6: The rest of the page
 

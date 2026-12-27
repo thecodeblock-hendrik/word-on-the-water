@@ -77,6 +77,13 @@ export const coming = {
   },
 };
 
+/** The panel that sends readers to the week's reel. */
+export const reel = {
+  heading: "Watch this week's reel",
+  note: `A new reel with every devotional, on @${INSTAGRAM_HANDLE}.`,
+  button: "Watch on Instagram",
+};
+
 export const start = {
   eyebrow: "New to faith?",
   heading: "Start here",
@@ -189,4 +196,4 @@ export const thankYou = {
   body: "Your email is confirmed. The weekly devotional lands in your inbox every Saturday at dawn. Read the latest one while you wait.",
 };
 
-export const landing = { hero, tide, about, coming, start, beliefs, founder, footer, signup, thankYou };
+export const landing = { hero, tide, about, coming, reel, start, beliefs, founder, footer, signup, thankYou };

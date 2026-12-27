@@ -22,6 +22,13 @@ export const metaSchema = z.strictObject({
   keyVerse: quote,
   imageAlt: z.string().min(1),
   sharePrompt: z.string().min(1).max(80).optional(),
+  reel: z
+    .url({
+      protocol: /^https$/,
+      hostname: /^www\.instagram\.com$/,
+      error: "must be an https://www.instagram.com/ address",
+    })
+    .optional(),
 });
 
 export type DevotionalMeta = z.infer<typeof metaSchema>;
