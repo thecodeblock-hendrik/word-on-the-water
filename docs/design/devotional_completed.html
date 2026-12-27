@@ -166,6 +166,56 @@ input:focus-visible+label.die{outline:3px solid #fff;outline-offset:4px;border-r
  .plank>div:nth-child(even){translate:0 26px}.plank>div:nth-child(odd){translate:0 -14px}
  .fish{grid-template-columns:repeat(var(--n),1fr);padding:54px 40px}
 }
+
+/* J, K, L: the forecast with the graph and the devotional joined */
+.sea{margin-top:22px;border-radius:28px;background:#1b1e33;color:#fbf3e8;overflow:hidden}
+[data-theme=dark] .sea{background:#0a1825}
+/* J: one swell line, a board riding the chosen week */
+.line1{position:relative;height:230px;margin:0 6px}
+.line1 svg{position:absolute;inset:0;width:100%;height:100%}
+.line1 .water{fill:var(--hot);opacity:.28}.line1 .crest{fill:none;stroke:var(--hot);stroke-width:4;vector-effect:non-scaling-stroke}
+.line1 .ahead{stroke:#fbf3e8;opacity:.55;stroke-width:2;stroke-dasharray:6 7}
+.spot{position:absolute;bottom:0;top:0;transform:translateX(-50%);width:52px}
+.spot label,.spot span.l{position:absolute;inset:0;display:block;text-align:center;font:700 12px Barlow;cursor:pointer}
+.spot span.l{cursor:default;opacity:.7}
+.spot i{position:absolute;left:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fbf3e8;border:3px solid var(--hot)}
+.spot span.l i{background:#1b1e33;border:2px dashed #fbf3e8}
+.spot em{position:absolute;left:0;right:0;bottom:12px;font-style:normal}
+.spot b{display:block;font:700 1.5rem/1 'Barlow Condensed'}
+input:checked+label i{width:18px;height:52px;margin:-44px 0 0 -9px;border-radius:50%;background:#fbf3e8;border:3px solid var(--hot);rotate:14deg}
+input:checked+label:after{content:'';position:absolute;left:50%;top:var(--y);bottom:0;width:2px;margin:12px 0 0 -1px;background:#fbf3e8;opacity:.45}
+input:checked+label em{background:#fbf3e8;color:#2b2d42;border-radius:14px;padding:6px 0;bottom:6px}
+input:focus-visible+label{outline:3px solid #fbf3e8;outline-offset:-3px;border-radius:14px}
+.sea .report{border-top:1px solid rgb(251 243 232/.18)}
+/* K: read in the water */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:10px 8px 0}
+.tabs label,.tabs span.l{display:grid;justify-items:center;align-content:center;min-height:60px;border-radius:16px;font:700 12px Barlow;cursor:pointer}
+.tabs b{font:700 1.5rem/1 'Barlow Condensed'}.tabs span.l{opacity:.5;cursor:default}
+.tabs input:checked+label{background:#fbf3e8;color:#2b2d42}
+.tabs input:focus-visible+label{outline:3px solid var(--hot);outline-offset:-3px}
+.deep{--w:color-mix(in oklab,#1d6b76 62%,#1b1e33);grid-column:1/-1}
+.deep svg{display:block;width:100%;height:clamp(110px,18cqw,190px)}
+.deep .back{fill:var(--w);opacity:.45}.deep .front{fill:var(--w)}
+.deep .words{background:var(--w);margin-top:-1px;padding:14px 20px 28px;display:grid;gap:12px;justify-items:start}
+/* L: forecast rows */
+.rows{margin-top:22px;border-radius:28px;background:#1b1e33;color:#fbf3e8;padding:6px;list-style:none}
+[data-theme=dark] .rows{background:#0a1825}
+.rows details,.rows .l{border-radius:22px}
+.rows summary,.rows .l{list-style:none;display:grid;grid-template-columns:54px 86px 1fr;gap:12px;align-items:center;min-height:78px;padding:8px 12px}
+.rows summary{cursor:pointer}.rows summary::-webkit-details-marker{display:none}
+.rows .when{font:700 13px Barlow;text-align:center}.rows .when b{display:block;font:700 1.6rem/1 'Barlow Condensed'}
+.rows svg{width:86px;height:46px}.rows path{fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round}
+.rows .t b{display:block;font:700 1.3rem/1.05 'Barlow Condensed';text-transform:uppercase}.rows .t small{font:600 13px Barlow;opacity:.8}
+.rows details[open]{background:#fbf3e8;color:#2b2d42}
+.rows .open{padding:2px 16px 22px;display:grid;gap:12px;justify-items:start}
+.rows .open q{font-style:italic;font-size:clamp(1.3rem,3cqw,1.8rem);line-height:1.3;max-width:32ch}
+.rows .l{opacity:.6}.rows .l path{stroke:#fbf3e8;stroke-width:2;stroke-dasharray:4 6}
+@container (min-width:760px){
+ .line1{height:290px}.spot{width:90px}
+ .deep .words{padding:20px 40px 40px}.tabs{padding:14px 14px 0}
+ .rows summary,.rows .l{grid-template-columns:70px 160px 1fr;gap:24px;padding:10px 24px}.rows svg{width:160px}
+ .rows .open{padding:2px 24px 30px 302px}
+}
 @container (min-width:760px){
  .site{padding:64px 48px 72px}
  .log{columns:2;column-gap:40px}.log li{break-inside:avoid}
@@ -174,7 +224,7 @@ input:focus-visible+label.die{outline:3px solid #fff;outline-offset:4px;border-r
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="tools">
-<div data-k="option"><button data-v="a">A. Painted boards</button><button data-v="b">B. The rack</button><button data-v="c">C. Season logbook</button><button data-v="d">D. Swell forecast</button><button data-v="e">E. Sets rolling in</button><button data-v="f">F. Sticker board</button><button data-v="g">G. Die-cut board</button><button data-v="h">H. Board wall</button><button data-v="i">I. Flip stickers</button></div>
+<div data-k="option"><button data-v="a">A. Painted boards</button><button data-v="b">B. The rack</button><button data-v="c">C. Season logbook</button><button data-v="d">D. Swell forecast</button><button data-v="e">E. Sets rolling in</button><button data-v="f">F. Sticker board</button><button data-v="g">G. Die-cut board</button><button data-v="h">H. Board wall</button><button data-v="i">I. Flip stickers</button><button data-v="j">J. One swell</button><button data-v="k">K. In the water</button><button data-v="l">L. Forecast rows</button></div>
 <div data-k="day"><button data-v="dec">Today, 27 Dec</button><button data-v="jan">9 Jan</button></div>
 <div data-k="view"><button data-v="phone">Mobile</button><button data-v="desk">Desktop</button></div>
 <div data-k="theme"><button data-v="light">Dawn</button><button data-v="dark">Night</button></div>
@@ -192,9 +242,12 @@ const notes = {
  f: "One board for the season. Each Saturday adds a sticker, so a finished season is a full board worth keeping or sharing. Tap a sticker to read its card.",
  g: "F with a picture for every week: a lamp, a boat, an anchor. The board stands upright on a phone and lies down on a wide screen. The card sits above it on a phone, so a tap shows at once.",
  h: "A wall of boards, one per season. Finished boards stay full, this season's board fills week by week, and the next one hangs blank. It shows the whole year at a glance.",
- i: "No separate card: tapping a sticker flips it over to show the line and the way in. One open at a time."
+ i: "No separate card: tapping a sticker flips it over to show the line and the way in. One open at a time.",
+ j: "D with one continuous swell for the whole season, like the line in your hero. A board rides the chosen week and a thin line drops to its devotional, so the two read as one.",
+ k: "The graph and the devotional are one shape: the wave stands tallest over the chosen week and you read the devotional in the water under it.",
+ l: "The forecast turned on its side, as surf sites list it. Each week is a row with its own wave, and the devotional opens inside the row. Best for long seasons."
 };
-const state = { option: "g", day: "dec", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
+const state = { option: "j", day: "dec", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
 const slug = { advent: "advent", wind: "wind-and-sea" };
 const img = (s) => `--crop:center ${s === "advent" ? 45 : 76}%;--img:url(../../apps/web/content/series/${slug[s]}/art-${state.theme === "dark" ? "night-swell" : "dawn-patrol"}.png)`;
 const out = () => ({ advent: 5, wind: state.day === "jan" ? 2 : 0 });
@@ -284,6 +337,47 @@ function wallCard() {
   const k = picked.dataset.k, i = +picked.dataset.i, x = data[k].weeks[i];
   c.innerHTML = `<div class="panel" style="display:grid"><p class="meta">${data[k].title}, week ${i + 1}. ${conditions[k][i]}</p>${back(k, i, x)}</div>`;
 }
+const heights = [44, 62, 38, 74, 90, 56];
+/* A smooth line through the points, flat at every crest and trough. */
+const smooth = (pts) => pts.slice(1).reduce((d, [x, y], i) => { const [px, py] = pts[i], m = (px + x) / 2; return `${d}C${m} ${py} ${m} ${y} ${x} ${y}`; }, `M${pts[0][0]} ${pts[0][1]}`);
+const swellPoints = (n) => {
+  const at = (i) => (i + .5) * 1000 / n, crest = (i) => 190 - heights[i] * 1.5;
+  const pts = [[0, 185]];
+  for (let i = 0; i < n; i++) { if (i) pts.push([i * 1000 / n, 188 - Math.min(heights[i - 1], heights[i]) * .45]); pts.push([at(i), crest(i)]); }
+  pts.push([1000, 185]);
+  return pts;
+};
+const report = (s, i, x) => `<p class="cond">${conditions[s][i]}</p><h3>${x[0]}</h3><q>${x[3]}</q><p class="meta">${x[2]}. 3 min read.</p><a class="btn" href="#">Read week ${i + 1}</a>`;
+Object.assign(views, {
+  j() {
+    const { s, n, w } = season(), N = w.length, pts = swellPoints(N);
+    const cut = n === N ? pts.length : n * 2;
+    const done = smooth(pts.slice(0, cut)), ahead = n < N ? smooth(pts.slice(cut - 1)) : "";
+    const end = pts[cut - 1][0];
+    return head("The swell so far", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+      `<div class="sea choose"><div class="line1" role="radiogroup" aria-label="Weeks"><svg viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true"><path class="water" d="${done}L${end} 230L0 230Z"/><path class="crest" d="${done}"/>${ahead ? `<path class="crest ahead" d="${ahead}"/>` : ""}</svg>` +
+      w.map((x, i) => { const y = (190 - heights[i] * 1.5) / 230 * 100; const inner = `<i style="top:${y}%"></i><em><b>${i + 1}</b>${x[1]}</em>`; return `<div class="spot" style="left:${(i + .5) * 100 / N}%">${i < n ? `${radio(i, n, "j")}<label for="c${i}" style="--y:${y}%" aria-label="Week ${i + 1}, ${x[0]}">${inner}</label>` : `<span class="l">${inner}</span>`}</div>`; }).join("") +
+      `</div>${w.slice(0, n).map((x, i) => `<div class="panel report p${i}">${report(s, i, x)}</div>`).join("")}</div>` + after(s);
+  },
+  k() {
+    const { s, n, w } = season(), N = w.length;
+    const wave = (i) => {
+      const x = (i + .5) * 1000 / N;
+      const pts = [[0, 150], [x - 230, 136], [x, 26], [x + 120, 126], [x + 300, 104], [1400, 140]].filter(([px], k) => k === 0 || px > 40);
+      return smooth(pts);
+    };
+    return head("The swell so far", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+      `<div class="sea choose"><div class="tabs" role="radiogroup" aria-label="Weeks">${w.map((x, i) => `<div style="display:grid">${i < n ? `${radio(i, n, "k")}<label for="c${i}" aria-label="Week ${i + 1}, ${x[0]}"><b>${i + 1}</b>${x[1]}</label>` : `<span class="l"><b>${i + 1}</b>${x[1]}</span>`}</div>`).join("")}</div>` +
+      w.slice(0, n).map((x, i) => `<div class="panel deep p${i}" style="gap:0;justify-items:stretch"><svg viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path class="back" d="${smooth([[0, 120], [(i + .5) * 1000 / N + 90, 60], [1000, 128]])}L1000 170L0 170Z"/><path class="front" d="${wave(i)}L1400 170L0 170Z"/></svg><div class="words">${report(s, i, x)}</div></div>`).join("") +
+      `</div>` + after(s);
+  },
+  l() {
+    const { s, n, w } = season();
+    const glyph = (i) => { const h = heights[i] * .42; return `<svg viewBox="0 0 86 46" aria-hidden="true"><path d="M2 ${42}C16 42 22 ${42 - h} 40 ${42 - h}C54 ${42 - h} 46 ${42 - h * .45} 56 ${42 - h * .4}S70 42 84 40"/></svg>`; };
+    return head("The swell so far", `<strong>${data[s].title}.</strong> ${data[s].about}`) +
+      `<ol class="rows">${w.map((x, i) => { const top = `<span class="when"><b>${i + 1}</b>${x[1]}</span>${glyph(i)}`; return i < n ? `<li><details name="row" ${i === n - 1 ? "open" : ""}><summary>${top}<span class="t"><b>${x[0]}</b><small>${conditions[s][i]}</small></span></summary><div class="open"><q>${x[3]}</q><p class="meta">${x[2]}. 3 min read.</p><a class="btn" href="#">Read week ${i + 1}</a></div></details></li>` : `<li><div class="l">${top}<span class="t"><b>${x[0]}</b><small>Forecast for ${x[1]}</small></span></div></li>`; }).join("")}</ol>` + after(s);
+  }
+});
 function kept() {
   const picked = document.querySelector("input[name=w]:checked");
   if (!picked) { const k = document.getElementById("kept"); if (k) k.remove(); return; }
