@@ -176,3 +176,19 @@ test("a step has no serious axe problem and no sideways scroll at 375px", async 
     expect(width).toBeLessThanOrEqual(375);
   }
 });
+
+// The home screen app opens on the start page with no address bar, so the menu is the way in.
+test("the phone menu leads to the study, only while studies are on", async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 1024, "the desktop header has no study link yet");
+  const open = () => page.getByRole("button", { name: "Menu" }).click();
+  const link = page
+    .getByRole("navigation", { name: "Main menu", exact: true })
+    .getByRole("link", { name: "Bible study" });
+  await page.goto("/");
+  await open();
+  await expect(link).toHaveCount(0);
+  await page.goto(`${ON}/`);
+  await open();
+  await link.click();
+  await expect(page).toHaveURL(`${ON}/studies`);
+});

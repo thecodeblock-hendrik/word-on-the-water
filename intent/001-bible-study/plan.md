@@ -118,6 +118,8 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 As built: each step is a link (`?step=`), the server renders which section shows, and all sections stay in the HTML. On one page the Steps or One page switch is pinned to the foot of the screen, so a switch starts from the section being read. "Delete my answers" is on the study home and on each session's intro and one-page view.
 
+Brought forward from step 7 after the phone check: the "Bible study" link in the phone menu, behind the flag (the desktop header overflows by 75px at 1024px with a ninth link: decide in step 7). The home screen app opens on the start page with no address bar, so the study could not be reached from it.
+
 ### Step 5: Progress, completion and welcome
 
 - [ ] Failing tests: progress cookie (read, write, bad values ignored), up next, reopened session

@@ -11,10 +11,13 @@ import { chat } from "@/content/chat";
 import { setTheme } from "@/lib/actions/theme";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
+import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 
 export function Header() {
   const links = navLinks(isBibleEnabled(), isVideosEnabled());
+  // The phone menu also has Bible study. The desktop row has no room for a ninth link at 1024px.
+  const menuLinks = navLinks(isBibleEnabled(), isVideosEnabled(), isStudiesEnabled());
   const chatEnabled = isChatEnabled();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
@@ -50,7 +53,7 @@ export function Header() {
           <ThemeToggle saveTheme={setTheme} />
         </div>
         <MobileMenu
-          links={[...links, INSTALL_LINK]}
+          links={[...menuLinks, INSTALL_LINK]}
           chat={chatEnabled}
           themeToggle={<ThemeToggle saveTheme={setTheme} />}
         />

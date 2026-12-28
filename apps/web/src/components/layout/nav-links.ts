@@ -24,11 +24,21 @@ export const INSTALL_LINK: NavItem = {
   match: "/install",
 };
 
+const STUDIES_LINK: NavItem = { label: "Bible study", href: "/studies", match: "/studies" };
+
 const VIDEOS_LINK: NavItem = { label: "Videos", href: "/videos", match: "/videos" };
 
-/** The section links, with Bible and then Videos after Devotionals, each while it is on, then Series. */
-export function navLinks(bibleEnabled: boolean, videosEnabled = false): readonly NavItem[] {
-  const extra = [...(bibleEnabled ? [BIBLE_LINK] : []), ...(videosEnabled ? [VIDEOS_LINK] : [])];
+/** The section links. Bible, Bible study and Videos follow Devotionals, each while it is on. */
+export function navLinks(
+  bibleEnabled: boolean,
+  videosEnabled = false,
+  studiesEnabled = false,
+): readonly NavItem[] {
+  const extra = [
+    ...(bibleEnabled ? [BIBLE_LINK] : []),
+    ...(studiesEnabled ? [STUDIES_LINK] : []),
+    ...(videosEnabled ? [VIDEOS_LINK] : []),
+  ];
   const at = NAV_LINKS.findIndex((link) => link.label === "Devotionals") + 1;
   return [...NAV_LINKS.slice(0, at), ...extra, ...NAV_LINKS.slice(at)];
 }
