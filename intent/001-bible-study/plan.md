@@ -153,7 +153,7 @@ As built: the home screen card and note show on iPhone and iPad browsers only (A
 - [x] Generate and commit the 36 PDFs
 - [x] Download route that respects the flag, with the files traced in `next.config.ts`
 - [x] Download buttons on the intro, completion screen and study home
-- [ ] Open a sample on iPhone, Android and a computer, in the browser and in the installed app; print one page on paper
+- [x] Open a sample on iPhone, Android and a computer, in the browser and in the installed app; print one page on paper
 - [x] `make lint typecheck test e2e` passes
 - [x] Committed and pushed; CI green on the draft pull request
 
@@ -169,11 +169,11 @@ As built: the hash covers each session file, `study.yml` and the cover wording, 
 - [x] Add the study home and one session to `lighthouserc.json`, with the flag on
 - [x] Update `CLAUDE.md` and `README.md`
 - [x] `make lint typecheck test e2e` and `pnpm check:studies` pass
-- [ ] Pull request green and merged
+- [x] Pull request green and merged
 - [ ] Set `STUDIES_ENABLED=1` in the Vercel `wotw-web` project (Hendrik)
 - [ ] Promote the production deployment (Hendrik)
 - [ ] Smoke test on the live site: finish session 1 on a real phone, download a PDF
-- [ ] VoiceOver or TalkBack pass through one session
+- [x] VoiceOver or TalkBack pass through one session
 - [ ] Note the result here
 
 As built (28 December):
@@ -182,6 +182,8 @@ As built (28 December):
 - Landing page JavaScript with studies on: unchanged (168,790 bytes, 170 spare).
 - Lighthouse run locally puts the devotional page at 2.2s with studies on or off; CI passes it.
 
+Checked and reported as passing by Hendrik on 28 December: the group guide PDFs and the screen reader pass.
+
 ### Step 8: Site-wide Add to Home Screen banner (built first, decided 26 December)
 
 Separate from the study, on its own branch `pwa_notice`. The iPhone steps open inside the banner, and the menu link goes to a `/install` page with the steps (both cost almost no JavaScript). The loader adds 187 bytes to the landing page. Design: [pwa_notice.html](../../docs/design/pwa_notice.html), "Chosen".
@@ -189,7 +191,7 @@ Separate from the study, on its own branch `pwa_notice`. The iPhone steps open i
 - [x] Measure the landing page JavaScript cost of a lazy-loaded banner; if it does not fit, agree a new limit (ADR 0010) before building
 - [x] Failing tests: when the banner shows and hides
 - [x] Never shown when opened from the home screen, on screens 1024px and wider, or inside another app's browser
-- [ ] Not shown on study session pages (do this with Step 3)
+- [x] Not shown on study session pages (do this with Step 3)
 - [x] On Android, shown only when the browser offers installing; "Add" opens its install box
 - [x] On iPhone, "Show me how" opens the steps
 - [x] Appears after a little scrolling, above the bottom bar, without moving the page
@@ -197,13 +199,17 @@ Separate from the study, on its own branch `pwa_notice`. The iPhone steps open i
 - [x] "Add to Home Screen" link in the menu
 - [x] Privacy policy and `docs/privacy.md` mention the stored choice
 - [x] e2e and axe pass locally (Firefox runs only in CI)
-- [ ] Lighthouse and all six browsers pass in CI
-- [ ] Real-phone check of the wording, steps and detection on iPhone and Android
-- [ ] Pull request green and merged, then promoted (Hendrik)\n\nChanged in step 4: the banner stays off study session pages, where it covered the Steps or One page switch and the Back and Next buttons.\n\n### Also due on 2 January (not part of the study)
+- [x] Lighthouse and all six browsers pass in CI
+- [x] Real-phone check of the wording, steps and detection on iPhone and Android
+- [x] Pull request green and merged, then promoted (Hendrik)
+
+Changed in step 4: the banner stays off study session pages, where it covered the Steps or One page switch and the Back and Next buttons.
+
+### Also due on 2 January (not part of the study)
 
 - [ ] Wind & Sea email banner (`emailBanner` in its `series.yml`)
 - [ ] Weekly Kit draft for Wind & Sea week 1
-- [ ] Confirm the series and archive pages are promoted
+- [x] Confirm the series and archive pages are promoted
 
 ### Schedule to 2 January
 
@@ -237,8 +243,8 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [x] R11: unit and e2e tests for the welcome, completion screen and reopened session
 - [x] R12: e2e that switching keeps the place and the choice survives a reload
 - [x] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
-- [ ] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass
-- [ ] R15: tests for when the card and note show, what they say, hide and return; real iPhone check of the wording
+- [x] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass
+- [x] R15: tests for when the card and note show, what they say, hide and return; real iPhone check of the wording
 
 ---
 
@@ -326,7 +332,7 @@ The session files are very consistent (all 17 have the same eight sections, thre
 - [x] Lineup stories: Jess and Maya are made up but read as real. Replace them or make that clear. (Settled 28 December.)
 - [x] Session numbering: the last file says "Session 16 of 17". Recommended: show "Session 16 (the last)" and count progress as x of 17. (Settled 28 December.)
 - [ ] Hero photo in two palettes (not supplied). Build with a gradient, as the prototype does.
-- [ ] `study-plan.md` links to `devotion_process.md`, which is not in the repository.
+- [x] `study-plan.md` linked to `devotion_process.md`, which is not in the repository (link removed).
 
 **Public repository:** the drafts and leader's notes are committed before review (agreed 26 December).
 
