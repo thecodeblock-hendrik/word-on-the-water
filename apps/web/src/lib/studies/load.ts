@@ -97,3 +97,10 @@ function check<T>(schema: z.ZodType<T>, value: unknown, where: string): T {
 function fail(where: string, problems: string[]): never {
   throw new Error(`Study "${where}":\n  ${problems.join("\n  ")}`);
 }
+
+/** Every study folder. */
+export function loadStudies(dir: string = STUDIES_DIR): Study[] {
+  return readdirSync(/* turbopackIgnore: true */ dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => loadStudy(join(dir, e.name)));
+}

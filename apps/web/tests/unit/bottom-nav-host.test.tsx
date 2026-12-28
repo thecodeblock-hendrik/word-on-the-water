@@ -83,3 +83,16 @@ describe("BottomNavHost", () => {
     );
   });
 });
+
+describe("BottomNavHost in the Bible study", () => {
+  it("shows Shore in place of Devotional on a study home", () => {
+    show("/studies/who-then-is-this");
+    expect(screen.getByRole("link", { name: "Shore" })).toHaveAttribute("href", "/");
+    expect(screen.queryByRole("link", { name: "Devotional" })).toBeNull();
+  });
+
+  it("keeps the site bar on the study list", () => {
+    show("/studies");
+    expect(screen.getByRole("link", { name: "Devotional" })).toBeInTheDocument();
+  });
+});

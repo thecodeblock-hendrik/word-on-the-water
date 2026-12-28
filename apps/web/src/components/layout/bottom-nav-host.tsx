@@ -10,7 +10,7 @@ const TO_THE_READER = "/bible";
 
 /**
  * The bottom bar for every page except the Bible reader, which keeps its own pinned chapter bar.
- * On a devotional its left tab is Shore. While `/bible` redirects, the bar stays as it was, so
+ * On a devotional or a study its left tab is Shore. While `/bible` redirects, the bar stays as it was, so
  * there is no moment without one before the reader's bar arrives.
  */
 export function BottomNavHost({ devotionalHref }: { devotionalHref: string }) {
@@ -21,6 +21,9 @@ export function BottomNavHost({ devotionalHref }: { devotionalHref: string }) {
 
   if (page.startsWith("/bible/")) return null;
   return (
-    <BottomNav devotionalHref={devotionalHref} onDevotional={page.startsWith("/devotionals/")} />
+    <BottomNav
+      devotionalHref={devotionalHref}
+      shoreFirst={/^\/(devotionals|studies)\//.test(page)}
+    />
   );
 }

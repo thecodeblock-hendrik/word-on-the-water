@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); step 1 (content and loader) is built, with no study pages yet.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 and 2 (content, study list and study home) are built, behind the flag.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -66,19 +66,19 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 ### Step 2: Flag, study list and Tide Chart
 
-- [ ] Failing tests: flag on and off, both pages, set and session order
-- [ ] `isStudiesEnabled()` in `src/lib/studies/flag.ts`
-- [ ] Add `STUDIES_ENABLED` to `.env.example`
-- [ ] Set it to `0` on the first e2e server and `1` on the second, in `playwright.config.ts`
-- [ ] Add the content folder to `outputFileTracingIncludes` in `next.config.ts`
-- [ ] `/studies` page: one card for the study
-- [ ] `/studies/who-then-is-this`: header, anchor verse, five sets on a path
-- [ ] Progress ring in SVG (no inline styles), showing 0 of 17 for now
-- [ ] "About this study" text on the page
-- [ ] Bottom bar shows Shore in place of Devotional on study home pages
-- [ ] e2e: pages load with no CSP errors, 404 with the flag off, axe passes
+- [x] Failing tests: flag on and off, both pages, set and session order
+- [x] `isStudiesEnabled()` in `src/lib/studies/flag.ts`
+- [x] Add `STUDIES_ENABLED` to `.env.example`
+- [x] Set it to `0` on the first e2e server and `1` on the second, in `playwright.config.ts`
+- [x] Add the content folder to `outputFileTracingIncludes` in `next.config.ts`
+- [x] `/studies` page: one card for the study
+- [x] `/studies/who-then-is-this`: header, anchor verse, five sets on a path
+- [x] Progress ring in SVG (no inline styles), showing 0 of 17 for now
+- [x] "About this study" text on the page
+- [x] Bottom bar shows Shore in place of Devotional on study home pages
+- [x] e2e: pages load with no CSP errors, 404 with the flag off, axe passes
 - [ ] `make lint typecheck test e2e` passes
-- [ ] Checked at 375px in Dawn patrol and Night swell
+- [x] Checked at 375px in Dawn patrol and Night swell
 - [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 3: Session pages, one-page view
@@ -211,7 +211,7 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 
 ## Proof
 - [x] R1: schema and loader unit tests on good, broken and real files
-- [ ] R2: unit and e2e tests with the flag on and off
+- [x] R2: unit and e2e tests with the flag on and off
 - [ ] R3: e2e with JavaScript off
 - [ ] R4: stepper unit and e2e tests
 - [ ] R5: storage unit tests; e2e that no request carries answer text
