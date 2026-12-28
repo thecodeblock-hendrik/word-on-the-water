@@ -61,8 +61,8 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [x] Add the quote count against the ESV limits (500 verses, half a book, 25% of the text)
 - [x] Add `scripts/check-studies.mts` and `pnpm check:studies`
 - [x] `make lint typecheck test` passes
-- [ ] Open the draft pull request for the feature, so CI runs on every push
-- [ ] Committed and pushed; CI green on the draft pull request
+- [x] Open the draft pull request for the feature, so CI runs on every push
+- [x] Committed and pushed; CI green on the draft pull request
 
 ### Step 2: Flag, study list and Tide Chart
 
@@ -77,9 +77,9 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [x] "About this study" text on the page
 - [x] Bottom bar shows Shore in place of Devotional on study home pages
 - [x] e2e: pages load with no CSP errors, 404 with the flag off, axe passes
-- [ ] `make lint typecheck test e2e` passes
+- [x] `make lint typecheck test e2e` passes
 - [x] Checked at 375px in Dawn patrol and Night swell
-- [ ] Committed and pushed; CI green on the draft pull request
+- [x] Committed and pushed; CI green on the draft pull request
 
 ### Step 3: Session pages, one-page view
 
@@ -94,9 +94,9 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [x] Hide the bottom bar on session pages
 - [x] Previous and next session links
 - [x] e2e: readable without JavaScript, Read It and back, axe passes, no horizontal overflow
-- [ ] `make lint typecheck test e2e` passes
+- [x] `make lint typecheck test e2e` passes
 - [x] Checked at 375px in both themes
-- [ ] Committed and pushed; CI green on the draft pull request
+- [x] Committed and pushed; CI green on the draft pull request
 
 ### Step 4: Stepper and private answers
 
@@ -112,9 +112,9 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [x] e2e: answers survive a reload; no request carries answer text
 - [x] e2e: the phone's Back button goes back one step
 - [x] Reduced motion respected
-- [ ] `make lint typecheck test e2e` passes
-- [ ] Hendrik tries the preview on a phone
-- [ ] Committed and pushed; CI green on the draft pull request
+- [x] `make lint typecheck test e2e` passes
+- [x] Hendrik tries the preview on a phone
+- [x] Committed and pushed; CI green on the draft pull request
 
 As built: each step is a link (`?step=`), the server renders which section shows, and all sections stay in the HTML. On one page the Steps or One page switch is pinned to the foot of the screen, so a switch starts from the section being read. "Delete my answers" is on the study home and on each session's intro and one-page view.
 
