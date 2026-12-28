@@ -18,7 +18,18 @@ export default defineConfig({
     // The Add to Home Screen banner would cover other tests' pages: they start as if it was
     // already added. install.spec.ts starts without this.
     storageState: {
-      cookies: [],
+      cookies: [
+        {
+          name: "study-welcomed",
+          value: "1",
+          domain: "localhost",
+          path: "/",
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: "Lax" as const,
+        },
+      ],
       origins: [port, chatPort].map((p) => ({
         origin: `http://localhost:${p}`,
         localStorage: [{ name: "install-notice", value: "added" }],

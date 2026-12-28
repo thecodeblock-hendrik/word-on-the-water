@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 
 import { DeleteAnswers } from "@/components/study/delete-answers";
+import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
 import { ProgressRing } from "@/components/study/progress-ring";
 import { SetPath } from "@/components/study/set-path";
+import { Welcome } from "@/components/study/welcome";
 import { study as words } from "@/content/study";
 import { findStudy } from "@/lib/studies/find";
+import { questionGroups } from "@/lib/studies/questions";
+import { savedProgress } from "@/lib/studies/saved-progress";
+import { WELCOMED_COOKIE } from "@/lib/studies/welcomed";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,6 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StudyPage({ params }: Props) {
   const study = findStudy((await params).slug);
   const { meta, sessions } = study;
+  const done = await savedProgress(study);
+  const welcomed = (await cookies()).has(WELCOMED_COOKIE);
   return (
     <div className="mx-auto grid max-w-[640px] gap-6 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]">
       <header className="flex items-center justify-between gap-3">
@@ -36,7 +44,7 @@ export default async function StudyPage({ params }: Props) {
           </h1>
           <p className="font-ui text-sm text-muted">{words.meta}</p>
         </div>
-        <ProgressRing done={0} total={sessions.length} />
+        <ProgressRing done={done.length} total={sessions.length} />
       </header>
       <figure className="grid gap-1 border-l-4 border-accent pl-4">
         <blockquote className="font-serif text-lg italic">“{meta.anchorVerse.text}”</blockquote>
@@ -44,7 +52,8 @@ export default async function StudyPage({ params }: Props) {
           {meta.anchorVerse.ref} ({meta.translation})
         </figcaption>
       </figure>
-      <SetPath study={study} />
+      <HomeScreenAdvice study={meta.slug} place="card" groups={questionGroups(study)} />
+      <SetPath study={study} done={done} />
       <details className="rounded-[14px] border border-line bg-surface px-4">
         <summary className="flex min-h-11 cursor-pointer items-center font-ui font-semibold">
           About this study
@@ -64,6 +73,7 @@ export default async function StudyPage({ params }: Props) {
         </div>
       </details>
       <DeleteAnswers study={meta.slug} />
+      {!welcomed && <Welcome start={`/studies/${meta.slug}/${sessions[0].meta.id}`} />}
     </div>
   );
 }

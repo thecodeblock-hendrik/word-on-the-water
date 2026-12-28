@@ -2,6 +2,16 @@
 export const study = {
   eyebrow: "Bible study · Mark",
   meta: "17 sessions · 15 to 20 min each · at your own pace",
+  welcomeTitle: "Who then is this?",
+  lookAround: "Look around first",
+  advice: {
+    title: "Keep the study one tap away",
+    fresh:
+      "Want to keep your answers? Add this site to your home screen before you start, then open the study from the menu there. Answers written in Safari don't move across.",
+    answered:
+      "Your answers stay in Safari and won't move to the home screen app. Use \"Copy my answers\" first.",
+    later: "Not now",
+  },
   welcome: {
     intro: [
       "Halfway through a storm on the Sea of Galilee, Jesus' friends asked that question. The whole Gospel of Mark is the answer.",
@@ -13,7 +23,7 @@ export const study = {
       { title: "One session at a time, at your own pace.", text: "There's no schedule. Your progress is saved, so you can always pick up where you left off." },
       { title: "Each session has seven short steps:", text: "The Lineup (a story to start), Read It, Conditions (the background), Look Closer, The Word, Paddle Out (one thing to do this week) and Pray." },
       { title: "Your answers are private.", text: "Only you can see what you write." },
-      { title: "Prefer to scroll?", text: "Switch to \"View as one page\" at any time." },
+      { title: "Prefer to scroll?", text: "Switch to \"One page\" at any time." },
       { title: "Studying with a group?", text: "Every session has a group guide to download, with a reading split, extra questions and notes for the leader." },
     ],
     start: "Start session 1",

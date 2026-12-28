@@ -190,7 +190,12 @@ test("Decline is remembered for six months, and Play then asks before loading Yo
 
   await panel.getByRole("button", { name: "Allow and play" }).click();
   await expect(page.locator("iframe")).toHaveCount(1);
-  await expect.poll(async () => (await page.context().cookies(ON))[0].value).toBe("yes");
+  await expect
+    .poll(
+      async () =>
+        (await page.context().cookies(ON)).find((c) => c.name === "youtube-consent")?.value,
+    )
+    .toBe("yes");
   await expect(page.locator("iframe")).toHaveCount(1);
 });
 

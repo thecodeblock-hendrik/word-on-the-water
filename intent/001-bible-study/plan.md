@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 4 (content, study list, study home, session pages, stepper and private answers) are built, behind the flag.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 5 (content, pages, stepper, private answers, progress, completion and welcome) are built, behind the flag.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -122,21 +122,23 @@ Brought forward from step 7 after the phone check: the "Bible study" link in the
 
 ### Step 5: Progress, completion and welcome
 
-- [ ] Failing tests: progress cookie (read, write, bad values ignored), up next, reopened session
-- [ ] Progress cookie and "Mark as done" Server Action
-- [ ] Ticks, ring and "Up next" on the Tide Chart
-- [ ] Completion screen: this week's step, memory verse, next session
-- [ ] Different completion text after session 16
-- [ ] Reopened session: "Completed" banner, saved answers, "Go through it again"
-- [ ] "Copy my answers" on the completion screen
-- [ ] Welcome dialog on the first visit
-- [ ] "Add to Home Screen" card on the completion screen and study home ([design](../../docs/design/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
-- [ ] Session intro note above "Paddle out" (iPhone and iPad in a browser, no answers yet): add to the home screen before you start, with "Show me how" and "Not now"
-- [ ] Card and note say "add it before you start" with no answers, and "Copy my answers" first once answers are saved
-- [ ] Card hidden when opened from the home screen; "Not now" hides it for 7 days
-- [ ] e2e: finish a session, return, see the tick and answers
+- [x] Failing tests: progress cookie (read, write, bad values ignored), up next, reopened session
+- [x] Progress cookie and "Mark as done" Server Action
+- [x] Ticks, ring and "Up next" on the Tide Chart
+- [x] Completion screen: this week's step, memory verse, next session
+- [x] Different completion text after session 16
+- [x] Reopened session: "Completed" banner, saved answers, "Go through it again"
+- [x] "Copy my answers" on the completion screen
+- [x] Welcome dialog on the first visit
+- [x] "Add to Home Screen" card on the completion screen and study home ([design](../../docs/design/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
+- [x] Session intro note above "Paddle out" (iPhone and iPad in a browser, no answers yet): add to the home screen before you start, with "Show me how" and "Not now"
+- [x] Card and note say "add it before you start" with no answers, and "Copy my answers" first once answers are saved
+- [x] Card hidden when opened from the home screen; "Not now" hides it for 7 days
+- [x] e2e: finish a session, return, see the tick and answers
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Committed and pushed; CI green on the draft pull request
+
+As built: the home screen card and note show on iPhone and iPad browsers only (Android has the site's own banner, which now stays off the study home on iPhone and iPad alone). On the completion screen "Copy my answers" is the screen's own button, not repeated in the card. "Copy my answers" copies every answer in the study. For step 7: from 1024px wide (an iPad held sideways) the header has no study link.
 
 ### Step 6: PDF group guides
 
@@ -219,12 +221,12 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [x] R3: e2e with JavaScript off
 - [x] R4: stepper unit and e2e tests
 - [x] R5: storage unit tests; e2e that no request carries answer text
-- [ ] R6: progress cookie tests
-- [ ] R7: unit tests for delete and copy
+- [x] R6: progress cookie tests
+- [x] R7: unit tests for delete and copy
 - [ ] R8: download route and stale PDF tests
 - [ ] R9: notice tests and the quote count in `pnpm check:studies`
 - [ ] R10: entry point tests with the flag on and off
-- [ ] R11: unit and e2e tests for the welcome, completion screen and reopened session
+- [x] R11: unit and e2e tests for the welcome, completion screen and reopened session
 - [x] R12: e2e that switching keeps the place and the choice survives a reload
 - [x] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
 - [ ] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass

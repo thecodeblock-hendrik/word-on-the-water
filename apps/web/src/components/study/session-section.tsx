@@ -3,9 +3,8 @@ import type { ReactNode } from "react";
 import { AnswerBox } from "@/components/study/answer-box";
 import { InlineMarkdown } from "@/components/inline-markdown";
 import { studyBlocks } from "@/lib/studies/blocks";
+import { answerId, THINK } from "@/lib/studies/questions";
 import { sectionId } from "@/lib/studies/steps";
-
-const THINK = "**Think about it:**";
 
 /**
  * One section of a session: its heading, its text and anything extra under it. "Think about it"
@@ -30,7 +29,7 @@ export function SessionSection({
   children?: ReactNode;
 }) {
   const id = sectionId(heading);
-  const answer = (part: string) => `${session}:${id}:${part}`;
+  const answer = (part: string) => answerId(session, id, part);
   return (
     <section id={id} hidden={hidden} aria-labelledby={`${id}-h`} className="grid scroll-mt-4 gap-3">
       <h2

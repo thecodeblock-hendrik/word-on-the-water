@@ -5,8 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SessionPage, { generateMetadata } from "@/app/studies/[slug]/[session]/page";
 
 let view: string | undefined;
+let done: string | undefined;
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ get: () => (view ? { value: view } : undefined) }),
+  cookies: async () => ({
+    get: (name: string) => {
+      const value = name === "study-view" ? view : done;
+      return value ? { value } : undefined;
+    },
+  }),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -18,6 +24,7 @@ vi.mock("next/navigation", () => ({
 beforeEach(() => {
   // The step 3 tests are about the whole session on one page.
   view = "page";
+  done = undefined;
   vi.stubEnv("STUDIES_ENABLED", "1");
   vi.stubEnv("BIBLE_ENABLED", "1");
   vi.stubEnv("ESV_ENABLED", "0");
@@ -170,14 +177,78 @@ describe("a session in steps", () => {
     expect(link("Next question")).toHaveAttribute("href", `${base}?step=look-closer&q=3`);
   });
 
-  it("ends on Pray, with Go Deeper, and leads back to the study", async () => {
+  it("ends on Pray, with Go Deeper and a button that finishes", async () => {
     await step({ step: "pray" });
     expect(shown()).toEqual(["Pray", "Go Deeper"]);
-    expect(link("Amen · back to the study")).toHaveAttribute("href", "/studies/who-then-is-this");
+    expect(screen.getByRole("button", { name: "Amen · finish" })).toBeInTheDocument();
   });
 
   it("keeps every section in the page for search engines", async () => {
     const { container } = await step({ step: "conditions" });
     expect(container.querySelectorAll("section")).toHaveLength(8);
   });
+});
+
+describe("a finished session", () => {
+  const base = "/studies/who-then-is-this";
+  const banner = () => screen.queryByText(/^Completed ✓/);
+
+  it("shows this week's step, the memory verse and what is next", async () => {
+    view = undefined;
+    await show("session-01", { step: "done" });
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("You paddled out.");
+    expect(screen.getByText("Session 1 is done.")).toBeInTheDocument();
+    expect(screen.getByText("This week")).toBeInTheDocument();
+    expect(screen.getByText("Memory verse")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Not for the Strong Swimmers/ })).toHaveAttribute(
+      "href",
+      `${base}/session-02`,
+    );
+    expect(screen.getByRole("link", { name: "Back to the study" })).toHaveAttribute("href", base);
+    expect(screen.getByText(/Crossway/)).toBeInTheDocument();
+  });
+
+  it("ends differently after the last session", async () => {
+    await show("session-16", { step: "done" });
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("You made it to shore.");
+    expect(screen.getByText(/Truly this man was the Son of God/)).toBeInTheDocument();
+    expect(screen.queryByText("Up next")).toBeNull();
+  });
+
+  it("can be marked as done from the one-page view, once", async () => {
+    await show("session-01");
+    expect(screen.getByRole("button", { name: "Mark as done" })).toBeInTheDocument();
+    expect(banner()).toBeNull();
+    cleanup();
+    done = "session-01";
+    await show("session-01");
+    expect(screen.queryByRole("button", { name: "Mark as done" })).toBeNull();
+    expect(banner()).not.toBeNull();
+  });
+
+  it("says so when reopened, and offers to go through it again", async () => {
+    view = undefined;
+    done = "session-01";
+    await show("session-01");
+    expect(banner()).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Go through it again" })).toHaveAttribute(
+      "href",
+      `${base}/session-01?step=the-lineup`,
+    );
+  });
+});
+
+it("offers Copy my answers once on the completion screen, also on an iPhone", async () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue("(iPhone) Safari/604.1");
+  localStorage.setItem(
+    "wotw-study-answers:who-then-is-this",
+    JSON.stringify({ "session-01:look-closer:0.0": "Their nets" }),
+  );
+  await show("session-01", { step: "done" });
+  expect(screen.getByRole("complementary")).toHaveTextContent("Copy my answers");
+  expect(screen.getAllByRole("button", { name: "Copy my answers" })).toHaveLength(1);
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  localStorage.clear();
 });

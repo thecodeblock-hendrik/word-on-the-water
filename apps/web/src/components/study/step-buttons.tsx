@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { study as words } from "@/content/study";
+import { MarkDone } from "@/components/study/mark-done";
 import { nextPlace, type Place, previousPlace, STEPS, stepQuery } from "@/lib/studies/steps";
 
 const main =
@@ -8,13 +9,18 @@ const main =
 
 /** Back and Next, pinned to the foot of the screen. Links, so the phone's Back button works. */
 export function StepButtons({
+  study,
+  session,
   path,
-  home,
   place,
   questions,
+  again,
 }: {
+  study: string;
+  session: string;
   path: string;
-  home: string;
+  /** The session is done already, so the intro offers to go through it again. */
+  again: boolean;
   /** Null on the intro, which has one button. */
   place: Place | null;
   questions: number;
@@ -22,13 +28,14 @@ export function StepButtons({
   const previous = place && previousPlace(place, questions);
   const next = place ? nextPlace(place, questions) : { step: 0, q: 0 };
   const sameStep = next?.step === place?.step;
+  const first = again ? words.reopened.again : "Paddle out";
   const label = !place
-    ? "Paddle out"
+    ? first
     : sameStep
       ? "Next question"
       : next
         ? `Next: ${STEPS[next.step].name}`
-        : "Amen · back to the study";
+        : "Amen · finish";
   return (
     <div className="sticky bottom-0 z-30 grid gap-1 border-t border-line bg-bg pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3">
       {place && STEPS[place.step].id === "look-closer" && next && (
@@ -52,9 +59,13 @@ export function StepButtons({
             <span aria-hidden="true">←</span>
           </Link>
         )}
-        <Link href={next ? `${path}${stepQuery(next)}` : home} className={main}>
-          {label}
-        </Link>
+        {next ? (
+          <Link href={`${path}${stepQuery(next)}`} className={main}>
+            {label}
+          </Link>
+        ) : (
+          <MarkDone study={study} session={session} label={label} className={main} />
+        )}
       </div>
     </div>
   );

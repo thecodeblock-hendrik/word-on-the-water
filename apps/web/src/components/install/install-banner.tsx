@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { install } from "@/content/install";
 import { hideForGood, hideForVisit, isHidden, isInAppBrowser, isIos } from "@/lib/install/notice";
-import { isSessionPath } from "@/lib/studies/session-path";
+import { isSessionPath, isStudyHome } from "@/lib/studies/session-path";
 
 import { Steps } from "./steps";
 
@@ -26,8 +26,10 @@ export default function InstallBanner({ offer }: { offer: InstallOffer | null })
   const { userAgent, maxTouchPoints } = navigator;
   const ios = isIos(userAgent, maxTouchPoints);
 
-  // Not on a study session either: its controls are where the banner would sit.
-  const elsewhere = pathname === "/install" || isSessionPath(pathname);
+  // Not on a study session either: its controls are where the banner would sit. A study's home has
+  // its own card on iPhone and iPad.
+  const elsewhere =
+    pathname === "/install" || isSessionPath(pathname) || (ios && isStudyHome(pathname));
   if (closed || elsewhere || isInAppBrowser(userAgent) || (!ios && !offer)) return null;
 
   function close(remember: () => void) {

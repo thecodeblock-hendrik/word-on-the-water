@@ -4,6 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ClearStudyReturn } from "@/components/study/clear-study-return";
+import { Completion } from "@/components/study/completion";
+import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
+import { MarkDone } from "@/components/study/mark-done";
+import { SavedAnswers } from "@/components/study/saved-answers";
 import { DeleteAnswers } from "@/components/study/delete-answers";
 import { EsvNotice } from "@/components/study/esv-notice";
 import { FocusHeading } from "@/components/study/focus-heading";
@@ -14,13 +18,16 @@ import { StepButtons } from "@/components/study/step-buttons";
 import { StepList } from "@/components/study/step-list";
 import { SwellLine } from "@/components/study/swell-line";
 import { ViewSwitch } from "@/components/study/view-switch";
+import { study as words } from "@/content/study";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { today } from "@/lib/devotionals/format";
 import { loadContent, published } from "@/lib/devotionals/load";
 import { esvConfig } from "@/lib/esv/config";
 import { findStudy } from "@/lib/studies/find";
 import { studyBlocks } from "@/lib/studies/blocks";
+import { questionGroups, sessionQuestions } from "@/lib/studies/questions";
 import { readItHref } from "@/lib/studies/read-it";
+import { savedProgress } from "@/lib/studies/saved-progress";
 import { placeAt, sectionId, STEPS, stepQuery } from "@/lib/studies/steps";
 import { parseView, STUDY_VIEW_COOKIE } from "@/lib/studies/view";
 
@@ -66,8 +73,20 @@ export default async function SessionPage(props: Props) {
     (block) => (block.kind === "numbers" ? block.items : []),
   ).length;
 
-  const view = parseView((await cookies()).get(STUDY_VIEW_COOKIE)?.value) ?? "steps";
+  const shell =
+    "mx-auto grid max-w-[640px] gap-7 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]";
   const { step, q } = await props.searchParams;
+  if (step === "done") {
+    return (
+      <div data-own-credit className={shell}>
+        <Completion study={study} session={session} next={next} />
+        <EsvNotice />
+      </div>
+    );
+  }
+
+  const done = (await savedProgress(study)).includes(meta.id);
+  const view = parseView((await cookies()).get(STUDY_VIEW_COOKIE)?.value) ?? "steps";
   const place = view === "steps" ? placeAt(step, q, questions) : null;
   const stepId = place ? STEPS[place.step].id : "";
   const intro = view === "steps" && !place;
@@ -83,10 +102,7 @@ export default async function SessionPage(props: Props) {
   const switcher = <ViewSwitch path={path} view={view} at={stepId} />;
 
   return (
-    <div
-      data-own-credit
-      className="mx-auto grid max-w-[640px] gap-7 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
-    >
+    <div data-own-credit className={shell}>
       <ClearStudyReturn />
       {place ? (
         <header className="grid gap-3 pt-3">
@@ -150,7 +166,25 @@ export default async function SessionPage(props: Props) {
           ))}
         </nav>
       )}
-      {intro && <StepList />}
+      {!place && done && (
+        <p className="rounded-[14px] border border-accent bg-surface px-4 py-3 font-ui text-sm font-semibold">
+          {words.reopened.banner}
+        </p>
+      )}
+      {intro && (
+        <>
+          {done ? (
+            <SavedAnswers study={study.meta.slug} questions={sessionQuestions(session)} />
+          ) : (
+            <HomeScreenAdvice
+              study={study.meta.slug}
+              place="intro"
+              groups={questionGroups(study)}
+            />
+          )}
+          <StepList />
+        </>
+      )}
       {shown.map(({ heading, markdown }) => (
         <SessionSection
           key={heading}
@@ -183,6 +217,16 @@ export default async function SessionPage(props: Props) {
           )}
         </SessionSection>
       ))}
+      {view === "page" && !done && (
+        <div className="grid">
+          <MarkDone
+            study={study.meta.slug}
+            session={meta.id}
+            label="Mark as done"
+            className="min-h-12 rounded-full bg-accent px-5 font-ui font-bold text-on-accent"
+          />
+        </div>
+      )}
       {!place && (
         <>
           <SessionLinks
@@ -202,7 +246,14 @@ export default async function SessionPage(props: Props) {
         </div>
       )}
       {view === "steps" && (
-        <StepButtons path={path} home={home} place={place} questions={questions} />
+        <StepButtons
+          study={study.meta.slug}
+          session={meta.id}
+          path={path}
+          place={place}
+          questions={questions}
+          again={done}
+        />
       )}
     </div>
   );

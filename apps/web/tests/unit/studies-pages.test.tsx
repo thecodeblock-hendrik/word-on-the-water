@@ -6,6 +6,15 @@ import StudiesPage, { generateMetadata as listMetadata } from "@/app/studies/pag
 import StudyPage, { generateMetadata } from "@/app/studies/[slug]/page";
 import { isStudiesEnabled } from "@/lib/studies/flag";
 
+let done: string | undefined;
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    has: () => true,
+    get: (name: string) =>
+      name.startsWith("study-progress") && done ? { value: done } : undefined,
+  }),
+}));
+
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not found");
@@ -92,4 +101,20 @@ it("links every session from the study home", async () => {
     .flatMap((list) => within(list).getAllByRole("link"));
   expect(links).toHaveLength(17);
   expect(links[13]).toHaveAttribute("href", "/studies/who-then-is-this/session-14a");
+});
+
+it("ticks the sessions done, counts them and marks what is up next", async () => {
+  vi.stubEnv("STUDIES_ENABLED", "1");
+  done = "session-01.session-02";
+  await home();
+  done = undefined;
+  expect(screen.getByRole("img", { name: "2 of 17 sessions done" })).toBeInTheDocument();
+  const rows = screen
+    .getAllByRole("list", { name: /^Set \d/ })
+    .flatMap((list) => within(list).getAllByRole("listitem"));
+  expect(rows[0]).toHaveTextContent("completed");
+  expect(rows[1]).toHaveTextContent("completed");
+  expect(rows[2]).toHaveTextContent("Up next");
+  expect(rows[2]).toHaveTextContent("Your True Crew");
+  expect(rows[3]).not.toHaveTextContent("completed");
 });

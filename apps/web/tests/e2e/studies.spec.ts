@@ -192,3 +192,77 @@ test("the phone menu leads to the study, only while studies are on", async ({ pa
   await link.click();
   await expect(page).toHaveURL(`${ON}/studies`);
 });
+
+test("finish a session, come back, and find the tick and the answers", async ({ page }) => {
+  await page.goto(`${SESSION}?step=look-closer`);
+  await page.getByRole("textbox", { name: /What were Simon/ }).fill("Their nets");
+  await page.goto(`${SESSION}?step=pray`);
+  await page.getByRole("button", { name: "Amen · finish" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=done`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("You paddled out.");
+  await expect(page.getByRole("button", { name: "Copy my answers" })).toBeVisible();
+  // The router swaps the title as the screen changes: wait for it, or axe can catch the gap.
+  await expect(page).toHaveTitle(/Called from the Water's Edge/);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(
+    violations
+      .filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => `${v.id} ${v.nodes[0]?.target} ${v.nodes[0]?.failureSummary}`),
+  ).toEqual([]);
+
+  await page.getByRole("link", { name: "Back to the study" }).click();
+  await expect(page.getByRole("img", { name: "1 of 17 sessions done" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Up next/ })).toHaveAttribute(
+    "href",
+    "/studies/who-then-is-this/session-02",
+  );
+  await page.getByRole("link", { name: /Called from the Water's Edge/ }).click();
+  await expect(page.getByText(/^Completed ✓/)).toBeVisible();
+  await expect(
+    page.getByText("Their nets", { exact: true }).filter({ visible: true }),
+  ).toBeVisible();
+});
+
+test.describe("on a first visit", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("the welcome shows once", async ({ page }) => {
+    await page.goto(HOME);
+    const welcome = page.getByRole("dialog", { name: "Who then is this?" });
+    await expect(welcome).toBeVisible();
+    // It opens at the top, not scrolled down to its first link.
+    await expect(welcome.getByRole("heading", { name: "Who then is this?" })).toBeInViewport();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+    await welcome.getByRole("button", { name: "Look around first" }).click();
+    await expect(welcome).toBeHidden();
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await expect(welcome).toBeHidden();
+  });
+});
+
+test.describe("on an iPhone that has not added the site", () => {
+  test.use({
+    storageState: { cookies: [], origins: [] },
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    viewport: { width: 375, height: 667 },
+  });
+
+  test("the study says to add it first, and the site banner stays away", async ({ page }) => {
+    const advice = page.getByRole("complementary", { name: "Keep the study one tap away" });
+    await page.goto(SESSION);
+    await expect(advice).toContainText("before you start");
+    await advice.getByRole("button", { name: "Not now" }).click();
+    await expect(advice).toHaveCount(0);
+
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(HOME);
+    await page.getByRole("button", { name: "Look around first" }).click();
+    await expect(advice).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await page.waitForTimeout(500);
+    await expect(page.getByRole("complementary", { name: "Add to Home Screen" })).toHaveCount(0);
+  });
+});
