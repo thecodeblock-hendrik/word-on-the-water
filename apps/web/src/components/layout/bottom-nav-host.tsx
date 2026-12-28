@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { isSessionPath } from "@/lib/studies/session-path";
+
 import { BottomNav } from "./bottom-nav";
 
 /** Only redirects to the chapter last read, so it never has a bar of its own. */
@@ -21,7 +23,7 @@ export function BottomNavHost({ devotionalHref }: { devotionalHref: string }) {
   const page = pathname === TO_THE_READER ? lastPage : pathname;
 
   // A study session has its own Back and Next.
-  if (page.startsWith("/bible/") || /^\/studies\/[^/]+\/./.test(page)) return null;
+  if (page.startsWith("/bible/") || isSessionPath(page)) return null;
   return (
     <BottomNav
       devotionalHref={devotionalHref}

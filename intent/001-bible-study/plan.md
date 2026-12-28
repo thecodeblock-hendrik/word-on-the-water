@@ -185,9 +185,7 @@ Separate from the study, on its own branch `pwa_notice`. The iPhone steps open i
 - [x] e2e and axe pass locally (Firefox runs only in CI)
 - [ ] Lighthouse and all six browsers pass in CI
 - [ ] Real-phone check of the wording, steps and detection on iPhone and Android
-- [ ] Pull request green and merged, then promoted (Hendrik)
-
-### Also due on 2 January (not part of the study)
+- [ ] Pull request green and merged, then promoted (Hendrik)\n\nChanged in step 4: the banner stays off study session pages, where it covered the Steps or One page switch and the Back and Next buttons.\n\n### Also due on 2 January (not part of the study)
 
 - [ ] Wind & Sea email banner (`emailBanner` in its `series.yml`)
 - [ ] Weekly Kit draft for Wind & Sea week 1

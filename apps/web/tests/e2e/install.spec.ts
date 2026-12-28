@@ -51,6 +51,21 @@ test.describe("on an iPhone", () => {
     expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
   });
 
+  test("stays off a study session, whose controls are where it would sit", async ({
+    page,
+    baseURL,
+  }) => {
+    const session = "/studies/who-then-is-this/session-01";
+    await page.goto(`${baseURL!.replace("3100", "3102")}${session}`);
+    await page.waitForLoadState("networkidle");
+    // The whole session on one page is long enough to bring the notice up.
+    await page.getByRole("button", { name: "One page" }).click();
+    await expect(page).toHaveURL(new RegExp(session));
+    await scroll(page);
+    await page.waitForTimeout(500);
+    await expect(banner(page)).toHaveCount(0);
+  });
+
   test("the menu links to the instructions page", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Menu" }).click();
