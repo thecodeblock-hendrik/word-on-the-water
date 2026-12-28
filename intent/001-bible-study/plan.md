@@ -3,11 +3,13 @@ Status: approved
 
 **Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 6 (content, pages, stepper, private answers, progress, completion, welcome and PDF guides) are built, behind the flag. Step 7's code is in; what is left is the release itself.
 
-Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
+Source material:
 
-- `content/studies/mark/`: `study-plan.md`, `study.yml`, `welcome.md` and `session-01.md` to `session-16.md` (14a and 14b)
-- `website/word_study.html`: five flow concepts
-- `website/mark_study.html`: working prototype of the chosen flow (Tide Chart home, Stepper sessions, "One page" switch, group guide). Only session 1 is built in it.
+- [study-plan.md](study-plan.md): the plan and choices behind the study
+- [word_study.html](../../docs/design/bible-study/word_study.html): five flow concepts
+- [mark_study.html](../../docs/design/bible-study/mark_study.html): working prototype of the chosen flow (Tide Chart home, Stepper sessions, "One page" switch, group guide). Only session 1 is built in it.
+
+The first drafts (the sessions, `study.yml` and `welcome.md`) are in git history. The app's content is in `apps/web/content/studies/who-then-is-this/`.
 
 ## Files that change
 `apps/web`: `content/studies/`, `src/lib/studies/`, `src/app/studies/`, `src/content/study.ts`, `src/components/study/`, the Bible reader and bottom bar components (`src/components/bible/`, `src/components/layout/`), `scripts/check-studies.mts`, `scripts/make-guides.mts`, `next.config.ts`, `playwright.config.ts`. Docs: ADR 0015, `privacy.md`, threat model. `.env.example`.
@@ -130,7 +132,7 @@ Brought forward from step 7 after the phone check: the "Bible study" link in the
 - [x] Reopened session: "Completed" banner, saved answers, "Go through it again"
 - [x] "Copy my answers" on the completion screen
 - [x] Welcome on the first visit (a card since step 7)
-- [x] "Add to Home Screen" card on the completion screen and study home ([design](../../docs/design/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
+- [x] "Add to Home Screen" card on the completion screen and study home ([design](../../docs/design/install-app/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
 - [x] Session intro note above "Paddle out" (iPhone and iPad in a browser, no answers yet): add to the home screen before you start, with "Show me how" and "Not now"
 - [x] Card and note say "add it before you start" with no answers, and "Copy my answers" first once answers are saved
 - [x] Card hidden when opened from the home screen; "Not now" hides it for 7 days
@@ -186,7 +188,7 @@ Checked and reported as passing by Hendrik on 28 December: the group guide PDFs 
 
 ### Step 8: Site-wide Add to Home Screen banner (built first, decided 26 December)
 
-Separate from the study, on its own branch `pwa_notice`. The iPhone steps open inside the banner, and the menu link goes to a `/install` page with the steps (both cost almost no JavaScript). The loader adds 187 bytes to the landing page. Design: [pwa_notice.html](../../docs/design/pwa_notice.html), "Chosen".
+Separate from the study, on its own branch `pwa_notice`. The iPhone steps open inside the banner, and the menu link goes to a `/install` page with the steps (both cost almost no JavaScript). The loader adds 187 bytes to the landing page. Design: [pwa_notice.html](../../docs/design/install-app/pwa_notice.html), "Chosen".
 
 - [x] Measure the landing page JavaScript cost of a lazy-loaded banner; if it does not fit, agree a new limit (ADR 0010) before building
 - [x] Failing tests: when the banner shows and hides

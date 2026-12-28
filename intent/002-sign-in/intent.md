@@ -23,4 +23,4 @@ Google, passkeys, the sign-in sheet, roles and admin login, crews and prayer req
 - How do link tokens stay out of Vercel logs, analytics and Sentry? (spike before any code)
 
 ## Source
-[login_plan.md](../../docs/login_plan.md), [ADR 0012](../../docs/adr/0012-prayer-crews.md), mockups [login.html](../../docs/design/login.html).
+[login_plan.md](../../docs/login_plan.md), [ADR 0012](../../docs/adr/0012-prayer-crews.md), mockups [login.html](../../docs/design/sign-in/login.html).

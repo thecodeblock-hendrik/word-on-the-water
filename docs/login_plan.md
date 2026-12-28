@@ -1,6 +1,6 @@
 # Login plan
 
-Branch: `login`. Mockups: [design/login.html](design/login.html) (five options, light and dark). Status: proposed, nothing built.
+Branch: `login`. Mockups: [design/sign-in/login.html](design/sign-in/login.html) (five options, light and dark). Status: proposed, nothing built.
 
 This plan covers sign-in only: how a person proves their email address, the session that follows, and the screens. The crews and prayer requests that need it are in [prayer_crew.md](prayer_crew.md) and [prayer_crew_checklist.md](prayer_crew_checklist.md) (slice A is this work, step by step). [ADR 0012](adr/0012-prayer-crews.md) already decided passwordless sign-in. This document compares the ways to do it and picks one to build first.
 
@@ -26,7 +26,7 @@ This plan covers sign-in only: how a person proves their email address, the sess
 | D | Passkey first | Face ID, Touch ID or screen lock; A or C on a new device | None | Largest |
 | E | Sheet in place | A presentation, not a method: a bottom sheet or dialog over the current page | None | Small extra |
 
-What the mockups show for each (screens A1 to E5) and the for and against are in [design/login.html](design/login.html).
+What the mockups show for each (screens A1 to E5) and the for and against are in [design/sign-in/login.html](design/sign-in/login.html).
 
 ### Recommendation
 
@@ -109,7 +109,7 @@ How to work through the list:
 - [ ] L0.3 `POSTMARK_SERVER_TOKEN` as a Sensitive variable on the API project (Production only; Preview and local use Mailpit or a test server).
 - [ ] L0.4 New secret `LOGIN_CODE_KEY` (HMAC key for the 6-digit code): `make setup` writes a local value, Vercel gets Production and Preview values, `.env.example` lists the name, `rotate-secrets.md` gets a row.
 - [ ] L0.5 Spike A0.1: on a Vercel preview, open a test link carrying a token and read what Vercel logs, Web Analytics, Speed Insights and Sentry recorded. Choose the token's place (after `#`, or in the path with analytics redacted) and write the result into this file and ADR 0012. No sign-in code is written before this.
-- [ ] L0.6 Commit `login_plan.md` and `design/login.html` and open the first PR (docs only).
+- [ ] L0.6 Commit `login_plan.md` and `design/sign-in/login.html` and open the first PR (docs only).
 
 ### L1. Tables (`feat/login-tables`)
 

@@ -61,7 +61,7 @@ body {
   }
 }
 
-/* The floating glass capsule of the phone and tablet navigation (docs/design/landing_nav_new.html).
+/* The floating glass capsule of the phone and tablet navigation (docs/design/navigation/landing_nav_new.html).
    Utilities, so a breakpoint can limit them: the Bible reader drops the capsule from lg. */
 @utility glass-dock {
   left: max(1rem, env(safe-area-inset-left));

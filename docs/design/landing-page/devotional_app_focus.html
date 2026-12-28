@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saturday is the headline</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3e8;--surface:#fffaf3;--ink:#2b2d42;--muted:#5c5e70;--line:#e9dccb;--accent:#d9703a;--accent-ink:#a9501f;--deep:#2b2d42;--on-deep:#fbf3e8;--soft:#c4c3cf;--hot:#f0955f}
+body.night{--bg:#0f2233;--surface:#152c40;--ink:#f4f1ea;--muted:#a9b7c2;--line:#28425a;--accent:#4fa9a6;--accent-ink:#6fc0bc;--deep:#0a1825;--on-deep:#f4f1ea;--soft:#9fb0bd;--hot:#4fa9a6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;padding:32px 20px 80px}
+h1,h2,h3,.disp{font-family:'Barlow Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.serif{font-family:Lora,Georgia,serif}
+.page{max-width:1240px;margin:0 auto}
+.intro{max-width:66ch;margin-bottom:28px}.intro h1{font-size:2.6rem;margin-bottom:12px}.intro p{margin-bottom:10px}
+.toggle{position:fixed;right:14px;bottom:14px;z-index:9;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;margin:24px 0 48px}
+.col{width:375px;max-width:100%}
+.col>h2{font-size:1.6rem;margin-bottom:6px}.col>p{color:var(--muted);font-size:.93rem;margin-bottom:14px;min-height:6.2em}
+.phone{width:375px;max-width:100%;height:760px;border:8px solid #111827;border-radius:42px;overflow:hidden;position:relative;background:var(--bg)}
+.scroll{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:88px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.mark{width:34px;height:34px;border-radius:50%;border:3px solid var(--accent);background:linear-gradient(var(--bg) 52%,var(--accent) 52% 60%,var(--bg) 60%)}
+.brand{font-weight:700;font-size:.85rem;letter-spacing:.04em;white-space:nowrap}
+.small{margin-left:auto;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:.9rem}
+.menu{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 18px;border-radius:8px;font-weight:700;border:1.5px solid transparent;text-align:center}
+.cream{background:#fbf3e8;color:#2b2d42}.ghost{border-color:rgb(255 255 255/.7);color:#fbf3e8}.solid{background:var(--accent-ink);color:var(--bg)}.outline{border-color:var(--line);color:var(--ink)}
+.stack{display:grid;gap:10px}
+.pad{padding:22px 18px}
+.deep{background:var(--deep);color:var(--on-deep)}
+.soft{color:var(--soft);font-size:.92rem}
+.link{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bar{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:12px 4px;border-radius:30px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);font-weight:600;font-size:.86rem;box-shadow:0 8px 28px rgb(0 0 0/.25);color:var(--ink)}
+.ig{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.art{background:#12121c url(../../../apps/web/content/series/wind-and-sea/art-dawn-patrol.png) center 78%/cover}
+body.night .art{background-image:url(../../../apps/web/content/series/wind-and-sea/art-night-swell.png)}
+.reel{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.thumb{aspect-ratio:9/16;border-radius:8px;display:grid;place-items:center}
+.play{width:36px;height:36px;border-radius:50%;background:rgb(0 0 0/.55);display:grid;place-items:center}
+.play:after{content:'';border-left:11px solid #fff;border-block:7px solid transparent;margin-left:3px}
+.email{border-top:1px solid var(--line);padding:18px;color:var(--muted);font-size:.92rem}
+table{border-collapse:collapse;width:100%;margin:14px 0 28px;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.note{max-width:74ch}.note h2{font-size:1.7rem;margin:30px 0 10px}.note li{margin:0 0 8px 20px}
+</style></head><body>
+<button class="toggle" onclick="document.body.classList.toggle('night')">Dawn / Night</button>
+<main class="page"><div class="intro"><h1>Saturday is the headline</h1>
+<p>Three phone landing pages where reading this week's devotional is the main action, the app comes second, Instagram third and email last.</p>
+<p><strong>Recommendation: B</strong>, with C's list of Saturdays further down the page.</p></div>
+<div class="row">
+<section class="col"><h2>A. The promise</h2><p>The punchline is the whole first screen. Calmest and quickest to build. No image to load.</p><div class="phone"><div class="scroll"><div class="top"><span class="mark"></span><span class="disp brand">Word on the Water</span><span class="small"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>Follow</span><span class="menu">&#9776;</span></div><div class="deep" style="padding:40px 18px 28px">
+<h2 style="font-size:4.15rem;line-height:.94">One<br>devotional.<br>Every<br>Saturday<br>at dawn.</h2>
+<p class="soft" style="margin:16px 0 26px">A five-minute read for surfers, and anyone who feels the swell of life. Free, no sign-up.</p>
+<div class="stack"><span class="btn cream">Read this week's devotional</span><span class="btn ghost">Add to Home Screen</span></div></div>
+<div class="pad stack"><div class="reel"><div class="thumb art"><span class="play"></span></div><div><h3 style="font-size:1.25rem">Watch this week's reel</h3><p style="font-size:.9rem;color:var(--muted)">Who Then Is This? On Instagram.</p><span class="link"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>&nbsp;@word.onthewater</span></div></div>
+<p class="serif" style="font-style:italic;font-size:1.35rem;margin-top:14px">“Who then is this, that even the wind and the sea obey him?”</p><p style="color:var(--muted)">Mark 4:41 (ESV)</p></div><div class="email">No Instagram? <span class="link">Get it by email instead</span></div></div><div class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></div></div></section>
+<section class="col"><h2>B. This Saturday's cover</h2><p>The series art with the punchline in the sky and this week's read underneath. The reel cover uses the same picture, so visitors from Instagram know they're in the right place.</p><div class="phone"><div class="scroll"><div class="top"><span class="mark"></span><span class="disp brand">Word on the Water</span><span class="small"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>Follow</span><span class="menu">&#9776;</span></div><div class="art" style="height:588px;display:flex;flex-direction:column;justify-content:space-between;padding:30px 18px 20px;color:#fbf3e8;position:relative">
+<h2 style="font-size:3.05rem;line-height:.98;text-shadow:0 2px 18px rgb(0 0 0/.55)">One devotional.<br>Every Saturday at dawn.</h2>
+<div style="margin:0 -18px -20px;padding:70px 18px 20px;background:linear-gradient(transparent,rgb(10 16 30/.93) 42%)">
+<p style="font-size:.95rem">Saturday 2 January, Wind &amp; Sea, week 1</p>
+<h3 style="font-size:2.3rem;margin:4px 0 14px">Who Then Is This?</h3>
+<span class="btn cream">Read this week's devotional</span></div></div>
+<div class="pad stack"><div class="stack"><span class="btn outline">Add to Home Screen</span><span class="btn outline"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>Watch the reel</span></div>
+<p class="serif">“The storm scared them. Jesus scared them more.”</p>
+<p style="color:var(--muted)">Next Saturday, 9 January: Paddling into the Wind.</p></div><div class="email">No Instagram? <span class="link">Get it by email instead</span></div></div><div class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></div></div></section>
+<section class="col"><h2>C. The Saturday line-up</h2><p>Shows the rhythm: what you missed, what's out, what's coming. Best reason to return, but the busiest.</p><div class="phone"><div class="scroll"><div class="top"><span class="mark"></span><span class="disp brand">Word on the Water</span><span class="small"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>Follow</span><span class="menu">&#9776;</span></div><div class="deep" style="padding:30px 18px 24px"><h2 style="font-size:3.05rem;line-height:.96">One devotional. Every Saturday at dawn.</h2></div>
+<ol class="pad stack"><li style="border:1px solid var(--line);border-radius:12px;padding:14px;list-style:none;"><p style="font-size:.9rem">Last Saturday</p><h3 style="font-size:1.3rem">The Word Became Flesh</h3></li><li style="border:2px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px;list-style:none;"><p style="font-size:.9rem">Saturday 2 January</p><h3 style="font-size:1.9rem">Who Then Is This?</h3><span class="btn solid" style="margin-top:12px">Read this week's devotional</span></li><li style="border:1px solid var(--line);border-radius:12px;padding:14px;list-style:none;color:var(--muted)"><p style="font-size:.9rem">Saturday 9 January</p><h3 style="font-size:1.3rem">Paddling into the Wind</h3></li><li style="border:1px solid var(--line);border-radius:12px;padding:14px;list-style:none;color:var(--muted)"><p style="font-size:.9rem">Saturday 16 January</p><h3 style="font-size:1.3rem">Peter Steps Out</h3></li></ol>
+<div class="pad stack" style="padding-top:0"><div class="reel"><div class="thumb art"><span class="play"></span></div><div><h3 style="font-size:1.25rem">Watch this week's reel</h3><p style="font-size:.9rem;color:var(--muted)">Who Then Is This? On Instagram.</p><span class="link"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>&nbsp;@word.onthewater</span></div></div><span class="btn outline">Keep it on your Home Screen</span></div><div class="email">No Instagram? <span class="link">Get it by email instead</span></div></div><div class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></div></div></section>
+</div>
+<div class="note"><h2>What changes from today</h2><table><tr><th>Place</th><th>Today</th><th>Proposed</th></tr>
+<tr><td>Header button</td><td>Get the devotional / Subscribe, filled</td><td>Follow on Instagram, outlined</td></tr>
+<tr><td>Main hero button</td><td>Get the weekly devotional (sign-up form)</td><td>Read this week's devotional</td></tr>
+<tr><td>Second action</td><td>New to faith? Start here</td><td>Add to Home Screen (Start here moves just below)</td></tr>
+<tr><td>Email</td><td>Three places, bold</td><td>One quiet line, and the form stays at the foot of the page</td></tr></table>
+<h2>How it compares</h2><table><tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>Punchline stands out</td><td>Most</td><td>Strong</td><td>Good</td></tr><tr><td>Feels like an app</td><td>Some</td><td>Most</td><td>Strong</td></tr>
+<tr><td>Build effort</td><td>Small</td><td>Medium: needs a small hero image for speed</td><td>Medium</td></tr></table></div></main></body></html>

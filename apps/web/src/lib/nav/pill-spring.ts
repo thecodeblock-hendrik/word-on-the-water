@@ -1,5 +1,5 @@
 /**
- * The liquid movement of the navigation pill (docs/design/landing_nav_new.html): its left and
+ * The liquid movement of the navigation pill (docs/design/navigation/landing_nav_new.html): its left and
  * right edges are two springs. The edge on the side it is heading for is stiffer, so the pill
  * stretches, then settles with a small overshoot.
  */

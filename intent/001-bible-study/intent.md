@@ -25,4 +25,4 @@ None. Decided 2026-12-28:
 - The quotes stay ESV when the ESV reader is off; the "Read It" link falls back to the BSB.
 
 ## Source
-[plan.md](plan.md), drafts in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/).
+[plan.md](plan.md), [study-plan.md](study-plan.md), [prototypes](../../docs/design/bible-study/).

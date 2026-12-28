@@ -1,6 +1,6 @@
 # chat_checks.md - build checklist for the Got Questions chat
 
-Work from this file, top to bottom, like [PWA_checklist.md](PWA_checklist.md). It turns [chat.md](chat.md) (scope, decisions, mockups in [design/chat_mockups.html](../design/chat_mockups.html)) and [ADR 0009](../adr/0009-chat-local-knowledge-base.md) into steps. PLAN.md step 1.10 holds the one-line status of each step; tick the matching box there when a step here is done.
+Work from this file, top to bottom, like [PWA_checklist.md](PWA_checklist.md). It turns [chat.md](chat.md) (scope, decisions, mockups in [design/chat/chat_mockups.html](../design/chat/chat_mockups.html)) and [ADR 0009](../adr/0009-chat-local-knowledge-base.md) into steps. PLAN.md step 1.10 holds the one-line status of each step; tick the matching box there when a step here is done.
 
 ## Rules for every step
 
@@ -134,7 +134,7 @@ Goal: `POST /v1/chat/messages`, safe and rate limited, following the new-endpoin
 
 ## K6. Web panel (`feat/chat-k6-panel`)
 
-Goal: the UI from [design/chat_mockups.html](../design/chat_mockups.html), mobile first at 375px, behind `CHAT_ENABLED`.
+Goal: the UI from [design/chat/chat_mockups.html](../design/chat/chat_mockups.html), mobile first at 375px, behind `CHAT_ENABLED`.
 
 - [x] Read `node_modules/next/dist/docs/` for Server Actions and dynamic imports in this Next version.
 - [x] `CHAT_ENABLED` is read on the server only (never `NEXT_PUBLIC_`), by `src/lib/chat/flag.ts`, the same way as `BIBLE_ENABLED` (it is not in `env.ts`, which holds the API settings).
