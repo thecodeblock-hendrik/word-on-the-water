@@ -1,0 +1,61 @@
+import Link from "next/link";
+
+import { study as words } from "@/content/study";
+import { nextPlace, type Place, previousPlace, STEPS, stepQuery } from "@/lib/studies/steps";
+
+const main =
+  "inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-accent px-5 text-center font-ui font-bold text-on-accent hover:brightness-110";
+
+/** Back and Next, pinned to the foot of the screen. Links, so the phone's Back button works. */
+export function StepButtons({
+  path,
+  home,
+  place,
+  questions,
+}: {
+  path: string;
+  home: string;
+  /** Null on the intro, which has one button. */
+  place: Place | null;
+  questions: number;
+}) {
+  const previous = place && previousPlace(place, questions);
+  const next = place ? nextPlace(place, questions) : { step: 0, q: 0 };
+  const sameStep = next?.step === place?.step;
+  const label = !place
+    ? "Paddle out"
+    : sameStep
+      ? "Next question"
+      : next
+        ? `Next: ${STEPS[next.step].name}`
+        : "Amen · back to the study";
+  return (
+    <div className="sticky bottom-0 z-30 grid gap-1 border-t border-line bg-bg pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3">
+      {place && STEPS[place.step].id === "look-closer" && next && (
+        <p className="text-center font-ui text-sm text-muted">
+          Answering is optional.{" "}
+          <Link
+            href={`${path}${stepQuery(next)}`}
+            className="inline-flex min-h-11 items-center underline"
+          >
+            {words.answers.skip}
+          </Link>
+        </p>
+      )}
+      <div className="flex gap-2">
+        {previous && (
+          <Link
+            href={`${path}${stepQuery(previous)}`}
+            aria-label="Back"
+            className="grid size-12 flex-none place-items-center rounded-full border border-line font-ui text-xl"
+          >
+            <span aria-hidden="true">←</span>
+          </Link>
+        )}
+        <Link href={next ? `${path}${stepQuery(next)}` : home} className={main}>
+          {label}
+        </Link>
+      </div>
+    </div>
+  );
+}

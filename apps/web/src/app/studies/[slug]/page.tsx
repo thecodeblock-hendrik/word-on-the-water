@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { DeleteAnswers } from "@/components/study/delete-answers";
 import { ProgressRing } from "@/components/study/progress-ring";
 import { SetPath } from "@/components/study/set-path";
 import { study as words } from "@/content/study";
@@ -62,6 +63,7 @@ export default async function StudyPage({ params }: Props) {
           </ul>
         </div>
       </details>
+      <DeleteAnswers study={meta.slug} />
     </div>
   );
 }

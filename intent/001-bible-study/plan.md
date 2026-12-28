@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 3 (content, study list, study home and session pages) are built, behind the flag.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 4 (content, study list, study home, session pages, stepper and private answers) are built, behind the flag.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -100,21 +100,23 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 ### Step 4: Stepper and private answers
 
-- [ ] Failing tests: answer storage (normal, unavailable, full, damaged data)
-- [ ] Failing tests: stepper (Next, Back, skip, step in the URL, focus on the heading)
-- [ ] Answer storage in `src/lib/studies/answers.ts`
-- [ ] Answer boxes with visible labels, "Saved" message and "Saved on this device only"
-- [ ] Session intro: the seven steps with times, and the main button
-- [ ] Stepper with the swell progress line; Look Closer shows one question at a time
-- [ ] Steps or One page switch, kept in a cookie, staying on the same section
-- [ ] Without JavaScript the one-page view still shows everything
-- [ ] "Delete my answers" button, with a confirm step on the page (no browser dialog)
-- [ ] e2e: answers survive a reload; no request carries answer text
-- [ ] e2e: the phone's Back button goes back one step
-- [ ] Reduced motion respected
+- [x] Failing tests: answer storage (normal, unavailable, full, damaged data)
+- [x] Failing tests: stepper (Next, Back, skip, step in the URL, focus on the heading)
+- [x] Answer storage in `src/lib/studies/answers.ts`
+- [x] Answer boxes with visible labels, "Saved" message and "Saved on this device only"
+- [x] Session intro: the seven steps with times, and the main button
+- [x] Stepper with the swell progress line; Look Closer shows one question at a time
+- [x] Steps or One page switch, kept in a cookie, staying on the same section
+- [x] Without JavaScript the one-page view still shows everything
+- [x] "Delete my answers" button, with a confirm step on the page (no browser dialog)
+- [x] e2e: answers survive a reload; no request carries answer text
+- [x] e2e: the phone's Back button goes back one step
+- [x] Reduced motion respected
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Hendrik tries the preview on a phone
 - [ ] Committed and pushed; CI green on the draft pull request
+
+As built: each step is a link (`?step=`), the server renders which section shows, and all sections stay in the HTML. On one page the Steps or One page switch is pinned to the foot of the screen, so a switch starts from the section being read. "Delete my answers" is on the study home and on each session's intro and one-page view.
 
 ### Step 5: Progress, completion and welcome
 
@@ -213,15 +215,15 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [x] R1: schema and loader unit tests on good, broken and real files
 - [x] R2: unit and e2e tests with the flag on and off
 - [x] R3: e2e with JavaScript off
-- [ ] R4: stepper unit and e2e tests
-- [ ] R5: storage unit tests; e2e that no request carries answer text
+- [x] R4: stepper unit and e2e tests
+- [x] R5: storage unit tests; e2e that no request carries answer text
 - [ ] R6: progress cookie tests
 - [ ] R7: unit tests for delete and copy
 - [ ] R8: download route and stale PDF tests
 - [ ] R9: notice tests and the quote count in `pnpm check:studies`
 - [ ] R10: entry point tests with the flag on and off
 - [ ] R11: unit and e2e tests for the welcome, completion screen and reopened session
-- [ ] R12: e2e that switching keeps the place and the choice survives a reload
+- [x] R12: e2e that switching keeps the place and the choice survives a reload
 - [x] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
 - [ ] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass
 - [ ] R15: tests for when the card shows, hides and returns; real iPhone check of the wording

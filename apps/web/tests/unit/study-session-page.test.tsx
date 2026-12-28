@@ -4,6 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import SessionPage, { generateMetadata } from "@/app/studies/[slug]/[session]/page";
 
+let view: string | undefined;
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => (view ? { value: view } : undefined) }),
+}));
+
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not found");
@@ -11,6 +16,8 @@ vi.mock("next/navigation", () => ({
 }));
 
 beforeEach(() => {
+  // The step 3 tests are about the whole session on one page.
+  view = "page";
   vi.stubEnv("STUDIES_ENABLED", "1");
   vi.stubEnv("BIBLE_ENABLED", "1");
   vi.stubEnv("ESV_ENABLED", "0");
@@ -25,15 +32,18 @@ afterEach(() => {
 const params = (session: string, slug = "who-then-is-this") => ({
   params: Promise.resolve({ slug, session }),
 });
-const show = async (session: string) => render(await SessionPage(params(session)));
+const open = (session: string, search: Record<string, string> = {}, slug?: string) =>
+  SessionPage({ ...params(session, slug), searchParams: Promise.resolve(search) });
+const show = async (session: string, search?: Record<string, string>) =>
+  render(await open(session, search));
 const readIt = () => screen.queryByRole("link", { name: /^Read Mark/ });
 
 describe("a session page", () => {
   it("is not found with studies off, or for an unknown session or study", async () => {
-    await expect(SessionPage(params("session-99"))).rejects.toThrow("not found");
-    await expect(SessionPage(params("session-01", "nothing"))).rejects.toThrow("not found");
+    await expect(open("session-99")).rejects.toThrow("not found");
+    await expect(open("session-01", {}, "nothing")).rejects.toThrow("not found");
     vi.stubEnv("STUDIES_ENABLED", "0");
-    await expect(SessionPage(params("session-01"))).rejects.toThrow("not found");
+    await expect(open("session-01")).rejects.toThrow("not found");
     await expect(generateMetadata(params("session-01"))).rejects.toThrow("not found");
   });
 
@@ -120,5 +130,54 @@ describe("a session page", () => {
       "href",
       "/studies/who-then-is-this/session-15",
     );
+  });
+});
+
+describe("a session in steps", () => {
+  beforeEach(() => {
+    view = undefined;
+  });
+  const step = (search: Record<string, string>) => show("session-01", search);
+  const shown = () => screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+  const link = (name: string) => screen.getByRole("link", { name });
+  const base = "/studies/who-then-is-this/session-01";
+
+  it("starts with the seven steps, their times and one button", async () => {
+    await step({});
+    const rows = screen.getByRole("list", { name: "The seven steps" }).children;
+    expect(rows).toHaveLength(7);
+    expect(rows[0]).toHaveTextContent("The Lineup");
+    expect(rows[0]).toHaveTextContent("2 min");
+    expect(link("Paddle out")).toHaveAttribute("href", `${base}?step=the-lineup`);
+    expect(shown()).toEqual([]);
+  });
+
+  it("shows one step, with Back, Next and how far along", async () => {
+    await step({ step: "conditions" });
+    expect(shown()).toEqual(["Conditions"]);
+    expect(screen.getByText("Conditions · 3 of 7")).toBeInTheDocument();
+    expect(link("Back")).toHaveAttribute("href", `${base}?step=read-it`);
+    expect(link("Next: Look Closer")).toHaveAttribute("href", `${base}?step=look-closer`);
+    expect(link("Close")).toHaveAttribute("href", base);
+  });
+
+  it("asks one Look Closer question at a time", async () => {
+    await step({ step: "look-closer", q: "2" });
+    expect(screen.getByText("Question 2 of 3")).toBeInTheDocument();
+    const asked = screen.getAllByRole("listitem").map((li) => li.textContent);
+    expect(asked).toEqual([expect.stringContaining("What amazed people")]);
+    expect(link("Skip for now")).toHaveAttribute("href", `${base}?step=look-closer&q=3`);
+    expect(link("Next question")).toHaveAttribute("href", `${base}?step=look-closer&q=3`);
+  });
+
+  it("ends on Pray, with Go Deeper, and leads back to the study", async () => {
+    await step({ step: "pray" });
+    expect(shown()).toEqual(["Pray", "Go Deeper"]);
+    expect(link("Amen · back to the study")).toHaveAttribute("href", "/studies/who-then-is-this");
+  });
+
+  it("keeps every section in the page for search engines", async () => {
+    const { container } = await step({ step: "conditions" });
+    expect(container.querySelectorAll("section")).toHaveLength(8);
   });
 });

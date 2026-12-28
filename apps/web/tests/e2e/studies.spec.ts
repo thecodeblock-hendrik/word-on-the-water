@@ -55,6 +55,7 @@ test("a session is readable without JavaScript", async ({ browser }) => {
   await page.goto(HOME);
   await page.getByRole("link", { name: /Called from the Water's Edge/ }).click();
   await expect(page).toHaveURL(SESSION);
+  await page.getByRole("button", { name: "One page" }).click();
   await expect(page.getByRole("heading", { level: 2 })).toHaveCount(8);
   await page
     .getByRole("navigation", { name: "Sections" })
@@ -65,11 +66,11 @@ test("a session is readable without JavaScript", async ({ browser }) => {
 });
 
 test("Read It opens the chapter and Your study leads back", async ({ page }) => {
-  await page.goto(SESSION);
+  await page.goto(`${SESSION}?step=read-it`);
   await page.getByRole("link", { name: /^Read Mark 1/ }).click();
   await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
   await page.getByRole("link", { name: "Your study" }).click();
-  await expect(page).toHaveURL(`${SESSION}#read-it`);
+  await expect(page).toHaveURL(`${SESSION}?step=read-it`);
   await expect(page.getByRole("heading", { name: "Read It" })).toBeInViewport();
 });
 
@@ -101,4 +102,77 @@ test("a session page has no serious axe problem, in light and dark", async ({ pa
 
 test("an unknown session is not found", async ({ page }) => {
   expect((await page.goto(`${HOME}/session-99`))!.status()).toBe(404);
+});
+
+test("Next, Back and the phone's Back button move one step, with focus on its heading", async ({
+  page,
+}) => {
+  await page.goto(SESSION);
+  await page.getByRole("link", { name: "Paddle out" }).click();
+  await expect(page.getByRole("heading", { name: "The Lineup" })).toBeFocused();
+  await page.getByRole("link", { name: "Next: Read It" }).click();
+  await expect(page.getByRole("heading", { name: "Read It" })).toBeFocused();
+  await page.getByRole("link", { name: "Next: Conditions" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=conditions`);
+  await page.goBack();
+  await expect(page).toHaveURL(`${SESSION}?step=read-it`);
+  await expect(page.getByRole("heading", { name: "Read It" })).toBeVisible();
+});
+
+test("answers survive a reload, never leave the device, and can be deleted", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (r) =>
+    sent.push(`${r.url()} ${r.postData() ?? ""} ${JSON.stringify(r.headers())}`),
+  );
+  await page.goto(`${SESSION}?step=look-closer`);
+  const box = page.getByRole("textbox", { name: /What were Simon/ });
+  await box.fill("Their nets and their father");
+  await page.reload();
+  await expect(box).toHaveValue("Their nets and their father");
+  await page.getByRole("link", { name: "Next question" }).click();
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(box).toHaveValue("Their nets and their father");
+  await page.getByRole("button", { name: "Delete my answers" }).click();
+  await page.getByRole("button", { name: "Yes, delete them" }).click();
+  await expect(box).toHaveValue("");
+  expect(sent.filter((r) => /nets|father/.test(r))).toEqual([]);
+});
+
+test("switching views stays on the same section and is remembered", async ({ page }) => {
+  await page.goto(`${SESSION}?step=the-word`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-word`);
+  await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
+  // The switch must be at hand while reading, or the place is lost on the way back up to it.
+  await page
+    .getByRole("navigation", { name: "Sections" })
+    .getByRole("link", { name: "The Word" })
+    .click();
+  // Wait out the smooth scroll: a reader taps once the section has come to rest near the top.
+  await expect
+    .poll(() => page.locator("#the-word").evaluate((s) => s.getBoundingClientRect().top))
+    .toBeLessThan(100);
+  await expect(page.getByRole("button", { name: "Steps" })).toBeInViewport();
+  await page.getByRole("button", { name: "Steps" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=the-word`);
+});
+
+test("a step has no serious axe problem and no sideways scroll at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(`${SESSION}?step=look-closer`);
+    await expect(page.getByRole("textbox")).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+      scheme,
+    ).toEqual([]);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(375);
+  }
 });
