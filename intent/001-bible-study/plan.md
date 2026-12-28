@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); no study pages are built.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); step 1 (content and loader) is built, with no study pages yet.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -48,19 +48,19 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 ### Step 1: Decision record and content
 
-- [ ] Write `docs/adr/0015-bible-study-on-device.md`: no login, answers in `localStorage`, progress in a cookie, the iPhone limit
-- [ ] Copy `study.yml` and the 17 session files to `apps/web/content/studies/who-then-is-this/`
-- [ ] Remove status lines, summary tables and "Reviewer checks" from the copies
-- [ ] Move the reviewer checks to `docs/bible_study_review.md`, one checklist per session
-- [ ] Turn "Related devotional" lines into devotional slugs; leave out those not written yet
-- [ ] Show the last session as "Session 16 (the last)"
-- [ ] Write the welcome, completion and helper text from `welcome.md` into `src/content/study.ts`
-- [ ] Failing tests: schema and loader, on good files, broken files and the real 17
-- [ ] Zod schema and loader in `src/lib/studies/` (front matter, the eight sections, the group box)
-- [ ] Check that `sets` and `sessions` in `study.yml` match the files, and `next` points to a real session
-- [ ] Add the quote count against the ESV limits (500 verses, half a book, 25% of the text)
-- [ ] Add `scripts/check-studies.mts` and `pnpm check:studies`
-- [ ] `make lint typecheck test` passes
+- [x] Write `docs/adr/0015-bible-study-on-device.md`: no login, answers in `localStorage`, progress in a cookie, the iPhone limit
+- [x] Copy `study.yml` and the 17 session files to `apps/web/content/studies/who-then-is-this/`
+- [x] Remove status lines, summary tables and "Reviewer checks" from the copies
+- [x] Move the reviewer checks to `docs/bible_study_review.md`, one checklist per session
+- [x] Turn "Related devotional" lines into devotional slugs; leave out those not written yet
+- [x] Show the last session as "Session 16 (the last)"
+- [x] Write the welcome, completion and helper text from `welcome.md` into `src/content/study.ts`
+- [x] Failing tests: schema and loader, on good files, broken files and the real 17
+- [x] Zod schema and loader in `src/lib/studies/` (front matter, the eight sections, the group box)
+- [x] Check that `sets` and `sessions` in `study.yml` match the files, and `next` points to a real session
+- [x] Add the quote count against the ESV limits (500 verses, half a book, 25% of the text)
+- [x] Add `scripts/check-studies.mts` and `pnpm check:studies`
+- [x] `make lint typecheck test` passes
 - [ ] Open the draft pull request for the feature, so CI runs on every push
 - [ ] Committed and pushed; CI green on the draft pull request
 
@@ -210,7 +210,7 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - The landing card may not fit the JavaScript budget.
 
 ## Proof
-- [ ] R1: schema and loader unit tests on good, broken and real files
+- [x] R1: schema and loader unit tests on good, broken and real files
 - [ ] R2: unit and e2e tests with the flag on and off
 - [ ] R3: e2e with JavaScript off
 - [ ] R4: stepper unit and e2e tests
