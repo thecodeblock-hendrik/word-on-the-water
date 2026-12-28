@@ -243,9 +243,10 @@ describe("the Bible study in the privacy policy", () => {
     const cookies = privacyPolicy({ bibleEnabled: false, studiesEnabled: true }).sections.find(
       (s) => s.id === "cookies",
     )!.items!;
-    for (const term of ["study-welcomed", "study-view", "study-progress-..."]) {
+    for (const term of ["study-started", "study-view", "study-progress-..."]) {
       expect(cookies.find((c) => c.term === term)!.text).toMatch(/a year/);
     }
+    expect(cookies.find((c) => c.term === "study-later")!.text).toMatch(/close your browser/);
   });
 
   it("says answers stay on the device, are never sent to us, and can be deleted", () => {

@@ -20,7 +20,7 @@ export default defineConfig({
     storageState: {
       cookies: [
         {
-          name: "study-welcomed",
+          name: "study-started",
           value: "1",
           domain: "localhost",
           path: "/",

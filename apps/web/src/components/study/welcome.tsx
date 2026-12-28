@@ -1,14 +1,11 @@
-"use client";
-
 import Link from "next/link";
 
 import { study as words } from "@/content/study";
 import { dismissWelcome } from "@/lib/actions/study-welcome";
-import { welcomedCookie } from "@/lib/studies/welcomed";
 
 /**
- * The first visit to the study home: what this is and how it works. A card in the page rather than
- * a pop-up, so it paints with the page and can be put away without JavaScript.
+ * The study home's welcome, shown until a session has been opened: what this is and how it works.
+ * A card in the page rather than a pop-up, so it paints with the page and needs no JavaScript.
  */
 export function Welcome({ start }: { start: string }) {
   const { welcome } = words;
@@ -36,9 +33,6 @@ export function Welcome({ start }: { start: string }) {
       </ul>
       <Link
         href={start}
-        onClick={() => {
-          document.cookie = welcomedCookie(location.protocol === "https:");
-        }}
         className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-5 font-ui font-bold text-on-accent"
       >
         {welcome.start}

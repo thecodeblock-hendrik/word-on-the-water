@@ -147,8 +147,12 @@ export function privacyPolicy({
           ...(studiesEnabled
             ? [
                 {
-                  term: "study-welcomed",
-                  text: "That you have seen the Bible study's welcome, so that it is not shown again. It lasts a year.",
+                  term: "study-started",
+                  text: "That you have opened a session of the Bible study, so that its welcome is not shown again. It lasts a year.",
+                },
+                {
+                  term: "study-later",
+                  text: "That you chose to look around first, so that the welcome stays away. It lasts until you close your browser.",
                 },
                 {
                   term: "study-view",

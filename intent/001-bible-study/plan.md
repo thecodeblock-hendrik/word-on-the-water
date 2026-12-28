@@ -178,7 +178,7 @@ As built: the hash covers each session file, `study.yml` and the cover wording, 
 
 As built (28 December):
 - Header: nine links do not fit at 1024px, so while studies are on the menu button stays until 1280px (Hendrik's choice). With studies off nothing changes.
-- The welcome is a card on the study home, not a pop-up (Hendrik's choice). The pop-up painted only once the script ran: Lighthouse measured 3.8s on a first visit against a 2s budget, and the card measures 1.7s. It is put away by a Server Action, so it works without JavaScript, and it goes once a session is done.
+- The welcome is a card on the study home, not a pop-up (Hendrik's choice). The pop-up painted only once the script ran: Lighthouse measured 3.8s on a first visit against a 2s budget, and the card measures 1.7s. It works without JavaScript. It shows on every visit until a session has been opened (`study-started`, a year); "Look around first" puts it away only until the browser closes (`study-later`) (Hendrik's choice).
 - Landing page JavaScript with studies on: unchanged (168,790 bytes, 170 spare).
 - Lighthouse run locally puts the devotional page at 2.2s with studies on or off; CI passes it.
 

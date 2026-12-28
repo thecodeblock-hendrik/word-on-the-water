@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 // The second test server has the studies on; the main one has them off.
 const ON = "http://localhost:3102";
@@ -243,16 +243,32 @@ test("finish a session, come back, and find the tick and the answers", async ({ 
 test.describe("on a first visit", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("the welcome shows until it is put away", async ({ page }) => {
+  const card = (page: Page) => page.getByRole("region", { name: "Who then is this?" });
+
+  test("the welcome shows on every visit until a session is opened", async ({ page }) => {
     await page.goto(HOME);
-    const welcome = page.getByRole("region", { name: "Who then is this?" });
-    await expect(welcome).toBeVisible();
+    await expect(card(page)).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
-    await welcome.getByRole("button", { name: "Look around first" }).click();
-    await expect(welcome).toHaveCount(0);
     await page.reload();
-    await expect(welcome).toHaveCount(0);
+    await expect(card(page)).toBeVisible();
+
+    await page.goto(SESSION);
+    await expect
+      .poll(async () => (await page.context().cookies()).map((c) => c.name))
+      .toContain("study-started");
+    await page.goto(HOME);
+    await expect(card(page)).toHaveCount(0);
+  });
+
+  test("Look around first puts it away until the browser closes", async ({ page }) => {
+    await page.goto(HOME);
+    await page.getByRole("button", { name: "Look around first" }).click();
+    await expect(card(page)).toHaveCount(0);
+    await page.reload();
+    await expect(card(page)).toHaveCount(0);
+    const later = (await page.context().cookies()).find((c) => c.name === "study-later")!;
+    expect(later.expires, "a session cookie has no expiry").toBe(-1);
   });
 
   test.describe("with JavaScript off", () => {
@@ -284,7 +300,6 @@ test.describe("on an iPhone that has not added the site", () => {
 
     await page.evaluate(() => localStorage.clear());
     await page.goto(HOME);
-    await page.getByRole("button", { name: "Look around first" }).click();
     await expect(advice).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, 600));
     await page.waitForTimeout(500);

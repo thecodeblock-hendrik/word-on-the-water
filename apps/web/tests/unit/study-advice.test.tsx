@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CopyAnswers } from "@/components/study/copy-answers";
 import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
+import { MarkStarted } from "@/components/study/mark-started";
 import { Welcome } from "@/components/study/welcome";
 import { saveAnswer } from "@/lib/studies/answers";
 
@@ -28,7 +29,7 @@ afterEach(() => {
   vi.useRealTimers();
   localStorage.clear();
   sessionStorage.clear();
-  document.cookie = "study-welcomed=; Max-Age=0; Path=/";
+  document.cookie = "study-started=; Max-Age=0; Path=/";
 });
 
 const card = () => screen.queryByRole("complementary", { name: "Keep the study one tap away" });
@@ -130,12 +131,11 @@ describe("the welcome", () => {
     expect(
       screen.getByRole("button", { name: "Look around first" }).closest("form"),
     ).not.toBeNull();
-    expect(document.cookie).not.toContain("study-welcomed");
   });
+});
 
-  it("is remembered once the reader starts", () => {
-    render(<Welcome start={start} />);
-    fireEvent.click(screen.getByRole("link", { name: "Start session 1" }));
-    expect(document.cookie).toContain("study-welcomed=1");
-  });
+// Opening any session counts as starting, however the reader got there.
+it("notes that the study has been started when a session is opened", () => {
+  render(<MarkStarted />);
+  expect(document.cookie).toContain("study-started=1");
 });

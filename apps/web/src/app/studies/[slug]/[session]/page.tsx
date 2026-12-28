@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ClearStudyReturn } from "@/components/study/clear-study-return";
 import { Completion } from "@/components/study/completion";
 import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
+import { MarkStarted } from "@/components/study/mark-started";
 import { MarkDone } from "@/components/study/mark-done";
 import { SavedAnswers } from "@/components/study/saved-answers";
 import { DeleteAnswers } from "@/components/study/delete-answers";
@@ -105,6 +106,7 @@ export default async function SessionPage(props: Props) {
   return (
     <div data-own-credit className={shell}>
       <ClearStudyReturn />
+      <MarkStarted />
       {place ? (
         <header className="grid gap-3 pt-3">
           <h1 className="sr-only">{meta.title}</h1>
