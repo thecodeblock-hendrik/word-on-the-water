@@ -1,23 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 import { ProgressRing } from "@/components/study/progress-ring";
 import { SetPath } from "@/components/study/set-path";
 import { study as words } from "@/content/study";
-import { isStudiesEnabled } from "@/lib/studies/flag";
-import { loadStudies } from "@/lib/studies/load";
+import { findStudy } from "@/lib/studies/find";
 
 type Props = { params: Promise<{ slug: string }> };
 
-function find(slug: string) {
-  if (!isStudiesEnabled()) notFound();
-  const study = loadStudies().find((s) => s.meta.slug === slug);
-  if (!study) notFound();
-  return study;
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { meta } = find((await params).slug);
+  const { meta } = findStudy((await params).slug);
   return {
     title: `${meta.title} A Bible study of ${meta.book}`,
     description: meta.description,
@@ -27,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** The study home: progress, the anchor verse and the sessions in their sets. */
 export default async function StudyPage({ params }: Props) {
-  const study = find((await params).slug);
+  const study = findStudy((await params).slug);
   const { meta, sessions } = study;
   return (
     <div className="mx-auto grid max-w-[640px] gap-6 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]">

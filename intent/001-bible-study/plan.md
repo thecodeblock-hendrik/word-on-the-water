@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 and 2 (content, study list and study home) are built, behind the flag.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 3 (content, study list, study home and session pages) are built, behind the flag.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -83,19 +83,19 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 ### Step 3: Session pages, one-page view
 
-- [ ] Failing tests: session page renders every section; unknown session gives 404
-- [ ] `/studies/who-then-is-this/session-NN` with all seven sections and Go Deeper
-- [ ] "For groups" text stays off this page (it belongs to the guide)
-- [ ] Section chips that jump to each section
-- [ ] Read It button to `/bible/esv/mark/N`, or the BSB when the ESV is off, with the right verses for 14a and 14b
-- [ ] "Your study" way back in the Bible reader's bar, like "Your chat"
-- [ ] Related devotional link only when that devotional is published
-- [ ] Crossway notice and esv.org link on the session page
-- [ ] Hide the bottom bar on session pages
-- [ ] Previous and next session links
-- [ ] e2e: readable without JavaScript, Read It and back, axe passes, no horizontal overflow
+- [x] Failing tests: session page renders every section; unknown session gives 404
+- [x] `/studies/who-then-is-this/session-NN` with all seven sections and Go Deeper
+- [x] "For groups" text stays off this page (it belongs to the guide)
+- [x] Section chips that jump to each section
+- [x] Read It button to `/bible/esv/mark/N`, or the BSB when the ESV is off, with the right verses for 14a and 14b
+- [x] "Your study" way back in the Bible reader's bar, like "Your chat"
+- [x] Related devotional link only when that devotional is published
+- [x] Crossway notice and esv.org link on the session page
+- [x] Hide the bottom bar on session pages
+- [x] Previous and next session links
+- [x] e2e: readable without JavaScript, Read It and back, axe passes, no horizontal overflow
 - [ ] `make lint typecheck test e2e` passes
-- [ ] Checked at 375px in both themes
+- [x] Checked at 375px in both themes
 - [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 4: Stepper and private answers
@@ -212,7 +212,7 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 ## Proof
 - [x] R1: schema and loader unit tests on good, broken and real files
 - [x] R2: unit and e2e tests with the flag on and off
-- [ ] R3: e2e with JavaScript off
+- [x] R3: e2e with JavaScript off
 - [ ] R4: stepper unit and e2e tests
 - [ ] R5: storage unit tests; e2e that no request carries answer text
 - [ ] R6: progress cookie tests
@@ -222,7 +222,7 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [ ] R10: entry point tests with the flag on and off
 - [ ] R11: unit and e2e tests for the welcome, completion screen and reopened session
 - [ ] R12: e2e that switching keeps the place and the choice survives a reload
-- [ ] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
+- [x] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
 - [ ] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass
 - [ ] R15: tests for when the card shows, hides and returns; real iPhone check of the wording
 

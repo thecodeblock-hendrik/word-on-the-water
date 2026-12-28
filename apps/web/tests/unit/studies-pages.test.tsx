@@ -83,3 +83,13 @@ describe("with studies on", () => {
     expect(rows[16]).toHaveTextContent("First Light");
   });
 });
+
+it("links every session from the study home", async () => {
+  vi.stubEnv("STUDIES_ENABLED", "1");
+  await home();
+  const links = screen
+    .getAllByRole("list", { name: /^Set \d/ })
+    .flatMap((list) => within(list).getAllByRole("link"));
+  expect(links).toHaveLength(17);
+  expect(links[13]).toHaveAttribute("href", "/studies/who-then-is-this/session-14a");
+});

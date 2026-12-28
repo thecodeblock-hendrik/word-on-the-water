@@ -96,3 +96,8 @@ describe("BottomNavHost in the Bible study", () => {
     expect(screen.getByRole("link", { name: "Devotional" })).toBeInTheDocument();
   });
 });
+
+it("leaves the bar off a study session, which has its own Back and Next", () => {
+  show("/studies/who-then-is-this/session-01");
+  expect(screen.queryByRole("navigation", { name: "Quick links" })).toBeNull();
+});

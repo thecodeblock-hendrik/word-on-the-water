@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
     "/videos": videoFiles,
     "/videos/advent": videoFiles,
     "/studies": studyFiles,
-    "/studies/*": studyFiles,
+    "/studies/**": studyFiles,
   },
   turbopack: {
     rules: {
