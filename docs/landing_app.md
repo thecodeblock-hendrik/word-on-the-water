@@ -1,6 +1,6 @@
 # New landing page: design 13b
 
-Plan written 27 December 2026. Nothing below is built yet. Tick each box as it is done.
+Plan written 27 December 2026. Built and merged the same day (#220, the reel in #221). Tick each box as it is done.
 
 **The design:** option 13b, "Verse moved up", in [option-13b.html](design/landing_follow/option-13b.html)
 (chosen 27 December; it is option 13 with the verse moved up on phones). Where this plan and the

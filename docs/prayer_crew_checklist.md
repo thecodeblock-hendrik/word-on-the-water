@@ -4,7 +4,7 @@ Design: [prayer_crew.md](prayer_crew.md), mockups: [design/prayer_crew_design.ht
 
 ## How to work through this list
 
-- One branch and one PR per slice (names of 36 characters or fewer, for example `feat/crew-accounts`), a Conventional Commit per step, push once per slice (CLAUDE.md section 14).
+- One branch and one PR per feature: slice A is sign-in (`intent/002-sign-in`), slices B to D are the crew (`intent/003-prayer-crew`). The slice branch names below mark stages only. A Conventional Commit per step.
 - **Tests first**: show each test failing for the right reason before the code. Bug fixes come with a test.
 - Small steps, validate each one. Run `make lint typecheck test` before every PR, `make e2e` for UI changes.
 - Never log, send to Sentry or email any prayer text. Never commit secrets or real data; use fixtures.

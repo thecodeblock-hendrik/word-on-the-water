@@ -12,7 +12,7 @@ Step-by-step build plan derived from `CLAUDE.md`. Tick boxes as work completes. 
 - Anything that changes the stack, data model or security posture needs an ADR first.
 
 - **Retired documents:** the chat build checklist, the landing page UI checklist, the threat plan, the secrets guide, the Kit setup and webhook guides, the 16 November next steps and the LCP investigation notes are in [archive/](archive/). Their outstanding items were moved into this plan (not launch related) or into [production_checklist.md](production_checklist.md) (launch related) on 2026-11-16, so this plan and the checklist are the only two lists to follow.
-- **Workflow:** one branch and one PR per sub-step (for example `feat/0.9-vercel`), Conventional Commits, one commit per logical chunk, push once per sub-step. Merge with `gh pr merge --squash --admin` only when every check is green. Stage named files, never a blanket `git add -A`.
+- **Workflow:** one branch (`feature/NNN-short-name`) and one PR per feature, Conventional Commits, one commit per step or logical chunk. A small fix gets its own branch and PR. Merge with `gh pr merge --squash --admin` only when every check is green. Stage named files, never a blanket `git add -A`.
 
 Legend: `[ ]` todo, `[x]` done. **(Hendrik)** marks a decision or action needed from the owner.
 
@@ -451,7 +451,7 @@ Design in [design/series_archive.html](design/series_archive.html) (three option
 - [x] Tests: unit for the archive logic, both pages, the sitemap, the nav and the date text; e2e for the flow, a 404 for a series that has not started, and axe on both pages in both schemes. The pages were written before their tests, which is against the rule above
 - [x] Wind & Sea weeks 1 and 2 written and committed on `wind_sea_02` (publishing 2 and 9 January 2027)
 - [x] #214 and #215 merged on 2026-12-26 (squash, #214 first). CI on both found real problems that the local runs had missed: low contrast on the series pill and buttons, text dimmed by opacity, and the desktop header overflowing at 1024px with Videos on; all fixed in #215
-- [ ] Merge the `wind_sea_02` branch (weeks 1 and 2, and the docs), then promote the production deployment (auto-promotion is off)
+- [ ] Promote the production deployment (auto-promotion is off); `wind_sea_02` was merged in #217
 - [ ] **(Hendrik)** Wind & Sea needs an `emailBanner` before the January broadcasts, and weeks 3 to 6 need writing
 - [ ] Not run: Lighthouse on the new pages, Firefox for the new e2e specs, and a real phone
 - Filters on the series home (Gospels, Old Testament and so on) are later, decided 2026-12-26

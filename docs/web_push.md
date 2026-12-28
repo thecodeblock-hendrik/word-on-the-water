@@ -164,7 +164,7 @@ Tests first, real Postgres and Redis, mock only the third party (here, the push 
 
 ## 11. Build steps
 
-One branch per section, as in [PWA_checklist.md](PWA_checklist.md). Not started; tick as done.
+One branch and one PR for the whole feature. Not started; tick as done.
 
 - [ ] **W0 Decide.** The design questions are answered (section 12) and CLAUDE.md and PLAN.md 2.5 are updated to match; [ADR 0011](adr/0011-web-push.md) (channel, library, data held, processors, SSRF controls) is drafted and becomes accepted after W1
 - [ ] **W1 Spike.** Install `pywebpush` in `apps/api`, send one encrypted push to a real browser endpoint from a Vercel Python function; check the function size, cold start and that redirects can be refused (or pre-resolve the host ourselves). Decide library or fallback

@@ -38,7 +38,7 @@ Source material, in [word-on-the-water-mark-study](word-on-the-water-mark-study/
 | Group guide | Ready-made PDFs, A4 and US Letter, made from a print page by a script using the Playwright we already have, and committed | One tap on a phone, no new dependency and nothing generated on the server |
 | Reading the chapter | Link to our own Bible reader, with a "Your study" way back | The reader exists and handles the ESV rules |
 | Navigation | A "Bible study" menu link and a landing page card. No new bottom-bar tab | Three tabs today and Prayer is already planned as the fourth |
-| Record | ADR 0014: study answers and progress stay on the device | CLAUDE.md asks for an ADR when data handling changes |
+| Record | ADR 0015: study answers and progress stay on the device | CLAUDE.md asks for an ADR when data handling changes |
 
 ### One limit to accept
 
@@ -102,7 +102,7 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 **Rules for every step**
 
-- One branch and one pull request per step, Conventional Commits, branch names of 36 characters or fewer.
+- One branch and one pull request for the whole feature; the branch names below mark stages only. A Conventional Commit per step.
 - Tests first: write the test, see it fail for the right reason, then write the code.
 - Check at 375px before wider screens, in both themes.
 - `STUDIES_ENABLED` stays unset in production until step 7, so merged work is not visible.
@@ -128,7 +128,7 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 
 ### Step 1: Decision record and content
 
-- [ ] Write `docs/adr/0014-bible-study-on-device.md`: no login, answers in `localStorage`, progress in a cookie, the iPhone limit
+- [ ] Write `docs/adr/0015-bible-study-on-device.md`: no login, answers in `localStorage`, progress in a cookie, the iPhone limit
 - [ ] Copy `study.yml` and the 17 session files to `apps/web/content/studies/who-then-is-this/`
 - [ ] Remove status lines, summary tables and "Reviewer checks" from the copies
 - [ ] Move the reviewer checks to `docs/bible_study_review.md`, one checklist per session

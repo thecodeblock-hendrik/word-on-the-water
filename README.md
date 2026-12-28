@@ -4,7 +4,8 @@ Christian ministry web app publishing devotionals and Bible teaching for surfers
 
 - Plan and progress (the one document to follow): [PLAN.md](docs/PLAN.md)
 - Launch-time steps: [production_checklist.md](docs/production_checklist.md). Work decided for after the launch, in one list: [post_launch.md](docs/post_launch.md)
-- Architecture and rules: [CLAUDE.md](CLAUDE.md)
+- Rules and commands: [CLAUDE.md](CLAUDE.md); [architecture](docs/architecture.md), [security](docs/security.md), [status and decisions](docs/decisions.md)
+- How features are built: [ai_sdlc.md](ai_sdlc.md)
 - Adding a devotional: [devotional format](docs/devotional_format.md); the weekly Kit email: [kit_email_devotional.md](docs/kit_email_devotional.md). Landing page review: step 1.11 in [docs/PLAN.md](docs/PLAN.md)
 - Decisions: [docs/adr](docs/adr). Security: [threat model](docs/threat-model.md), [privacy](docs/privacy.md), [SECURITY.md](SECURITY.md). Operations: [docs/runbooks](docs/runbooks)
 
