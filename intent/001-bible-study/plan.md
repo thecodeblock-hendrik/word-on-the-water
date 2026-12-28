@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 5 (content, pages, stepper, private answers, progress, completion and welcome) are built, behind the flag.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 6 (content, pages, stepper, private answers, progress, completion, welcome and PDF guides) are built, behind the flag.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -142,20 +142,22 @@ As built: the home screen card and note show on iPhone and iPad browsers only (A
 
 ### Step 6: PDF group guides
 
-- [ ] Any corrections from the session reviews and ESV checks (done, section 5) are in the content files
-- [ ] Failing tests: guide page content, download route (flag, unknown file), stale PDF check
-- [ ] Guide page per session: full session, writing lines, group box, ESV notice
-- [ ] Whole-study guide page with a cover page
-- [ ] Print styles in the Dawn patrol palette, with sensible page breaks
-- [ ] Both guide pages are `noindex` and not linked
-- [ ] `scripts/make-guides.mts` and `pnpm make:guides` (A4 and US Letter)
-- [ ] It records a hash of each source; `check:studies` fails when a PDF is out of date
-- [ ] Generate and commit the 36 PDFs
-- [ ] Download route that respects the flag, with the files traced in `next.config.ts`
-- [ ] Download buttons on the intro, completion screen and study home
+- [x] Any corrections from the session reviews and ESV checks (done, section 5) are in the content files
+- [x] Failing tests: guide page content, download route (flag, unknown file), stale PDF check
+- [x] Guide page per session: full session, writing lines, group box, ESV notice
+- [x] Whole-study guide page with a cover page
+- [x] Print styles in the Dawn patrol palette, with sensible page breaks
+- [x] Both guide pages are `noindex` and not linked
+- [x] `scripts/make-guides.mts` and `pnpm make:guides` (A4 and US Letter)
+- [x] It records a hash of each source; `check:studies` fails when a PDF is out of date
+- [x] Generate and commit the 36 PDFs
+- [x] Download route that respects the flag, with the files traced in `next.config.ts`
+- [x] Download buttons on the intro, completion screen and study home
 - [ ] Open a sample on iPhone, Android and a computer, in the browser and in the installed app; print one page on paper
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Committed and pushed; CI green on the draft pull request
+
+As built: the hash covers each session file, `study.yml` and the cover wording, so a change to the guide's layout needs `pnpm make:guides` by hand. A unit test runs the same check as `check:studies`, so CI fails on a stale or missing PDF. `make:guides` reads a running production build (start it with `STUDIES_ENABLED=1` and `ESV_ENABLED=0`). A session's guide is four A4 pages; the 36 files are 7 MB.
 
 ### Step 7: Release
 
@@ -223,8 +225,8 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [x] R5: storage unit tests; e2e that no request carries answer text
 - [x] R6: progress cookie tests
 - [x] R7: unit tests for delete and copy
-- [ ] R8: download route and stale PDF tests
-- [ ] R9: notice tests and the quote count in `pnpm check:studies`
+- [x] R8: download route and stale PDF tests
+- [x] R9: notice tests and the quote count in `pnpm check:studies`
 - [ ] R10: entry point tests with the flag on and off
 - [x] R11: unit and e2e tests for the welcome, completion screen and reopened session
 - [x] R12: e2e that switching keeps the place and the choice survives a reload

@@ -18,6 +18,7 @@
     "make:screenshots": "NODE_NO_WARNINGS=1 node scripts/make-screenshots.mts",
     "check:devotionals": "NODE_NO_WARNINGS=1 node scripts/check-devotionals.mts",
     "check:studies": "NODE_NO_WARNINGS=1 node scripts/check-studies.mts",
+    "make:guides": "NODE_NO_WARNINGS=1 node scripts/make-guides.mts",
     "check:esv": "NODE_NO_WARNINGS=1 node --env-file-if-exists=../../.env scripts/check-esv.mts",
     "build:chat-topics": "NODE_NO_WARNINGS=1 node scripts/build-chat-topics.mts",
     "build:bible": "NODE_NO_WARNINGS=1 node scripts/build-bible.mts",

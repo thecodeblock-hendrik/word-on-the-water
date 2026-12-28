@@ -11,6 +11,7 @@ import { SavedAnswers } from "@/components/study/saved-answers";
 import { DeleteAnswers } from "@/components/study/delete-answers";
 import { EsvNotice } from "@/components/study/esv-notice";
 import { FocusHeading } from "@/components/study/focus-heading";
+import { GuideLinks } from "@/components/study/guide-links";
 import { ReadItLink } from "@/components/study/read-it-link";
 import { SessionLinks } from "@/components/study/session-links";
 import { SessionSection } from "@/components/study/session-section";
@@ -229,6 +230,7 @@ export default async function SessionPage(props: Props) {
       )}
       {!place && (
         <>
+          <GuideLinks study={study.meta.slug} name={meta.id} />
           <SessionLinks
             home={home}
             previous={previous}

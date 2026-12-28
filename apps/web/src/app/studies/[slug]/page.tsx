@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
 import { DeleteAnswers } from "@/components/study/delete-answers";
+import { GuideLinks } from "@/components/study/guide-links";
 import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
 import { ProgressRing } from "@/components/study/progress-ring";
 import { SetPath } from "@/components/study/set-path";
@@ -72,6 +73,7 @@ export default async function StudyPage({ params }: Props) {
           </ul>
         </div>
       </details>
+      <GuideLinks study={meta.slug} name="study" />
       <DeleteAnswers study={meta.slug} />
       {!welcomed && <Welcome start={`/studies/${meta.slug}/${sessions[0].meta.id}`} />}
     </div>

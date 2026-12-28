@@ -5,6 +5,7 @@ import type { Session, Study } from "@/lib/studies/load";
 import { questionGroups } from "@/lib/studies/questions";
 
 import { CopyAnswers } from "./copy-answers";
+import { GuideLinks } from "./guide-links";
 import { HomeScreenAdvice } from "./home-screen-advice";
 
 const card = "grid gap-1 rounded-[14px] border border-line bg-surface p-4";
@@ -63,6 +64,7 @@ export function Completion({
         </Link>
       )}
       <CopyAnswers study={study.meta.slug} groups={groups} />
+      <GuideLinks study={study.meta.slug} name={meta.id} />
       <HomeScreenAdvice study={study.meta.slug} place="card" groups={groups} copy={false} />
       <Link
         href={home}

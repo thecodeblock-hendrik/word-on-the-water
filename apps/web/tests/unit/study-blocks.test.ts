@@ -13,4 +13,11 @@ describe("studyBlocks", () => {
       { kind: "bullets", items: ["**Next:** more", "last"] },
     ]);
   });
+
+  it("ends a paragraph where a list starts straight under it", () => {
+    expect(studyBlocks("**Extra questions:**\n- One\n- Two")).toEqual([
+      { kind: "paragraph", text: "**Extra questions:**" },
+      { kind: "bullets", items: ["One", "Two"] },
+    ]);
+  });
 });

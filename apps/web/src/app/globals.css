@@ -395,3 +395,18 @@ body {
 .surf-report:has(input[value="13"]:checked) [data-week="13"] {
   visibility: visible;
 }
+
+/* The group guide pages, on paper: only the guide, on white. */
+@media print {
+  body:has([data-guide]) > header,
+  body:has([data-guide]) > footer,
+  body:has([data-guide]) [data-bottom-nav] {
+    display: none;
+  }
+
+  body:has([data-guide]),
+  html:has([data-guide]) {
+    background: #fff;
+    padding: 0;
+  }
+}

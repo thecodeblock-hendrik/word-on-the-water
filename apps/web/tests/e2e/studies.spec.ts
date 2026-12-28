@@ -266,3 +266,27 @@ test.describe("on an iPhone that has not added the site", () => {
     await expect(page.getByRole("complementary", { name: "Add to Home Screen" })).toHaveCount(0);
   });
 });
+
+test("the group guide downloads as a PDF from a session", async ({ page }) => {
+  await page.goto(SESSION);
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("link", { name: "A4" }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe("who-then-is-this-session-01-a4.pdf");
+});
+
+test("guide pages are not indexed, and nothing of them exists with studies off", async ({
+  page,
+  request,
+}) => {
+  const paths = [
+    "/studies/who-then-is-this/guide",
+    "/studies/who-then-is-this/session-01/guide",
+    "/studies/who-then-is-this/downloads/who-then-is-this-study-a4.pdf",
+  ];
+  for (const path of paths) expect((await request.get(path)).status(), path).toBe(404);
+  await page.goto(`${HOME}/session-01/guide`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("body > header")).toBeHidden();
+});
