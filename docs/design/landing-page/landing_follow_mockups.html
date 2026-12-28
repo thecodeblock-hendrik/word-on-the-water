@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing page: Follow and reel mockups</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#e8e6e1;color:#1d1f2b;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:12px}div.g{display:flex;gap:6px;flex-wrap:wrap}
+button{min-height:44px;padding:0 16px;border:1px solid #8b8d99;border-radius:8px;background:#fff;color:inherit;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#2b2d42;color:#fff}
+#stage{margin:16px auto 0;overflow:hidden}iframe{border:0;background:#fff;transform-origin:0 0;display:block}
+.phone,.tab{box-sizing:content-box;border:8px solid #111827;border-radius:36px}.tab{border-width:14px;border-radius:30px}
+</style></head><body>
+<nav><div class="g" data-k="option"><button data-v="1">1. Your changes only</button><button data-v="2">2. Reel spotlight</button><button data-v="3">3. Saturday rhythm</button><button data-v="4">4. Waterline</button><button data-v="5">5. Swell report</button><button data-v="6">6. The quiver</button><button data-v="7">7. Poster and tide</button><button data-v="8">8. Riding Saturday</button><button data-v="9">9. One wave</button><button data-v="10">10. The question</button><button data-v="11">11. Verse over the swell</button><button data-v="12">12. Question and answer</button><button data-v="13">13. Your mix</button><button data-v="13b">13b. Verse moved up</button></div>
+<div class="g" data-k="view"><button data-v="phone">Mobile</button><button data-v="tab">Tablet</button><button data-v="desk">Desktop</button></div>
+<div class="g" data-k="theme"><button data-v="light">Dawn</button><button data-v="night">Night</button></div></nav>
+<p id="note"></p><div id="stage"><iframe id="frame" title="Mockup"></iframe></div>
+<script>
+const notes = ["Your three changes and nothing else. The reel is a card in the same style as the cards around it.","Adds a larger reel panel with a line from the devotional, this week's title under the hero button, a Home Screen card and Instagram in the footer.","Adds the six Saturdays of the series (swipe on a phone), a Home Screen card, Instagram in the footer, and the sign-up band becomes “Prefer it by email?”.","Bold. A full-screen storm photo with a giant headline, the boat on the horizon, and a dip under the waterline to read.","Bold. Your week drawn as a tide chart that peaks on Saturday dawn, and the series as six swells.","Boldest. A solid colour poster, and a surfboard for each Saturday of the series, the current one painted.","The chosen design: the orange poster with a larger verse, the board on every screen, the week's swell along the foot and the quiver below.","Led by 5: the swell report, with a surfboard riding the crest on Saturday and the quiver below.","Fully merged: the six boards bob on one swell, right under the headline. Swipe the boards on a phone.","Verse first. Mark 4:41 is the headline on the orange poster, with a board riding the week's swell to Saturday.","Verse first. The same question centred in a night sky above the swell.","The verse asks the question and the page answers it: He is Jesus.","Your choice: phones get Riding Saturday (8) with “One a week. At dawn.”; tablet and desktop get Poster and tide (7).", "13 with the verse moved up under the headline on phones, in place of the orange band. Tablet and desktop are the same as 13."];
+const state = { option: "13b", view: innerWidth < 700 ? "phone" : "desk", theme: "light" };
+function draw() {
+  document.querySelectorAll("[data-k] button").forEach((b) => b.setAttribute("aria-pressed", state[b.parentElement.dataset.k] === b.dataset.v));
+  note.textContent = notes[state.option === "13b" ? 13 : state.option - 1];
+  const width = { phone: 390, tab: 820, desk: 1280 }[state.view];
+  const scale = state.view === "phone" ? 1 : Math.min(1, (document.body.clientWidth - 24) / width);
+  const height = state.view === "phone" ? 780 : Math.max(600, innerHeight - 170) / scale;
+  stage.className = state.view === "desk" ? "" : state.view;
+  stage.style.width = width * scale + "px";
+  stage.style.height = height * scale + "px";
+  frame.style.width = width + "px";
+  frame.style.height = Math.min(height, state.view === "tab" ? 1180 : height) + "px";
+  if (state.view === "tab") stage.style.height = Math.min(height, 1180) * scale + "px";
+  frame.style.transform = "scale(" + scale + ")";
+  const src = "landing_follow/option-" + state.option + ".html?" + state.theme;
+  if (frame.getAttribute("src") !== src) frame.src = src;
+}
+document.querySelectorAll("[data-k] button").forEach((b) => (b.onclick = () => { state[b.parentElement.dataset.k] = b.dataset.v; draw(); }));
+addEventListener("resize", draw);
+draw();
+</script></body></html>

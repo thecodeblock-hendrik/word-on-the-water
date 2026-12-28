@@ -1,6 +1,6 @@
 # Prayer crew: build checklist
 
-Design: [prayer_crew.md](prayer_crew.md), mockups: [design/prayer_crew_design.html](design/prayer_crew_design.html). Decision: [ADR 0012](adr/0012-prayer-crews.md). Status: **proposed, not started, no date** (2026-11-22; navigation and screens redone 2026-11-28). Do not start before Hendrik approves and the launch work in [production_checklist.md](archive/production_checklist.md) is done.
+Design: [prayer_crew.md](prayer_crew.md), mockups: [design/prayer-crew/prayer_crew_design.html](design/prayer-crew/prayer_crew_design.html). Decision: [ADR 0012](adr/0012-prayer-crews.md). Status: **proposed, not started, no date** (2026-11-22; navigation and screens redone 2026-11-28). Do not start before Hendrik approves and the launch work in [production_checklist.md](archive/production_checklist.md) is done.
 
 ## How to work through this list
 
@@ -10,7 +10,7 @@ Design: [prayer_crew.md](prayer_crew.md), mockups: [design/prayer_crew_design.ht
 - Never log, send to Sentry or email any prayer text. Never commit secrets or real data; use fixtures.
 - Migrations are backward compatible. A new migration is applied to `preview-base` first ([deploy.md](runbooks/deploy.md)).
 - A flag `CREW_ENABLED` hides everything, the Prayer tab and links included, until the last slice is proven. Set it on the web and the API. With it off, the bar and menus are exactly as today.
-- Screen numbers such as "3c" point to the [mockups](design/prayer_crew_design.html).
+- Screen numbers such as "3c" point to the [mockups](design/prayer-crew/prayer_crew_design.html).
 - Items marked **(Hendrik)** are dashboard or account steps only Hendrik can do.
 
 ## Slice 0. Decisions and prerequisites

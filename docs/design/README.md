@@ -1,0 +1,19 @@
+# Design mockups
+
+One folder per feature. Folders share their name with the folder in `intent/` where there is one.
+A new feature's mockups go in a folder named after the feature.
+
+| Folder | Holds |
+|---|---|
+| `landing-page/` | Design document, approved mockup, Dawn patrol and Night swell screens, and the headline and Follow options (`follow/`) |
+| `devotional/` | Series archive, series on the landing page, finished weeks, reel to reading |
+| `navigation/` | Bottom bar and the "Chat cleared" shelf |
+| `bible-study/` | Bible study flow concepts and prototype |
+| `bible-reader/` | Bible reader and version picker |
+| `chat/` | Ask the Word chat |
+| `videos/` | Video pages, Advent banner, consent banner |
+| `install-app/` | Add to Home Screen notice, icons and manifest screenshots |
+| `prayer-crew/` | Prayer crew screens |
+| `sign-in/` | Sign-in options |
+
+`devotional/devotional_completed.html` uses the fonts in `landing-page/follow/fonts/`.

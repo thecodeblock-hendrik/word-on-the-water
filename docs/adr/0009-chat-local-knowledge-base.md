@@ -1,6 +1,6 @@
 # 0009. Got Questions chat from a local knowledge base
 
-Status: accepted as scope on 2026-11-14; **built and live in Production since 2026-11-16** (PLAN.md step 1.10; the original plan is [chat.md](../archive/chat.md), mockups in [design/chat_mockups.html](../design/chat_mockups.html); changes since launch preparation are under "Updates" at the end).
+Status: accepted as scope on 2026-11-14; **built and live in Production since 2026-11-16** (PLAN.md step 1.10; the original plan is [chat.md](../archive/chat.md), mockups in [design/chat/chat_mockups.html](../design/chat/chat_mockups.html); changes since launch preparation are under "Updates" at the end).
 
 ## Context
 The "New to faith? Start here" section needs a way for a newcomer to ask questions about the Christian faith and ask follow-ups. The first design used an LLM (OpenRouter, `nvidia/nemotron-3.5-super-vl:free`) with a web search tool limited to GotQuestions.org, Bible.org and BibleProject, under a strict system prompt.

@@ -23,4 +23,4 @@ Notifications, comments, public requests, admin view, attachments, crew chat. Th
 None recorded as open. Age and privacy wording still needs qualified review.
 
 ## Source
-[prayer_crew.md](../../docs/prayer_crew.md), [prayer_crew_checklist.md](../../docs/prayer_crew_checklist.md), [ADR 0012](../../docs/adr/0012-prayer-crews.md), [mockups](../../docs/design/prayer_crew_design.html).
+[prayer_crew.md](../../docs/prayer_crew.md), [prayer_crew_checklist.md](../../docs/prayer_crew_checklist.md), [ADR 0012](../../docs/adr/0012-prayer-crews.md), [mockups](../../docs/design/prayer-crew/prayer_crew_design.html).

@@ -1,10 +1,10 @@
 # Liquid glass bottom navigation: build plan
 
-Design: [design/landing_nav_new.html](../design/landing_nav_new.html). It replaces the raised-tab bar in [landing_page_nav.md](landing_page_nav.md).
+Design: [design/navigation/landing_nav_new.html](../design/navigation/landing_nav_new.html). It replaces the raised-tab bar in [landing_page_nav.md](landing_page_nav.md).
 
 **Status (28 November 2026):** the plan and mockup were merged on 27 November (#181); a timer fix (#183) and the build (#182, `ef08a71`) were merged on launch day, earlier than first planned, which was after the launch. Hendrik promoted it the same day, reported it working well, and reported all the real-phone checks (step 13) done and in order. **The plan is complete.**
 
-**Decided:** light glass in Dawn patrol and dark glass in Night swell; plain chevrons for Previous and Next; no resting pill on any screen; on a devotional page the Devotional button becomes Shore and opens the landing page; the bar hides while the page scrolls, down or up, and returns when the scrolling stops (changed 28 November, after the first phone test). The "Chat cleared" popup becomes a shelf on the bar (option C in [design/new_nav_chat.html](../design/new_nav_chat.html), chosen 28 November). Below `lg`, tablets use the same bar; the bar, chat message pill and Undo toast are at most 440px wide and centred (section 13 of the mockup).
+**Decided:** light glass in Dawn patrol and dark glass in Night swell; plain chevrons for Previous and Next; no resting pill on any screen; on a devotional page the Devotional button becomes Shore and opens the landing page; the bar hides while the page scrolls, down or up, and returns when the scrolling stops (changed 28 November, after the first phone test). The "Chat cleared" popup becomes a shelf on the bar (option C in [design/navigation/new_nav_chat.html](../design/navigation/new_nav_chat.html), chosen 28 November). Below `lg`, tablets use the same bar; the bar, chat message pill and Undo toast are at most 440px wide and centred (section 13 of the mockup).
 
 **Unchanged:** routes, what the other buttons do, clearing the chat with Undo, hiding for the chat keyboard, and everything from `lg` up (including the desktop chapter buttons and the "Your chat" edge tab). The bar still needs both `BIBLE_ENABLED` and `CHAT_ENABLED`.
 
@@ -82,7 +82,7 @@ How the build was run; kept as the record, and the rules that still hold are in 
 
 ## Part 4: the Undo shelf (option C)
 
-Design: option C in [design/new_nav_chat.html](../design/new_nav_chat.html). After the chat is left, the bar grows a 52px shelf with "Chat cleared" and Undo, as one piece of glass, then settles back. Build it before step 13, so the phone checks cover it. Steps are numbered S1 to S6.
+Design: option C in [design/navigation/new_nav_chat.html](../design/navigation/new_nav_chat.html). After the chat is left, the bar grows a 52px shelf with "Chat cleared" and Undo, as one piece of glass, then settles back. Build it before step 13, so the phone checks cover it. Steps are numbered S1 to S6.
 
 **Unchanged:** when it appears (only with an answer or a draft to lose), the 8 seconds, Undo itself, the memory-only copy, the wording, the spoken announcement, all tabs, page padding, the chat screen and desktop.
 

@@ -69,7 +69,7 @@ Next in `docs/PLAN.md`:
 
 ## Local state (this machine)
 
-- Branch `feat/1.3-kit-signup`, everything committed and pushed. Untracked and left alone on purpose: `docs/design/A. Night swell@2x.png`, `docs/design/B. Dawn patrol@2x.png`, and the deleted `mockup_site.pdf` (not part of this work).
+- Branch `feat/1.3-kit-signup`, everything committed and pushed. Untracked and left alone on purpose: `docs/design/landing-page/A. Night swell@2x.png`, `docs/design/landing-page/B. Dawn patrol@2x.png`, and the deleted `mockup_site.pdf` (not part of this work).
 - Running in the background (may be stopped by tomorrow): web dev server on http://localhost:3000, API on http://localhost:8000 (started before the webhook was added, so restart it to pick that up), Docker with Postgres, Redis and Mailpit (`make up`).
 - Root `.env` (git-ignored, no values here) holds: the Kit API key and form id, Cloudflare's always-pass Turnstile **test** keys, and these local flags: `DEVOTIONAL_TODAY=2026-12-20` (pretends it is that day), `BIBLE_ENABLED=1`, `DEV_ORIGINS=<your Wi-Fi address>` (lets a phone open `pnpm dev`). `KIT_WEBHOOK_SECRET` is not set yet.
 - Run `make up` and `make migrate` if the database is empty or behind. Two backup tests fail locally only because `pg_dump` is not installed; CI runs them.

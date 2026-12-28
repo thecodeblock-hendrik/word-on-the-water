@@ -2,7 +2,7 @@
 
 Status: **proposed** (2026-11-22; navigation and mockups redone 2026-11-28 for the liquid glass bar). Nothing is built and no date is set. Decisions are in "Decisions" below, and no questions are open. Related: [ADR 0012](adr/0012-prayer-crews.md), [prayer_crew_checklist.md](prayer_crew_checklist.md).
 
-Mockups of the whole flow, on the live header and bottom bar: [design/prayer_crew_design.html](design/prayer_crew_design.html).
+Mockups of the whole flow, on the live header and bottom bar: [design/prayer-crew/prayer_crew_design.html](design/prayer-crew/prayer_crew_design.html).
 
 The old public prayer request form (PLAN.md 1.4) **stays** as a separate, later feature: it is for visitors without a crew. Prayer requests from the form go to `prayer@wordonthewater.net` and general messages go to `hello@wordonthewater.net`. The crew feature does not replace it.
 
@@ -116,7 +116,7 @@ Suggested order: decisions and documents first (done), then A, B and C, then D t
 
 ## Screens and behaviour
 
-Numbers are the sections of the [mockups](design/prayer_crew_design.html). Every screen has the site header and its menu; "back" links inside the page lead up within Prayer.
+Numbers are the sections of the [mockups](design/prayer-crew/prayer_crew_design.html). Every screen has the site header and its menu; "back" links inside the page lead up within Prayer.
 
 | Mockup | Screens | Behaviour |
 |---|---|---|

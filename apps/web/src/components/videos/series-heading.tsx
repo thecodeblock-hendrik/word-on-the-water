@@ -5,7 +5,7 @@ type Props = { art: string; eyebrow: string; title: string; introduction: string
 /**
  * The heading of a series' weekly path, with the art's whole width shown small and hung from the
  * top right, so that the lamp sits beside the title. Two shades keep the words readable over the
- * glow. Approved in docs/design/videos_advent_banner.html.
+ * glow. Approved in docs/design/videos/videos_advent_banner.html.
  */
 export function SeriesHeading({ art, eyebrow, title, introduction }: Props) {
   return (
