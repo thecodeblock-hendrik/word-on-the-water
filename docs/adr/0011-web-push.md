@@ -3,7 +3,7 @@
 Status: proposed 2026-11-16. The design was decided by Hendrik on 2026-11-16 (see [web_push.md](../web_push.md), section 12). This ADR becomes **accepted** when spike W1 confirms the library choice. Nothing is built.
 
 ## Context
-The site is moving to an installable PWA ([PWA_checklist.md](../PWA_checklist.md)). Hendrik wants a notification when a new devotional is out, from our own code and with no paid service. [CLAUDE.md](../../CLAUDE.md) listed Web Push as a Phase 2 gate decision; it is now planned after the PWA.
+The site is moving to an installable PWA ([PWA_checklist.md](../archive/PWA_checklist.md)). Hendrik wants a notification when a new devotional is out, from our own code and with no paid service. [CLAUDE.md](../../CLAUDE.md) listed Web Push as a Phase 2 gate decision; it is now planned after the PWA.
 
 A push notification needs data we do not hold today (a push subscription: an endpoint URL on the browser vendor's push service plus two encryption keys), a new set of recipients of data about our visitors (the browser vendors' push services), and a server that makes outbound requests to URLs that visitors supply. That changes the data model and the security posture, so it needs an ADR (CLAUDE.md section 14).
 

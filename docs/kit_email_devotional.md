@@ -1,6 +1,6 @@
 # Weekly devotional email (Kit)
 
-Everything about the weekly email in one place: how it works, what to do each week, how to test it, and the rules that keep its images from breaking. Written 2026-11-17. Related: the devotional file format is in [devotional_format.md](devotional_format.md), the design decisions and what Kit was proven to do are in [ADR 0008](adr/0008-kit-subscriptions.md), and the launch-time checks are in Part K of [production_checklist.md](production_checklist.md).
+Everything about the weekly email in one place: how it works, what to do each week, how to test it, and the rules that keep its images from breaking. Written 2026-11-17. Related: the devotional file format is in [devotional_format.md](devotional_format.md), the design decisions and what Kit was proven to do are in [ADR 0008](adr/0008-kit-subscriptions.md), and the launch-time checks are in Part K of [production_checklist.md](archive/production_checklist.md).
 
 ---
 
@@ -82,7 +82,7 @@ Advent is done: `advent-banner.jpg` is in `public/email` and named in its `serie
 
 ## 5. One-time setup (before the first real send)
 
-Most of this is also in Part K of [production_checklist.md](production_checklist.md); tick it there.
+Most of this is also in Part K of [production_checklist.md](archive/production_checklist.md); tick it there.
 
 - **Keys** in the root `.env` (never in the repo, chat or Vercel): `KIT_API_KEY_PREVIEW` is used by default; add `--live` to use `KIT_API_KEY`. Both belong to the **same Kit account**, so a draft appears in your live Kit account either way. Run `pnpm install` once in `apps/web`.
 - **Sending domain:** Kit's DKIM for `wordonthewater.net` was set on 2026-11-15 (Part E). Because the domain publishes DMARC `p=reject`, mail from `hello@` is only accepted by inboxes when it is authenticated. Delivery from `hello@` is **not yet proven end to end**: see the delivery test in section 6.

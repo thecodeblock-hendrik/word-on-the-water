@@ -2,7 +2,7 @@
 
 Status: **released** (built and merged 2026-11-28, #188; Hendrik confirmed the release on 4 December, and both pages answered 200 on the live site that day). Behind `VIDEOS_ENABLED`. Steps 1a, 8a, 10 and 11 of the build checklist have no recorded result. Pages were read on 28 November; check the terms again.
 
-**Decided:** videos are **embedded** on a **new `/videos` page**. The first series is the **Advent word studies** (option A below), laid out as **concept C, a series shelf and then a weekly path**: all four weeks are listed in order, with the current week's open. Mockups: [design/bible_project_advent.html](design/bible_project_advent.html): C first, with its date states and tablet and desktop screens; A and B at the end.
+**Decided:** videos are **embedded** on a **new `/videos` page**. The first series is the **Advent word studies** (option A below), laid out as **concept C, a series shelf and then a weekly path**: all four weeks are listed in order, with the current week's open. Mockups: [design/bible_project_advent.html](../design/bible_project_advent.html): C first, with its date states and tablet and desktop screens; A and B at the end.
 
 Advent 2026 starts on Sunday 29 November.
 
@@ -75,7 +75,7 @@ By UTC date, as devotionals are published (2am in South Africa). A week in the a
 | From 27 December | none | none, on the page and on the shelf |
 
 ### The Advent banner (approved 2026-11-28)
-Mockup: [design/videos_advent_banner.html](design/videos_advent_banner.html). Our own Advent series art, the lighthouse (dawn in light, teal in Night swell), replaces the flat cover on the shelf and sits behind the heading of the weekly path. Hendrik confirmed that the image is free to use. The weekly covers keep their colours.
+Mockup: [design/videos_advent_banner.html](../design/videos_advent_banner.html). Our own Advent series art, the lighthouse (dawn in light, teal in Night swell), replaces the flat cover on the shelf and sits behind the heading of the weekly path. Hendrik confirmed that the image is free to use. The weekly covers keep their colours.
 
 Built 2026-11-28. Both colour versions load at once, because the banner is the largest thing on these pages: loading them lazily put the largest paint at 2.9s on Lighthouse (limit 2.0s), against 1.65 to 1.71s now, for one extra picture of about 5 to 8 KB. At build, text over the art measured at least 6.2:1 on the real pages. Found while checking: on narrow screens WebKit left a gap under each week's cover; fixed, with a browser test.
 
@@ -161,7 +161,7 @@ No database, API, new secret or paid service is expected.
 - Playing a video sends data (such as the visitor's IP address and device details) to Google. Say so beside the player and add Google/YouTube to `docs/privacy.md` and `apps/web/src/content/privacy.ts`.
 - [Privacy-enhanced mode](https://support.google.com/youtube/answer/171780?expand=PrivacyEnhancedMode) stops these views personalising YouTube. We did **not** confirm that it sets no cookies, so do not claim that.
 - **(Hendrik)** Have someone qualified confirm that tapping Play, with the notice, is enough under POPIA and the GDPR.
-- YouTube's own terms also ask for certain wording and links in the privacy policy (step 8 and [privacy.md](privacy.md)).
+- YouTube's own terms also ask for certain wording and links in the privacy policy (step 8 and [privacy.md](../privacy.md)).
 - We add no video tracking of our own.
 
 ### Records
@@ -176,7 +176,7 @@ Built on `feat/videos-page`: tests first, one commit per step, one pull request 
 - [x] 0. **(Hendrik)** Series A and layout C chosen (2026-11-28).
 - [x] 1. Collect and check the four YouTube IDs (2026-11-28, results under "Video source").
 - [ ] 1a. **(Hendrik)** Watch all four through, with sound and English captions.
-- [x] 2. [ADR 0013](adr/0013-third-party-video-embeds.md) and threat model rows V1 to V6.
+- [x] 2. [ADR 0013](../adr/0013-third-party-video-embeds.md) and threat model rows V1 to V6.
 - [x] 3. `VIDEOS_ENABLED`, off by default (`apps/web/src/lib/videos/flag.ts`).
 - [x] 4. Content file, loader and check (`apps/web/content/videos/advent.yml`, `src/lib/videos`; the check is a unit test on the real file, so CI fails). Tests: a missing field or badly formed ID fails; the open week and label on the day before Advent, on each Sunday and the day before it, and from 27 December; a known and an unknown `?week=`.
 - [x] 5. The shelf and the weekly path, with covers, credits, links and notice. Tests: the shelf links to the path; four rows in week order; the right row open and labelled; a credit with every video; no player before a tap; rows open and close, one at a time, without JavaScript; the column is centred and no wider than 640px at 744, 1024 and 1280px.
@@ -186,9 +186,9 @@ Built on `feat/videos-page`: tests first, one commit per step, one pull request 
   - 2026-11-28: with the Bible and chat on too, the header was one row at 1024px in desktop Chromium and WebKit. The mockup's "New" label on the menu link is not built: this list never asked for it, and it would need its own date rule.
 - [x] 8. Privacy policy text, shown only while videos are on, with its own date. The notice beside Play now names Google.
   - 2026-11-28: Hendrik read the new text, and chose to add "By playing, you agree to the YouTube Terms and our Privacy policy" to the notice beside Play. The policy date is 28 November 2026.
-  - 2026-11-28: YouTube says its API terms and developer policies apply to the embedded player, which this plan had not covered. The text now includes what they ask a privacy policy to say and link; [privacy.md](privacy.md) lists each point. They also say users must agree to the privacy policy before using the features; the line beside Play is our answer, with no separate tick or button.
+  - 2026-11-28: YouTube says its API terms and developer policies apply to the embedded player, which this plan had not covered. The text now includes what they ask a privacy policy to say and link; [privacy.md](../privacy.md) lists each point. They also say users must agree to the privacy policy before using the features; the line beside Play is our answer, with no separate tick or button.
 - [ ] 8a. **(Hendrik)** Get a qualified check: consent under POPIA and the GDPR, and whether the line beside Play is enough for the "agree before access" rule.
-- [x] 8b. Cookie banner, built 2026-11-28. **Decided 2026-11-28 (Hendrik):** on the video pages only, with the recommendations below. **Placement A, in the page, and its wording approved 2026-11-28:** [design/cookie_banner_videos.html](design/cookie_banner_videos.html) (B, floating above the bar, was not chosen).
+- [x] 8b. Cookie banner, built 2026-11-28. **Decided 2026-11-28 (Hendrik):** on the video pages only, with the recommendations below. **Placement A, in the page, and its wording approved 2026-11-28:** [design/cookie_banner_videos.html](../design/cookie_banner_videos.html) (B, floating above the bar, was not chosen).
   - Shown on `/videos` and `/videos/advent`, only while videos are on. Decline and Accept look alike, with a privacy policy link.
   - Without Accept the pages and BibleProject links work; Play says YouTube is turned off and offers to allow it. Accept does not load anything by itself: the player still waits for Play.
   - The choice is kept for six months in a cookie of our own and can be changed with "Cookie settings" in the footer of the video pages.

@@ -1,6 +1,6 @@
 # Web Push plan
 
-**Status (2026-11-17): design decided, nothing built; the PWA it waits for is built and merged (PR #136, no service worker yet).** Hendrik answered the design questions on 2026-11-16 (section 12). Web Push is **planned after the PWA** ([PWA_checklist.md](PWA_checklist.md)), not a Phase 2 gate decision any more: push needs a service worker and, on iPhone, an installed home screen app, and it **shares one service worker with the PWA's offline decision**. [CLAUDE.md](../CLAUDE.md) and [PLAN.md](PLAN.md) 2.5 say so. Anything that changes the security posture needs an ADR first (CLAUDE.md section 14): [ADR 0011](adr/0011-web-push.md) is drafted (proposed) and becomes accepted when spike W1 confirms the library.
+**Status (2026-11-17): design decided, nothing built; the PWA it waits for is built and merged (PR #136, no service worker yet).** Hendrik answered the design questions on 2026-11-16 (section 12). Web Push is **planned after the PWA** ([PWA_checklist.md](archive/PWA_checklist.md)), not a Phase 2 gate decision any more: push needs a service worker and, on iPhone, an installed home screen app, and it **shares one service worker with the PWA's offline decision**. [CLAUDE.md](../CLAUDE.md) and [PLAN.md](PLAN.md) 2.5 say so. Anything that changes the security posture needs an ADR first (CLAUDE.md section 14): [ADR 0011](adr/0011-web-push.md) is drafted (proposed) and becomes accepted when spike W1 confirms the library.
 
 **Goal:** tell people who opt in that this week's devotional is out, with one short notification, from our own code, at no cost. It adds a channel next to the weekly Kit email; it does not replace it.
 
@@ -40,7 +40,7 @@ So on iPhone the order is: PWA installed, then the notification button appears.
 | Fan-out | Resumable batches from a cron, plus an immediate best-effort start after the trigger | The same pattern as the Kit job (`kit_jobs.py`): a failure never loses the send, and the daily cron (Hobby) or 5-minute cron (Pro) finishes it |
 | Send time | **One fixed time** for everyone (decided). Automatic: **03:00 UTC, which is 05:00 South African time** (UTC+2, no daylight saving). Manual: when you run the command, about **08:00 South African time (06:00 UTC)** | Per-person local time needs a stored timezone, which is extra personal data. On Vercel Hobby a daily cron may fire anywhere inside its hour; Pro runs it at the exact minute, and Pro is planned for launch ([Vercel docs](https://vercel.com/docs/cron-jobs/manage-cron-jobs)). Vercel's newer Schedules (beta) add timezone support and may replace Cron Jobs ([PLAN.md](PLAN.md) 1.7) |
 | Opt-in UX | The visitor taps a button; no prompt on page load. Shown after value: on `/thank-you`, at the end of a devotional, and as a menu row, not on the landing page hero (decided) | A prompt on first load is widely discouraged (people refuse what they were not asked for), and iOS requires a tap anyway |
-| Service worker | **One `sw.js`**, shared with the PWA's offline decision (decided) | Two service workers cannot share a scope, so offline caching and push are one file and are decided together ([PWA_checklist.md](PWA_checklist.md) step 1). Because the file is needed for push anyway, the minimal offline fallback page costs little; it is recommended, and still your call there |
+| Service worker | **One `sw.js`**, shared with the PWA's offline decision (decided) | Two service workers cannot share a scope, so offline caching and push are one file and are decided together ([PWA_checklist.md](archive/PWA_checklist.md) step 1). Because the file is needed for push anyway, the minimal offline fallback page costs little; it is recommended, and still your call there |
 | Kill switches | `WEB_PUSH_ENABLED` on both projects (unset hides the button and the API answers 503) and `PUSH_AUTO_SEND` (unset means manual only) | Same shape as `CHAT_ENABLED`; the second one lets the cron be off while subscriptions work |
 
 ---
@@ -174,7 +174,7 @@ One branch and one PR for the whole feature. Not started; tick as done.
 - [ ] **W5 Service worker.** `sw.js`, headers and CSP, registration; works with the PWA's manifest and scope
 - [ ] **W6 Client.** `NotifyButton`, states, iOS handling, the three placements, copy; e2e
 - [ ] **W7 Trigger.** `pnpm push:devotional` with the dry run and the send first; then the web cron route (`vercel.json` crons on the web project, 03:00 UTC) behind `PUSH_AUTO_SEND`
-- [ ] **W8 Docs.** [privacy.md](privacy.md) and the public privacy page, [threat-model.md](threat-model.md), the runbook, [production_checklist.md](production_checklist.md) items
+- [ ] **W8 Docs.** [privacy.md](privacy.md) and the public privacy page, [threat-model.md](threat-model.md), the runbook, [production_checklist.md](archive/production_checklist.md) items
 - [ ] **W9 Prove it.** The by-hand matrix on a preview, then enable `WEB_PUSH_ENABLED` in Production **(Hendrik)**
 - [ ] **Later:** per-person send time; "new series" notices (only if you decide to); Declarative Web Push once other browsers support it
 
@@ -194,7 +194,7 @@ One branch and one PR for the whole feature. Not started; tick as done.
 **Still open**
 
 - **Notification wording.** Use the devotional's `title` and `summary` (cut to 80 and 160 characters), or add optional `pushTitle` and `pushBody` fields to the front matter ([devotional_format.md](devotional_format.md)) for the weeks the summary reads badly as a notification? I lean to title and summary by default with the optional override; decide at W7.
-- **The offline fallback page** in the shared service worker: now or in Phase 3. It is the open offline decision in [PWA_checklist.md](PWA_checklist.md) step 1, which this plan now depends on.
+- **The offline fallback page** in the shared service worker: now or in Phase 3. It is the open offline decision in [PWA_checklist.md](archive/PWA_checklist.md) step 1, which this plan now depends on.
 
 ---
 

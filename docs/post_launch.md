@@ -1,6 +1,6 @@
 # Post-launch list
 
-Everything we decided on to do **after** the launch on Saturday 28 November 2026, in one place so you can action it. Tick a box when it is done and note the date. Launch-day work stays in [production_checklist.md](production_checklist.md); step-by-step plans for the bigger features stay in [PLAN.md](PLAN.md) and the feature documents linked below.
+Everything we decided on to do **after** the launch on Saturday 28 November 2026, in one place so you can action it. Tick a box when it is done and note the date. Launch-day work stays in [production_checklist.md](archive/production_checklist.md); step-by-step plans for the bigger features stay in [PLAN.md](PLAN.md) and the feature documents linked below.
 
 Written 2026-11-21. "Who" says whose hands the step needs: **Hendrik** (dashboards, accounts, decisions) or **Claude** (code and documents).
 
@@ -81,9 +81,9 @@ Detailed steps are in [PLAN.md](PLAN.md) 1.4 (prayer) and 1.5 (contact); the lis
 
 ## 7. Bible reader (behind `BIBLE_ENABLED`, on in Production since 2026-11-16)
 
-Plan and compliance checks: [bible_feature.md](bible_feature.md).
+Plan and compliance checks: [bible_feature.md](archive/bible_feature.md).
 
-- [ ] **After one week of the ESV** (released 2026-12-13): check the logs for 429 and `unavailable`, and clear the Firewall Log-only settings (step 8 of [esv_build.md](esv_build.md)).
+- [ ] **After one week of the ESV** (released 2026-12-13): check the logs for 429 and `unavailable`, and clear the Firewall Log-only settings (step 8 of [esv_build.md](archive/esv_build.md)).
 - [ ] **B8 compliance gate and the rest of B9** (Claude).
 - [ ] **Later features, any order**: verse tap-to-select and a share-this-verse link, word search (local index for BSB and WEB), a type-it search box on the pickers, swipe between chapters, parallel view (check ESV limits with Crossway first), more public-domain versions (KJV, ASV, Darby) through the same importer, audio (ask Crossway first), red-letter words of Jesus, offline reading (the ESV part needs a Crossway licence).
 
@@ -91,7 +91,7 @@ Plan and compliance checks: [bible_feature.md](bible_feature.md).
 
 - [ ] **Web Push for the weekly devotional** (planned after the PWA, decided 2026-11-16): design and steps W1 to W-last in [web_push.md](web_push.md) and [ADR 0011](adr/0011-web-push.md) (proposed; accepted when the W1 spike confirms the library). One notification a week, anonymous subscriptions, manual send for the first month. It shares one service worker with the offline decision.
 - [ ] **Offline reading** (Phase 3, or with Web Push): a service worker serving recent devotionals and the last Bible chapters; a minimal offline fallback page.
-- [ ] **Smaller PWA items** ([PWA_checklist.md](PWA_checklist.md), section 10): iOS launch screens, a wide desktop screenshot, an "Install" button on Android. Repeat the desktop install and iPhone checks on the live domain.
+- [ ] **Smaller PWA items** ([PWA_checklist.md](archive/PWA_checklist.md), section 10): iOS launch screens, a wide desktop screenshot, an "Install" button on Android. Repeat the desktop install and iPhone checks on the live domain.
 - [ ] **Phase 2, devotionals and admin**: admin login (passkey or magic link plus a second factor), roles, the prayer request admin view with an audit log (for the public form only; crew requests have no admin view, ADR 0012; public accounts come earlier with the prayer crew), devotional authoring in a built-in admin, weekly email as Kit broadcasts from published devotionals, an RSS feed, search (PLAN.md Phase 2).
 - [ ] **Decision gate at Phase 2: a native Flutter app** ([FLUTTER.md](FLUTTER.md), option B: keep the Next.js site and add a Flutter app for iOS and Android on the same API) (Hendrik).
 - [ ] **Phase 3 and 4** (teaching series and audio, community) when wanted (PLAN.md).
@@ -102,3 +102,16 @@ Plan and compliance checks: [bible_feature.md](bible_feature.md).
 - [ ] **Re-check Vercel's DPA now that the team is on Pro** (Hendrik): its text is written for Enterprise plans.
 - [ ] **Decide whether the public privacy policy should name Google reCAPTCHA** (Hendrik, then Claude edits `src/content/privacy.ts` and the date in `PRIVACY_UPDATED`): it is used only on Kit's own hosted sign-up page that we send returning readers to, not on our site; `docs/privacy.md` already lists it. If you say yes, the policy gets one line next to the Kit and Cloudflare entries.
 - [ ] **Review the privacy policy whenever data changes**: a log drain, the forms, a new email provider. Update `docs/privacy.md` and `src/content/privacy.ts` together and the date in `PRIVACY_UPDATED`.
+
+## 10. Carried over from archived checklists (2026-12-28)
+
+These were still unticked when the files moved to [archive](archive/). None has a recorded result; tick here if already done. Rehearsals, alerts, DMARC, Firewall rules, Turnstile hosts and the ESV one-week check are listed above.
+
+- [ ] **Bible reader compliance** (Claude, Hendrik): the ESV page tests and terms re-read in [bible_feature.md](archive/bible_feature.md) B8 and B1.
+- [ ] **ESV** (Hendrik, Claude): reflect any answer from Crossway in the code ([esv_build.md](archive/esv_build.md)).
+- [ ] **Videos** (Hendrik): watch all four with sound and captions, get a qualified privacy check, test on iPhone and Android ([bibleproject.md](archive/bibleproject.md) steps 1a, 8a, 10).
+- [ ] **New landing page and reel** (Hendrik): promote if not yet done, then check on an iPhone, an Android phone and a tablet ([landing_app.md](archive/landing_app.md)).
+- [ ] **Instagram extras, optional** (Claude): a card for Instagram's in-app browser and a `/latest` short address.
+- [ ] **Production checks** (Hendrik): database on the current migration with no test data, no personal data in Sentry, consent version `v2` on a new sign-up, both colour schemes on a phone and desktop ([production_checklist.md](archive/production_checklist.md)).
+- [ ] **Sharing and search** (Hendrik, Claude): WhatsApp previews, Google Rich Results Test, and an optional `logo` in the Organization data.
+- [ ] **Kit leftovers** (Hendrik): remove test subscribers and empty tags from the Kit spikes.

@@ -2,7 +2,7 @@
 
 Plan written 27 December 2026. Built and merged the same day (#220, the reel in #221). Tick each box as it is done.
 
-**The design:** option 13b, "Verse moved up", in [option-13b.html](design/landing_follow/option-13b.html)
+**The design:** option 13b, "Verse moved up", in [option-13b.html](../design/landing_follow/option-13b.html)
 (chosen 27 December; it is option 13 with the verse moved up on phones). Where this plan and the
 mockup disagree, this plan wins: the mockup has shortcuts (a stand-in menu and bottom bar, a short
 scripture notice, inline styles).
@@ -194,8 +194,8 @@ two Vercel analytics scripts do not exist outside Vercel.
 
 ### Step 8: Saturday's surf report
 
-Chosen 27 December: option Ob (option O with D's swell graph) in [devotional_completed.html](design/devotional_completed.html), now
-part of [option-13b.html](design/landing_follow/option-13b.html). It replaces the quiver (step 4) and
+Chosen 27 December: option Ob (option O with D's swell graph) in [devotional_completed.html](../design/devotional_completed.html), now
+part of [option-13b.html](../design/landing_follow/option-13b.html). It replaces the quiver (step 4) and
 the devotional card under it, so the week and its devotional sit together. The sticker board (F) was
 tried first and dropped, because the board felt separate from the devotional.
 
@@ -218,7 +218,7 @@ the graph, so a tap made in the middle of the screen changes text above the view
 
 ### Step 9: The reel on the site
 
-Added 27 December, on the `insta_reel` branch ([ADR 0014](adr/0014-weekly-reels.md)). The reel plays
+Added 27 December, on the `insta_reel` branch ([ADR 0014](../adr/0014-weekly-reels.md)). The reel plays
 in "Watch this week's reel" from Vercel Blob; "Watch on Instagram" appears once `reel:` is added.
 
 - [x] `reelVideo:` and `reelWords:` in the devotional header, the player and the security rule.
@@ -237,7 +237,7 @@ in "Watch this week's reel" from Vercel Blob; "Watch on Instagram" appears once 
 ## 5. Timing
 
 The first Wind & Sea devotional is Saturday 2 January, the same day the Bible study is due
-([bible_study_plan.md](bible_study_plan.md)). The branch is pushed only when the feature is complete,
+([bible_study_plan.md](../bible_study_plan.md)). The branch is pushed only when the feature is complete,
 so nothing from this plan can go live before steps 1 to 7 are all done.
 
 ## 6. Later, not part of this design

@@ -64,8 +64,8 @@ Still open in step 1.3 (all need you or a deployed preview):
 Next in `docs/PLAN.md`:
 
 - **1.4 Prayer request form:** AES-256-GCM encryption (`crypto.py`), `POST /v1/prayer-requests`, notification email to `prayer@wordonthewater.net`, 90 day retention, a web form with the same standards as the sign-up.
-- **1.5 Contact form**, then 1.6 (legal, SEO, **the PWA**: see `docs/PWA_checklist.md`), 1.7 retention and operations, 1.8 quality gates, 1.9 launch.
-- Other parked work: the Bible reader behind `BIBLE_ENABLED` (`docs/bible_feature.md`; the ESV waits for Crossway's approval) and the optional type-it shortcut for the pickers.
+- **1.5 Contact form**, then 1.6 (legal, SEO, **the PWA**: see `docs/archive/PWA_checklist.md`), 1.7 retention and operations, 1.8 quality gates, 1.9 launch.
+- Other parked work: the Bible reader behind `BIBLE_ENABLED` (`docs/archive/bible_feature.md`; the ESV waits for Crossway's approval) and the optional type-it shortcut for the pickers.
 
 ## Local state (this machine)
 

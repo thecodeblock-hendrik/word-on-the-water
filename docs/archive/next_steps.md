@@ -1,6 +1,6 @@
 # Next steps
 
-Written 2026-11-15, after the Got Questions chat enhancements (PR #113). Launch is **Saturday 28 November 2026**, 13 days away. This file is advice on order, not a second plan: the step lists stay in [PLAN.md](../PLAN.md) and [production_checklist.md](../production_checklist.md), and ticks go there.
+Written 2026-11-15, after the Got Questions chat enhancements (PR #113). Launch is **Saturday 28 November 2026**, 13 days away. This file is advice on order, not a second plan: the step lists stay in [PLAN.md](../PLAN.md) and [production_checklist.md](production_checklist.md), and ticks go there.
 
 ## Where things stand
 

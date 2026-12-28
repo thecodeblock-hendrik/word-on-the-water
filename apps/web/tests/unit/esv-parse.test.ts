@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseEsv } from "@/lib/esv/parse";
 import { selectVerses } from "@/lib/bible/passage";
 
-// Invented text in the markup the API sends (docs/esv_build.md, step 2).
+// Invented text in the markup the API sends (docs/archive/esv_build.md, step 2).
 const num = (verse: number, book = 19, chapter = 23, kind = "verse-num inline") =>
   `<b class="${kind}" id="v${String(book).padStart(2, "0")}${String(chapter).padStart(3, "0")}${String(verse).padStart(3, "0")}-1">${verse}&nbsp;</b>`;
 const first = num(1, 19, 23, "chapter-num");

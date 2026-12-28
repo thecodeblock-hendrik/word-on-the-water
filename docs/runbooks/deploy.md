@@ -78,7 +78,7 @@ Set for **Preview and Production only**. Development is empty: local work uses t
 | api | `SERVICE_TOKEN`, `CRON_SECRET`, `IP_HASH_SALT` | Random, 32 bytes hex |
 | api | `TURNSTILE_SECRET_KEY` | The widget secret for the environment: Preview widget in Preview, Production widget in Production. A widget refuses any hostname not on its list (error 110200), so the Production widget works only on `wordonthewater.net` |
 | api | `KIT_API_KEY`, `KIT_FORM_ID` | Preview uses the Kit test form; Production the real form |
-| api | `KIT_WEBHOOK_SECRET` | Production only; not set at launch (Kit's webhooks need a paid plan), set when a webhook is registered ([production_checklist.md](../production_checklist.md), Part H) |
+| api | `KIT_WEBHOOK_SECRET` | Production only; not set at launch (Kit's webhooks need a paid plan), set when a webhook is registered ([production_checklist.md](../archive/production_checklist.md), Part H) |
 | api | `EMAIL_PROVIDER` | Unset until Postmark is set up (step 1.x). Never `console` outside local: the factory refuses it, since it would log email contents |
 | api | `NEON_*`, `UPSTASH_*` | Managed by the integrations; `REDIS_URL` falls back to `UPSTASH_REDIS_URL` |
 | web | `SERVICE_TOKEN` | Same value as the API in the same environment |
@@ -91,9 +91,9 @@ Set for **Preview and Production only**. Development is empty: local work uses t
 | Variable | Project | Shows | Notes |
 |---|---|---|---|
 | `BIBLE_ENABLED` | web | the Bible reader | the phone bottom bar needs this and the chat |
-| `ESV_ENABLED` and `ESV_API_KEY` | web, Production only; the key is Sensitive | the ESV in the Bible reader | both are needed; **on since 2026-12-13**, with a Firewall rate limit on `/bible/esv/*` ([esv_build.md](../esv_build.md)) |
+| `ESV_ENABLED` and `ESV_API_KEY` | web, Production only; the key is Sensitive | the ESV in the Bible reader | both are needed; **on since 2026-12-13**, with a Firewall rate limit on `/bible/esv/*` ([esv_build.md](../archive/esv_build.md)) |
 | `CHAT_ENABLED` | web and api | Ask the Word | [chat.md](chat.md) |
-| `VIDEOS_ENABLED` | web | the videos pages, their links, the cookie banner, the video part of the privacy policy and YouTube in `frame-src` | **on in Production** (released; confirmed 4 December), so keep it set there. Open checks are in [bibleproject.md](../bibleproject.md). Unset it, redeploy and promote at once if BibleProject asks |
+| `VIDEOS_ENABLED` | web | the videos pages, their links, the cookie banner, the video part of the privacy policy and YouTube in `frame-src` | **on in Production** (released; confirmed 4 December), so keep it set there. Open checks are in [bibleproject.md](../archive/bibleproject.md). Unset it, redeploy and promote at once if BibleProject asks |
 
 `DB_MIGRATOR_PASSWORD` is never given to the deployed API: the runtime has no DDL credentials.
 
@@ -187,4 +187,4 @@ Vercel Instant Rollback to the previous production deployment (`vercel rollback`
 
 Kit's webhook endpoints need a paid plan, so none is registered while we are on the free plan; the daily `/cron/sync-kit` keeps the subscriber mirror right instead (ADR 0008). The notes below apply if a webhook is registered later.
 
-Kit cannot pass the API project's Deployment Protection, so it calls the web project: `POST https://wordonthewater.net/api/webhooks/kit` forwards the raw body and `X-Kit-Signature` to `/v1/webhooks/kit` and adds the bypass secret server-side. Previews are behind the login wall too, so the webhook is registered for production only, at launch. Check the chain with `curl -i -X POST https://wordonthewater.net/api/webhooks/kit -d '{}'`: 503 means the forwarder reached the API but no `KIT_WEBHOOK_SECRET` is set; 401 means the secret is set and the unsigned call was refused; 502 means the API was unreachable. Steps: [production_checklist.md](../production_checklist.md), Parts G and H.
+Kit cannot pass the API project's Deployment Protection, so it calls the web project: `POST https://wordonthewater.net/api/webhooks/kit` forwards the raw body and `X-Kit-Signature` to `/v1/webhooks/kit` and adds the bypass secret server-side. Previews are behind the login wall too, so the webhook is registered for production only, at launch. Check the chain with `curl -i -X POST https://wordonthewater.net/api/webhooks/kit -d '{}'`: 503 means the forwarder reached the API but no `KIT_WEBHOOK_SECRET` is set; 401 means the secret is set and the unsigned call was refused; 502 means the API was unreachable. Steps: [production_checklist.md](../archive/production_checklist.md), Parts G and H.
