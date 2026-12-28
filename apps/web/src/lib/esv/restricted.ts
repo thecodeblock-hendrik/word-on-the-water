@@ -1,5 +1,5 @@
 // Chapters that are more than half their book. Crossway's page limit is half a book, so the reader
-// links to esv.org for these instead of showing them (docs/esv_build.md).
+// links to esv.org for these instead of showing them (docs/archive/esv_build.md).
 const RESTRICTED = new Set([
   "obadiah.1",
   "philemon.1",

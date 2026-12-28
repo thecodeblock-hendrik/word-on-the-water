@@ -1,6 +1,6 @@
 # Alerts runbook
 
-What tells the owner that something is wrong, where each signal comes from, and how to set up the alert. The code produces the signals; the alerts themselves are switched on in each tool's dashboard (**Hendrik**), because they need an account and an address to notify. Tick the boxes in [production_checklist.md](../production_checklist.md) as you go.
+What tells the owner that something is wrong, where each signal comes from, and how to set up the alert. The code produces the signals; the alerts themselves are switched on in each tool's dashboard (**Hendrik**), because they need an account and an address to notify. Tick the boxes in [production_checklist.md](../archive/production_checklist.md) as you go.
 
 ## The alerts
 

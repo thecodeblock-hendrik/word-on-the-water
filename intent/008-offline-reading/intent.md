@@ -20,4 +20,4 @@ Full offline Bible, offline chat.
 Build with 004 or in Phase 3?
 
 ## Source
-[post_launch.md](../../docs/post_launch.md) section 8, [PWA_checklist.md](../../docs/PWA_checklist.md).
+[post_launch.md](../../docs/post_launch.md) section 8, [PWA_checklist.md](../../docs/archive/PWA_checklist.md).

@@ -10,11 +10,11 @@ Bibles, in the order we build them:
 
 BSB and WEB do not depend on the ESV approval, so the reader ships first with those two. It is on in Production; without `ESV_ENABLED=1` and a key the version picker shows it as "Coming soon".
 
-Mockups: [design/bible_mockups.html](design/bible_mockups.html) (mobile light and dark, version picker, quick switch, open mobile menu, and the picker options: three for desktop and three for phones; the chosen ones, desktop option A and phone option M1, are built). Mockups 4, 5 and 7 are the earlier picker designs and are superseded. Open it in a browser.
+Mockups: [design/bible_mockups.html](../design/bible_mockups.html) (mobile light and dark, version picker, quick switch, open mobile menu, and the picker options: three for desktop and three for phones; the chosen ones, desktop option A and phone option M1, are built). Mockups 4, 5 and 7 are the earlier picker designs and are superseded. Open it in a browser.
 
 Sources read 2026-11-07: api.esv.org (terms and docs), crossway.org/permissions, berean.bible (downloads, licensing, terms), ebible.org/web and its details page, github.com/seven1m/open-bibles. Terms can change: re-read the relevant terms before building each source and before launch.
 
-The site stays free ([site-is-free decision in CLAUDE.md](../CLAUDE.md)).
+The site stays free ([site-is-free decision in CLAUDE.md](../../CLAUDE.md)).
 
 ---
 
@@ -230,7 +230,7 @@ A static table `bible-books.ts`: 66 books with display name, slug, testament and
 
 ### 4.8 Previous and next
 
-> **Update 2026-11-28:** on phones and tablets the two full-height buttons described below are now two tabs of the glass bar (a chevron over the short name, "Start" and "End" at the ends of the Bible), with Shore or Your chat between; the bar floats, and hides while the page scrolls. The links, the arrow keys and the desktop buttons are as described. See [nav_new.md](archive/nav_new.md).
+> **Update 2026-11-28:** on phones and tablets the two full-height buttons described below are now two tabs of the glass bar (a chevron over the short name, "Start" and "End" at the ends of the Bible), with Shore or Your chat between; the bar floats, and hides while the page scrolls. The links, the arrow keys and the desktop buttons are as described. See [nav_new.md](nav_new.md).
 
 - Mobile bottom bar with two full-height buttons that are links to the neighbouring chapter URL (they work without JavaScript).
 - Desktop: links under the text and the left and right arrow keys (not while an input has focus).
@@ -240,7 +240,7 @@ A static table `bible-books.ts`: 66 books with display name, slug, testament and
 
 ## 5. Step-by-step plan
 
-One branch and PR per step, tests first (red, green, refactor), as in [PLAN.md](PLAN.md). Branch names of 36 characters or fewer. Tick a box when done and verified. Steps B0 to B6 and B8 to B9 need no ESV key; B7 does.
+One branch and PR per step, tests first (red, green, refactor), as in [PLAN.md](../PLAN.md). Branch names of 36 characters or fewer. Tick a box when done and verified. Steps B0 to B6 and B8 to B9 need no ESV key; B7 does.
 
 ### B0 Decisions
 
