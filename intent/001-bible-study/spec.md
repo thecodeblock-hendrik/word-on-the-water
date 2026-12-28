@@ -34,5 +34,4 @@ None. The quotes stay ESV when the reader is off (decided 2026-12-28).
 
 ## Areas of concern
 - Safari can delete `localStorage` after about seven days without a visit, so answers may be lost (owner: Hendrik, accepted 2026-12-26)
-- ESV quotes in the drafts are unverified; only a person may check them (owner: Hendrik)
-- Theological review of flagged sessions (owner: Hendrik)
+- ESV quotes and session reviews: done by Hendrik, reported 2026-12-28

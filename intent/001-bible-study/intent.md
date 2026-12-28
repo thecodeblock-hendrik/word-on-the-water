@@ -21,7 +21,7 @@ Accounts and sync, crew mode, audio, reminders, offline use, a "My log" page.
 
 ## Open questions
 None. Decided 2026-12-28:
-- The release stays 2 January 2027, although all 17 sessions still need review and ESV quote checks first.
+- The release stays 2 January 2027. The 17 session reviews and ESV quote checks are done.
 - The quotes stay ESV when the ESV reader is off; the "Read It" link falls back to the BSB.
 
 ## Source

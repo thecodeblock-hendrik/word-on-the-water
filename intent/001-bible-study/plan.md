@@ -1,5 +1,5 @@
 # Plan: Bible study (from intent.md 2026-12-28)
-Status: draft
+Status: approved
 
 **Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); no study pages are built.
 
@@ -10,7 +10,7 @@ Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-
 - `website/mark_study.html`: working prototype of the chosen flow (Tide Chart home, Stepper sessions, "One page" switch, group guide). Only session 1 is built in it.
 
 ## Files that change
-`apps/web`: `content/studies/`, `src/lib/studies/`, `src/app/studies/`, `src/content/study.ts`, `scripts/check-studies.mts`, `scripts/make-guides.mts`, `next.config.ts`, `playwright.config.ts`. Docs: ADR 0015, `privacy.md`, threat model. `.env.example`.
+`apps/web`: `content/studies/`, `src/lib/studies/`, `src/app/studies/`, `src/content/study.ts`, `src/components/study/`, the Bible reader and bottom bar components (`src/components/bible/`, `src/components/layout/`), `scripts/check-studies.mts`, `scripts/make-guides.mts`, `next.config.ts`, `playwright.config.ts`. Docs: ADR 0015, `privacy.md`, threat model. `.env.example`.
 
 ## Order of work
 
@@ -61,7 +61,8 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] Add the quote count against the ESV limits (500 verses, half a book, 25% of the text)
 - [ ] Add `scripts/check-studies.mts` and `pnpm check:studies`
 - [ ] `make lint typecheck test` passes
-- [ ] Pull request green and merged
+- [ ] Open the draft pull request for the feature, so CI runs on every push
+- [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 2: Flag, study list and Tide Chart
 
@@ -78,7 +79,7 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] e2e: pages load with no CSP errors, 404 with the flag off, axe passes
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Checked at 375px in Dawn patrol and Night swell
-- [ ] Pull request green and merged
+- [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 3: Session pages, one-page view
 
@@ -95,7 +96,7 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] e2e: readable without JavaScript, Read It and back, axe passes, no horizontal overflow
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Checked at 375px in both themes
-- [ ] Pull request green and merged
+- [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 4: Stepper and private answers
 
@@ -113,7 +114,7 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] Reduced motion respected
 - [ ] `make lint typecheck test e2e` passes
 - [ ] Hendrik tries the preview on a phone
-- [ ] Pull request green and merged
+- [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 5: Progress, completion and welcome
 
@@ -129,11 +130,11 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] Card hidden when opened from the home screen; "Not now" hides it for 7 days
 - [ ] e2e: finish a session, return, see the tick and answers
 - [ ] `make lint typecheck test e2e` passes
-- [ ] Pull request green and merged
+- [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 6: PDF group guides
 
-- [ ] All session reviews and ESV checks are done (section 5); corrections are in the content files
+- [ ] Any corrections from the session reviews and ESV checks (done, section 5) are in the content files
 - [ ] Failing tests: guide page content, download route (flag, unknown file), stale PDF check
 - [ ] Guide page per session: full session, writing lines, group box, ESV notice
 - [ ] Whole-study guide page with a cover page
@@ -146,7 +147,7 @@ Work through the steps in order. Tick each box as it is done, and commit the tic
 - [ ] Download buttons on the intro, completion screen and study home
 - [ ] Open a sample on iPhone, Android and a computer, in the browser and in the installed app; print one page on paper
 - [ ] `make lint typecheck test e2e` passes
-- [ ] Pull request green and merged
+- [ ] Committed and pushed; CI green on the draft pull request
 
 ### Step 7: Release
 
@@ -192,17 +193,19 @@ Separate from the study, on its own branch `pwa_notice`. The iPhone steps open i
 
 ### Schedule to 2 January
 
+Re-planned 28 December.
+
 | Day | Code | Hendrik |
 |---|---|---|
-| Sat 26 to Mon 28 Dec | Steps 1 to 3 | Start reviewing sessions; supply the hero photo if wanted |
-| Tue 29 to Wed 30 Dec | Steps 4 and 5 | Review continues; try the preview on a phone |
-| Thu 31 Dec | Steps 6 and 7 | **All reviews and ESV checks done**, so the PDFs are made from final text |
+| Mon 28 and Tue 29 Dec | Steps 1 to 3 | Supply the hero photo if wanted |
+| Wed 30 Dec | Steps 4 and 5 | Try the preview on a phone |
+| Thu 31 Dec | Steps 6 and 7 | Open a sample PDF |
 | Fri 1 Jan | Fixes only | Real-phone checks, set `STUDIES_ENABLED=1`, promote |
 
-The release depends on the review: all 17 sessions checked by 31 December. A correction after that means editing the file and rebuilding the PDFs.
+The 17 session reviews and ESV quote checks are done (reported 28 December). A later correction means editing the file and rebuilding the PDFs.
 
 ## Risks
-- The review of 17 sessions gates step 6 and the release date.
+- Five days for seven steps, with one pull request merged at the end.
 - One PR for the whole feature (decided 2026-12-28), so review it in commit-sized steps.
 - The landing card may not fit the JavaScript budget.
 
@@ -303,11 +306,11 @@ The session files are very consistent (all 17 have the same eight sections, thre
 
 **To settle before release (Hendrik)**
 
-- [ ] Review all 17 sessions (all are "awaiting review").
-- [ ] Check every ESV quote word for word on esv.org. The "All quotes checked" lines sit under "Reviewer checks" and `study-plan.md` says key verses were quoted from memory, so treat them as **not yet checked**. Claude cannot do this: Crossway bars AI use of the text.
-- [ ] Theological review of the flagged notes: divorce (10), demons and illness (5, 9), the cry from the cross (15), the longer ending (16).
-- [ ] Lineup stories: Jess and Maya are made up but read as real. Replace them or make that clear.
-- [ ] Session numbering: the last file says "Session 16 of 17". Recommended: show "Session 16 (the last)" and count progress as x of 17.
+- [x] Review all 17 sessions (done, reported 28 December).
+- [x] Check every ESV quote word for word on esv.org (done by Hendrik, reported 28 December).
+- [x] Theological review of the flagged notes: divorce (10), demons and illness (5, 9), the cry from the cross (15), the longer ending (16). (Settled 28 December.)
+- [x] Lineup stories: Jess and Maya are made up but read as real. Replace them or make that clear. (Settled 28 December.)
+- [x] Session numbering: the last file says "Session 16 of 17". Recommended: show "Session 16 (the last)" and count progress as x of 17. (Settled 28 December.)
 - [ ] Hero photo in two palettes (not supplied). Build with a gradient, as the prototype does.
 - [ ] `study-plan.md` links to `devotion_process.md`, which is not in the repository.
 
