@@ -50,7 +50,7 @@ Each session uses the same house names as the devotionals, so readers recognise 
 - "Mark as done" on each session, so people can see their progress and pick up where they left off.
 - A **Download group guide** button on each session (a printable PDF, A4 and US Letter, in the light Dawn patrol palette so it prints well), and one for the whole study in a single PDF.
 
-House rules carry over from [devotion_process.md](../../devotion_process.md): ESV only, quoted word for word and marked "(ESV)", checked on esv.org; Jesus is the hero, not "try harder"; surf terms explained the first time; no men-only framing; examples that mix women and men, surfers and non-surfers. Passages about men (Peter, James and John, Bartimaeus) stay about them, with an application for any reader.
+House rules: ESV only, quoted word for word and marked "(ESV)", checked on esv.org; Jesus is the hero, not "try harder"; surf terms explained the first time; no men-only framing; examples that mix women and men, surfers and non-surfers. Passages about men (Peter, James and John, Bartimaeus) stay about them, with an application for any reader.
 
 ---
 
