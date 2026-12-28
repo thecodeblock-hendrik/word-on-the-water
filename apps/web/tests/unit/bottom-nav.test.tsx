@@ -69,8 +69,7 @@ describe("BottomNav Ask the Word", () => {
 });
 
 describe("BottomNav on a devotional page", () => {
-  const devotional = () =>
-    render(<BottomNav devotionalHref="/devotionals/advent-01" onDevotional />);
+  const devotional = () => render(<BottomNav devotionalHref="/devotionals/advent-01" shoreFirst />);
 
   it("puts Shore, which goes to the landing page, where Devotional was", () => {
     devotional();
@@ -81,8 +80,8 @@ describe("BottomNav on a devotional page", () => {
   it.each([
     ["a devotional page", true],
     ["any other page", false],
-  ])("marks no tab as the current page on %s", (_, onDevotional) => {
-    render(<BottomNav devotionalHref="/devotionals/advent-01" onDevotional={onDevotional} />);
+  ])("marks no tab as the current page on %s", (_, shoreFirst) => {
+    render(<BottomNav devotionalHref="/devotionals/advent-01" shoreFirst={shoreFirst} />);
     expect(screen.getByRole("navigation").querySelector("[aria-current]")).toBeNull();
   });
 });
@@ -95,7 +94,7 @@ describe("BottomNav on the chat screen", () => {
   });
 
   it("keeps Devotional on the left even over a devotional page", () => {
-    render(<BottomNav devotionalHref="/devotionals/advent-01" variant="chat" onDevotional />);
+    render(<BottomNav devotionalHref="/devotionals/advent-01" variant="chat" shoreFirst />);
     expect(tabNames()).toEqual(["Devotional", "Bible", "Shore"]);
   });
 });

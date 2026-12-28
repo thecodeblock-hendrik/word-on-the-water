@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from "../lib/site.ts";
 
 /** The day the policy was last changed. Change it whenever the text below changes. */
-export const PRIVACY_UPDATED = "2026-12-27";
+export const PRIVACY_UPDATED = "2026-12-28";
 
 export type PolicyItem = { term: string; text: string };
 export type PolicySection = {
@@ -27,18 +27,20 @@ const POSTAL = "PO Box 6055, Port Elizabeth, Eastern Cape 6001";
  * The public privacy policy, written from docs/privacy.md (keep the two in step). It says only what
  * is true today: the weekly email sign-up, and email you send us. The Bible cookies are listed only
  * while the Bible reader is switched on, and the ESV, the Ask the Word chat and the videos are
- * described only while they are. The videos wording carries what YouTube's developer policies (III.A) ask for.
+ * described only while they are, as is the Bible study. The videos wording carries what YouTube's developer policies (III.A) ask for.
  */
 export function privacyPolicy({
   bibleEnabled,
   chatEnabled = false,
   videosEnabled = false,
   esvEnabled = false,
+  studiesEnabled = false,
 }: {
   bibleEnabled: boolean;
   chatEnabled?: boolean;
   videosEnabled?: boolean;
   esvEnabled?: boolean;
+  studiesEnabled?: boolean;
 }): PrivacyPolicy {
   return {
     title: "Privacy policy",
@@ -107,6 +109,14 @@ export function privacyPolicy({
                 },
               ]
             : []),
+          ...(studiesEnabled
+            ? [
+                {
+                  term: "Your Bible study answers",
+                  text: "What you write in a study is saved only on your device, in your browser's storage. It is never sent to us, so we cannot read it or get it back for you. You can copy it, or delete it from the study's page. Clearing your browser's data deletes it too, and a shared device shows it to whoever uses it next.",
+                },
+              ]
+            : []),
           {
             term: "Emails you send us",
             text: `If you email ${CONTACT_EMAIL}, it is ordinary email: it passes through our email host (Squarespace) to our own Gmail mailbox (Google). We keep it only as long as we need to answer you. Please do not send anything you would not want to put in an email.`,
@@ -134,6 +144,22 @@ export function privacyPolicy({
                 },
               ]
             : []),
+          ...(studiesEnabled
+            ? [
+                {
+                  term: "study-started",
+                  text: "That you have started the Bible study, so that its welcome is not shown again. It lasts a year.",
+                },
+                {
+                  term: "study-view",
+                  text: "Whether you read a study session in steps or on one page. It lasts a year.",
+                },
+                {
+                  term: "study-progress-...",
+                  text: "Which sessions of a study you have finished, so that they show as done. It holds only session numbers, and lasts a year.",
+                },
+              ]
+            : []),
           ...(videosEnabled
             ? [
                 {
@@ -145,6 +171,11 @@ export function privacyPolicy({
         ],
         closing: [
           "If you close the Add to Home Screen banner, your browser notes that until you leave the site. If you tell it you have already added the site, it notes that on your device so that the banner stays away. Neither note is ever sent to us.",
+          ...(studiesEnabled
+            ? [
+                "The Bible study also notes on your device that you chose Not now on its home screen advice, for 7 days, and, until you close the tab, the session to take you back to after you read a chapter. Neither is sent to us.",
+              ]
+            : []),
         ],
       },
       {

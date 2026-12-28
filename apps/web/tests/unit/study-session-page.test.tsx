@@ -1,0 +1,254 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import SessionPage, { generateMetadata } from "@/app/studies/[slug]/[session]/page";
+
+let view: string | undefined;
+let done: string | undefined;
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (name: string) => {
+      const value = name === "study-view" ? view : done;
+      return value ? { value } : undefined;
+    },
+  }),
+}));
+
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw new Error("not found");
+  },
+}));
+
+beforeEach(() => {
+  // The step 3 tests are about the whole session on one page.
+  view = "page";
+  done = undefined;
+  vi.stubEnv("STUDIES_ENABLED", "1");
+  vi.stubEnv("BIBLE_ENABLED", "1");
+  vi.stubEnv("ESV_ENABLED", "0");
+  vi.stubEnv("DEVOTIONAL_TODAY", "2026-12-05");
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
+
+const params = (session: string, slug = "who-then-is-this") => ({
+  params: Promise.resolve({ slug, session }),
+});
+const open = (session: string, search: Record<string, string> = {}, slug?: string) =>
+  SessionPage({ ...params(session, slug), searchParams: Promise.resolve(search) });
+const show = async (session: string, search?: Record<string, string>) =>
+  render(await open(session, search));
+const readIt = () => screen.queryByRole("link", { name: /^Read Mark/ });
+
+describe("a session page", () => {
+  it("is not found with studies off, or for an unknown session or study", async () => {
+    await expect(open("session-99")).rejects.toThrow("not found");
+    await expect(open("session-01", {}, "nothing")).rejects.toThrow("not found");
+    vi.stubEnv("STUDIES_ENABLED", "0");
+    await expect(open("session-01")).rejects.toThrow("not found");
+    await expect(generateMetadata(params("session-01"))).rejects.toThrow("not found");
+  });
+
+  it("shows every section in order, with a chip for each, and no group notes", async () => {
+    await show("session-01");
+    const names = [
+      "The Lineup",
+      "Read It",
+      "Conditions",
+      "Look Closer",
+      "The Word",
+      "Paddle Out",
+      "Pray",
+      "Go Deeper",
+    ];
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Called from the Water's Edge",
+    );
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(names);
+    const chips = screen.getByRole("navigation", { name: "Sections" }).querySelectorAll("a");
+    expect([...chips].map((a) => a.textContent)).toEqual(names);
+    for (const chip of chips) {
+      expect(document.querySelector(chip.getAttribute("href")!)).not.toBeNull();
+    }
+    expect(screen.queryByText(/Praying together/)).toBeNull();
+  });
+
+  it("opens the chapter in the BSB when the ESV is off, and says the quotes are ESV", async () => {
+    await show("session-01");
+    expect(readIt()).toHaveAttribute("href", "/bible/bsb/mark/1");
+    expect(screen.getByText(/quotes in this study are from the ESV/)).toBeInTheDocument();
+  });
+
+  it("has a short Read It label for the last session", async () => {
+    await show("session-16");
+    expect(readIt()).toHaveTextContent(/^Read Mark 16$/);
+    expect(readIt()).toHaveAttribute("href", "/bible/bsb/mark/16");
+  });
+
+  it.each([
+    ["session-14a", "/bible/esv/mark/14?v=1-31"],
+    ["session-14b", "/bible/esv/mark/14?v=32-72"],
+  ])("opens the ESV at the right verses for %s", async (session, href) => {
+    vi.stubEnv("ESV_ENABLED", "1");
+    vi.stubEnv("ESV_API_KEY", "k");
+    await show(session);
+    expect(readIt()).toHaveAttribute("href", href);
+    expect(screen.queryByText(/quotes in this study are from the ESV/)).toBeNull();
+  });
+
+  it("has no Read It link while the Bible reader is off", async () => {
+    vi.stubEnv("BIBLE_ENABLED", "0");
+    await show("session-01");
+    expect(readIt()).toBeNull();
+  });
+
+  it("shows the Crossway notice and the esv.org link", async () => {
+    await show("session-01");
+    expect(screen.getByText(/Crossway/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "www.esv.org" })).toBeInTheDocument();
+  });
+
+  it("links a related devotional only once it is published", async () => {
+    const related = () => screen.queryByRole("link", { name: /Related devotional/ });
+    await show("session-04");
+    expect(related()).toBeNull();
+    cleanup();
+    vi.stubEnv("DEVOTIONAL_TODAY", "2028-01-01");
+    await show("session-04");
+    expect(related()).toHaveAttribute("href", "/devotionals/wind-and-sea-01-who-then-is-this");
+  });
+
+  it("links the sessions on either side", async () => {
+    await show("session-01");
+    expect(screen.queryByRole("link", { name: /Previous session/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Next session/ })).toHaveAttribute(
+      "href",
+      "/studies/who-then-is-this/session-02",
+    );
+    cleanup();
+    await show("session-16");
+    expect(screen.queryByRole("link", { name: /Next session/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Previous session/ })).toHaveAttribute(
+      "href",
+      "/studies/who-then-is-this/session-15",
+    );
+  });
+});
+
+describe("a session in steps", () => {
+  beforeEach(() => {
+    view = undefined;
+  });
+  const step = (search: Record<string, string>) => show("session-01", search);
+  const shown = () => screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+  const link = (name: string) => screen.getByRole("link", { name });
+  const base = "/studies/who-then-is-this/session-01";
+
+  it("starts with the seven steps, their times and one button", async () => {
+    await step({});
+    const rows = screen.getByRole("list", { name: "The seven steps" }).children;
+    expect(rows).toHaveLength(7);
+    expect(rows[0]).toHaveTextContent("The Lineup");
+    expect(rows[0]).toHaveTextContent("2 min");
+    expect(link("Paddle out")).toHaveAttribute("href", `${base}?step=the-lineup`);
+    expect(shown()).toEqual([]);
+  });
+
+  it("shows one step, with Back, Next and how far along", async () => {
+    await step({ step: "conditions" });
+    expect(shown()).toEqual(["Conditions"]);
+    expect(screen.getByText("Conditions · 3 of 7")).toBeInTheDocument();
+    expect(link("Back")).toHaveAttribute("href", `${base}?step=read-it`);
+    expect(link("Next: Look Closer")).toHaveAttribute("href", `${base}?step=look-closer`);
+    expect(link("Close")).toHaveAttribute("href", base);
+  });
+
+  it("asks one Look Closer question at a time", async () => {
+    await step({ step: "look-closer", q: "2" });
+    expect(screen.getByText("Question 2 of 3")).toBeInTheDocument();
+    const asked = screen.getAllByRole("listitem").map((li) => li.textContent);
+    expect(asked).toEqual([expect.stringContaining("What amazed people")]);
+    expect(link("Skip for now")).toHaveAttribute("href", `${base}?step=look-closer&q=3`);
+    expect(link("Next question")).toHaveAttribute("href", `${base}?step=look-closer&q=3`);
+  });
+
+  it("ends on Pray, with Go Deeper and a button that finishes", async () => {
+    await step({ step: "pray" });
+    expect(shown()).toEqual(["Pray", "Go Deeper"]);
+    expect(screen.getByRole("button", { name: "Amen · finish" })).toBeInTheDocument();
+  });
+
+  it("keeps every section in the page for search engines", async () => {
+    const { container } = await step({ step: "conditions" });
+    expect(container.querySelectorAll("section")).toHaveLength(8);
+  });
+});
+
+describe("a finished session", () => {
+  const base = "/studies/who-then-is-this";
+  const banner = () => screen.queryByText(/^Completed ✓/);
+
+  it("shows this week's step, the memory verse and what is next", async () => {
+    view = undefined;
+    await show("session-01", { step: "done" });
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("You paddled out.");
+    expect(screen.getByText("Session 1 is done.")).toBeInTheDocument();
+    expect(screen.getByText("This week")).toBeInTheDocument();
+    expect(screen.getByText("Memory verse")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Not for the Strong Swimmers/ })).toHaveAttribute(
+      "href",
+      `${base}/session-02`,
+    );
+    expect(screen.getByRole("link", { name: "Back to the study" })).toHaveAttribute("href", base);
+    expect(screen.getByText(/Crossway/)).toBeInTheDocument();
+  });
+
+  it("ends differently after the last session", async () => {
+    await show("session-16", { step: "done" });
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("You made it to shore.");
+    expect(screen.getByText(/Truly this man was the Son of God/)).toBeInTheDocument();
+    expect(screen.queryByText("Up next")).toBeNull();
+  });
+
+  it("can be marked as done from the one-page view, once", async () => {
+    await show("session-01");
+    expect(screen.getByRole("button", { name: "Mark as done" })).toBeInTheDocument();
+    expect(banner()).toBeNull();
+    cleanup();
+    done = "session-01";
+    await show("session-01");
+    expect(screen.queryByRole("button", { name: "Mark as done" })).toBeNull();
+    expect(banner()).not.toBeNull();
+  });
+
+  it("says so when reopened, and offers to go through it again", async () => {
+    view = undefined;
+    done = "session-01";
+    await show("session-01");
+    expect(banner()).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Go through it again" })).toHaveAttribute(
+      "href",
+      `${base}/session-01?step=the-lineup`,
+    );
+  });
+});
+
+it("offers Copy my answers once on the completion screen, also on an iPhone", async () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue("(iPhone) Safari/604.1");
+  localStorage.setItem(
+    "wotw-study-answers:who-then-is-this",
+    JSON.stringify({ "session-01:look-closer:0.0": "Their nets" }),
+  );
+  await show("session-01", { step: "done" });
+  expect(screen.getByRole("complementary")).toHaveTextContent("Copy my answers");
+  expect(screen.getAllByRole("button", { name: "Copy my answers" })).toHaveLength(1);
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  localStorage.clear();
+});

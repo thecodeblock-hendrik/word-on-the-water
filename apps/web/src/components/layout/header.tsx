@@ -11,10 +11,16 @@ import { chat } from "@/content/chat";
 import { setTheme } from "@/lib/actions/theme";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
+import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 
 export function Header() {
-  const links = navLinks(isBibleEnabled(), isVideosEnabled());
+  const studies = isStudiesEnabled();
+  const links = navLinks(isBibleEnabled(), isVideosEnabled(), studies);
+  // With Bible study there are nine links, too many for 1024px: the menu stays until xl.
+  const fit = studies
+    ? { row: "xl:flex", bar: "xl:block", menu: "xl:hidden", follow: "xl:ml-0" as const }
+    : { row: "lg:flex", bar: "lg:block", menu: "lg:hidden", follow: "lg:ml-0" as const };
   const chatEnabled = isChatEnabled();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
@@ -28,7 +34,7 @@ export function Header() {
         </Link>
         <nav
           aria-label="Main"
-          className="ml-auto hidden gap-3 whitespace-nowrap font-ui text-[15px] lg:flex xl:gap-[22px]"
+          className={`ml-auto hidden gap-3 whitespace-nowrap font-ui text-[15px] ${fit.row} xl:gap-[22px]`}
         >
           {links.map((link) => (
             <NavLink
@@ -45,12 +51,13 @@ export function Header() {
             <ChatLauncher className="inline-flex min-h-11 items-center font-medium text-ink hover:text-accent-ink" />
           )}
         </nav>
-        <FollowCta />
-        <div className="hidden text-ink lg:block">
+        <FollowCta rowFrom={fit.follow} />
+        <div className={`hidden text-ink ${fit.bar}`}>
           <ThemeToggle saveTheme={setTheme} />
         </div>
         <MobileMenu
           links={[...links, INSTALL_LINK]}
+          hideAt={fit.menu}
           chat={chatEnabled}
           themeToggle={<ThemeToggle saveTheme={setTheme} />}
         />
@@ -58,7 +65,7 @@ export function Header() {
       <noscript>
         <nav
           aria-label="Main"
-          className="flex flex-wrap gap-x-5 border-t border-line pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] font-ui text-[15px] lg:hidden"
+          className={`flex flex-wrap gap-x-5 border-t border-line pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] font-ui text-[15px] ${fit.menu}`}
         >
           {links.map((link) => (
             <NavLink

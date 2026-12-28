@@ -31,6 +31,8 @@ describe("next.config file tracing", () => {
       "/bible/**": ["./content/bibles/**/*"],
       "/videos": ["./content/videos/*.yml", "./content/series/**/*"],
       "/videos/advent": ["./content/videos/*.yml", "./content/series/**/*"],
+      "/studies": ["./content/studies/**/*"],
+      "/studies/**": ["./content/studies/**/*"],
     });
   });
 

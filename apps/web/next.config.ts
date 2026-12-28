@@ -22,6 +22,8 @@ const devotionalFiles = [
 // The video pages also read the series art, to put its hash in the image address.
 const videoFiles = ["./content/videos/*.yml", "./content/series/**/*"];
 
+const studyFiles = ["./content/studies/**/*"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Hostnames besides localhost that may use the dev server, e.g. a phone on the same Wi-Fi.
@@ -42,6 +44,8 @@ const nextConfig: NextConfig = {
     "/bible/**": ["./content/bibles/**/*"],
     "/videos": videoFiles,
     "/videos/advent": videoFiles,
+    "/studies": studyFiles,
+    "/studies/**": studyFiles,
   },
   turbopack: {
     rules: {

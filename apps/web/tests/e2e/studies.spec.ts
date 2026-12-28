@@ -1,0 +1,332 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+// The second test server has the studies on; the main one has them off.
+const ON = "http://localhost:3102";
+const HOME = `${ON}/studies/who-then-is-this`;
+
+test("the study pages are not found while studies are off", async ({ page }) => {
+  for (const path of ["/studies", "/studies/who-then-is-this"]) {
+    expect((await page.goto(path))!.status(), path).toBe(404);
+  }
+});
+
+test("from the study list to the study home, with no CSP error", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.goto(`${ON}/studies`);
+  await page.getByRole("link", { name: /Who Then Is This/ }).click();
+  await expect(page).toHaveURL(HOME);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who Then Is This?");
+  await expect(page.getByRole("img", { name: "0 of 17 sessions done" })).toBeVisible();
+  expect(errors.filter((e) => e.includes("Content Security Policy"))).toEqual([]);
+});
+
+test("the study pages have no serious axe problem, in light and dark", async ({ page }) => {
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const url of [`${ON}/studies`, HOME]) {
+      await page.goto(url);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations
+          .filter((v) => v.impact === "serious" || v.impact === "critical")
+          .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+        `${scheme} ${url}`,
+      ).toEqual([]);
+    }
+  }
+});
+
+test("the study home does not scroll sideways at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(HOME);
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(375);
+});
+
+const SESSION = `${HOME}/session-01`;
+
+test("a session is readable without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(HOME);
+  await page.getByRole("link", { name: /Called from the Water's Edge/ }).click();
+  await expect(page).toHaveURL(SESSION);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(8);
+  await page
+    .getByRole("navigation", { name: "Sections" })
+    .getByRole("link", { name: "Pray" })
+    .click();
+  await expect(page.getByRole("heading", { name: "Pray" })).toBeInViewport();
+  await context.close();
+});
+
+test("Read It opens the chapter and Your study leads back", async ({ page }) => {
+  await page.goto(`${SESSION}?step=read-it`);
+  await page.getByRole("link", { name: /^Read Mark 1/ }).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await page.getByRole("link", { name: "Your study" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=read-it`);
+  await expect(page.getByRole("heading", { name: "Read It" })).toBeInViewport();
+});
+
+test("a session page has its own credit, no bottom bar and no sideways scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(SESSION);
+  await expect(page.locator("[data-bottom-nav]")).toHaveCount(0);
+  await expect(page.locator("body > footer")).toBeHidden();
+  await expect(page.getByRole("link", { name: "www.esv.org" })).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(375);
+});
+
+test("a session page has no serious axe problem, in light and dark", async ({ page }) => {
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(SESSION);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+      scheme,
+    ).toEqual([]);
+  }
+});
+
+test("an unknown session is not found", async ({ page }) => {
+  expect((await page.goto(`${HOME}/session-99`))!.status()).toBe(404);
+});
+
+test("Next, Back and the phone's Back button move one step, with focus on its heading", async ({
+  page,
+}) => {
+  await page.goto(SESSION);
+  await page.getByRole("link", { name: "Paddle out" }).click();
+  await expect(page.getByRole("heading", { name: "The Lineup" })).toBeFocused();
+  await page.getByRole("link", { name: "Next: Read It" }).click();
+  await expect(page.getByRole("heading", { name: "Read It" })).toBeFocused();
+  await page.getByRole("link", { name: "Next: Conditions" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=conditions`);
+  await page.goBack();
+  await expect(page).toHaveURL(`${SESSION}?step=read-it`);
+  await expect(page.getByRole("heading", { name: "Read It" })).toBeVisible();
+});
+
+test("answers survive a reload, never leave the device, and can be deleted", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (r) =>
+    sent.push(`${r.url()} ${r.postData() ?? ""} ${JSON.stringify(r.headers())}`),
+  );
+  await page.goto(`${SESSION}?step=look-closer`);
+  const box = page.getByRole("textbox", { name: /What were Simon/ });
+  await box.fill("Their nets and their father");
+  await page.reload();
+  await expect(box).toHaveValue("Their nets and their father");
+  await page.getByRole("link", { name: "Next question" }).click();
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(box).toHaveValue("Their nets and their father");
+  await page.getByRole("button", { name: "Delete my answers" }).click();
+  await page.getByRole("button", { name: "Yes, delete them" }).click();
+  await expect(box).toHaveValue("");
+  expect(sent.filter((r) => /nets|father/.test(r))).toEqual([]);
+});
+
+test("switching views stays on the same section and is remembered", async ({ page }) => {
+  await page.goto(`${SESSION}?step=the-word`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-word`);
+  await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
+  // The switch must be at hand while reading, or the place is lost on the way back up to it.
+  await page
+    .getByRole("navigation", { name: "Sections" })
+    .getByRole("link", { name: "The Word" })
+    .click();
+  // Wait out the smooth scroll: a reader taps once the section has come to rest near the top.
+  await expect
+    .poll(() => page.locator("#the-word").evaluate((s) => s.getBoundingClientRect().top))
+    .toBeLessThan(100);
+  await expect(page.getByRole("button", { name: "Steps" })).toBeInViewport();
+  await page.getByRole("button", { name: "Steps" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=the-word`);
+});
+
+test("a step has no serious axe problem and no sideways scroll at 375px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(`${SESSION}?step=look-closer`);
+    await expect(page.getByRole("textbox")).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+      scheme,
+    ).toEqual([]);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(375);
+  }
+});
+
+// The home screen app opens on the start page with no address bar, so the header is the way in.
+test("the header leads to the study, only while studies are on", async ({ page }) => {
+  const wide = page.viewportSize()!.width >= 1280;
+  const open = async () => {
+    if (!wide) await page.getByRole("button", { name: "Menu" }).click();
+  };
+  const link = page
+    .getByRole("navigation", { name: wide ? "Main" : "Main menu", exact: true })
+    .getByRole("link", { name: "Bible study" });
+  await page.goto("/");
+  await open();
+  await expect(link).toHaveCount(0);
+  await page.goto(`${ON}/`);
+  await open();
+  await link.click();
+  await expect(page).toHaveURL(`${ON}/studies`);
+});
+
+test("with the study on, the header fits at every width", async ({ page }) => {
+  for (const width of [375, 1024, 1279, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${ON}/`);
+    const over = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(over, `${width}px`).toBeLessThanOrEqual(0);
+    await expect(page.getByRole("button", { name: "Menu" })).toBeVisible({ visible: width < 1280 });
+    // Follow stays at the right hand end, beside the menu button or the theme toggle.
+    const follow = (await page.getByRole("link", { name: "Follow on Instagram" }).boundingBox())!;
+    expect(follow.x, `Follow at ${width}px`).toBeGreaterThan(width / 2);
+  }
+});
+
+test("finish a session, come back, and find the tick and the answers", async ({ page }) => {
+  await page.goto(`${SESSION}?step=look-closer`);
+  await page.getByRole("textbox", { name: /What were Simon/ }).fill("Their nets");
+  await page.goto(`${SESSION}?step=pray`);
+  await page.getByRole("button", { name: "Amen · finish" }).click();
+  await expect(page).toHaveURL(`${SESSION}?step=done`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("You paddled out.");
+  await expect(page.getByRole("button", { name: "Copy my answers" })).toBeVisible();
+  // The router swaps the title as the screen changes: wait for it, or axe can catch the gap.
+  await expect(page).toHaveTitle(/Called from the Water's Edge/);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(
+    violations
+      .filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => `${v.id} ${v.nodes[0]?.target} ${v.nodes[0]?.failureSummary}`),
+  ).toEqual([]);
+
+  await page.getByRole("link", { name: "Back to the study" }).click();
+  await expect(page.getByRole("img", { name: "1 of 17 sessions done" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Up next/ })).toHaveAttribute(
+    "href",
+    "/studies/who-then-is-this/session-02",
+  );
+  await page.getByRole("link", { name: /Called from the Water's Edge/ }).click();
+  await expect(page.getByText(/^Completed ✓/)).toBeVisible();
+  await expect(
+    page.getByText("Their nets", { exact: true }).filter({ visible: true }),
+  ).toBeVisible();
+});
+
+test.describe("on a first visit", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  const card = (page: Page) => page.getByRole("region", { name: "Who then is this?" });
+
+  test("the welcome shows on every visit until the study is started", async ({ page }) => {
+    await page.goto(HOME);
+    await expect(card(page)).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+
+    // Only looking at a session is not starting it.
+    await page.goto(SESSION);
+    await page.goto(HOME);
+    await expect(card(page)).toBeVisible();
+
+    await page.goto(SESSION);
+    await page.getByRole("link", { name: "Paddle out" }).click();
+    await expect(page).toHaveURL(`${SESSION}?step=the-lineup`);
+    await page.goto(HOME);
+    await expect(card(page)).toHaveCount(0);
+  });
+
+  test("Look around first goes down to the sessions and keeps the welcome", async ({ page }) => {
+    await page.goto(HOME);
+    await page.getByRole("link", { name: "Look around first" }).click();
+    await expect(page).toHaveURL(`${HOME}#sessions`);
+    await expect(page.getByRole("heading", { name: "By the lake" })).toBeInViewport();
+    await expect(card(page)).toHaveCount(1);
+  });
+
+  test.describe("with JavaScript off", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("Look around first still goes down to the sessions", async ({ page }) => {
+      await page.goto(HOME);
+      await page.getByRole("link", { name: "Look around first" }).click();
+      await expect(page).toHaveURL(`${HOME}#sessions`);
+      await expect(page.getByRole("heading", { name: "By the lake" })).toBeInViewport();
+    });
+  });
+});
+
+test.describe("on an iPhone that has not added the site", () => {
+  test.use({
+    storageState: { cookies: [], origins: [] },
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    viewport: { width: 375, height: 667 },
+  });
+
+  test("the study says to add it first, and the site banner stays away", async ({ page }) => {
+    const advice = page.getByRole("complementary", { name: "Keep the study one tap away" });
+    await page.goto(SESSION);
+    await expect(advice).toContainText("before you start");
+    await advice.getByRole("button", { name: "Not now" }).click();
+    await expect(advice).toHaveCount(0);
+
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(HOME);
+    await expect(advice).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await page.waitForTimeout(500);
+    await expect(page.getByRole("complementary", { name: "Add to Home Screen" })).toHaveCount(0);
+  });
+});
+
+test("the group guide downloads as a PDF from a session", async ({ page }) => {
+  await page.goto(SESSION);
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("link", { name: "A4" }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe("who-then-is-this-session-01-a4.pdf");
+});
+
+test("guide pages are not indexed, and nothing of them exists with studies off", async ({
+  page,
+  request,
+}) => {
+  const paths = [
+    "/studies/who-then-is-this/guide",
+    "/studies/who-then-is-this/session-01/guide",
+    "/studies/who-then-is-this/downloads/who-then-is-this-study-a4.pdf",
+  ];
+  for (const path of paths) expect((await request.get(path)).status(), path).toBe(404);
+  await page.goto(`${HOME}/session-01/guide`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("body > header")).toBeHidden();
+});

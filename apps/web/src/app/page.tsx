@@ -13,6 +13,7 @@ import { today } from "@/lib/devotionals/format";
 import { featured, loadContent } from "@/lib/devotionals/load";
 import { nextSeries, seasonWeeks } from "@/lib/devotionals/season";
 import { siteJsonLd } from "@/lib/seo";
+import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 
 // The home page is its own canonical address; everything else it inherits from the layout.
@@ -33,6 +34,7 @@ export default function Home() {
         weeks={seasonWeeks(devotionalSeries, devotionals, today(), devotional)}
         next={nextSeries(series, today())}
         videos={isVideosEnabled()}
+        studies={isStudiesEnabled()}
       />
       <Start chatEnabled={isChatEnabled()} />
       <BeliefsFounder />

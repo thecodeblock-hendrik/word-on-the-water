@@ -12,6 +12,7 @@ import { PassageSheet } from "@/components/bible/passage-sheet";
 import { Reader } from "@/components/bible/reader";
 import { RememberPassage } from "@/components/bible/remember-passage";
 import { RememberVersion } from "@/components/bible/remember-version";
+import { StudyReturn } from "@/components/study/study-return";
 import { VersionSwitcher } from "@/components/bible/version-switcher";
 import { VersionsProvider } from "@/components/bible/versions-context";
 import { type Book, type ChapterRef, findBook, hasChapter, neighbours } from "@/lib/bible/books";
@@ -157,7 +158,7 @@ export default async function BibleChapterPage(props: Props) {
             />
           )}
           <ChapterNav version={version.id} book={book} chapter={chapter}>
-            {isChatEnabled() ? <ChatReturn /> : <ShoreButton />}
+            <StudyReturn fallback={isChatEnabled() ? <ChatReturn /> : <ShoreButton />} />
           </ChapterNav>
         </div>
       </div>

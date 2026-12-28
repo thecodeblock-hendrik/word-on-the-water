@@ -1,11 +1,13 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "BIBLE_ENABLED=1 CHAT_ENABLED=1 DEVOTIONAL_TODAY=2026-12-05 SITE_URL=http://localhost:3200 pnpm start -p 3200",
+      "startServerCommand": "STUDIES_ENABLED=1 BIBLE_ENABLED=1 CHAT_ENABLED=1 DEVOTIONAL_TODAY=2026-12-05 SITE_URL=http://localhost:3200 pnpm start -p 3200",
       "startServerReadyPattern": "Ready",
       "url": [
         "http://localhost:3200/",
-        "http://localhost:3200/devotionals/advent-01-more-than-watchmen"
+        "http://localhost:3200/devotionals/advent-01-more-than-watchmen",
+        "http://localhost:3200/studies/who-then-is-this",
+        "http://localhost:3200/studies/who-then-is-this/session-01"
       ],
       "numberOfRuns": 3,
       "settings": {
@@ -65,6 +67,54 @@
         },
         {
           "matchingUrlPattern": "/devotionals/",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2000
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.05
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200
+              }
+            ]
+          },
+          "aggregationMethod": "median-run"
+        },
+        {
+          "matchingUrlPattern": "/studies/",
           "assertions": {
             "categories:performance": [
               "error",

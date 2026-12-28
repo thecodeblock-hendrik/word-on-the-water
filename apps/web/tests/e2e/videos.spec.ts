@@ -129,9 +129,10 @@ test("with videos off there is no way in", async ({ page }) => {
   expect(await (await page.request.get("/sitemap.xml")).text()).not.toContain("/videos");
 });
 
-test("the desktop header stays one row at 1024px with every link", async ({ page, isMobile }) => {
+test("the desktop header stays one row at 1280px with every link", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones use the menu");
-  await page.setViewportSize({ width: 1024, height: 800 });
+  // This server has the study on too, so the full row starts at 1280px.
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${ON}/`);
   await page.evaluate(() => document.fonts.ready);
   const header = page.getByRole("banner");
@@ -190,7 +191,12 @@ test("Decline is remembered for six months, and Play then asks before loading Yo
 
   await panel.getByRole("button", { name: "Allow and play" }).click();
   await expect(page.locator("iframe")).toHaveCount(1);
-  await expect.poll(async () => (await page.context().cookies(ON))[0].value).toBe("yes");
+  await expect
+    .poll(
+      async () =>
+        (await page.context().cookies(ON)).find((c) => c.name === "youtube-consent")?.value,
+    )
+    .toBe("yes");
   await expect(page.locator("iframe")).toHaveCount(1);
 });
 

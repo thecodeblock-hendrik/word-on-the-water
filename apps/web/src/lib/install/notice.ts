@@ -1,4 +1,4 @@
-/** When to offer "Add to Home Screen" (docs/bible_study_plan.md, step 8). */
+/** When to offer "Add to Home Screen" (intent/001-bible-study/plan.md, step 8). */
 
 const KEY = "install-notice";
 const ADDED = "added";

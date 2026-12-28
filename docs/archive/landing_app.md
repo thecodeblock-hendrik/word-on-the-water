@@ -237,7 +237,7 @@ in "Watch this week's reel" from Vercel Blob; "Watch on Instagram" appears once 
 ## 5. Timing
 
 The first Wind & Sea devotional is Saturday 2 January, the same day the Bible study is due
-([bible_study_plan.md](../bible_study_plan.md)). The branch is pushed only when the feature is complete,
+([plan.md](../../intent/001-bible-study/plan.md)). The branch is pushed only when the feature is complete,
 so nothing from this plan can go live before steps 1 to 7 are all done.
 
 ## 6. Later, not part of this design
