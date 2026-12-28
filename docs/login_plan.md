@@ -96,7 +96,7 @@ A `current_user` dependency reads the session cookie value forwarded by the BFF,
 
 How to work through the list:
 
-- One branch and one PR per step, names of 36 characters or fewer, Conventional Commits, one commit per logical chunk. Merge with `gh pr merge --squash --admin` only when every check is green.
+- One branch and one PR for the whole feature (see [ai_sdlc.md](../ai_sdlc.md)); the branch names below mark stages only. Conventional Commits, one commit per step. Merge with `gh pr merge --squash --admin` only when every check is green.
 - Tests first: write the test, show it failing for the right reason, then write the code.
 - Small increments: validate each box before the next. Python only through `uv run` and `uv add`. Stage named files, never `git add -A`.
 - **(Hendrik)** marks a step only he can do (production, DNS, real phones).

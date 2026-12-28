@@ -65,7 +65,7 @@ Overall: **large for this project, the biggest feature since launch**, but each 
 | C. Requests and sharing | Create, edit, delete, mark answered, share with chosen members, encrypted | Medium |
 | D. Compliance and docs | Privacy policy, threat model, ADRs, retention, account deletion, runbooks | Medium |
 
-Suggested order: decisions and documents first (done), then A, B and C, then D to launch. Google is a later slice. Each is its own PR, tests first, one branch per slice (names 36 characters or fewer).
+Suggested order: decisions and documents first (done), then A, B and C, then D to launch. Google is a later slice. Sign-in (slice A) is one feature with one PR, and slices B to D are another; tests first.
 
 ## How it would work
 
