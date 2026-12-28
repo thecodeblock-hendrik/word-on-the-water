@@ -217,6 +217,11 @@ The release depends on the review: all 17 sessions checked by 31 December. A cor
 - [ ] R8: download route and stale PDF tests
 - [ ] R9: notice tests and the quote count in `pnpm check:studies`
 - [ ] R10: entry point tests with the flag on and off
+- [ ] R11: unit and e2e tests for the welcome, completion screen and reopened session
+- [ ] R12: e2e that switching keeps the place and the choice survives a reload
+- [ ] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
+- [ ] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass
+- [ ] R15: tests for when the card shows, hides and returns; real iPhone check of the wording
 
 ---
 

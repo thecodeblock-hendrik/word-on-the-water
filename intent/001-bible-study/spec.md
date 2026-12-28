@@ -1,5 +1,5 @@
 # Spec: Bible study
-Source: intent.md   Status: draft   Skills applied: [none]
+Source: intent.md   Status: approved   Skills applied: [none]
 
 ## Requirements
 - R1: All 17 sessions load from markdown and YAML; a broken file fails with a clear message.
@@ -12,6 +12,11 @@ Source: intent.md   Status: draft   Skills applied: [none]
 - R8: Group guides download as PDF (A4 and US Letter), per session and whole study; a stale PDF fails the check.
 - R9: Session pages and guides show the Crossway notice and esv.org link; quoted verses stay within ESV limits (checked by a script).
 - R10: Menu link, landing card, sitemap and privacy text appear at release only.
+- R11: A welcome shows on the first visit; finishing shows a completion screen (different after session 16); a reopened session shows a "Completed" banner, the saved answers and "Go through it again".
+- R12: The reader can switch between Steps and One page and stays on the same section; the choice is kept in a cookie.
+- R13: "Read It" opens the chapter in the Bible reader (ESV, or BSB when the ESV is off; the right verses for 14a and 14b), with a "Your study" way back.
+- R14: Every study page meets WCAG 2.2 AA and works at 375px in both themes, respecting reduced motion.
+- R15: An "Add to Home Screen" card on the completion screen and study home warns iPhone users that Safari answers do not move to the installed app; it is hidden in the installed app, and "Not now" hides it for 7 days.
 
 ## Design
 See [plan.md](plan.md) sections 2 to 4 (routes, storage, fit with the app).
