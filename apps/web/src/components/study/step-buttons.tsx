@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { study as words } from "@/content/study";
 import { MarkDone } from "@/components/study/mark-done";
+import { PaddleOut } from "@/components/study/paddle-out";
 import { nextPlace, type Place, previousPlace, STEPS, stepQuery } from "@/lib/studies/steps";
 
 const main =
@@ -28,9 +29,9 @@ export function StepButtons({
   const previous = place && previousPlace(place, questions);
   const next = place ? nextPlace(place, questions) : { step: 0, q: 0 };
   const sameStep = next?.step === place?.step;
-  const first = again ? words.reopened.again : "Paddle out";
+  // With no place this is the intro, whose button is Paddle out unless the session is done.
   const label = !place
-    ? first
+    ? words.reopened.again
     : sameStep
       ? "Next question"
       : next
@@ -59,7 +60,9 @@ export function StepButtons({
             <span aria-hidden="true">←</span>
           </Link>
         )}
-        {next ? (
+        {next && !place && !again ? (
+          <PaddleOut href={`${path}${stepQuery(next)}`} className={main} />
+        ) : next ? (
           <Link href={`${path}${stepQuery(next)}`} className={main}>
             {label}
           </Link>

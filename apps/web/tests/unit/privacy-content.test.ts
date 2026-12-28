@@ -246,7 +246,7 @@ describe("the Bible study in the privacy policy", () => {
     for (const term of ["study-started", "study-view", "study-progress-..."]) {
       expect(cookies.find((c) => c.term === term)!.text).toMatch(/a year/);
     }
-    expect(cookies.find((c) => c.term === "study-later")!.text).toMatch(/close your browser/);
+    expect(cookies.map((c) => c.term)).not.toContain("study-later");
   });
 
   it("says answers stay on the device, are never sent to us, and can be deleted", () => {

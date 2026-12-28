@@ -1,10 +1,9 @@
 import Link from "next/link";
 
 import { study as words } from "@/content/study";
-import { dismissWelcome } from "@/lib/actions/study-welcome";
 
 /**
- * The study home's welcome, shown until a session has been opened: what this is and how it works.
+ * The study home's welcome, shown until the reader starts the study: what this is and how it works.
  * A card in the page rather than a pop-up, so it paints with the page and needs no JavaScript.
  */
 export function Welcome({ start }: { start: string }) {
@@ -37,11 +36,12 @@ export function Welcome({ start }: { start: string }) {
       >
         {welcome.start}
       </Link>
-      <form action={dismissWelcome} className="grid">
-        <button className="min-h-11 rounded-full border border-line px-5 font-ui font-semibold">
-          {words.lookAround}
-        </button>
-      </form>
+      <a
+        href="#sessions"
+        className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 font-ui font-semibold"
+      >
+        {words.lookAround}
+      </a>
     </section>
   );
 }

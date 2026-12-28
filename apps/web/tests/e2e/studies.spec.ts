@@ -245,40 +245,40 @@ test.describe("on a first visit", () => {
 
   const card = (page: Page) => page.getByRole("region", { name: "Who then is this?" });
 
-  test("the welcome shows on every visit until a session is opened", async ({ page }) => {
+  test("the welcome shows on every visit until the study is started", async ({ page }) => {
     await page.goto(HOME);
     await expect(card(page)).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
-    await page.reload();
+
+    // Only looking at a session is not starting it.
+    await page.goto(SESSION);
+    await page.goto(HOME);
     await expect(card(page)).toBeVisible();
 
     await page.goto(SESSION);
-    await expect
-      .poll(async () => (await page.context().cookies()).map((c) => c.name))
-      .toContain("study-started");
+    await page.getByRole("link", { name: "Paddle out" }).click();
+    await expect(page).toHaveURL(`${SESSION}?step=the-lineup`);
     await page.goto(HOME);
     await expect(card(page)).toHaveCount(0);
   });
 
-  test("Look around first puts it away until the browser closes", async ({ page }) => {
+  test("Look around first goes down to the sessions and keeps the welcome", async ({ page }) => {
     await page.goto(HOME);
-    await page.getByRole("button", { name: "Look around first" }).click();
-    await expect(card(page)).toHaveCount(0);
-    await page.reload();
-    await expect(card(page)).toHaveCount(0);
-    const later = (await page.context().cookies()).find((c) => c.name === "study-later")!;
-    expect(later.expires, "a session cookie has no expiry").toBe(-1);
+    await page.getByRole("link", { name: "Look around first" }).click();
+    await expect(page).toHaveURL(`${HOME}#sessions`);
+    await expect(page.getByRole("heading", { name: "By the lake" })).toBeInViewport();
+    await expect(card(page)).toHaveCount(1);
   });
 
   test.describe("with JavaScript off", () => {
     test.use({ javaScriptEnabled: false });
 
-    test("the welcome can still be put away", async ({ page }) => {
+    test("Look around first still goes down to the sessions", async ({ page }) => {
       await page.goto(HOME);
-      const welcome = page.getByRole("region", { name: "Who then is this?" });
-      await welcome.getByRole("button", { name: "Look around first" }).click();
-      await expect(welcome).toHaveCount(0);
+      await page.getByRole("link", { name: "Look around first" }).click();
+      await expect(page).toHaveURL(`${HOME}#sessions`);
+      await expect(page.getByRole("heading", { name: "By the lake" })).toBeInViewport();
     });
   });
 });

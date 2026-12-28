@@ -4,6 +4,7 @@ import { type ReactNode, useState, useSyncExternalStore } from "react";
 
 import { study as words } from "@/content/study";
 import { readAnswers, saveAnswer, subscribeAnswers } from "@/lib/studies/answers";
+import { markStarted } from "@/lib/studies/welcomed";
 
 const notYet = () => null;
 
@@ -38,6 +39,7 @@ export function AnswerBox({
           const kept = saveAnswer(study, id, text);
           setUnsaved(kept ? null : text);
           setSaved(kept);
+          if (text.trim()) markStarted();
         }}
         className="w-full rounded-[14px] border border-muted bg-surface p-3 font-ui text-base not-italic text-ink placeholder:text-muted"
       />

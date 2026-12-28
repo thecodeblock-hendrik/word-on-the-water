@@ -2,13 +2,14 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { AnswerBox } from "@/components/study/answer-box";
 import { CopyAnswers } from "@/components/study/copy-answers";
 import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
-import { MarkStarted } from "@/components/study/mark-started";
+import { StepButtons } from "@/components/study/step-buttons";
 import { Welcome } from "@/components/study/welcome";
 import { saveAnswer } from "@/lib/studies/answers";
 
-vi.mock("@/lib/actions/study-welcome", () => ({ dismissWelcome: vi.fn() }));
+vi.mock("@/lib/actions/study-done", () => ({ markSessionDone: vi.fn() }));
 
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Safari/604.1";
 const ANDROID = "Mozilla/5.0 (Linux; Android 10; K) Chrome/140.0 Mobile Safari/537.36";
@@ -123,19 +124,48 @@ describe("the welcome", () => {
   const start = "/studies/a/session-01";
 
   // A card in the page, not a pop-up: it paints with the page and works without JavaScript.
-  it("is part of the page, with a way in and a way past it", () => {
+  it("is part of the page, with a way in and a way down to the sessions", () => {
     render(<Welcome start={start} />);
     expect(screen.getByRole("region", { name: "Who then is this?" })).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByRole("link", { name: "Start session 1" })).toHaveAttribute("href", start);
-    expect(
-      screen.getByRole("button", { name: "Look around first" }).closest("form"),
-    ).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Look around first" })).toHaveAttribute(
+      "href",
+      "#sessions",
+    );
   });
 });
 
-// Opening any session counts as starting, however the reader got there.
-it("notes that the study has been started when a session is opened", () => {
-  render(<MarkStarted />);
-  expect(document.cookie).toContain("study-started=1");
+describe("what counts as starting the study", () => {
+  const started = () => document.cookie.includes("study-started=1");
+  const buttons = (place: { step: number; q: number } | null) => (
+    <StepButtons
+      study="a"
+      session="session-01"
+      path="/studies/a/session-01"
+      place={place}
+      questions={2}
+      again={false}
+    />
+  );
+
+  it("is pressing Paddle out", () => {
+    render(buttons(null));
+    expect(started()).toBe(false);
+    fireEvent.click(screen.getByRole("link", { name: "Paddle out" }));
+    expect(started()).toBe(true);
+  });
+
+  it("is writing an answer, but not an empty one", () => {
+    render(
+      <AnswerBox study="a" id="session-01-1">
+        A question
+      </AnswerBox>,
+    );
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "  " } });
+    expect(started()).toBe(false);
+    fireEvent.change(box, { target: { value: "Their nets" } });
+    expect(started()).toBe(true);
+  });
 });

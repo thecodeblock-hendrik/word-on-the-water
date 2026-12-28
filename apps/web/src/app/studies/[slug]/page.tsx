@@ -11,7 +11,7 @@ import { study as words } from "@/content/study";
 import { findStudy } from "@/lib/studies/find";
 import { questionGroups } from "@/lib/studies/questions";
 import { savedProgress } from "@/lib/studies/saved-progress";
-import { LATER_COOKIE, STARTED_COOKIE } from "@/lib/studies/welcomed";
+import { STARTED_COOKIE } from "@/lib/studies/welcomed";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,8 +29,7 @@ export default async function StudyPage({ params }: Props) {
   const study = findStudy((await params).slug);
   const { meta, sessions } = study;
   const done = await savedProgress(study);
-  const jar = await cookies();
-  const welcome = done.length === 0 && !jar.has(STARTED_COOKIE) && !jar.has(LATER_COOKIE);
+  const welcome = done.length === 0 && !(await cookies()).has(STARTED_COOKIE);
   return (
     <div className="mx-auto grid max-w-[640px] gap-6 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]">
       <header className="flex items-center justify-between gap-3">

@@ -16,7 +16,7 @@ export function SetPath({
     done,
   );
   return (
-    <div className="grid gap-5">
+    <div id="sessions" className="grid gap-5">
       {meta.sets.map((set) => (
         <section key={set.n} className="grid gap-2">
           <div>
