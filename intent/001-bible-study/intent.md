@@ -1,5 +1,5 @@
 # Intent: Bible study ("Who Then Is This?", Mark)
-Author: Hendrik Oosthuizen   Date: 2026-12-28   Status: draft
+Author: Hendrik Oosthuizen   Date: 2026-12-28   Status: accepted
 
 ## Problem
 The site has devotionals and a Bible reader, but no way to work through a book of the Bible over several sessions.
@@ -8,7 +8,7 @@ The site has devotionals and a Bible reader, but no way to work through a book o
 A reader on a phone starts session 1, answers or skips, finishes, returns days later, sees the tick and their answers, and can download a group guide. No answer ever leaves the device. All 17 sessions at once, targeted for Saturday 2 January 2027.
 
 ## Affected users and systems
-Individual readers and group leaders; `apps/web` only (content, pages, PDFs). No API or database change.
+Individual readers and group leaders, in a browser or the installed app (PWA). `apps/web` only (content, pages, PDFs). No API or database change.
 
 ## Constraints
 - No login; answers stay on the device.
@@ -20,8 +20,9 @@ Individual readers and group leaders; `apps/web` only (content, pages, PDFs). No
 Accounts and sync, crew mode, audio, reminders, offline use, a "My log" page.
 
 ## Open questions
-- Should the quotes stay ESV when the ESV reader is off? (assumed yes; the link falls back to the BSB)
-- Is 2 January still realistic? All 17 sessions need review and ESV quote checks first.
+None. Decided 2026-12-28:
+- The release stays 2 January 2027, although all 17 sessions still need review and ESV quote checks first.
+- The quotes stay ESV when the ESV reader is off; the "Read It" link falls back to the BSB.
 
 ## Source
-[bible_study_plan.md](../../docs/bible_study_plan.md), drafts in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/).
+[plan.md](plan.md), drafts in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/).

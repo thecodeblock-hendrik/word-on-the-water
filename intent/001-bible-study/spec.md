@@ -14,7 +14,7 @@ Source: intent.md   Status: draft   Skills applied: [none]
 - R10: Menu link, landing card, sitemap and privacy text appear at release only.
 
 ## Design
-See [bible_study_plan.md](../../docs/bible_study_plan.md) sections 2 to 4 (routes, storage, fit with the app).
+See [plan.md](plan.md) sections 2 to 4 (routes, storage, fit with the app).
 
 ## How each constraint is met
 | Constraint | Met by |
@@ -25,7 +25,7 @@ See [bible_study_plan.md](../../docs/bible_study_plan.md) sections 2 to 4 (route
 | Hidden until ready | `STUDIES_ENABLED` (R2) |
 
 ## Open questions from the intent
-ESV quotes with the reader off: assumed to stay.
+None. The quotes stay ESV when the reader is off (decided 2026-12-28).
 
 ## Areas of concern
 - Safari can delete `localStorage` after about seven days without a visit, so answers may be lost (owner: Hendrik, accepted 2026-12-26)
