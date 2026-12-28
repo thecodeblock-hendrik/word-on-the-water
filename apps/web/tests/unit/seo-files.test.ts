@@ -114,3 +114,20 @@ describe("sitemap.xml", () => {
     );
   });
 });
+
+describe("the study in the sitemap", () => {
+  const study = "https://wordonthewater.net/studies";
+
+  it("is left out while studies are off", async () => {
+    vi.stubEnv("STUDIES_ENABLED", "0");
+    expect((await urls("2027-01-02")).filter((url) => url.startsWith(study))).toEqual([]);
+  });
+
+  it("lists the list, the study home and the 17 sessions, but no guide page", async () => {
+    vi.stubEnv("STUDIES_ENABLED", "1");
+    const listed = (await urls("2027-01-02")).filter((url) => url.startsWith(study));
+    expect(listed).toHaveLength(19);
+    expect(listed).toContain(`${study}/who-then-is-this/session-14a`);
+    expect(listed.filter((url) => url.includes("guide"))).toEqual([]);
+  });
+});

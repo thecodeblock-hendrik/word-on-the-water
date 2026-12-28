@@ -7,6 +7,8 @@ import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
 import { Welcome } from "@/components/study/welcome";
 import { saveAnswer } from "@/lib/studies/answers";
 
+vi.mock("@/lib/actions/study-welcome", () => ({ dismissWelcome: vi.fn() }));
+
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Safari/604.1";
 const ANDROID = "Mozilla/5.0 (Linux; Android 10; K) Chrome/140.0 Mobile Safari/537.36";
 const groups = [
@@ -117,36 +119,23 @@ describe("Copy my answers", () => {
 });
 
 describe("the welcome", () => {
-  it("opens, and is remembered once closed", () => {
-    HTMLDialogElement.prototype.showModal = function () {
-      this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function () {
-      this.open = false;
-      this.dispatchEvent(new Event("close"));
-    };
-    render(<Welcome start="/studies/a/session-01" />);
-    expect(screen.getByRole("dialog", { name: "Who then is this?" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Start session 1" })).toHaveAttribute(
-      "href",
-      "/studies/a/session-01",
-    );
-    expect(document.cookie).not.toContain("study-welcomed");
-    fireEvent.click(screen.getByRole("button", { name: "Look around first" }));
-    expect(document.cookie).toContain("study-welcomed=1");
-    expect(screen.queryByRole("dialog")).toBeNull();
-  });
-});
+  const start = "/studies/a/session-01";
 
-// A browser fires "close" a moment after the dialog goes, and a quick reload can beat it.
-it("remembers the welcome as it is closed, without waiting for the close event", () => {
-  HTMLDialogElement.prototype.showModal = function () {
-    this.open = true;
-  };
-  HTMLDialogElement.prototype.close = function () {
-    this.open = false;
-  };
-  render(<Welcome start="/studies/a/session-01" />);
-  fireEvent.click(screen.getByRole("button", { name: "Look around first" }));
-  expect(document.cookie).toContain("study-welcomed=1");
+  // A card in the page, not a pop-up: it paints with the page and works without JavaScript.
+  it("is part of the page, with a way in and a way past it", () => {
+    render(<Welcome start={start} />);
+    expect(screen.getByRole("region", { name: "Who then is this?" })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("link", { name: "Start session 1" })).toHaveAttribute("href", start);
+    expect(
+      screen.getByRole("button", { name: "Look around first" }).closest("form"),
+    ).not.toBeNull();
+    expect(document.cookie).not.toContain("study-welcomed");
+  });
+
+  it("is remembered once the reader starts", () => {
+    render(<Welcome start={start} />);
+    fireEvent.click(screen.getByRole("link", { name: "Start session 1" }));
+    expect(document.cookie).toContain("study-welcomed=1");
+  });
 });

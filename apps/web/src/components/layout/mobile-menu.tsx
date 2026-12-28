@@ -20,7 +20,7 @@ function useHydrated() {
 }
 
 /**
- * Menu for screens below lg. Non-modal, so the button stays usable and toggles it.
+ * Menu for small screens: `hideAt` is the class that hides it once the header row fits. Non-modal, so the button stays usable and toggles it.
  * Esc, the button or choosing a link or switching the theme closes it, and focus returns to the button.
  * It scrolls when the screen is too short for it (a phone on its side).
  * The theme toggle sits at the foot of the panel, because the header bar has no room for it here.
@@ -29,11 +29,13 @@ export function MobileMenu({
   links,
   chat = false,
   themeToggle,
+  hideAt,
 }: {
   links: readonly NavItem[];
   /** Add Ask the Word after the links. */
   chat?: boolean;
   themeToggle: ReactNode;
+  hideAt: string;
 }) {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
@@ -43,7 +45,7 @@ export function MobileMenu({
       <Dialog.Trigger
         ref={trigger}
         aria-label="Menu"
-        className={`inline-flex size-11 flex-none items-center justify-center rounded-sm border-[1.5px] border-line text-ink lg:hidden ${hydrated ? "" : "invisible"}`}
+        className={`inline-flex size-11 flex-none items-center justify-center rounded-sm border-[1.5px] border-line text-ink ${hideAt} ${hydrated ? "" : "invisible"}`}
       >
         <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
           <path
@@ -64,7 +66,7 @@ export function MobileMenu({
           event.preventDefault();
           trigger.current?.focus({ preventScroll: true });
         }}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem-env(safe-area-inset-top))] animate-menu-in overflow-y-auto overscroll-contain border-b border-line bg-bg px-4 pb-4 pt-2 shadow-menu lg:hidden"
+        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem-env(safe-area-inset-top))] animate-menu-in overflow-y-auto overscroll-contain border-b border-line bg-bg px-4 pb-4 pt-2 shadow-menu ${hideAt}`}
       >
         <Dialog.Title className="sr-only">Menu</Dialog.Title>
         <nav aria-label="Main menu" className="grid">

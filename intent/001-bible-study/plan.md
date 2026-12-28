@@ -1,7 +1,7 @@
 # Plan: Bible study (from intent.md 2026-12-28)
 Status: approved
 
-**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 6 (content, pages, stepper, private answers, progress, completion, welcome and PDF guides) are built, behind the flag.
+**Target: live on Saturday 2 January 2027**, with the Wind & Sea series, all 17 sessions at once. **Tick each box in section 6 as it is done.** Done so far: the plan and drafts (#218) and the Add to Home Screen banner (#219); steps 1 to 6 (content, pages, stepper, private answers, progress, completion, welcome and PDF guides) are built, behind the flag. Step 7's code is in; what is left is the release itself.
 
 Source material, in [word-on-the-water-mark-study](../../docs/word-on-the-water-mark-study/):
 
@@ -129,14 +129,14 @@ Brought forward from step 7 after the phone check: the "Bible study" link in the
 - [x] Different completion text after session 16
 - [x] Reopened session: "Completed" banner, saved answers, "Go through it again"
 - [x] "Copy my answers" on the completion screen
-- [x] Welcome dialog on the first visit
+- [x] Welcome on the first visit (a card since step 7)
 - [x] "Add to Home Screen" card on the completion screen and study home ([design](../../docs/design/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
 - [x] Session intro note above "Paddle out" (iPhone and iPad in a browser, no answers yet): add to the home screen before you start, with "Show me how" and "Not now"
 - [x] Card and note say "add it before you start" with no answers, and "Copy my answers" first once answers are saved
 - [x] Card hidden when opened from the home screen; "Not now" hides it for 7 days
 - [x] e2e: finish a session, return, see the tick and answers
-- [ ] `make lint typecheck test e2e` passes
-- [ ] Committed and pushed; CI green on the draft pull request
+- [x] `make lint typecheck test e2e` passes
+- [x] Committed and pushed; CI green on the draft pull request
 
 As built: the home screen card and note show on iPhone and iPad browsers only (Android has the site's own banner, which now stays off the study home on iPhone and iPad alone). On the completion screen "Copy my answers" is the screen's own button, not repeated in the card. "Copy my answers" copies every answer in the study. For step 7: from 1024px wide (an iPad held sideways) the header has no study link.
 
@@ -154,27 +154,33 @@ As built: the home screen card and note show on iPhone and iPad browsers only (A
 - [x] Download route that respects the flag, with the files traced in `next.config.ts`
 - [x] Download buttons on the intro, completion screen and study home
 - [ ] Open a sample on iPhone, Android and a computer, in the browser and in the installed app; print one page on paper
-- [ ] `make lint typecheck test e2e` passes
-- [ ] Committed and pushed; CI green on the draft pull request
+- [x] `make lint typecheck test e2e` passes
+- [x] Committed and pushed; CI green on the draft pull request
 
 As built: the hash covers each session file, `study.yml` and the cover wording, so a change to the guide's layout needs `pnpm make:guides` by hand. A unit test runs the same check as `check:studies`, so CI fails on a stale or missing PDF. `make:guides` reads a running production build (start it with `STUDIES_ENABLED=1` and `ESV_ENABLED=0`). A session's guide is four A4 pages; the 36 files are 7 MB.
 
 ### Step 7: Release
 
-- [ ] "Bible study" link in the header and menu, shown only with the flag on
-- [ ] Landing page card; measure the JavaScript budget (about 330 bytes spare)
-- [ ] Sitemap, page metadata, canonical URLs
-- [ ] Privacy policy (`src/content/privacy.ts`, new date) and `docs/privacy.md`
-- [ ] Threat model: the new cookies and device storage
-- [ ] Add the study home and one session to `lighthouserc.json`, with the flag on
-- [ ] Update `CLAUDE.md` and `README.md`
-- [ ] `make lint typecheck test e2e` and `pnpm check:studies` pass
+- [x] "Bible study" link in the header and menu, shown only with the flag on
+- [x] Landing page card; measure the JavaScript budget (about 330 bytes spare)
+- [x] Sitemap, page metadata, canonical URLs
+- [x] Privacy policy (`src/content/privacy.ts`, new date) and `docs/privacy.md`
+- [x] Threat model: the new cookies and device storage
+- [x] Add the study home and one session to `lighthouserc.json`, with the flag on
+- [x] Update `CLAUDE.md` and `README.md`
+- [x] `make lint typecheck test e2e` and `pnpm check:studies` pass
 - [ ] Pull request green and merged
 - [ ] Set `STUDIES_ENABLED=1` in the Vercel `wotw-web` project (Hendrik)
 - [ ] Promote the production deployment (Hendrik)
 - [ ] Smoke test on the live site: finish session 1 on a real phone, download a PDF
 - [ ] VoiceOver or TalkBack pass through one session
 - [ ] Note the result here
+
+As built (28 December):
+- Header: nine links do not fit at 1024px, so while studies are on the menu button stays until 1280px (Hendrik's choice). With studies off nothing changes.
+- The welcome is a card on the study home, not a pop-up (Hendrik's choice). The pop-up painted only once the script ran: Lighthouse measured 3.8s on a first visit against a 2s budget, and the card measures 1.7s. It is put away by a Server Action, so it works without JavaScript, and it goes once a session is done.
+- Landing page JavaScript with studies on: unchanged (168,790 bytes, 170 spare).
+- Lighthouse run locally puts the devotional page at 2.2s with studies on or off; CI passes it.
 
 ### Step 8: Site-wide Add to Home Screen banner (built first, decided 26 December)
 
@@ -227,7 +233,7 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [x] R7: unit tests for delete and copy
 - [x] R8: download route and stale PDF tests
 - [x] R9: notice tests and the quote count in `pnpm check:studies`
-- [ ] R10: entry point tests with the flag on and off
+- [x] R10: entry point tests with the flag on and off
 - [x] R11: unit and e2e tests for the welcome, completion screen and reopened session
 - [x] R12: e2e that switching keeps the place and the choice survives a reload
 - [x] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back

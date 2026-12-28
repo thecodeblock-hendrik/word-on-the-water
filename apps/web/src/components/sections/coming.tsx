@@ -19,6 +19,7 @@ export function Coming({
   weeks,
   next,
   videos = false,
+  studies = false,
 }: {
   devotional: Devotional;
   series: Series;
@@ -28,9 +29,11 @@ export function Coming({
   next?: Series;
   /** Replace the last offer with the way in to the videos. */
   videos?: boolean;
+  /** Replace the planned teaching series with the way in to the Bible study. */
+  studies?: boolean;
 }) {
   const [teaching, audio] = coming.offers;
-  const later: Offer[] = [teaching, videos ? coming.videos : audio];
+  const later: Offer[] = [studies ? coming.study : teaching, videos ? coming.videos : audio];
   const full = weeks.filter((week) => week.devotional).length === series.outline.length;
   return (
     <section id="coming" aria-labelledby="coming-h" className={sectionSpace}>

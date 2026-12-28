@@ -74,6 +74,13 @@ export const coming = {
       body: "Short readings recorded at the beach for the drive to the coast.",
     },
   ],
+  /** Takes the place of the first offer while studies are on. */
+  study: {
+    status: "Start any time",
+    title: "Bible study: Who Then Is This?",
+    body: "A walk through Mark from the water, in 17 short sessions.",
+    link: { label: "Start the study", href: "/studies" } satisfies Link,
+  },
   /** Takes the place of the last offer while videos are on. */
   videos: {
     status: "Watch now",

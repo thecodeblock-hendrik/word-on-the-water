@@ -150,8 +150,8 @@ describe("the videos in the policy", () => {
     expect(text).toContain("Hosts the site and our reels");
   });
 
-  it("is dated 27 December 2026", () => {
-    expect(PRIVACY_UPDATED).toBe("2026-12-27");
+  it("is dated 28 December 2026", () => {
+    expect(PRIVACY_UPDATED).toBe("2026-12-28");
   });
 
   it("changes nothing in the text while videos are off", () => {
@@ -228,5 +228,32 @@ describe("the ESV in the privacy policy", () => {
     expect(text).toMatch(/our server/i);
     expect(text).toContain("Crossway");
     expect(text).toMatch(/nothing about you/i);
+  });
+});
+
+describe("the Bible study in the privacy policy", () => {
+  const text = (studiesEnabled: boolean) =>
+    JSON.stringify(privacyPolicy({ bibleEnabled: false, studiesEnabled }));
+
+  it("says nothing about it while studies are off", () => {
+    expect(text(false)).not.toMatch(/study/i);
+  });
+
+  it("names every cookie the study sets and how long it lasts", () => {
+    const cookies = privacyPolicy({ bibleEnabled: false, studiesEnabled: true }).sections.find(
+      (s) => s.id === "cookies",
+    )!.items!;
+    for (const term of ["study-welcomed", "study-view", "study-progress-..."]) {
+      expect(cookies.find((c) => c.term === term)!.text).toMatch(/a year/);
+    }
+  });
+
+  it("says answers stay on the device, are never sent to us, and can be deleted", () => {
+    const item = privacyPolicy({ bibleEnabled: false, studiesEnabled: true })
+      .sections.find((s) => s.id === "what-we-collect")!
+      .items!.find((i) => i.term === "Your Bible study answers")!;
+    expect(item.text).toMatch(/only on your device/);
+    expect(item.text).toMatch(/never sent to us/);
+    expect(item.text).toMatch(/delete/i);
   });
 });

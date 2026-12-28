@@ -177,12 +177,14 @@ test("a step has no serious axe problem and no sideways scroll at 375px", async 
   }
 });
 
-// The home screen app opens on the start page with no address bar, so the menu is the way in.
-test("the phone menu leads to the study, only while studies are on", async ({ page }) => {
-  test.skip(page.viewportSize()!.width >= 1024, "the desktop header has no study link yet");
-  const open = () => page.getByRole("button", { name: "Menu" }).click();
+// The home screen app opens on the start page with no address bar, so the header is the way in.
+test("the header leads to the study, only while studies are on", async ({ page }) => {
+  const wide = page.viewportSize()!.width >= 1280;
+  const open = async () => {
+    if (!wide) await page.getByRole("button", { name: "Menu" }).click();
+  };
   const link = page
-    .getByRole("navigation", { name: "Main menu", exact: true })
+    .getByRole("navigation", { name: wide ? "Main" : "Main menu", exact: true })
     .getByRole("link", { name: "Bible study" });
   await page.goto("/");
   await open();
@@ -191,6 +193,21 @@ test("the phone menu leads to the study, only while studies are on", async ({ pa
   await open();
   await link.click();
   await expect(page).toHaveURL(`${ON}/studies`);
+});
+
+test("with the study on, the header fits at every width", async ({ page }) => {
+  for (const width of [375, 1024, 1279, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${ON}/`);
+    const over = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(over, `${width}px`).toBeLessThanOrEqual(0);
+    await expect(page.getByRole("button", { name: "Menu" })).toBeVisible({ visible: width < 1280 });
+    // Follow stays at the right hand end, beside the menu button or the theme toggle.
+    const follow = (await page.getByRole("link", { name: "Follow on Instagram" }).boundingBox())!;
+    expect(follow.x, `Follow at ${width}px`).toBeGreaterThan(width / 2);
+  }
 });
 
 test("finish a session, come back, and find the tick and the answers", async ({ page }) => {
@@ -226,19 +243,27 @@ test("finish a session, come back, and find the tick and the answers", async ({ 
 test.describe("on a first visit", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("the welcome shows once", async ({ page }) => {
+  test("the welcome shows until it is put away", async ({ page }) => {
     await page.goto(HOME);
-    const welcome = page.getByRole("dialog", { name: "Who then is this?" });
+    const welcome = page.getByRole("region", { name: "Who then is this?" });
     await expect(welcome).toBeVisible();
-    // It opens at the top, not scrolled down to its first link.
-    await expect(welcome.getByRole("heading", { name: "Who then is this?" })).toBeInViewport();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
     await welcome.getByRole("button", { name: "Look around first" }).click();
-    await expect(welcome).toBeHidden();
+    await expect(welcome).toHaveCount(0);
     await page.reload();
-    await page.waitForLoadState("networkidle");
-    await expect(welcome).toBeHidden();
+    await expect(welcome).toHaveCount(0);
+  });
+
+  test.describe("with JavaScript off", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("the welcome can still be put away", async ({ page }) => {
+      await page.goto(HOME);
+      const welcome = page.getByRole("region", { name: "Who then is this?" });
+      await welcome.getByRole("button", { name: "Look around first" }).click();
+      await expect(welcome).toHaveCount(0);
+    });
   });
 });
 

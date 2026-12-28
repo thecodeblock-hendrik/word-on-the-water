@@ -5,6 +5,7 @@ import { PRIVACY_UPDATED, privacyPolicy } from "@/content/privacy";
 import { formatDate } from "@/lib/devotionals/format";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
+import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 import { esvConfig } from "@/lib/esv/config";
 
@@ -44,6 +45,7 @@ export default function PrivacyPage() {
     chatEnabled: isChatEnabled(),
     videosEnabled: isVideosEnabled(),
     esvEnabled: esvConfig() !== null,
+    studiesEnabled: isStudiesEnabled(),
   });
   return (
     <article className="mx-auto max-w-[1080px] py-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:py-16">

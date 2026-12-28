@@ -162,6 +162,16 @@ Our web server asks Crossway's API for a chapter when a visitor opens it. No vis
 | ESV4 | Crossway is slow, down or cancels the key | 5 second timeout, no retry, a link to the chapter on esv.org; unsetting `ESV_ENABLED` turns the ESV off | Done. Proof: `tests/unit/esv-source.test.ts` |
 | ESV5 | We break Crossway's terms (storage, page limits, notice) | Nothing cached or stored; one chapter a page; six chapters over half their book are not shown; notice and link in the reader | Done. Proof: `tests/unit/esv-source.test.ts`, `esv-page.test.tsx` |
 
+### New in the Bible study (feature 001, behind `STUDIES_ENABLED`, [ADR 0015](adr/0015-bible-study-on-device.md))
+
+| Threat | Mitigation | Status |
+|---|---|---|
+| Answers (possibly special category data) reach the server, logs, analytics or Sentry | Answers live only in `localStorage`; the answer boxes are in no form and have no `name`; a browser test fails if any request carries the text | Done |
+| Someone else reads the answers on a shared device, or a script on the page does | Accepted for a shared device and said in the privacy policy, with delete on the study page. The nonce CSP limits scripts; answers are shown as text, never as HTML | Accepted, Done |
+| A crafted cookie or address changes what the server does | `study-progress-*`, `study-view` and `?step=` are read against known session ids and step names, anything else is ignored; the two Server Actions check the study and session | Done |
+| The download address reads another file | Only the file names a study should have are served; anything else is a 404 | Done |
+| The way back after Read It sends the reader off site | Only a path beginning with a single `/` is used | Done |
+
 ### Denial of service
 
 | ID | Threat | Mitigation | Status |
