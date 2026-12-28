@@ -16,7 +16,7 @@ Source: intent.md   Status: approved   Skills applied: [none]
 - R12: The reader can switch between Steps and One page and stays on the same section; the choice is kept in a cookie.
 - R13: "Read It" opens the chapter in the Bible reader (ESV, or BSB when the ESV is off; the right verses for 14a and 14b), with a "Your study" way back.
 - R14: Every study page meets WCAG 2.2 AA and works at 375px in both themes, respecting reduced motion.
-- R15: An "Add to Home Screen" card on the completion screen and study home warns iPhone users that Safari answers do not move to the installed app; it is hidden in the installed app, and "Not now" hides it for 7 days.
+- R15: "Add to Home Screen" advice appears on the session intro (iPhone and iPad in a browser, before any answer is saved), the study home and the completion screen. It tells iPhone users to add the site before they start, or, once answers are saved, that they stay in Safari and to use "Copy my answers" first. It never blocks starting a session, it is hidden in the installed app, and "Not now" hides it for 7 days.
 
 ## Design
 See [plan.md](plan.md) sections 2 to 4 (routes, storage, fit with the app).

@@ -131,6 +131,8 @@ Brought forward from step 7 after the phone check: the "Bible study" link in the
 - [ ] "Copy my answers" on the completion screen
 - [ ] Welcome dialog on the first visit
 - [ ] "Add to Home Screen" card on the completion screen and study home ([design](../../docs/design/pwa_notice.html), option A), with the iPhone steps, the warning that Safari answers do not move across, and "Copy my answers"
+- [ ] Session intro note above "Paddle out" (iPhone and iPad in a browser, no answers yet): add to the home screen before you start, with "Show me how" and "Not now"
+- [ ] Card and note say "add it before you start" with no answers, and "Copy my answers" first once answers are saved
 - [ ] Card hidden when opened from the home screen; "Not now" hides it for 7 days
 - [ ] e2e: finish a session, return, see the tick and answers
 - [ ] `make lint typecheck test e2e` passes
@@ -226,7 +228,7 @@ The 17 session reviews and ESV quote checks are done (reported 28 December). A l
 - [x] R12: e2e that switching keeps the place and the choice survives a reload
 - [x] R13: unit tests for the chapter link (ESV on and off, 14a and 14b); e2e for Read It and back
 - [ ] R14: axe on each study page; checks at 375px in Dawn patrol and Night swell and with reduced motion; VoiceOver or TalkBack pass
-- [ ] R15: tests for when the card shows, hides and returns; real iPhone check of the wording
+- [ ] R15: tests for when the card and note show, what they say, hide and return; real iPhone check of the wording
 
 ---
 
@@ -264,7 +266,7 @@ Design notes. Section numbers are from the original plan.
 
 ### One limit to accept
 
-Safari on iPhone can delete `localStorage` for a site not visited in about seven days of browser use. A self-paced study is exactly that case. Installed home-screen apps are far less affected, and the server-set progress cookie is not capped in the same way. So in version 1 **ticks should survive, answers might not** (accepted 26 December). Say so beside the answer boxes ("Saved on this device only"), and offer "Copy my answers" on the completion screen. Adding the site to the home screen helps only **before** answers are written: on iPhone the home screen app gets a one-time copy of cookies but not of `localStorage`, so someone who adds it later keeps the ticks and sees empty answers. The notice must say so. Real durability needs accounts, which can reuse the planned magic-link sign-in ([login_plan.md](../../docs/login_plan.md)). Verify the current Safari behaviour on a real phone in step 4.
+Safari on iPhone can delete `localStorage` for a site not visited in about seven days of browser use. A self-paced study is exactly that case. Installed home-screen apps are far less affected, and the server-set progress cookie is not capped in the same way. So in version 1 **ticks should survive, answers might not** (accepted 26 December). Say so beside the answer boxes ("Saved on this device only"), and offer "Copy my answers" on the completion screen. Adding the site to the home screen helps only **before** answers are written: on iPhone the home screen app gets a one-time copy of cookies but not of `localStorage`, so someone who adds it later keeps the ticks and sees empty answers. The notice must say so. Real durability needs accounts, which can reuse the planned magic-link sign-in ([login_plan.md](../../docs/login_plan.md)). Confirmed on an iPhone on 28 December: answers written in Safari do not appear in the home screen app. So the advice is also given on the session intro, before anything is written (R15). Whether the ticks cookie is copied is still to be checked, in step 5.
 
 ## 3. Pages
 
