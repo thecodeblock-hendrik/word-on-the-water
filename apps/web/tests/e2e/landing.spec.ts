@@ -49,3 +49,24 @@ for (const [width, height] of [
     await punch.click({ trial: true });
   });
 }
+
+for (const width of [375, 1280]) {
+  test(`the weeks make one swell, each wide enough to tap, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const boxes = await page.locator("#coming fieldset li svg").evaluateAll((els) =>
+      els.map((el) => {
+        const { left, right } = el.getBoundingClientRect();
+        return { left, right, week: el.closest("li")!.getBoundingClientRect().width };
+      }),
+    );
+    expect(boxes.length).toBeGreaterThan(1);
+    for (const [i, box] of boxes.entries()) {
+      expect(box.week).toBeGreaterThanOrEqual(44);
+      if (i > 0) expect(Math.abs(box.left - boxes[i - 1].right)).toBeLessThan(1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  });
+}

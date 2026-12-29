@@ -24,7 +24,7 @@ Each step: failing test first, then code, then `pnpm vitest run`, then one commi
 in the commit that finishes its step.
 
 - [x] 1. Footer Study group (R12 to R14).
-- [ ] 2. Swell chart (R5 to R9).
+- [x] 2. Swell chart (R5 to R9).
 - [ ] 3. Spacing, surf report band, reel band and cards (R1 to R4).
 - [ ] 4. "Start here" and beliefs bands (R10, R11).
 - [ ] 5. `make lint typecheck test e2e`.
@@ -56,9 +56,9 @@ in the commit that finishes its step.
 - [ ] R1: e2e at 375px: 56px from the end of "Faith that holds" to the report's heading
 - [ ] R2, R3: e2e: the report and reel bands are full width with their own backgrounds; screenshots
 - [ ] R4: unit: each card keeps its link; e2e: the button is full width at 375px
-- [ ] R5, R9: unit: the bar heights form one curve across the weeks; no numbers but week and date
-- [ ] R6, R7: existing unit tests for choosing and coming weeks, updated; screenshots
-- [ ] R8: e2e: each week is at least 44px wide, with no sideways page scroll
+- [x] R5, R9: unit: the bar heights form one curve across the weeks; no numbers but week and date
+- [x] R6, R7: existing unit tests for choosing and coming weeks, updated; screenshots
+- [x] R8: e2e: each week is at least 44px wide, with no sideways page scroll
 - [ ] R10, R11: e2e: both bands are full width at 375px; screenshots
 - [x] R12, R14: unit and e2e: the group and link with the study on, neither with it off
 - [x] R13: e2e: two columns on a phone, one row on desktop

@@ -5,7 +5,7 @@ import { report } from "@/content/landing";
 import { formatDateShort } from "@/lib/devotionals/format";
 import { pullQuote } from "@/lib/devotionals/pull-quote";
 import type { SeasonWeek } from "@/lib/devotionals/season";
-import { swellHeight, wavePath } from "@/lib/devotionals/swell";
+import { swellBars, swellHeight, wavePath } from "@/lib/devotionals/swell";
 
 /** One week's report. All are in the page, stacked; globals.css shows the chosen one. */
 function Report({ week, weeks }: { week: SeasonWeek; weeks: number }) {
@@ -55,10 +55,10 @@ function Report({ week, weeks }: { week: SeasonWeek; weeks: number }) {
 }
 
 const day =
-  "grid min-h-11 content-end justify-items-center gap-1.5 rounded-[18px] py-3 text-center font-ui text-xs font-bold md:text-[13px]";
+  "grid min-h-11 content-end justify-items-center gap-1.5 rounded-[14px] py-3 text-center font-ui text-xs font-bold md:text-[13px]";
 
-/** A week on the graph: its date, its wave and its number. A week still to come is an outline. */
-function Day({ week }: { week: SeasonWeek }) {
+/** A week on the graph: its date, its part of the swell and its number. A week to come is dashed. */
+function Day({ week, weeks }: { week: SeasonWeek; weeks: number }) {
   const out = Boolean(week.devotional);
   return (
     <>
@@ -66,18 +66,26 @@ function Day({ week }: { week: SeasonWeek }) {
         {!out && <span className="sr-only">Coming </span>}
         {formatDateShort(week.date)}
       </span>
+      {/* No gap at the sides, so the bars run on from one week into the next. */}
       <svg
-        viewBox="0 0 100 92"
+        viewBox="0 0 96 100"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="h-14 w-full md:h-[92px]"
+        className="h-[104px] w-full"
       >
-        <path
-          d={wavePath(swellHeight(week.number))}
-          strokeDasharray={out ? undefined : "5 5"}
-          vectorEffect="non-scaling-stroke"
-          className={out ? "fill-accent opacity-45" : "fill-none stroke-on-deep stroke-2"}
-        />
+        {swellBars(week.number, weeks).map((height, bar) => (
+          <rect
+            key={bar}
+            x={bar * 16 + 2}
+            y={100 - height}
+            width={12}
+            height={height}
+            rx={3}
+            strokeDasharray={out ? undefined : "3 2"}
+            vectorEffect="non-scaling-stroke"
+            className={out ? "fill-accent opacity-45" : "fill-none stroke-on-deep"}
+          />
+        ))}
       </svg>
       <span className="font-display text-2xl font-bold leading-none">{week.number}</span>
     </>
@@ -97,7 +105,7 @@ function Switcher({
   return (
     <fieldset className="min-w-0 bg-deep p-2 text-on-deep">
       <legend className="sr-only">Weeks in {series}</legend>
-      <ol className="grid list-none auto-cols-[minmax(42px,1fr)] grid-flow-col gap-0.5 overflow-x-auto md:gap-1">
+      <ol className="grid list-none auto-cols-[minmax(44px,1fr)] grid-flow-col overflow-x-auto">
         {weeks.map((week) => (
           <li key={week.number} className="relative grid">
             {week.devotional ? (
@@ -113,14 +121,14 @@ function Switcher({
                 />
                 <label
                   htmlFor={`week-${week.number}`}
-                  className={`${day} cursor-pointer peer-checked:bg-on-deep peer-checked:text-deep peer-checked:[&_path]:opacity-100 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:-outline-offset-[3px] peer-focus-visible:outline-accent`}
+                  className={`${day} cursor-pointer peer-checked:bg-on-deep peer-checked:text-deep peer-checked:[&_rect]:opacity-100 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:-outline-offset-[3px] peer-focus-visible:outline-accent`}
                 >
-                  <Day week={week} />
+                  <Day week={week} weeks={weeks.length} />
                 </label>
               </>
             ) : (
               <span className={`${day} opacity-70`}>
-                <Day week={week} />
+                <Day week={week} weeks={weeks.length} />
               </span>
             )}
           </li>
