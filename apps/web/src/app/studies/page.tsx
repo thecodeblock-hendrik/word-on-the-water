@@ -17,7 +17,10 @@ export function generateMetadata(): Metadata {
 export default function StudiesPage() {
   if (!isStudiesEnabled()) notFound();
   return (
-    <div className="mx-auto grid max-w-[640px] gap-4 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]">
+    <div
+      data-legal-footer
+      className="mx-auto grid max-w-[640px] gap-4 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]"
+    >
       <h1
         tabIndex={-1}
         className="font-display text-[clamp(2.2rem,7vw,3.4rem)] font-semibold uppercase leading-[1.05] tracking-[.03em]"

@@ -6,8 +6,7 @@ All in `apps/web`. No API, database, content or dependency change.
 ## Files that change
 | File | Change |
 |---|---|
-| `src/components/layout/footer.tsx` | Mark the upper part `data-footer-top` |
-| `src/app/layout.tsx` | Hide that part on pages marked `data-legal-footer`, and trim the space above the legal text |
+| `src/components/layout/footer.tsx` | Hide the upper part on pages marked `data-legal-footer`, and trim the space above the legal text |
 | `src/app/studies/page.tsx` | Mark `data-legal-footer`; study card with a header band |
 | `src/app/studies/[slug]/page.tsx` | Mark `data-legal-footer` |
 | `src/components/study/set-path.tsx` | One card per set, "n of m done" |

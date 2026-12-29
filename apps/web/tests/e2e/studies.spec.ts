@@ -330,3 +330,15 @@ test("guide pages are not indexed, and nothing of them exists with studies off",
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("body > header")).toBeHidden();
 });
+
+test("the study list and study home keep only the legal text of the footer", async ({ page }) => {
+  for (const url of [`${ON}/studies`, HOME]) {
+    await page.goto(url);
+    const footer = page.locator("body > footer");
+    await expect(footer.getByRole("link", { name: "Statement of faith" }), url).toBeHidden();
+    await expect(footer.getByText(/Who then is this/), url).toBeHidden();
+    await expect(footer.getByText(/Scripture quotations are from the ESV/), url).toBeVisible();
+    await expect(footer.getByRole("link", { name: "www.esv.org" }), url).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Privacy policy" }), url).toBeVisible();
+  }
+});
