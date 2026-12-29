@@ -30,6 +30,8 @@ export const metaSchema = z.strictObject({
       "must be the https address of an .mp4 in Vercel Blob",
     )
     .optional(),
+  /** The picture shown before the video plays: a frame of it, saved beside devotional.md. */
+  reelPoster: z.literal("reel-poster.jpg").optional(),
   /** The words shown on the reel, for people who cannot see it. */
   reelWords: z.string().min(1).max(600).optional(),
   reel: z

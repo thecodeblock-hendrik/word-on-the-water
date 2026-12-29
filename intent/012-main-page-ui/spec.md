@@ -33,8 +33,11 @@ Footer (all widths)
 
 Everything
 - R15: The words, the order of sections and the `#coming`, `#start`, `#believe` and `#subscribe` links are unchanged.
-- R16: From 768px up, nothing changes except the swell chart and the footer group.
+- R16: From 768px up, nothing changes except the swell chart, the footer group and the reel (R18).
 - R17: Both themes meet WCAG 2.2 AA, and the landing page JavaScript and performance budgets still pass.
+
+This week's reel (all widths, added 2026-12-29)
+- R18: The landing page plays the new "He got in the water" reel, and before playing shows a frame from it (`reelPoster`) instead of a blank player. A devotional without the setting looks as before.
 
 ## Design
 - **Bands:** existing tokens only; the tint is the accent mixed into the background, as the study cards mix it. Server components, CSS only, no new dependency.

@@ -61,6 +61,23 @@ describe("this week's reel", () => {
     expect(container.querySelector("img")).toHaveAttribute("alt", "");
   });
 
+  it("shows the devotional's chosen picture before the video plays", () => {
+    const slug = "advent-05-the-word-became-flesh";
+    const { container } = show({
+      ...devotional,
+      slug,
+      meta: { ...devotional.meta, reelVideo, reelPoster: "reel-poster.jpg" },
+    });
+    expect(container.querySelector("video")!.getAttribute("poster")).toMatch(
+      new RegExp(`^/content/devotionals/${slug}/[0-9a-f]{8}/reel-poster\\.jpg$`),
+    );
+  });
+
+  it("has no picture of its own until one is chosen", () => {
+    const { container } = withVideo();
+    expect(container.querySelector("video")).not.toHaveAttribute("poster");
+  });
+
   it("gives the words on the video to screen readers", () => {
     const { container } = withVideo({ reelWords });
     const words = container.querySelector("#reel-words")!;

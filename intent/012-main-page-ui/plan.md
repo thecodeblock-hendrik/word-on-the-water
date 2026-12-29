@@ -1,8 +1,8 @@
 # Plan: Main page UI enhancements (from intent.md 2026-12-29)
 Status: approved
 
-All in `apps/web`. No API, database, content or dependency change. Styling is CSS classes only, so
-no JavaScript is added.
+All in `apps/web`. No API, database or dependency change. The only content change is this week's reel
+(R18). Styling is CSS classes only, so no JavaScript is added.
 
 ## Files that change
 | File | Change |
@@ -19,7 +19,9 @@ no JavaScript is added.
 | `src/app/globals.css` | A focus ring that shows on the accent band |
 | `src/components/layout/footer.tsx` | "Study" group while the study is on; five columns on desktop |
 | `src/content/landing.ts` | The "Study" group's title and link |
-| `docs/architecture.md` | The surf report's description (section 9) |
+| `src/lib/devotionals/{schema,load}.ts`, `content/[kind]/.../route.ts`, `reel.tsx` | An optional `reelPoster` image, served and shown before the reel plays |
+| `content/devotionals/advent-05-*`, `_template` | The new reel's link and its poster frame |
+| `docs/architecture.md` | The surf report's description (section 9) and the reel poster |
 | `tests/unit/{swell,coming,footer}.test.*`, `tests/e2e/{landing,footer}.spec.ts` | Tests for R1 to R17 |
 
 ## Order of work
@@ -34,6 +36,7 @@ in the commit that finishes its step.
 - [x] 6. Screenshots at 375px, 768px and desktop in both themes, compared with the mockups and with
       today's page at 768px and desktop (R15 to R17).
 - [x] 7. Push and open the PR, with CI green.
+- [x] 7a. New reel and its preview frame, asked for after the PR opened (R18).
 - [ ] 8. Review in a new session.
 - [ ] 9. Merge, only with approval.
 - [ ] 10. Release, only with approval.
@@ -68,6 +71,7 @@ in the commit that finishes its step.
 - [x] R15: existing content, anchor and hero tests pass
 - [x] R16: e2e: no band background at 768px; screenshots against today's page
 - [x] R17: axe in light and dark with the study on, at 375px; Lighthouse and the JavaScript budget in CI
+- [x] R18: unit: the poster is served and set on the player; screenshot at 375px
 
 Run on 2026-12-29: `make lint typecheck test` passed (671 API, 1434 web) with a non-test Turnstile
 key set for the run. Playwright passed 1702 on five projects. At 768px and 1280px the sections
