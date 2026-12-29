@@ -358,6 +358,8 @@ test("the Bible button leads back to the same step, with the answer kept", async
 });
 
 test("the Bible button leads back to the section being read on one page", async ({ page }) => {
+  // Smooth scrolling is still moving when the next step runs, and this test depends on the place.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${SESSION}?step=the-word`);
   await page.getByRole("button", { name: "One page" }).click();
   // The heading is there in both views: wait for the one-page address before going on.
