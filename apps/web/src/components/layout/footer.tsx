@@ -41,11 +41,13 @@ export function Footer({ year = new Date().getFullYear(), privacyHref = "/privac
     footer.email,
   ];
   const studies = isStudiesEnabled();
-  const [read, about] = footer.groups.map((group) => (isBibleEnabled() ? withBible(group) : group));
+  const [read, ...rest] = footer.groups.map((group) =>
+    isBibleEnabled() ? withBible(group) : group,
+  );
   const groups: FooterGroup[] = [
     read,
     ...(studies ? [footer.study] : []),
-    about,
+    ...rest,
     { title: "Follow", links: follow },
   ];
   const columns = studies

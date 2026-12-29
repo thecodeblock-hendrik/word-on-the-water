@@ -27,11 +27,11 @@ export function Start({ chatEnabled = false }: { chatEnabled?: boolean }) {
           {start.steps.map((step, i) => (
             <li
               key={step.title}
-              className="grid content-start gap-2.5 rounded-3xl border border-line bg-surface p-6 max-md:grid-cols-[auto_minmax(0,1fr)] max-md:gap-x-4 max-md:text-ink"
+              className="grid content-start gap-2.5 rounded-3xl border border-line bg-surface p-6 max-[520px]:grid-cols-[auto_minmax(0,1fr)] max-[520px]:gap-x-4 max-md:text-ink"
             >
               <span
                 aria-hidden="true"
-                className="font-display text-[5.5rem] font-bold leading-none text-accent [-webkit-text-stroke:2px_var(--ink)] max-md:row-span-3 max-md:text-[4rem]"
+                className="font-display text-[5.5rem] font-bold leading-none text-accent [-webkit-text-stroke:2px_var(--ink)] max-[520px]:row-span-3 max-md:text-[4rem]"
               >
                 {i + 1}
               </span>

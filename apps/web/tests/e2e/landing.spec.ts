@@ -123,13 +123,13 @@ test("on a phone Start here and the beliefs are full-width bands", async ({ page
   expect(await start.evaluate(background)).not.toBe(await believe.evaluate(background));
   const ask = start.getByRole("link", { name: "Ask the Word" });
   expect((await ask.boundingBox())!.width).toBeGreaterThan(300);
-  // The usual accent ring would vanish on the accent band.
+  // The usual accent ring would vanish on the accent band: it takes the band's text colour.
+  // Focused directly, because WebKit does not Tab to links.
   await ask.focus();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
-  expect(await ask.evaluate((el) => getComputedStyle(el).outlineColor)).not.toBe(
-    await start.evaluate(background),
-  );
+  await expect(ask).toBeFocused();
+  await expect(ask).toHaveCSS("outline-style", "solid");
+  const ink = await start.evaluate((el) => getComputedStyle(el).color);
+  await expect(ask).toHaveCSS("outline-color", ink);
 });
 
 test("from tablet width Start here and the beliefs have no band", async ({ page }) => {
@@ -153,4 +153,11 @@ test("the phone page has no serious axe problem, in light and dark", async ({ pa
       colorScheme,
     ).toEqual([]);
   }
+});
+
+test("on a wide phone the Start here cards keep a readable line", async ({ page }) => {
+  await page.setViewportSize({ width: 520, height: 800 });
+  await page.goto(`${ON}/`);
+  const text = page.locator("#start li p").first();
+  expect((await text.boundingBox())!.width).toBeGreaterThan(180);
 });

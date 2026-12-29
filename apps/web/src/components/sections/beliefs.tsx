@@ -22,7 +22,10 @@ export function Beliefs({ fullStatementHref }: { fullStatementHref?: string }) {
       </ul>
       {fullStatementHref ? (
         <p className="mt-3">
-          <a href={fullStatementHref} className="text-accent-ink underline">
+          <a
+            href={fullStatementHref}
+            className="text-accent-ink underline max-md:text-accent-on-deep"
+          >
             Read our full statement of faith
           </a>
         </p>

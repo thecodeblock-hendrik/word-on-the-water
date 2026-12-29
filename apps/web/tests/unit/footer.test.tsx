@@ -69,6 +69,19 @@ describe("Footer", () => {
     expect(study.getByRole("link", { name: "Bible study" })).toHaveAttribute("href", "/studies");
   });
 
+  it("keeps any group added later, ahead of Follow", () => {
+    footer.groups.push({ title: "Listen", links: [{ label: "Audio", href: "/audio" }] });
+    try {
+      render(<Footer year={2026} />);
+      const titles = screen
+        .getAllByRole("navigation")
+        .map((nav) => nav.querySelector("h3")!.textContent);
+      expect(titles.slice(-3)).toEqual(["About", "Listen", "Follow"]);
+    } finally {
+      footer.groups.pop();
+    }
+  });
+
   it("has no Study group while the study is off", () => {
     vi.stubEnv("STUDIES_ENABLED", "0");
     render(<Footer year={2026} />);
