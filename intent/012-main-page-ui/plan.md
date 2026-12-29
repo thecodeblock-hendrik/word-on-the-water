@@ -13,8 +13,10 @@ no JavaScript is added.
 | `src/components/sections/reel.tsx` | On phones, a full-width dark band with square corners |
 | `src/components/sections/surf-report.tsx` | One swell of bars across the weeks, with no gaps |
 | `src/lib/devotionals/swell.ts` | The bar heights for one week of the series, from one curve |
-| `src/components/sections/start.tsx` | On phones, the accent band; dark full-width button; focus ring that shows on it |
+| `src/components/sections/start.tsx` | On phones, the accent band; dark full-width button |
 | `src/components/sections/beliefs-founder.tsx`, `beliefs.tsx` | On phones, beliefs as a dark band with numbered points |
+| `src/components/sections/founder.tsx` | Takes its phone inset from the section |
+| `src/app/globals.css` | A focus ring that shows on the accent band |
 | `src/components/layout/footer.tsx` | "Study" group while the study is on; five columns on desktop |
 | `src/content/landing.ts` | The "Study" group's title and link |
 | `docs/architecture.md` | The surf report's description (section 9) |
@@ -27,7 +29,7 @@ in the commit that finishes its step.
 - [x] 1. Footer Study group (R12 to R14).
 - [x] 2. Swell chart (R5 to R9).
 - [x] 3. Spacing, surf report band, reel band and cards (R1 to R4).
-- [ ] 4. "Start here" and beliefs bands (R10, R11).
+- [x] 4. "Start here" and beliefs bands (R10, R11).
 - [ ] 5. `make lint typecheck test e2e`.
 - [ ] 6. Screenshots at 375px, 768px and desktop in both themes, compared with the mockups and with
       today's page at 768px and desktop (R15 to R17).
@@ -60,7 +62,7 @@ in the commit that finishes its step.
 - [x] R5, R9: unit: the bar heights form one curve across the weeks; no numbers but week and date
 - [x] R6, R7: existing unit tests for choosing and coming weeks, updated; screenshots
 - [x] R8: e2e: each week is at least 44px wide, with no sideways page scroll
-- [ ] R10, R11: e2e: both bands are full width at 375px; screenshots
+- [x] R10, R11: e2e: both bands are full width at 375px; screenshots
 - [x] R12, R14: unit and e2e: the group and link with the study on, neither with it off
 - [x] R13: e2e: two columns on a phone, one row on desktop
 - [ ] R15: existing content, anchor and hero tests pass

@@ -4,12 +4,19 @@ import { pillClasses, pillOutlineClasses } from "@/components/ui/pill";
 import { start } from "@/content/landing";
 import { formatReference } from "@/lib/scripture";
 
+/* On the accent band of a phone the button is dark and full width. */
+const onBand = "max-md:w-full max-md:border-deep max-md:bg-deep max-md:text-on-deep";
+
 /** The gospel in four short parts, for readers who are new to faith. */
 export function Start({ chatEnabled = false }: { chatEnabled?: boolean }) {
   return (
-    <section id="start" aria-labelledby="start-h" className={sectionSpace}>
+    <section
+      id="start"
+      aria-labelledby="start-h"
+      className={`${sectionSpace} max-md:bg-accent max-md:py-10 max-md:text-on-accent`}
+    >
       <div className={sectionWrap}>
-        <h2 id="start-h" className={sectionHeading}>
+        <h2 id="start-h" className={`${sectionHeading} max-md:text-[4rem]`}>
           {start.heading}
         </h2>
         <p className="mt-3.5 max-w-[62ch]">{start.intro}</p>
@@ -20,11 +27,11 @@ export function Start({ chatEnabled = false }: { chatEnabled?: boolean }) {
           {start.steps.map((step, i) => (
             <li
               key={step.title}
-              className="grid content-start gap-2.5 rounded-3xl border border-line bg-surface p-6"
+              className="grid content-start gap-2.5 rounded-3xl border border-line bg-surface p-6 max-md:grid-cols-[auto_minmax(0,1fr)] max-md:gap-x-4 max-md:text-ink"
             >
               <span
                 aria-hidden="true"
-                className="font-display text-[5.5rem] font-bold leading-none text-accent [-webkit-text-stroke:2px_var(--ink)]"
+                className="font-display text-[5.5rem] font-bold leading-none text-accent [-webkit-text-stroke:2px_var(--ink)] max-md:row-span-3 max-md:text-[4rem]"
               >
                 {i + 1}
               </span>
@@ -41,7 +48,7 @@ export function Start({ chatEnabled = false }: { chatEnabled?: boolean }) {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           {chatEnabled ? (
             <ChatLauncher
-              className={`${pillClasses()} min-h-12 gap-2.5 px-6 text-base shadow-menu`}
+              className={`${pillClasses()} min-h-12 gap-2.5 px-6 text-base shadow-menu ${onBand}`}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 flex-none">
                 <path
@@ -52,11 +59,11 @@ export function Start({ chatEnabled = false }: { chatEnabled?: boolean }) {
               Ask the Word
             </ChatLauncher>
           ) : (
-            <a href={start.talk.href} className={pillOutlineClasses()}>
+            <a href={start.talk.href} className={`${pillOutlineClasses()} ${onBand}`}>
               {start.talk.label}
             </a>
           )}
-          <span className="font-ui text-sm text-muted">{start.readOn}</span>
+          <span className="font-ui text-sm text-muted max-md:text-on-accent">{start.readOn}</span>
         </div>
       </div>
     </section>

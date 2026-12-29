@@ -1,3 +1,5 @@
+import AxeBuilder from "@axe-core/playwright";
+
 import { expect, test } from "./fixtures";
 
 const punchline = "One devotional. Every Saturday at dawn.";
@@ -106,4 +108,49 @@ test("from tablet width the sections keep their own look", async ({ page }) => {
   expect(reel.x).toBeGreaterThan(0);
   const link = page.locator("#coming").getByRole("link", { name: "Start the study" });
   expect((await link.boundingBox())!.width).toBeLessThan(200);
+});
+
+test("on a phone Start here and the beliefs are full-width bands", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(`${ON}/`);
+  const start = page.locator("#start");
+  const believe = page.locator("#believe");
+  for (const band of [start, believe]) {
+    const box = (await band.boundingBox())!;
+    expect([box.x, box.width]).toEqual([0, 375]);
+    expect(await band.evaluate(background)).not.toBe(CLEAR);
+  }
+  expect(await start.evaluate(background)).not.toBe(await believe.evaluate(background));
+  const ask = start.getByRole("link", { name: "Ask the Word" });
+  expect((await ask.boundingBox())!.width).toBeGreaterThan(300);
+  // The usual accent ring would vanish on the accent band.
+  await ask.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  expect(await ask.evaluate((el) => getComputedStyle(el).outlineColor)).not.toBe(
+    await start.evaluate(background),
+  );
+});
+
+test("from tablet width Start here and the beliefs have no band", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto(`${ON}/`);
+  for (const id of ["#start", "#believe"]) {
+    expect(await page.locator(id).evaluate(background), id).toBe(CLEAR);
+  }
+});
+
+test("the phone page has no serious axe problem, in light and dark", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto(`${ON}/`);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+      colorScheme,
+    ).toEqual([]);
+  }
 });

@@ -388,6 +388,13 @@ body {
   }
 }
 
+/* Nor on the accent band Start here has on phones. */
+@media (width < 48rem) {
+  #start :focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
 /* The landing page's surf report: the chosen week's report, up to a 13 week series. The others
    stay in the same grid cell, hidden, so the card keeps one height. */
 .surf-report [data-week] {
