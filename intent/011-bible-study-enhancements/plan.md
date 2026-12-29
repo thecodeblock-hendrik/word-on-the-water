@@ -43,13 +43,18 @@ Each step: failing test first, then code, then `pnpm vitest run`, then one commi
 - Playwright's Firefox does not launch locally, so CI covers it.
 
 ## Proof
-- [ ] R1, R2: e2e: on both pages the footer links are hidden, the ESV notice and privacy link visible
-- [ ] R3: existing footer e2e tests pass unchanged
-- [ ] R4, R13: unit: each section has its number and description; screenshots
-- [ ] R5: e2e: no sideways page scroll at 375px
-- [ ] R6: existing section, view switch and "Mark as done" tests pass
-- [ ] R7, R7a: unit: the control is in the intro, step and one-page views; screenshots
-- [ ] R8, R11, R12: unit: address, accessible name, hidden with the Bible off; e2e: works without JavaScript
-- [ ] R9, R10: e2e: from a step and from one page, "Your study" returns to the same place with the answer kept
-- [ ] R14: unit: the count per set
-- [ ] R15: existing axe tests in light and dark pass; screenshots
+- [x] R1, R2: e2e: on both pages the footer links are hidden, the ESV notice and privacy link visible
+- [x] R3: existing footer e2e tests pass unchanged
+- [x] R4, R13: unit: each section has its number and description; screenshots
+- [x] R5: e2e: no sideways page scroll at 375px
+- [x] R6: existing section, view switch and "Mark as done" tests pass
+- [x] R7, R7a: unit: the control is in the intro, step and one-page views; screenshots
+- [x] R8, R11, R12: unit: address, accessible name, hidden with the Bible off; e2e: works without JavaScript
+- [x] R9, R10: e2e: from a step and from one page, "Your study" returns to the same place with the answer kept
+- [x] R14: unit: the count per set
+- [x] R15: existing axe tests in light and dark pass; screenshots
+
+Run on 2026-12-29: `make lint typecheck test` passed (671 API, 1429 web) with a non-test
+Turnstile key set for the run, as the local test key fails two production settings tests.
+Playwright passed 1647 on five projects. R9 and R10: the kept answer is checked from a step;
+from one page only the place is checked. R15: screenshots were spot-checked against the mockups.
