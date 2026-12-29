@@ -36,3 +36,24 @@ test("footer does not scroll sideways", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+// This server has the study on.
+const ON = "http://localhost:3102";
+
+test("the footer leads to the Bible study, two groups across or all in one row", async ({
+  page,
+}) => {
+  await page.goto(`${ON}/`);
+  const boxes = await page.locator("body > footer nav").evaluateAll((els) =>
+    els.map((el) => {
+      const { x, y } = el.getBoundingClientRect();
+      return { x: Math.round(x), y: Math.round(y) };
+    }),
+  );
+  const wide = page.viewportSize()!.width >= 1024;
+  expect(boxes).toHaveLength(4);
+  expect(new Set(boxes.map((b) => b.x)).size).toBe(wide ? 4 : 2);
+  expect(new Set(boxes.map((b) => b.y)).size).toBe(wide ? 1 : 2);
+  await page.locator("body > footer").getByRole("link", { name: "Bible study" }).click();
+  await expect(page).toHaveURL(`${ON}/studies`);
+});

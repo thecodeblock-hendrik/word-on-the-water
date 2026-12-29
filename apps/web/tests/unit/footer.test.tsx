@@ -1,12 +1,15 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Footer } from "@/components/layout/footer";
 import { footer, hero } from "@/content/landing";
 import { ESV_LIMITS, ESV_NOTICE } from "@/lib/scripture";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 describe("Footer", () => {
   it("is the contentinfo landmark with the ESV notice, word for word", () => {
@@ -53,6 +56,24 @@ describe("Footer", () => {
       "/#believe",
     );
     expect(screen.queryByRole("link", { name: "Prayer" })).toBeNull();
+  });
+
+  it("has a Study group after Read, with the Bible study, while the study is on", () => {
+    vi.stubEnv("STUDIES_ENABLED", "1");
+    render(<Footer year={2026} />);
+    const titles = screen
+      .getAllByRole("navigation")
+      .map((nav) => nav.querySelector("h3")!.textContent);
+    expect(titles).toEqual(["Read", "Study", "About", "Follow"]);
+    const study = within(screen.getByRole("navigation", { name: "Study" }));
+    expect(study.getByRole("link", { name: "Bible study" })).toHaveAttribute("href", "/studies");
+  });
+
+  it("has no Study group while the study is off", () => {
+    vi.stubEnv("STUDIES_ENABLED", "0");
+    render(<Footer year={2026} />);
+    expect(screen.queryByRole("navigation", { name: "Study" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Bible study" })).toBeNull();
   });
 
   it("links Instagram, the only social account, and always offers email", () => {

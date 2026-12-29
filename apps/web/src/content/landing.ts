@@ -167,6 +167,11 @@ export const footer = {
       ],
     },
   ],
+  /** Goes after Read, while the Bible study is on. */
+  study: {
+    title: "Study",
+    links: [{ label: "Bible study", href: "/studies", prefetch: false }],
+  },
   /** A social link shows in the footer only once it has an href: add an entry when an account exists. */
   social: [{ label: "Instagram", handle: INSTAGRAM_HANDLE, href: INSTAGRAM_URL }] as {
     label: string;

@@ -5,6 +5,7 @@ import { Logo } from "@/components/logo";
 import { CookieSettings } from "@/components/videos/cookie-settings";
 import { footer, hero } from "@/content/landing";
 import { isBibleEnabled } from "@/lib/bible/flag";
+import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 import { ESV_LIMITS, ESV_NOTICE, ESV_URL, formatReference } from "@/lib/scripture";
 
@@ -39,17 +40,22 @@ export function Footer({ year = new Date().getFullYear(), privacyHref = "/privac
     ...footer.social.flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : [])),
     footer.email,
   ];
+  const studies = isStudiesEnabled();
+  const [read, about] = footer.groups.map((group) => (isBibleEnabled() ? withBible(group) : group));
   const groups: FooterGroup[] = [
-    ...footer.groups.map((group) => (isBibleEnabled() ? withBible(group) : group)),
+    read,
+    ...(studies ? [footer.study] : []),
+    about,
     { title: "Follow", links: follow },
   ];
+  const columns = studies
+    ? "lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]"
+    : "lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]";
 
   return (
     <footer className="bg-deep pb-[env(safe-area-inset-bottom)] font-ui text-sm text-on-deep-muted [--logo-gap:var(--deep)] [--logo-ring:var(--on-deep)] [--logo-wave:var(--accent-on-deep)]">
       <div className="mx-auto grid max-w-[1120px] gap-9 pb-8 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-14 [body:has([data-legal-footer])_&]:pt-6">
-        <div
-          className={`grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] ${legalOnlyHidden}`}
-        >
+        <div className={`grid grid-cols-2 gap-8 ${columns} ${legalOnlyHidden}`}>
           <div className="col-span-2 grid content-start gap-3 lg:col-span-1">
             <Link
               href="/"

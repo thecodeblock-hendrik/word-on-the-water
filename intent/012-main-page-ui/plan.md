@@ -20,15 +20,20 @@ no JavaScript is added.
 | `tests/unit/{swell,coming,footer}.test.*`, `tests/e2e/{landing,footer}.spec.ts` | Tests for R1 to R17 |
 
 ## Order of work
-Each step: failing test first, then code, then `pnpm vitest run`, then one commit.
+Each step: failing test first, then code, then `pnpm vitest run`, then one commit. A box is ticked
+in the commit that finishes its step.
 
-1. Footer Study group (R12 to R14).
-2. Swell chart (R5 to R9).
-3. Spacing, surf report band, reel band and cards (R1 to R4).
-4. "Start here" and beliefs bands (R10, R11).
-5. `make lint typecheck test e2e`, then screenshots at 375px, 768px and desktop in both themes,
-   compared with the mockups and with today's page at 768px and desktop (R15 to R17).
-6. Push, open the PR and review it in a new session. Merge and release only with approval.
+- [x] 1. Footer Study group (R12 to R14).
+- [ ] 2. Swell chart (R5 to R9).
+- [ ] 3. Spacing, surf report band, reel band and cards (R1 to R4).
+- [ ] 4. "Start here" and beliefs bands (R10, R11).
+- [ ] 5. `make lint typecheck test e2e`.
+- [ ] 6. Screenshots at 375px, 768px and desktop in both themes, compared with the mockups and with
+      today's page at 768px and desktop (R15 to R17).
+- [ ] 7. Push and open the PR, with CI green.
+- [ ] 8. Review in a new session.
+- [ ] 9. Merge, only with approval.
+- [ ] 10. Release, only with approval.
 
 ## Decisions within the spec
 - Phone changes use `max-md:` classes on the same markup, so tablet and desktop keep today's look.
@@ -55,8 +60,8 @@ Each step: failing test first, then code, then `pnpm vitest run`, then one commi
 - [ ] R6, R7: existing unit tests for choosing and coming weeks, updated; screenshots
 - [ ] R8: e2e: each week is at least 44px wide, with no sideways page scroll
 - [ ] R10, R11: e2e: both bands are full width at 375px; screenshots
-- [ ] R12, R14: unit and e2e: the group and link with the study on, neither with it off
-- [ ] R13: e2e: two columns on a phone, one row on desktop
+- [x] R12, R14: unit and e2e: the group and link with the study on, neither with it off
+- [x] R13: e2e: two columns on a phone, one row on desktop
 - [ ] R15: existing content, anchor and hero tests pass
 - [ ] R16: e2e: no band background at 768px; screenshots against today's page
 - [ ] R17: axe in light and dark with the study on, at 375px; Lighthouse and the JavaScript budget in CI
