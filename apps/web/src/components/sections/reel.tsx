@@ -25,17 +25,23 @@ function Art({ series }: { series: Series }) {
 }
 
 /**
- * The reel played here. Only its picture loads before Play; without one, the series art shows
- * through.
+ * The reel played here. Only its picture loads before Play, and it also sits behind the player:
+ * Safari drops the poster on Play before the first frame arrives. Without one, the series art does.
  */
 function Player({ devotional, series }: { devotional: Devotional; series: Series }) {
   const { meta, slug } = devotional;
+  const poster = meta.reelPoster && mediaUrl("devotionals", slug, meta.reelPoster);
   return (
     <div className={frame}>
-      <Art series={series} />
+      {poster ? (
+        // eslint-disable-next-line @next/next/no-img-element -- the poster's own URL, loaded once
+        <img src={poster} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      ) : (
+        <Art series={series} />
+      )}
       <video
         src={meta.reelVideo}
-        poster={meta.reelPoster && mediaUrl("devotionals", slug, meta.reelPoster)}
+        poster={poster}
         controls
         playsInline
         preload="none"

@@ -73,6 +73,20 @@ describe("this week's reel", () => {
     );
   });
 
+  // Safari drops the poster on Play before the first frame arrives, so whatever is behind shows.
+  it("keeps the chosen picture behind the player, not the series art", () => {
+    const { container } = show({
+      ...devotional,
+      slug: "advent-05-the-word-became-flesh",
+      meta: { ...devotional.meta, reelVideo, reelPoster: "reel-poster.jpg" },
+    });
+    const poster = container.querySelector("video")!.getAttribute("poster");
+    const images = container.querySelectorAll("img");
+    expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAttribute("src", poster);
+    expect(images[0]).toHaveAttribute("alt", "");
+  });
+
   it("has no picture of its own until one is chosen", () => {
     const { container } = withVideo();
     expect(container.querySelector("video")).not.toHaveAttribute("poster");
