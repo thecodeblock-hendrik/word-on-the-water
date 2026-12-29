@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/components/devotional/media";
 import { pillClasses } from "@/components/ui/pill";
 import { SeriesArt } from "@/components/videos/series-art";
 import { reel } from "@/content/landing";
@@ -23,13 +24,18 @@ function Art({ series }: { series: Series }) {
   );
 }
 
-/** The reel played here. Nothing loads until Play; the series art shows through until then. */
-function Player({ meta, series }: { meta: Devotional["meta"]; series: Series }) {
+/**
+ * The reel played here. Only its picture loads before Play; without one, the series art shows
+ * through.
+ */
+function Player({ devotional, series }: { devotional: Devotional; series: Series }) {
+  const { meta, slug } = devotional;
   return (
     <div className={frame}>
       <Art series={series} />
       <video
         src={meta.reelVideo}
+        poster={meta.reelPoster && mediaUrl("devotionals", slug, meta.reelPoster)}
         controls
         playsInline
         preload="none"
@@ -76,10 +82,10 @@ export function Reel({ devotional, series }: { devotional: Devotional; series: S
   return (
     <section
       aria-labelledby="reel-h"
-      className="mt-12 grid items-center gap-8 rounded-[44px] bg-deep px-5 py-10 text-on-deep md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:gap-12 md:p-16"
+      className="mt-12 grid items-center gap-8 rounded-[44px] bg-deep px-5 py-10 text-on-deep md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] max-md:mt-0 max-md:rounded-none md:gap-12 md:p-16"
     >
       {meta.reelVideo ? (
-        <Player meta={meta} series={series} />
+        <Player devotional={devotional} series={series} />
       ) : (
         <Cover title={meta.title} series={series} href={href} />
       )}

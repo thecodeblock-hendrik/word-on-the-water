@@ -40,6 +40,11 @@ describe("Beliefs", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
+  it("colours that link for the dark band phones have", () => {
+    render(<Beliefs fullStatementHref="/statement-of-faith" />);
+    expect(screen.getByRole("link").className).toContain("max-md:text-accent-on-deep");
+  });
+
   it("links to the full statement when given an address", () => {
     render(<Beliefs fullStatementHref="/statement-of-faith" />);
     expect(screen.getByRole("link", { name: /full statement of faith/i })).toHaveAttribute(

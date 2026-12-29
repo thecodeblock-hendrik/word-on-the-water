@@ -23,6 +23,7 @@ keyVerse: # the verse on the social verse card
 imageAlt: Describe the verse card or illustration in one sentence.
 sharePrompt: Know a mate who needs this? # optional, up to 80 characters, shown above Copy link
 # reelVideo: https://<store>.public.blob.vercel-storage.com/reels/<name>.mp4 # optional, plays on the site
+# reelPoster: reel-poster.jpg # optional, a 720 x 1280 frame shown before the video plays
 # reelWords: The words shown on the reel. # optional, read out by screen readers
 # reel: https://www.instagram.com/reel/... # optional, added once the week's reel is posted
 ---

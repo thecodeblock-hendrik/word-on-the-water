@@ -38,6 +38,12 @@ describe("content media route", () => {
     expect(res.headers.get("content-type")).toBe("image/jpeg");
   });
 
+  it("serves a reel's picture as a JPEG", async () => {
+    const res = await get("devotionals", "advent-05-the-word-became-flesh", "reel-poster.jpg");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("image/jpeg");
+  });
+
   it("serves series art", async () => {
     const res = await get("series", "advent", "art-night-swell.png");
     expect(res.status).toBe(200);

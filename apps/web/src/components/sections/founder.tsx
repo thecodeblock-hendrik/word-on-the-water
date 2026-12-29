@@ -8,9 +8,15 @@ import { founder } from "@/content/landing";
 type Photo = { file: string; alt: string };
 
 /** Who writes this. Shows the logo mark in the photo frame if there is no photo. */
-export function Founder({ photo = founder.photo }: { photo?: Photo | null }) {
+export function Founder({
+  photo = founder.photo,
+  className = "",
+}: {
+  photo?: Photo | null;
+  className?: string;
+}) {
   return (
-    <div id="founder" className="grid content-start gap-3">
+    <div id="founder" className={`grid content-start gap-3 ${className}`}>
       <h2 className={sectionHeading}>{founder.heading}</h2>
       <div className="mt-3 grid gap-5">
         <div

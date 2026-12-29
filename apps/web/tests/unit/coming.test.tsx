@@ -88,7 +88,16 @@ describe("the surf report", () => {
     on("2026-12-12");
     const [first] = switcher("Advent");
     expect(first).toHaveTextContent("28 Nov1");
-    for (const week of switcher("Advent")) expect(week.querySelector("svg path")).not.toBeNull();
+    for (const week of switcher("Advent")) {
+      expect(week.querySelectorAll("svg rect")).toHaveLength(6);
+    }
+  });
+
+  it("draws a week still to come as dashed bars", () => {
+    on("2026-12-12");
+    const [first, , , fourth] = switcher("Advent");
+    expect(fourth.querySelector("rect")).toHaveAttribute("stroke-dasharray");
+    expect(first.querySelector("rect")).not.toHaveAttribute("stroke-dasharray");
   });
 
   it("shows a later week's date and number, says it is coming, and offers no choice", () => {

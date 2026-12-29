@@ -8,6 +8,7 @@ import { loadSeries } from "./series-load.ts";
 export const CONTENT_DIR = join(/* turbopackIgnore: true */ process.cwd(), "content");
 export const DEVOTIONALS_DIR = join(CONTENT_DIR, "devotionals");
 export const VERSE_CARDS = ["verse-card-dawn-patrol.png", "verse-card-night-swell.png"] as const;
+export const REEL_POSTER = "reel-poster.jpg";
 
 /** Load every devotional folder, newest first. Folders starting with "_" (the template) are skipped. */
 export function loadDevotionals(dir: string = DEVOTIONALS_DIR): Devotional[] {
@@ -20,7 +21,8 @@ export function loadDevotionals(dir: string = DEVOTIONALS_DIR): Devotional[] {
       readFileSync(/* turbopackIgnore: true */ join(dir, slug, "devotional.md"), "utf8"),
       slug,
     );
-    for (const card of VERSE_CARDS) {
+    const { reelPoster } = devotional.meta;
+    for (const card of [...VERSE_CARDS, ...(reelPoster ? [reelPoster] : [])]) {
       if (!existsSync(join(/* turbopackIgnore: true */ dir, slug, card))) {
         throw new Error(`Devotional "${slug}":\n  Missing file ${card}.`);
       }
