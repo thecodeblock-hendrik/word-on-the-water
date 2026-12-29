@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { study as words } from "@/content/study";
 import { MarkDone } from "@/components/study/mark-done";
@@ -8,7 +9,7 @@ import { nextPlace, type Place, previousPlace, STEPS, stepQuery } from "@/lib/st
 const main =
   "inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-accent px-5 text-center font-ui font-bold text-on-accent hover:brightness-110";
 
-/** Back and Next, pinned to the foot of the screen. Links, so the phone's Back button works. */
+/** Back and Next, pinned to the foot of the screen under the view control. Links, so the phone's Back button works. */
 export function StepButtons({
   study,
   session,
@@ -16,7 +17,9 @@ export function StepButtons({
   place,
   questions,
   again,
+  control,
 }: {
+  control?: ReactNode;
   study: string;
   session: string;
   path: string;
@@ -38,7 +41,11 @@ export function StepButtons({
         ? `Next: ${STEPS[next.step].name}`
         : "Amen · finish";
   return (
-    <div className="sticky bottom-0 z-30 grid gap-1 border-t border-line bg-bg pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3">
+    <div
+      data-floating-controls
+      className="sticky bottom-0 z-30 grid gap-1 border-t border-line bg-bg pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3"
+    >
+      {control}
       {place && STEPS[place.step].id === "look-closer" && next && (
         <p className="text-center font-ui text-sm text-muted">
           Answering is optional.{" "}

@@ -31,7 +31,10 @@ export default async function StudyPage({ params }: Props) {
   const done = await savedProgress(study);
   const welcome = done.length === 0 && !(await cookies()).has(STARTED_COOKIE);
   return (
-    <div className="mx-auto grid max-w-[640px] gap-6 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]">
+    <div
+      data-legal-footer
+      className="mx-auto grid max-w-[640px] gap-6 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]"
+    >
       <header className="flex items-center justify-between gap-3">
         <div className="grid gap-1">
           <p className="font-ui text-[11px] font-bold uppercase tracking-[.16em] text-accent-ink">

@@ -75,7 +75,7 @@ export default async function SessionPage(props: Props) {
   ).length;
 
   const shell =
-    "mx-auto grid max-w-[640px] gap-7 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]";
+    "mx-auto grid max-w-[640px] grid-cols-1 gap-4 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]";
   const { step, q } = await props.searchParams;
   if (step === "done") {
     return (
@@ -100,7 +100,16 @@ export default async function SessionPage(props: Props) {
   const related =
     meta.relatedDevotional &&
     published(loadContent().devotionals, today()).find((d) => d.slug === meta.relatedDevotional);
-  const switcher = <ViewSwitch path={path} view={view} at={stepId} />;
+  const short = study.meta.sessions.find((s) => s.id === meta.id)!.passage;
+  const switcher = (
+    <ViewSwitch
+      path={path}
+      view={view}
+      at={stepId}
+      from={place ? `${path}${stepQuery(place)}` : path}
+      bible={isBibleEnabled() ? { href: readItHref(version, meta), passage: short } : undefined}
+    />
+  );
 
   return (
     <div data-own-credit className={shell}>
@@ -108,15 +117,12 @@ export default async function SessionPage(props: Props) {
       {place ? (
         <header className="grid gap-3 pt-3">
           <h1 className="sr-only">{meta.title}</h1>
-          <div className="flex items-center justify-between gap-3">
-            <Link
-              href={path}
-              className="inline-flex min-h-11 items-center font-ui text-sm underline"
-            >
-              Close
-            </Link>
-            {switcher}
-          </div>
+          <Link
+            href={path}
+            className="inline-flex min-h-11 items-center justify-self-start font-ui text-sm underline"
+          >
+            Close
+          </Link>
           <p className="font-ui text-[13px] font-semibold text-muted">
             {STEPS[place.step].name} · {place.step + 1} of {STEPS.length}
           </p>
@@ -151,16 +157,19 @@ export default async function SessionPage(props: Props) {
               {meta.keyVerse.ref} ({study.meta.translation})
             </figcaption>
           </figure>
-          {intro && switcher}
         </header>
       )}
+      {/* On a phone, one row that scrolls sideways; the padding leaves room for the focus outline. */}
       {view === "page" && (
-        <nav aria-label="Sections" className="flex flex-wrap gap-2 font-ui text-sm">
+        <nav
+          aria-label="Sections"
+          className="-m-1 flex gap-2 overflow-x-auto p-1 font-ui text-sm sm:flex-wrap"
+        >
           {shown.map(({ heading }) => (
             <a
               key={heading}
               href={`#${sectionId(heading)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4"
+              className="inline-flex min-h-11 flex-none items-center rounded-full border border-line bg-surface px-4"
             >
               {heading}
             </a>
@@ -207,7 +216,7 @@ export default async function SessionPage(props: Props) {
                 }
               >
                 {/* study.yml has the short form: "Mark 16", not the note about its ending. */}
-                Read {study.meta.sessions.find((s) => s.id === meta.id)!.passage}
+                Read {short}
               </ReadItLink>
               {version === "bsb" && (
                 <p className="font-ui text-sm text-muted">
@@ -243,7 +252,10 @@ export default async function SessionPage(props: Props) {
       <EsvNotice />
       {view === "page" && (
         // At hand while reading, so switching can start from the section on screen.
-        <div className="pointer-events-none sticky bottom-0 z-30 grid justify-center pb-[max(.75rem,env(safe-area-inset-bottom))] *:pointer-events-auto *:shadow-menu">
+        <div
+          data-floating-controls
+          className="pointer-events-none sticky bottom-0 z-30 grid justify-center pb-[max(.75rem,env(safe-area-inset-bottom))] *:pointer-events-auto *:shadow-menu"
+        >
           {switcher}
         </div>
       )}
@@ -255,6 +267,7 @@ export default async function SessionPage(props: Props) {
           place={place}
           questions={questions}
           again={done}
+          control={switcher}
         />
       )}
     </div>

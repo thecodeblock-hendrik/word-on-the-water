@@ -41,7 +41,7 @@ export function AnswerBox({
           setSaved(kept);
           if (text.trim()) markStarted();
         }}
-        className="w-full rounded-[14px] border border-muted bg-surface p-3 font-ui text-base not-italic text-ink placeholder:text-muted"
+        className="w-full rounded-[14px] border border-muted bg-bg p-3 font-ui text-base not-italic text-ink placeholder:text-muted"
       />
       <p className="flex justify-between gap-3 font-ui text-xs text-muted">
         <span>Saved on this device only</span>

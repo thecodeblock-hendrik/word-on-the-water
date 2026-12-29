@@ -8,6 +8,9 @@ import { isBibleEnabled } from "@/lib/bible/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 import { ESV_LIMITS, ESV_NOTICE, ESV_URL, formatReference } from "@/lib/scripture";
 
+// The study list and study home mark themselves `data-legal-footer` and keep only the legal text.
+const legalOnlyHidden = "[body:has([data-legal-footer])_&]:hidden";
+
 const linkClass = "inline-flex min-h-11 items-center text-on-deep-muted hover:text-on-deep";
 
 type Props = { year?: number; privacyHref?: string };
@@ -43,8 +46,10 @@ export function Footer({ year = new Date().getFullYear(), privacyHref = "/privac
 
   return (
     <footer className="bg-deep pb-[env(safe-area-inset-bottom)] font-ui text-sm text-on-deep-muted [--logo-gap:var(--deep)] [--logo-ring:var(--on-deep)] [--logo-wave:var(--accent-on-deep)]">
-      <div className="mx-auto grid max-w-[1120px] gap-9 pb-8 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-14">
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
+      <div className="mx-auto grid max-w-[1120px] gap-9 pb-8 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-14 [body:has([data-legal-footer])_&]:pt-6">
+        <div
+          className={`grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] ${legalOnlyHidden}`}
+        >
           <div className="col-span-2 grid content-start gap-3 lg:col-span-1">
             <Link
               href="/"
@@ -77,7 +82,7 @@ export function Footer({ year = new Date().getFullYear(), privacyHref = "/privac
             </nav>
           ))}
         </div>
-        <div className="grid gap-2 border-t border-on-deep/20 pt-5 text-[12.5px] leading-[1.55]">
+        <div className="grid gap-2 border-t border-on-deep/20 pt-5 text-[12.5px] leading-[1.55] [body:has([data-legal-footer])_&]:border-0 [body:has([data-legal-footer])_&]:pt-0">
           <p>
             {ESV_NOTICE} {ESV_LIMITS}
           </p>

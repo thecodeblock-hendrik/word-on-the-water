@@ -330,3 +330,138 @@ test("guide pages are not indexed, and nothing of them exists with studies off",
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("body > header")).toBeHidden();
 });
+
+test("the study list and study home keep only the legal text of the footer", async ({ page }) => {
+  for (const url of [`${ON}/studies`, HOME]) {
+    await page.goto(url);
+    const footer = page.locator("body > footer");
+    await expect(footer.getByRole("link", { name: "Statement of faith" }), url).toBeHidden();
+    await expect(footer.getByText(/Who then is this/), url).toBeHidden();
+    await expect(footer.getByText(/Scripture quotations are from the ESV/), url).toBeVisible();
+    await expect(footer.getByRole("link", { name: "www.esv.org" }), url).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Privacy policy" }), url).toBeVisible();
+  }
+});
+
+const bibleButton = (page: Page) => page.getByRole("link", { name: "Bible: read Mark 1" });
+
+test("the Bible button leads back to the same step, with the answer kept", async ({ page }) => {
+  const step = `${SESSION}?step=look-closer&q=2`;
+  await page.goto(step);
+  await page.getByRole("textbox").first().fill("They left their nets");
+  await expect(bibleButton(page)).toBeInViewport();
+  await bibleButton(page).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await page.getByRole("link", { name: "Your study" }).click();
+  await expect(page).toHaveURL(step);
+  await expect(page.getByRole("textbox").first()).toHaveValue("They left their nets");
+});
+
+test("the Bible button leads back to the section being read on one page", async ({ page }) => {
+  // Smooth scrolling is still moving when the next step runs, and this test depends on the place.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${SESSION}?step=the-word`);
+  await page.getByRole("button", { name: "One page" }).click();
+  // The heading is there in both views: wait for the one-page address before going on.
+  await expect(page).toHaveURL(`${SESSION}#the-word`);
+  await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await page.getByRole("textbox").first().fill("They left their nets");
+  // Typing scrolled to the question: go back to the section the way back should name.
+  await page.locator("#the-word").evaluate((el) => el.scrollIntoView());
+  await bibleButton(page).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await page.getByRole("link", { name: "Your study" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-word`);
+  await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await expect(page.getByRole("textbox").first()).toHaveValue("They left their nets");
+});
+
+test("the Bible button works without JavaScript and fits at 320px", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 640 },
+  });
+  const page = await context.newPage();
+  await page.goto(`${SESSION}?step=conditions`);
+  const box = (await bibleButton(page).boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  await bibleButton(page).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await context.close();
+});
+
+test("the section links are one row that does not widen the page", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(`${SESSION}?step=the-lineup`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  const links = page.getByRole("navigation", { name: "Sections" }).getByRole("link");
+  const tops = await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+  expect(new Set(tops.map(Math.round)).size).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test("the one-page view has no serious axe problem, in light and dark", async ({ page }) => {
+  await page.goto(`${SESSION}?step=the-lineup`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  // The title is briefly missing while the switch's redirect is applied.
+  await expect(page).toHaveTitle(/Called from the Water's Edge/);
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+      scheme,
+    ).toEqual([]);
+  }
+});
+
+test("a focused link is never hidden behind the floating control", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const link = page.getByRole("link", { name: "www.esv.org" });
+  /** Whether the link is what you would touch at its own centre. */
+  const onTop = () =>
+    link.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    });
+  // Each step puts the link at a different height, some of them behind the floating block.
+  for (const step of ["the-lineup", "read-it", "conditions", "look-closer", "pray"]) {
+    await page.goto(`${SESSION}?step=${step}`);
+    await link.focus();
+    await expect.poll(onTop, step).toBe(true);
+  }
+});
+
+test("on a phone the group guide sizes sit side by side under their label", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(HOME);
+  const label = (await page.getByText("Group guide for the whole study (PDF)").boundingBox())!;
+  const a4 = (await page.getByRole("link", { name: "A4" }).boundingBox())!;
+  const letter = (await page.getByRole("link", { name: "US Letter" }).boundingBox())!;
+  expect(a4.y).toBeGreaterThanOrEqual(label.y + label.height);
+  expect(letter.y).toBe(a4.y);
+});
+
+test("on a wide screen every section link is in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${SESSION}?step=the-lineup`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  const nav = page.getByRole("navigation", { name: "Sections" });
+  expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test("on a short screen the controls scroll with the page", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  const block = page.locator("[data-floating-controls]");
+  await page.goto(`${SESSION}?step=look-closer&q=2`);
+  await expect(block).toHaveCSS("position", "static");
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#look-closer`);
+  await expect(block).toHaveCSS("position", "static");
+});
