@@ -384,3 +384,30 @@ test("the Bible button works without JavaScript and fits at 320px", async ({ bro
   await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
   await context.close();
 });
+
+test("the section links are one row that does not widen the page", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(`${SESSION}?step=the-lineup`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  const links = page.getByRole("navigation", { name: "Sections" }).getByRole("link");
+  const tops = await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+  expect(new Set(tops.map(Math.round)).size).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test("the one-page view has no serious axe problem, in light and dark", async ({ page }) => {
+  await page.goto(`${SESSION}?step=the-lineup`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(
+      violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+      scheme,
+    ).toEqual([]);
+  }
+});

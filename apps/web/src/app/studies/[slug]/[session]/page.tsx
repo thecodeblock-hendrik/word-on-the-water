@@ -75,7 +75,7 @@ export default async function SessionPage(props: Props) {
   ).length;
 
   const shell =
-    "mx-auto grid max-w-[640px] gap-7 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]";
+    "mx-auto grid max-w-[640px] grid-cols-1 gap-4 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]";
   const { step, q } = await props.searchParams;
   if (step === "done") {
     return (
@@ -159,13 +159,14 @@ export default async function SessionPage(props: Props) {
           </figure>
         </header>
       )}
+      {/* One row that scrolls sideways; the padding leaves room for the focus outline. */}
       {view === "page" && (
-        <nav aria-label="Sections" className="flex flex-wrap gap-2 font-ui text-sm">
+        <nav aria-label="Sections" className="-m-1 flex gap-2 overflow-x-auto p-1 font-ui text-sm">
           {shown.map(({ heading }) => (
             <a
               key={heading}
               href={`#${sectionId(heading)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4"
+              className="inline-flex min-h-11 flex-none items-center rounded-full border border-line bg-surface px-4"
             >
               {heading}
             </a>

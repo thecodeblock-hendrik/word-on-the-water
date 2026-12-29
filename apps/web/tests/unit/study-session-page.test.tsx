@@ -285,3 +285,18 @@ describe("the Bible button", () => {
     expect(screen.getByRole("form", { name: "How to read" })).toBeInTheDocument();
   });
 });
+
+describe("section cards", () => {
+  const card = (name: string) => screen.getByRole("region", { name });
+
+  it("give each step its number and short description", async () => {
+    await show("session-01");
+    expect(card("The Lineup")).toHaveTextContent("1The LineupA story to start");
+    expect(card("Pray")).toHaveTextContent("7PrayTalk to God about it");
+  });
+
+  it("leave Go Deeper without a number, as it is not one of the steps", async () => {
+    await show("session-01");
+    expect(card("Go Deeper")).toHaveTextContent(/^Go Deeper/);
+  });
+});
