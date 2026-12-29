@@ -10,15 +10,16 @@ All in `apps/web`. No API, database, content or dependency change.
 | `src/app/studies/page.tsx` | Mark `data-legal-footer`; study card with a header band |
 | `src/app/studies/[slug]/page.tsx` | Mark `data-legal-footer` |
 | `src/components/study/set-path.tsx` | One card per set, "n of m done" |
-| `src/components/study/study-card.tsx` (new) | The shared card: tinted header band and body |
+| `src/components/study/study-card.ts` (new) | The shared card: tinted header band and body |
 | `src/components/study/session-section.tsx` | Use the card, with number, name and short description |
 | `src/components/study/step-list.tsx` | Step list in a card |
 | `src/components/study/bible-button.tsx` (new) | Link to the passage that remembers the way back |
 | `src/components/study/view-switch.tsx` | Steps / One page and the Bible button in one control |
 | `src/components/study/step-buttons.tsx` | Hold the control above Back and Next |
 | `src/app/studies/[slug]/[session]/page.tsx` | Place the control in the floating block; pass the passage |
-| `src/app/globals.css` | Room below a focused control, so the floating block never hides it |
-| `tests/unit/*`, `tests/e2e/studies.spec.ts`, `tests/e2e/footer.spec.ts` | Tests for R1 to R15 |
+| `src/components/study/guide-links.tsx` | On a phone, both paper sizes under the label |
+| `src/app/globals.css` | Room below a focused control, so the floating block never hides it; no pinning on short screens |
+| `tests/unit/*`, `tests/e2e/studies.spec.ts` | Tests for R1 to R15 |
 
 ## Order of work
 Each step: failing test first, then code, then `pnpm vitest run`, then one commit.
@@ -34,6 +35,9 @@ Each step: failing test first, then code, then `pnpm vitest run`, then one commi
 - The legal text stays in the footer's dark band. The mockup draws it on the page background; keeping the one shared footer means its text and links cannot drift.
 - "Go Deeper" is not one of the seven steps, so its card has a name and no number.
 - The completion screen gets no floating control, as it has none today.
+- On a screen 500px high or less, the control and Back / Next are not pinned: they scroll with
+  the page, because pinned they took 179px (from review of PR #227).
+- The section links wrap from the `sm` width up; only phones scroll them sideways.
 - The group guides use their own components, so the PDFs do not need rebuilding.
 
 ## Risks

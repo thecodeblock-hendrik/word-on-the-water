@@ -9,7 +9,7 @@ Mockups, in `docs/design/011-bible-study-enhancements/`:
 ## Requirements
 Footer
 - R1: `/studies` and `/studies/<study>` show no footer logo, verse or link columns, at any width.
-- R2: Both pages still show the ESV notice, the esv.org link, the copyright line and the privacy policy link (and cookie settings while videos are on).
+- R2: Both pages still show the ESV notice, the esv.org link, the copyright line and the privacy policy link (cookie settings shows on the video pages only, so it is not on these).
 - R3: The footer on every other page is unchanged.
 
 One-page view
@@ -20,6 +20,7 @@ One-page view
 Bible button
 - R7: The Steps / One page control has a Bible button, on the session intro, the step view and the one-page view.
 - R7a: In the step view the control floats just above Back and Next (above Paddle out on the intro), as it does in one page.
+- R7b: On a screen 500px high or less (landscape, or zoomed in) the control, Back and Next scroll with the page instead of floating.
 - R8: It opens the session's passage in the Bible reader: the same address as "Read It".
 - R9: In the reader, "Your study" (floating bar below 1024px, button in the chapter row from 1024px) returns to the same view and place: the step and question, or the section on screen in one page.
 - R10: Answers typed before opening the Bible are still there on return.

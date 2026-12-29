@@ -363,11 +363,15 @@ test("the Bible button leads back to the section being read on one page", async 
   // The heading is there in both views: wait for the one-page address before going on.
   await expect(page).toHaveURL(`${SESSION}#the-word`);
   await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await page.getByRole("textbox").first().fill("They left their nets");
+  // Typing scrolled to the question: go back to the section the way back should name.
+  await page.locator("#the-word").evaluate((el) => el.scrollIntoView());
   await bibleButton(page).click();
   await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
   await page.getByRole("link", { name: "Your study" }).click();
   await expect(page).toHaveURL(`${SESSION}#the-word`);
   await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await expect(page.getByRole("textbox").first()).toHaveValue("They left their nets");
 });
 
 test("the Bible button works without JavaScript and fits at 320px", async ({ browser }) => {
@@ -439,4 +443,23 @@ test("on a phone the group guide sizes sit side by side under their label", asyn
   const letter = (await page.getByRole("link", { name: "US Letter" }).boundingBox())!;
   expect(a4.y).toBeGreaterThanOrEqual(label.y + label.height);
   expect(letter.y).toBe(a4.y);
+});
+
+test("on a wide screen every section link is in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${SESSION}?step=the-lineup`);
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  const nav = page.getByRole("navigation", { name: "Sections" });
+  expect(await nav.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test("on a short screen the controls scroll with the page", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  const block = page.locator("[data-floating-controls]");
+  await page.goto(`${SESSION}?step=look-closer&q=2`);
+  await expect(block).toHaveCSS("position", "static");
+  await page.getByRole("button", { name: "One page" }).click();
+  await expect(page).toHaveURL(`${SESSION}#look-closer`);
+  await expect(block).toHaveCSS("position", "static");
 });

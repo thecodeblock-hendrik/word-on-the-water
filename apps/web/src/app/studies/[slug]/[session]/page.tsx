@@ -159,9 +159,12 @@ export default async function SessionPage(props: Props) {
           </figure>
         </header>
       )}
-      {/* One row that scrolls sideways; the padding leaves room for the focus outline. */}
+      {/* On a phone, one row that scrolls sideways; the padding leaves room for the focus outline. */}
       {view === "page" && (
-        <nav aria-label="Sections" className="-m-1 flex gap-2 overflow-x-auto p-1 font-ui text-sm">
+        <nav
+          aria-label="Sections"
+          className="-m-1 flex gap-2 overflow-x-auto p-1 font-ui text-sm sm:flex-wrap"
+        >
           {shown.map(({ heading }) => (
             <a
               key={heading}
