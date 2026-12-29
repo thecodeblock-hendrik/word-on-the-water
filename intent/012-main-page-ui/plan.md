@@ -1,0 +1,62 @@
+# Plan: Main page UI enhancements (from intent.md 2026-12-29)
+Status: approved
+
+All in `apps/web`. No API, database, content or dependency change. Styling is CSS classes only, so
+no JavaScript is added.
+
+## Files that change
+| File | Change |
+|---|---|
+| `src/components/sections/about.tsx` | Less space below, on phones |
+| `src/components/sections/coming.tsx` | On phones: surf report on a tinted band, then the reel, then the cards with a header band and button |
+| `src/components/sections/reel.tsx` | On phones, a full-width dark band with square corners |
+| `src/components/sections/surf-report.tsx` | One swell of bars across the weeks, with no gaps |
+| `src/lib/devotionals/swell.ts` | The bar heights for one week of the series, from one curve |
+| `src/components/sections/start.tsx` | On phones, the accent band; dark full-width button; focus ring that shows on it |
+| `src/components/sections/beliefs-founder.tsx`, `beliefs.tsx` | On phones, beliefs as a dark band with numbered points |
+| `src/components/layout/footer.tsx` | "Study" group while the study is on; five columns on desktop |
+| `src/content/landing.ts` | The "Study" group's title and link |
+| `docs/architecture.md` | The surf report's description (section 9) |
+| `tests/unit/{swell,coming,footer}.test.*`, `tests/e2e/{landing,footer}.spec.ts` | Tests for R1 to R17 |
+
+## Order of work
+Each step: failing test first, then code, then `pnpm vitest run`, then one commit.
+
+1. Footer Study group (R12 to R14).
+2. Swell chart (R5 to R9).
+3. Spacing, surf report band, reel band and cards (R1 to R4).
+4. "Start here" and beliefs bands (R10, R11).
+5. `make lint typecheck test e2e`, then screenshots at 375px, 768px and desktop in both themes,
+   compared with the mockups and with today's page at 768px and desktop (R15 to R17).
+6. Push, open the PR and review it in a new session. Merge and release only with approval.
+
+## Decisions within the spec
+- Phone changes use `max-md:` classes on the same markup, so tablet and desktop keep today's look.
+- "Beliefs and founder" stays one section in the page; on phones only its two halves look separate.
+- The chosen week keeps today's solid light block, not the mockup's faint one: it is much easier
+  to see, so it marks the week by more than colour (R6).
+- The small wave beside the report's title stays as it is.
+- The bars are SVG inside each week's label, so choosing a week works as it does now.
+
+## Risks
+- The default focus ring is the accent colour, so it would vanish on the accent band: check keyboard
+  use on "Start here" (R17).
+- Text and links on the accent and tint bands may miss AA contrast in one theme: axe checks both.
+- With no gaps, a 13 week series must still give 44px a week and scroll inside the card.
+- The end-to-end server has the study off by default, so the footer link is tested on the second
+  server, which has it on.
+- Playwright's Firefox does not launch locally, so CI covers it.
+
+## Proof
+- [ ] R1: e2e at 375px: 56px from the end of "Faith that holds" to the report's heading
+- [ ] R2, R3: e2e: the report and reel bands are full width with their own backgrounds; screenshots
+- [ ] R4: unit: each card keeps its link; e2e: the button is full width at 375px
+- [ ] R5, R9: unit: the bar heights form one curve across the weeks; no numbers but week and date
+- [ ] R6, R7: existing unit tests for choosing and coming weeks, updated; screenshots
+- [ ] R8: e2e: each week is at least 44px wide, with no sideways page scroll
+- [ ] R10, R11: e2e: both bands are full width at 375px; screenshots
+- [ ] R12, R14: unit and e2e: the group and link with the study on, neither with it off
+- [ ] R13: e2e: two columns on a phone, one row on desktop
+- [ ] R15: existing content, anchor and hero tests pass
+- [ ] R16: e2e: no band background at 768px; screenshots against today's page
+- [ ] R17: axe in light and dark with the study on, at 375px; Lighthouse and the JavaScript budget in CI
