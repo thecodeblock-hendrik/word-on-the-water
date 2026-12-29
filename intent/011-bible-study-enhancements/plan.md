@@ -1,0 +1,55 @@
+# Plan: Bible study enhancements (from intent.md 2026-12-29)
+Status: approved
+
+All in `apps/web`. No API, database, content or dependency change.
+
+## Files that change
+| File | Change |
+|---|---|
+| `src/components/layout/footer.tsx` | Mark the upper part `data-footer-top` |
+| `src/app/layout.tsx` | Hide that part on pages marked `data-legal-footer`, and trim the space above the legal text |
+| `src/app/studies/page.tsx` | Mark `data-legal-footer`; study card with a header band |
+| `src/app/studies/[slug]/page.tsx` | Mark `data-legal-footer` |
+| `src/components/study/set-path.tsx` | One card per set, "n of m done" |
+| `src/components/study/study-card.tsx` (new) | The shared card: tinted header band and body |
+| `src/components/study/session-section.tsx` | Use the card, with number, name and short description |
+| `src/components/study/step-list.tsx` | Step list in a card |
+| `src/components/study/bible-button.tsx` (new) | Link to the passage that remembers the way back |
+| `src/components/study/view-switch.tsx` | Steps / One page and the Bible button in one control |
+| `src/components/study/step-buttons.tsx` | Hold the control above Back and Next |
+| `src/app/studies/[slug]/[session]/page.tsx` | Place the control in the floating block; pass the passage |
+| `tests/unit/*`, `tests/e2e/studies.spec.ts`, `tests/e2e/footer.spec.ts` | Tests for R1 to R15 |
+
+## Order of work
+Each step: failing test first, then code, then `pnpm vitest run`, then one commit.
+
+1. Footer (R1 to R3).
+2. Bible button and floating control (R7 to R12).
+3. Section cards, in one page and step view (R4 to R6).
+4. Study list, outline and intro cards (R13, R14).
+5. `make lint typecheck test e2e`, then screenshots at 375px, 768px and desktop in both themes against the mockups (R15).
+6. Push, open the PR and review it. Merge and release only with approval.
+
+## Decisions within the spec
+- The legal text stays in the footer's dark band. The mockup draws it on the page background; keeping the one shared footer means its text and links cannot drift.
+- "Go Deeper" is not one of the seven steps, so its card has a name and no number.
+- The completion screen gets no floating control, as it has none today.
+- The group guides use their own components, so the PDFs do not need rebuilding.
+
+## Risks
+- The floating block is taller and could cover a focused answer box: check keyboard use at 375px (WCAG 2.2, focus not obscured).
+- Three items in the control must fit at 320px.
+- The step heading takes focus on each step; the new card must keep its id.
+- Playwright's Firefox does not launch locally, so CI covers it.
+
+## Proof
+- [ ] R1, R2: e2e: on both pages the footer links are hidden, the ESV notice and privacy link visible
+- [ ] R3: existing footer e2e tests pass unchanged
+- [ ] R4, R13: unit: each section has its number and description; screenshots
+- [ ] R5: e2e: no sideways page scroll at 375px
+- [ ] R6: existing section, view switch and "Mark as done" tests pass
+- [ ] R7, R7a: unit: the control is in the intro, step and one-page views; screenshots
+- [ ] R8, R11, R12: unit: address, accessible name, hidden with the Bible off; e2e: works without JavaScript
+- [ ] R9, R10: e2e: from a step and from one page, "Your study" returns to the same place with the answer kept
+- [ ] R14: unit: the count per set
+- [ ] R15: existing axe tests in light and dark pass; screenshots
