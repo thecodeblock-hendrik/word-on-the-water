@@ -432,6 +432,8 @@ test("a focused link is never hidden behind the floating control", async ({ page
   // Each step puts the link at a different height, some of them behind the floating block.
   for (const step of ["the-lineup", "read-it", "conditions", "look-closer", "pray"]) {
     await page.goto(`${SESSION}?step=${step}`);
+    // The step heading takes focus once the page's script runs: after that, or it cancels our scroll.
+    await expect(page.locator(`#${step}-h`)).toBeFocused();
     await link.focus();
     await expect.poll(onTop, step).toBe(true);
   }
