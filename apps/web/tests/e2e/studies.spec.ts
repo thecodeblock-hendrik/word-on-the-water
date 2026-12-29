@@ -400,6 +400,8 @@ test("the one-page view has no serious axe problem, in light and dark", async ({
   await page.goto(`${SESSION}?step=the-lineup`);
   await page.getByRole("button", { name: "One page" }).click();
   await expect(page).toHaveURL(`${SESSION}#the-lineup`);
+  // The title is briefly missing while the switch's redirect is applied.
+  await expect(page).toHaveTitle(/Called from the Water's Edge/);
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     const { violations } = await new AxeBuilder({ page }).analyze();
