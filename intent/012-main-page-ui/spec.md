@@ -1,5 +1,5 @@
 # Spec: Main page UI enhancements
-Source: intent.md   Status: draft   Skills applied: [none]
+Source: intent.md   Status: approved   Skills applied: [none]
 
 Mockups, in `docs/design/012-main-page-ui/`:
 - [sections.html](../../docs/design/012-main-page-ui/sections.html): spacing, backgrounds, cards and footer, with "Now" to compare
@@ -40,8 +40,7 @@ Everything
 - **Bands:** existing tokens only; the tint is the accent mixed into the background, as the study cards mix it. Server components, CSS only, no new dependency.
 - **Swell chart:** each week's button holds its own slice of one curve, so the slices join up. The radio buttons stay as they are; only the drawing and its styles change. The small wave beside the report's title stays.
 - **Heights:** decoration from one curve in `lib/devotionals/swell.ts`, the same on every visit.
-- **Recommended:** chart A (forecast bars), "Start here" A (accent band), beliefs A (dark band).
-- **Chosen:** not yet.
+- **Chosen 2026-12-29:** chart A (forecast bars), "Start here" A (accent band), beliefs A (dark band).
 
 ## How each constraint is met
 | Constraint | Met by |
