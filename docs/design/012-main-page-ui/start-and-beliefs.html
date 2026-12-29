@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here and Simple, historic faith</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+.screen{--bg:#fbf3e8;--surface:#fffaf3;--ink:#2b2d42;--muted:#5c5e70;--line:#e9dccb;--accent:#d9703a;--on-accent:#1d1e2e;--accent-ink:#a9501f;--deep:#2b2d42;--on-deep:#fbf3e8;--on-deep-muted:#c4c3cf;--accent-on-deep:#f0955f;}.screen.dark{--bg:#0f2233;--surface:#152c40;--ink:#f4f1ea;--muted:#a9b7c2;--line:#28425a;--accent:#4fa9a6;--on-accent:#06151c;--accent-ink:#6fc0bc;--deep:#0a1825;--on-deep:#f4f1ea;--on-deep-muted:#9fb0bd;--accent-on-deep:#4fa9a6;}
+*{box-sizing:border-box}
+body{margin:0;background:#666a70;font:16px/1.5 Barlow,Arial,sans-serif;color:#fff}
+.tools{position:sticky;top:0;z-index:9;background:#111;padding:10px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tools h1{font-size:15px;margin:0 8px 0 0}
+.tools button{font:600 13px Barlow,Arial;border:1px solid #555;background:none;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
+.tools button[aria-pressed=true]{background:#fff;color:#111}
+.note{max-width:720px;margin:12px auto;padding:0 16px;font-size:14px}
+.screen{container-type:inline-size;width:375px;max-width:100%;height:760px;margin:12px auto 32px;background:var(--bg);color:var(--ink);border-radius:18px;overflow:auto;box-shadow:0 20px 50px rgb(0 0 0/.35);font-family:Lora,Georgia,serif}
+.sec{padding:28px 20px;display:grid;gap:16px;align-content:start}
+h2,h3,.disp{font-family:"Barlow Condensed",Arial;text-transform:uppercase;line-height:.98;margin:0}
+h2{font-size:2.7rem}
+h3{font-size:1.5rem;letter-spacing:.04em}
+p{margin:0}
+.ui{font-family:Barlow,Arial,sans-serif}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:12px;min-width:0}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:700 16px Barlow,Arial}
+.start-l{justify-self:start}
+.link{font:600 16px Barlow,Arial;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+/* Section bands */
+.band-about{padding-bottom:24px}
+.band-report{background:color-mix(in srgb,var(--accent) 16%,var(--bg));padding-top:32px}
+.before .band-about{padding-bottom:48px}
+.before .band-report{background:none;padding-top:48px}
+.before .sec-reel{padding-top:0}
+.sec-reel{background:var(--deep);color:var(--on-deep)}
+.reel-art{width:100%;max-width:240px;aspect-ratio:9/16;justify-self:center;border-radius:24px;background:linear-gradient(#12162a,#33304a 55%,#0c0e18);display:grid;place-items:center;color:#fff;font:700 40px Arial}
+.term{border-top:3px solid var(--ink);padding-top:14px}
+/* Surf report */
+.report{padding:0;overflow:hidden;gap:0;border-radius:28px}
+.report .body{padding:20px;display:grid;gap:10px;justify-items:start}
+.chart{background:var(--deep);color:var(--on-deep);padding:12px 8px 8px}
+.weeks{display:flex;align-items:stretch;overflow-x:auto}
+.week{flex:1 0 56px;border:0;background:none;color:inherit;padding:8px 0;display:grid;gap:6px;justify-items:center;font:700 12px Barlow,Arial;cursor:pointer;border-radius:14px}
+.week[aria-pressed=true]{background:color-mix(in srgb,var(--on-deep) 16%,transparent)}
+.week svg{display:block;width:100%;height:104px;overflow:visible}
+.week .n{font:700 22px "Barlow Condensed",Arial}
+.week.soon{opacity:.6;cursor:default}
+.bar{fill:var(--accent-on-deep);opacity:.45}
+.week[aria-pressed=true] .bar{opacity:1}
+.soon .bar{fill:none;stroke:var(--on-deep);stroke-width:1;stroke-dasharray:3 2;opacity:1;vector-effect:non-scaling-stroke}
+.area{fill:var(--accent-on-deep);opacity:.3}
+.week[aria-pressed=true] .area{opacity:.85}
+.soon .area{opacity:.1}
+.edge{fill:none;stroke:var(--accent-on-deep);stroke-width:3;vector-effect:non-scaling-stroke}
+.soon .edge{stroke:var(--on-deep);stroke-dasharray:5 5;stroke-width:2}
+.axis{display:flex;justify-content:space-between;font:600 11px Barlow,Arial;color:var(--on-deep-muted);padding:6px 8px 0;text-transform:uppercase;letter-spacing:.1em}
+/* Study and videos cards */
+.offer{padding:0;overflow:hidden;gap:0}
+.offer header{background:color-mix(in srgb,var(--accent) 16%,var(--surface));padding:14px 20px;display:grid;gap:4px}
+.offer header span{font:700 11px Barlow,Arial;letter-spacing:.14em;text-transform:uppercase}
+.offer div{padding:18px 20px;display:grid;gap:14px}
+/* Start here */
+.steps{display:grid;gap:12px}
+.step{grid-template-columns:auto 1fr;column-gap:16px;color:var(--ink)}
+.step b{grid-row:span 3;font:700 4rem/1 "Barlow Condensed",Arial;color:var(--accent);-webkit-text-stroke:1.5px var(--ink)}
+.step cite{font:13px Barlow,Arial;font-style:normal;color:var(--muted)}
+.start-a{background:var(--accent);color:var(--on-accent)}
+.start-a h2{font-size:4rem}
+.start-a .pill{background:var(--deep);color:var(--on-deep);width:100%}
+.start-b{background:var(--deep);color:var(--on-deep)}
+.start-b h2{font-size:4rem;color:var(--accent-on-deep)}
+.start-b .pill{width:100%}
+/* Beliefs */
+.points{list-style:none;margin:0;padding:0;display:grid;counter-reset:p}
+.points li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.points li::before{content:counter(p);font:700 1.7rem/1.1 "Barlow Condensed",Arial}
+.believe-a{background:var(--deep);color:var(--on-deep)}
+.believe-a li::before{color:var(--accent-on-deep)}
+.believe-b{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+.believe-b .card{border:2px solid var(--accent);color:var(--ink)}
+.believe-b li::before{color:var(--accent-ink)}
+/* Footer */
+.foot{background:var(--deep);color:var(--on-deep-muted);font-family:Barlow,Arial;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols h3{font-size:1rem;color:var(--on-deep);letter-spacing:.14em}
+.cols span{display:flex;align-items:center;min-height:44px}
+.cols .new{color:var(--on-deep);font-weight:700}
+.brand{grid-column:1/-1;font:italic 16px Lora,serif;color:var(--on-deep)}
+@container (min-width:900px){.cols{grid-template-columns:1.4fr repeat(4,1fr)}.brand{grid-column:auto}.sec{padding-inline:80px}}
+</style></head><body>
+<div class="tools"><h1>Start here and Simple, historic faith</h1>
+
+<span data-group="t"><button data-v="light" aria-pressed="true">Dawn patrol</button> <button data-v="dark" aria-pressed="false">Night swell</button></span>
+<span data-group="start"><button data-v="a" aria-pressed="true">Start A: accent band</button> <button data-v="b" aria-pressed="false">Start B: dark band</button></span><span data-group="faith"><button data-v="a" aria-pressed="true">Beliefs A: dark band</button> <button data-v="b" aria-pressed="false">Beliefs B: framed card</button></span></div>
+<p class="note">Items 5 and 6. <b>Recommended: Start here A with Beliefs A.</b> Start here gets the only full band of the accent colour, so it pops most; the beliefs sit on the dark band, clearly important but second. Words are unchanged; the numbers on the beliefs are new decoration.</p>
+<div class="screen"><div data-start="a"><section class="sec start-a"><h2>Start here</h2><p>New to faith? The whole Bible points to one story. Here it is in four parts.</p><div class="steps"><div class="card step"><b>1</b><h3>God made it all</h3><p>The ocean, the swell, and you. He made us to know Him.</p><cite>Genesis 1:1</cite></div><div class="card step"><b>2</b><h3>We went our own way</h3><p>Every one of us has turned from God. That breaks our relationship with Him.</p><cite>Romans 3:23</cite></div><div class="card step"><b>3</b><h3>Jesus came for us</h3><p>The One who calmed the sea died for our sin and rose again.</p><cite>1 Corinthians 15:3&ndash;4</cite></div><div class="card step"><b>4</b><h3>Trust Him</h3><p>Turn to Jesus and trust Him. Forgiveness is a gift, not something we earn.</p><cite>Ephesians 2:8&ndash;9</cite></div></div><span class="pill">Ask the Word</span><p class="ui" style="font-size:14px">or read the Gospel of Mark, the shortest account of Jesus' life.</p></section></div><div data-start="b" hidden><section class="sec start-b"><h2>Start here</h2><p>New to faith? The whole Bible points to one story. Here it is in four parts.</p><div class="steps"><div class="card step"><b>1</b><h3>God made it all</h3><p>The ocean, the swell, and you. He made us to know Him.</p><cite>Genesis 1:1</cite></div><div class="card step"><b>2</b><h3>We went our own way</h3><p>Every one of us has turned from God. That breaks our relationship with Him.</p><cite>Romans 3:23</cite></div><div class="card step"><b>3</b><h3>Jesus came for us</h3><p>The One who calmed the sea died for our sin and rose again.</p><cite>1 Corinthians 15:3&ndash;4</cite></div><div class="card step"><b>4</b><h3>Trust Him</h3><p>Turn to Jesus and trust Him. Forgiveness is a gift, not something we earn.</p><cite>Ephesians 2:8&ndash;9</cite></div></div><span class="pill">Ask the Word</span><p class="ui" style="font-size:14px">or read the Gospel of Mark, the shortest account of Jesus' life.</p></section></div><div data-faith="a"><section class="sec believe-a"><h2>Simple, historic faith</h2><ul class="points"><li>The Bible is God's Word, true and trustworthy.</li><li>There is one God: Father, Son and Holy Spirit.</li><li>Jesus Christ is fully God and fully man. He died for our sins and rose bodily from the dead.</li><li>We are saved by grace through faith in Christ alone.</li></ul></section></div><div data-faith="b" hidden><section class="sec believe-b"><h2>Simple, historic faith</h2><div class="card"><ul class="points"><li>The Bible is God's Word, true and trustworthy.</li><li>There is one God: Father, Son and Holy Spirit.</li><li>Jesus Christ is fully God and fully man. He died for our sins and rose bodily from the dead.</li><li>We are saved by grace through faith in Christ alone.</li></ul></div></section></div><section class="sec"><h2>Meet the writer</h2><p class="muted">[Photo and text, unchanged]</p></section></div>
+<script>
+document.querySelectorAll("[data-group] button").forEach(b=>b.onclick=()=>{
+  const g=b.parentElement.dataset.group,v=b.dataset.v;
+  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  if(g==="w")document.querySelectorAll(".screen").forEach(s=>s.style.width=v+"px");
+  else if(g==="t")document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("dark",v==="dark"));
+  else if(g==="compare")document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("before",v==="before"));
+  else document.querySelectorAll("[data-"+g+"]:not([data-group])").forEach(s=>s.hidden=s.getAttribute("data-"+g)!==v);
+});
+document.querySelectorAll(".weeks").forEach(w=>w.querySelectorAll(".week:not(.soon)").forEach(b=>b.onclick=()=>
+  w.querySelectorAll(".week").forEach(x=>x.setAttribute("aria-pressed",x===b))));
+</script></body></html>

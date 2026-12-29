@@ -10,6 +10,7 @@ A new feature's mockups go in a folder named after the feature.
 | `navigation/` | Bottom bar and the "Chat cleared" shelf |
 | `bible-study/` | Bible study flow concepts and prototype |
 | `011-bible-study-enhancements/` | Study footer, section cards and the Bible button |
+| `012-main-page-ui/` | Main page sections on phones, the swell chart and the footer Study link |
 | `bible-reader/` | Bible reader and version picker |
 | `chat/` | Ask the Word chat |
 | `videos/` | Video pages, Advent banner, consent banner |

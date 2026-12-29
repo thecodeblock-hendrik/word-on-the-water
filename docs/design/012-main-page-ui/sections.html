@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sections, cards and footer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+.screen{--bg:#fbf3e8;--surface:#fffaf3;--ink:#2b2d42;--muted:#5c5e70;--line:#e9dccb;--accent:#d9703a;--on-accent:#1d1e2e;--accent-ink:#a9501f;--deep:#2b2d42;--on-deep:#fbf3e8;--on-deep-muted:#c4c3cf;--accent-on-deep:#f0955f;}.screen.dark{--bg:#0f2233;--surface:#152c40;--ink:#f4f1ea;--muted:#a9b7c2;--line:#28425a;--accent:#4fa9a6;--on-accent:#06151c;--accent-ink:#6fc0bc;--deep:#0a1825;--on-deep:#f4f1ea;--on-deep-muted:#9fb0bd;--accent-on-deep:#4fa9a6;}
+*{box-sizing:border-box}
+body{margin:0;background:#666a70;font:16px/1.5 Barlow,Arial,sans-serif;color:#fff}
+.tools{position:sticky;top:0;z-index:9;background:#111;padding:10px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tools h1{font-size:15px;margin:0 8px 0 0}
+.tools button{font:600 13px Barlow,Arial;border:1px solid #555;background:none;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
+.tools button[aria-pressed=true]{background:#fff;color:#111}
+.note{max-width:720px;margin:12px auto;padding:0 16px;font-size:14px}
+.screen{container-type:inline-size;width:375px;max-width:100%;height:760px;margin:12px auto 32px;background:var(--bg);color:var(--ink);border-radius:18px;overflow:auto;box-shadow:0 20px 50px rgb(0 0 0/.35);font-family:Lora,Georgia,serif}
+.sec{padding:28px 20px;display:grid;gap:16px;align-content:start}
+h2,h3,.disp{font-family:"Barlow Condensed",Arial;text-transform:uppercase;line-height:.98;margin:0}
+h2{font-size:2.7rem}
+h3{font-size:1.5rem;letter-spacing:.04em}
+p{margin:0}
+.ui{font-family:Barlow,Arial,sans-serif}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:12px;min-width:0}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:700 16px Barlow,Arial}
+.start-l{justify-self:start}
+.link{font:600 16px Barlow,Arial;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+/* Section bands */
+.band-about{padding-bottom:24px}
+.band-report{background:color-mix(in srgb,var(--accent) 16%,var(--bg));padding-top:32px}
+.before .band-about{padding-bottom:48px}
+.before .band-report{background:none;padding-top:48px}
+.before .sec-reel{padding-top:0}
+.sec-reel{background:var(--deep);color:var(--on-deep)}
+.reel-art{width:100%;max-width:240px;aspect-ratio:9/16;justify-self:center;border-radius:24px;background:linear-gradient(#12162a,#33304a 55%,#0c0e18);display:grid;place-items:center;color:#fff;font:700 40px Arial}
+.term{border-top:3px solid var(--ink);padding-top:14px}
+/* Surf report */
+.report{padding:0;overflow:hidden;gap:0;border-radius:28px}
+.report .body{padding:20px;display:grid;gap:10px;justify-items:start}
+.chart{background:var(--deep);color:var(--on-deep);padding:12px 8px 8px}
+.weeks{display:flex;align-items:stretch;overflow-x:auto}
+.week{flex:1 0 56px;border:0;background:none;color:inherit;padding:8px 0;display:grid;gap:6px;justify-items:center;font:700 12px Barlow,Arial;cursor:pointer;border-radius:14px}
+.week[aria-pressed=true]{background:color-mix(in srgb,var(--on-deep) 16%,transparent)}
+.week svg{display:block;width:100%;height:104px;overflow:visible}
+.week .n{font:700 22px "Barlow Condensed",Arial}
+.week.soon{opacity:.6;cursor:default}
+.bar{fill:var(--accent-on-deep);opacity:.45}
+.week[aria-pressed=true] .bar{opacity:1}
+.soon .bar{fill:none;stroke:var(--on-deep);stroke-width:1;stroke-dasharray:3 2;opacity:1;vector-effect:non-scaling-stroke}
+.area{fill:var(--accent-on-deep);opacity:.3}
+.week[aria-pressed=true] .area{opacity:.85}
+.soon .area{opacity:.1}
+.edge{fill:none;stroke:var(--accent-on-deep);stroke-width:3;vector-effect:non-scaling-stroke}
+.soon .edge{stroke:var(--on-deep);stroke-dasharray:5 5;stroke-width:2}
+.axis{display:flex;justify-content:space-between;font:600 11px Barlow,Arial;color:var(--on-deep-muted);padding:6px 8px 0;text-transform:uppercase;letter-spacing:.1em}
+/* Study and videos cards */
+.offer{padding:0;overflow:hidden;gap:0}
+.offer header{background:color-mix(in srgb,var(--accent) 16%,var(--surface));padding:14px 20px;display:grid;gap:4px}
+.offer header span{font:700 11px Barlow,Arial;letter-spacing:.14em;text-transform:uppercase}
+.offer div{padding:18px 20px;display:grid;gap:14px}
+/* Start here */
+.steps{display:grid;gap:12px}
+.step{grid-template-columns:auto 1fr;column-gap:16px;color:var(--ink)}
+.step b{grid-row:span 3;font:700 4rem/1 "Barlow Condensed",Arial;color:var(--accent);-webkit-text-stroke:1.5px var(--ink)}
+.step cite{font:13px Barlow,Arial;font-style:normal;color:var(--muted)}
+.start-a{background:var(--accent);color:var(--on-accent)}
+.start-a h2{font-size:4rem}
+.start-a .pill{background:var(--deep);color:var(--on-deep);width:100%}
+.start-b{background:var(--deep);color:var(--on-deep)}
+.start-b h2{font-size:4rem;color:var(--accent-on-deep)}
+.start-b .pill{width:100%}
+/* Beliefs */
+.points{list-style:none;margin:0;padding:0;display:grid;counter-reset:p}
+.points li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.points li::before{content:counter(p);font:700 1.7rem/1.1 "Barlow Condensed",Arial}
+.believe-a{background:var(--deep);color:var(--on-deep)}
+.believe-a li::before{color:var(--accent-on-deep)}
+.believe-b{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+.believe-b .card{border:2px solid var(--accent);color:var(--ink)}
+.believe-b li::before{color:var(--accent-ink)}
+/* Footer */
+.foot{background:var(--deep);color:var(--on-deep-muted);font-family:Barlow,Arial;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols h3{font-size:1rem;color:var(--on-deep);letter-spacing:.14em}
+.cols span{display:flex;align-items:center;min-height:44px}
+.cols .new{color:var(--on-deep);font-weight:700}
+.brand{grid-column:1/-1;font:italic 16px Lora,serif;color:var(--on-deep)}
+@container (min-width:900px){.cols{grid-template-columns:1.4fr repeat(4,1fr)}.brand{grid-column:auto}.sec{padding-inline:80px}}
+</style></head><body>
+<div class="tools"><h1>Sections, cards and footer</h1>
+<span data-group="w"><button data-v="375" aria-pressed="true">Phone 375</button> <button data-v="768" aria-pressed="false">Tablet 768</button> <button data-v="1180" aria-pressed="false">Desktop</button></span>
+<span data-group="t"><button data-v="light" aria-pressed="true">Dawn patrol</button> <button data-v="dark" aria-pressed="false">Night swell</button></span>
+<span data-group="compare"><button data-v="after" aria-pressed="true">Proposed</button> <button data-v="before" aria-pressed="false">Now</button></span></div>
+<p class="note">Items 1, 2, 3, 7 and 8. Scroll inside the screen. <b>Now / Proposed</b> compares the spacing and backgrounds: the space falls from 96px to 56px, the surf report gets its own tinted band and the reel its own dark band. The study and videos cards take the study's header-band style. The footer gains a Study column. Tablet and desktop keep today's sections; only the swell chart and footer change there.</p>
+<div class="screen"><section class="sec band-about"><h2>Faith that holds when the sets roll in</h2><p>[Existing paragraphs, unchanged]</p><div class="term"><h3>Everyone</h3><p class="muted">Anyone who wants to read the Bible honestly and live it out at home and at work.</p></div><div class="term"><h3>The curious</h3><p class="muted">Not sure about Jesus yet? You are welcome here. Ask the hard questions.</p></div></section><section class="sec band-report"><h2>Saturday's surf report</h2><p><b>Advent.</b> Five Saturdays of watching and waiting in the dark lineup, until the Word arrives.</p><div class="card report"><div class="body"><p class="ui muted">Week 4 of 5, 19 December</p><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%"><p class="disp" style="font-size:2.3rem">Night session, light breaking</p><svg viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true" style="flex:none;width:110px;height:64px;fill:var(--accent)"><path d="M0 92V66C25 66 30 18 55 18C70 18 62 51 78 55S92 70 100 66V92Z"/></svg></div><h3 style="font-size:1.3rem">Shepherds on the night shift</h3><p><i>&ldquo;God sent the first Christmas announcement to the night shift.&rdquo;</i></p><p class="ui muted">Luke 2:8&ndash;20. 3 min read.</p><span class="pill">Read week 4</span></div><div class="chart"><div class="weeks"><button class="week" aria-pressed="false"><span>28 Nov</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="bar" x="2" y="77.6" width="12.5" height="22.4" rx="4"/><rect class="bar" x="18.67" y="74.8" width="12.5" height="25.2" rx="4"/><rect class="bar" x="35.34" y="74.9" width="12.5" height="25.1" rx="4"/><rect class="bar" x="52.010000000000005" y="77.5" width="12.5" height="22.5" rx="4"/><rect class="bar" x="68.68" y="80.0" width="12.5" height="20.0" rx="4"/><rect class="bar" x="85.35000000000001" y="80.0" width="12.5" height="20.0" rx="4"/></svg><span class="n">1</span></button><button class="week" aria-pressed="false"><span>5 Dec</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="bar" x="2" y="76.3" width="12.5" height="23.7" rx="4"/><rect class="bar" x="18.67" y="70.1" width="12.5" height="29.9" rx="4"/><rect class="bar" x="35.34" y="63.8" width="12.5" height="36.2" rx="4"/><rect class="bar" x="52.010000000000005" y="59.7" width="12.5" height="40.3" rx="4"/><rect class="bar" x="68.68" y="57.7" width="12.5" height="42.3" rx="4"/><rect class="bar" x="85.35000000000001" y="56.0" width="12.5" height="44.0" rx="4"/></svg><span class="n">2</span></button><button class="week" aria-pressed="false"><span>12 Dec</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="bar" x="2" y="52.0" width="12.5" height="48.0" rx="4"/><rect class="bar" x="18.67" y="44.5" width="12.5" height="55.5" rx="4"/><rect class="bar" x="35.34" y="34.5" width="12.5" height="65.5" rx="4"/><rect class="bar" x="52.010000000000005" y="24.5" width="12.5" height="75.5" rx="4"/><rect class="bar" x="68.68" y="17.5" width="12.5" height="82.5" rx="4"/><rect class="bar" x="85.35000000000001" y="14.6" width="12.5" height="85.4" rx="4"/></svg><span class="n">3</span></button><button class="week" aria-pressed="true"><span>19 Dec</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="bar" x="2" y="14.5" width="12.5" height="85.5" rx="4"/><rect class="bar" x="18.67" y="14.9" width="12.5" height="85.1" rx="4"/><rect class="bar" x="35.34" y="14.0" width="12.5" height="86.0" rx="4"/><rect class="bar" x="52.010000000000005" y="12.0" width="12.5" height="88.0" rx="4"/><rect class="bar" x="68.68" y="11.0" width="12.5" height="89.0" rx="4"/><rect class="bar" x="85.35000000000001" y="13.3" width="12.5" height="86.7" rx="4"/></svg><span class="n">4</span></button><button class="week soon" aria-pressed="false"><span>26 Dec</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect class="bar" x="2" y="20.0" width="12.5" height="80.0" rx="4"/><rect class="bar" x="18.67" y="29.7" width="12.5" height="70.3" rx="4"/><rect class="bar" x="35.34" y="39.5" width="12.5" height="60.5" rx="4"/><rect class="bar" x="52.010000000000005" y="46.8" width="12.5" height="53.2" rx="4"/><rect class="bar" x="68.68" y="50.7" width="12.5" height="49.3" rx="4"/><rect class="bar" x="85.35000000000001" y="52.9" width="12.5" height="47.1" rx="4"/></svg><span class="n">5</span></button></div></div></div><span class="link start-l">See all series</span></section><section class="sec sec-reel"><h2>Watch this week's reel</h2><div class="reel-art">&#9654;</div><p><i>&ldquo;God sent the first Christmas announcement to the night shift.&rdquo;</i></p><span class="pill start-l">Watch on Instagram</span></section><section class="sec"><article class="card offer"><header><span>Start any time</span><h3>Bible study: Who Then Is This?</h3></header><div><p>A walk through Mark from the water, in 17 short sessions.</p><span class="pill">Start the study</span></div></article><article class="card offer"><header><span>Watch now</span><h3>Advent videos</h3></header><div><p>Hope, peace, joy and love in four short videos.</p><span class="pill">Watch the Advent series</span></div></article></section><footer class="sec foot"><div class="cols"><div class="brand">WORD ON THE WATER<br>&ldquo;Who then is this, that even the wind and the sea obey him?&rdquo;</div><div><h3>Read</h3><span class="">Devotionals</span><span class="">Bible</span><span class="">Teaching</span><span class="">Start here</span></div><div><h3>Study</h3><span class="new">Bible study</span></div><div><h3>About</h3><span class="">Our story</span><span class="">Statement of faith</span></div><div><h3>Follow</h3><span class="">Instagram</span><span class="">Email</span></div></div><p style="font-size:12px">[ESV notice, esv.org, copyright and privacy policy, unchanged]</p></footer></div>
+<script>
+document.querySelectorAll("[data-group] button").forEach(b=>b.onclick=()=>{
+  const g=b.parentElement.dataset.group,v=b.dataset.v;
+  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  if(g==="w")document.querySelectorAll(".screen").forEach(s=>s.style.width=v+"px");
+  else if(g==="t")document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("dark",v==="dark"));
+  else if(g==="compare")document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("before",v==="before"));
+  else document.querySelectorAll("[data-"+g+"]:not([data-group])").forEach(s=>s.hidden=s.getAttribute("data-"+g)!==v);
+});
+document.querySelectorAll(".weeks").forEach(w=>w.querySelectorAll(".week:not(.soon)").forEach(b=>b.onclick=()=>
+  w.querySelectorAll(".week").forEach(x=>x.setAttribute("aria-pressed",x===b))));
+</script></body></html>
