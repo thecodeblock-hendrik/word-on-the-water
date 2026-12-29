@@ -37,9 +37,9 @@ in the commit that finishes its step.
       today's page at 768px and desktop (R15 to R17).
 - [x] 7. Push and open the PR, with CI green.
 - [x] 7a. New reel and its preview frame, asked for after the PR opened (R18).
-- [ ] 8. Review in a new session.
-- [ ] 9. Merge, only with approval.
-- [ ] 10. Release, only with approval.
+- [x] 8. Review in a new session.
+- [x] 9. Merge, only with approval.
+- [x] 10. Release, only with approval.
 
 ## Decisions within the spec
 - Phone changes use `max-md:` classes on the same markup, so tablet and desktop keep today's look.
