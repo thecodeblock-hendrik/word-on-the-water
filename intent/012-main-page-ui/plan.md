@@ -8,6 +8,7 @@ no JavaScript is added.
 | File | Change |
 |---|---|
 | `src/components/sections/about.tsx` | Less space below, on phones |
+| `src/components/sections/styles.ts` | Classes for blocks that run edge to edge on phones |
 | `src/components/sections/coming.tsx` | On phones: surf report on a tinted band, then the reel, then the cards with a header band and button |
 | `src/components/sections/reel.tsx` | On phones, a full-width dark band with square corners |
 | `src/components/sections/surf-report.tsx` | One swell of bars across the weeks, with no gaps |
@@ -25,7 +26,7 @@ in the commit that finishes its step.
 
 - [x] 1. Footer Study group (R12 to R14).
 - [x] 2. Swell chart (R5 to R9).
-- [ ] 3. Spacing, surf report band, reel band and cards (R1 to R4).
+- [x] 3. Spacing, surf report band, reel band and cards (R1 to R4).
 - [ ] 4. "Start here" and beliefs bands (R10, R11).
 - [ ] 5. `make lint typecheck test e2e`.
 - [ ] 6. Screenshots at 375px, 768px and desktop in both themes, compared with the mockups and with
@@ -53,9 +54,9 @@ in the commit that finishes its step.
 - Playwright's Firefox does not launch locally, so CI covers it.
 
 ## Proof
-- [ ] R1: e2e at 375px: 56px from the end of "Faith that holds" to the report's heading
-- [ ] R2, R3: e2e: the report and reel bands are full width with their own backgrounds; screenshots
-- [ ] R4: unit: each card keeps its link; e2e: the button is full width at 375px
+- [x] R1: e2e at 375px: 56px from the end of "Faith that holds" to the report's heading
+- [x] R2, R3: e2e: the report and reel bands are full width with their own backgrounds; screenshots
+- [x] R4: unit: each card keeps its link; e2e: the button is full width at 375px
 - [x] R5, R9: unit: the bar heights form one curve across the weeks; no numbers but week and date
 - [x] R6, R7: existing unit tests for choosing and coming weeks, updated; screenshots
 - [x] R8: e2e: each week is at least 44px wide, with no sideways page scroll

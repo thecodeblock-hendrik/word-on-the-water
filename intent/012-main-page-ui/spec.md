@@ -10,7 +10,7 @@ Mockups, in `docs/design/012-main-page-ui/`:
 
 ## Requirements
 Spacing and backgrounds (phone)
-- R1: From the end of "Faith that holds" to the "Saturday's surf report" heading is 56px, down from 96px.
+- R1: From the end of "Faith that holds" to the "Saturday's surf report" heading is 56px of visible space, down from 120px.
 - R2: The surf report has its own tinted full-width band, different from the background of "Faith that holds".
 - R3: The reel is its own full-width dark band, so the surf report ends after "See all series".
 - R4: The study and videos cards stay below the reel, each with a tinted header band and a full-width button. A card with nothing to open has no button.

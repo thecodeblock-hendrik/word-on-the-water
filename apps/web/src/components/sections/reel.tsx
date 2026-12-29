@@ -76,7 +76,7 @@ export function Reel({ devotional, series }: { devotional: Devotional; series: S
   return (
     <section
       aria-labelledby="reel-h"
-      className="mt-12 grid items-center gap-8 rounded-[44px] bg-deep px-5 py-10 text-on-deep md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:gap-12 md:p-16"
+      className="mt-12 grid items-center gap-8 rounded-[44px] bg-deep px-5 py-10 text-on-deep md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] max-md:mt-0 max-md:rounded-none md:gap-12 md:p-16"
     >
       {meta.reelVideo ? (
         <Player meta={meta} series={series} />

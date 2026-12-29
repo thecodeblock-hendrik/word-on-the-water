@@ -70,3 +70,40 @@ for (const width of [375, 1280]) {
     );
   });
 }
+
+// This server has the study and the videos on.
+const ON = "http://localhost:3102";
+
+const background = (el: Element) => getComputedStyle(el).backgroundColor;
+const CLEAR = "rgba(0, 0, 0, 0)";
+
+test("on a phone the surf report, reel and cards are separate blocks", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(`${ON}/`);
+  const last = (await page.locator("#about dd").last().boundingBox())!;
+  const heading = (await page.locator("#coming-h").boundingBox())!;
+  expect(Math.round(heading.y - (last.y + last.height))).toBe(56);
+
+  const band = page.locator("#coming-h").locator("..");
+  const reel = page.locator('section[aria-labelledby="reel-h"]');
+  const [report, panel] = [(await band.boundingBox())!, (await reel.boundingBox())!];
+  expect([report.x, report.width, panel.x, panel.width]).toEqual([0, 375, 0, 375]);
+  expect(Math.round(report.y + report.height)).toBe(Math.round(panel.y));
+  expect(await band.evaluate(background)).not.toBe(CLEAR);
+
+  for (const name of ["Start the study", "Watch the Advent series"]) {
+    const link = page.locator("#coming").getByRole("link", { name });
+    const card = (await link.locator("..").boundingBox())!;
+    expect((await link.boundingBox())!.width, name).toBeGreaterThan(card.width - 52);
+  }
+});
+
+test("from tablet width the sections keep their own look", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto(`${ON}/`);
+  expect(await page.locator("#coming-h").locator("..").evaluate(background)).toBe(CLEAR);
+  const reel = (await page.locator('section[aria-labelledby="reel-h"]').boundingBox())!;
+  expect(reel.x).toBeGreaterThan(0);
+  const link = page.locator("#coming").getByRole("link", { name: "Start the study" });
+  expect((await link.boundingBox())!.width).toBeLessThan(200);
+});
