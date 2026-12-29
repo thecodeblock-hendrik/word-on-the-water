@@ -30,7 +30,7 @@ in the commit that finishes its step.
 - [x] 2. Swell chart (R5 to R9).
 - [x] 3. Spacing, surf report band, reel band and cards (R1 to R4).
 - [x] 4. "Start here" and beliefs bands (R10, R11).
-- [ ] 5. `make lint typecheck test e2e`.
+- [x] 5. `make lint typecheck test e2e`.
 - [ ] 6. Screenshots at 375px, 768px and desktop in both themes, compared with the mockups and with
       today's page at 768px and desktop (R15 to R17).
 - [ ] 7. Push and open the PR, with CI green.
@@ -65,6 +65,6 @@ in the commit that finishes its step.
 - [x] R10, R11: e2e: both bands are full width at 375px; screenshots
 - [x] R12, R14: unit and e2e: the group and link with the study on, neither with it off
 - [x] R13: e2e: two columns on a phone, one row on desktop
-- [ ] R15: existing content, anchor and hero tests pass
+- [x] R15: existing content, anchor and hero tests pass
 - [ ] R16: e2e: no band background at 768px; screenshots against today's page
 - [ ] R17: axe in light and dark with the study on, at 375px; Lighthouse and the JavaScript budget in CI
