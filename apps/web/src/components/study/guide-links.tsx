@@ -6,7 +6,7 @@ const labels = { a4: "A4", letter: "US Letter" } as const;
 export function GuideLinks({ study, name }: { study: string; name: string }) {
   return (
     <div className="flex flex-wrap items-center gap-2 font-ui text-sm">
-      <span className="font-semibold">
+      <span className="basis-full font-semibold sm:basis-auto">
         {name === "study" ? "Group guide for the whole study (PDF)" : "Group guide (PDF)"}
       </span>
       {PAPERS.map((paper) => (

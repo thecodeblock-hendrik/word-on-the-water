@@ -430,3 +430,13 @@ test("a focused link is never hidden behind the floating control", async ({ page
     await expect.poll(onTop, step).toBe(true);
   }
 });
+
+test("on a phone the group guide sizes sit side by side under their label", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(HOME);
+  const label = (await page.getByText("Group guide for the whole study (PDF)").boundingBox())!;
+  const a4 = (await page.getByRole("link", { name: "A4" }).boundingBox())!;
+  const letter = (await page.getByRole("link", { name: "US Letter" }).boundingBox())!;
+  expect(a4.y).toBeGreaterThanOrEqual(label.y + label.height);
+  expect(letter.y).toBe(a4.y);
+});
