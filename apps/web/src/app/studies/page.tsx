@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { card, cardBand, cardBody } from "@/components/study/study-card";
 import { isStudiesEnabled } from "@/lib/studies/flag";
 import { loadStudies } from "@/lib/studies/load";
 
@@ -29,16 +30,21 @@ export default function StudiesPage() {
       </h1>
       <p className="text-muted">Short studies to do at your own pace.</p>
       {loadStudies().map(({ meta, sessions }) => (
-        <Link
-          key={meta.slug}
-          href={`/studies/${meta.slug}`}
-          className="grid gap-1.5 rounded-[20px] border border-line bg-surface p-5"
-        >
-          <span className="font-ui text-[11px] font-bold uppercase tracking-[.16em] text-accent-ink">
-            {meta.book} · {sessions.length} sessions
-          </span>
-          <h2 className="font-ui text-lg font-semibold">{meta.title}</h2>
-          <span className="font-ui text-sm text-muted">{meta.tagline}</span>
+        <Link key={meta.slug} href={`/studies/${meta.slug}`} className={card}>
+          <div className={cardBand}>
+            <p className="font-ui text-[11px] font-bold uppercase tracking-[.16em] text-accent-ink">
+              {meta.book} · {sessions.length} sessions
+            </p>
+            <h2 className="font-display text-[2rem] font-semibold uppercase leading-[1.1] tracking-[.04em]">
+              {meta.title}
+            </h2>
+          </div>
+          <div className={cardBody}>
+            <p className="font-ui text-sm text-muted">{meta.tagline}</p>
+            <span className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-5 font-ui font-bold text-on-accent">
+              Open the study
+            </span>
+          </div>
         </Link>
       ))}
     </div>

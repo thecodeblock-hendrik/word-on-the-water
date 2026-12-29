@@ -88,7 +88,7 @@ describe("with studies on", () => {
     expect(rows).toHaveLength(17);
     expect(rows[0]).toHaveTextContent("Start here");
     expect(rows[0]).toHaveTextContent("Called from the Water's Edge");
-    expect(rows[13]).toHaveTextContent("14a · Bailing, Part 1");
+    expect(rows[13]).toHaveTextContent("14aBailing, Part 1");
     expect(rows[16]).toHaveTextContent("First Light");
   });
 });
@@ -117,4 +117,13 @@ it("ticks the sessions done, counts them and marks what is up next", async () =>
   expect(rows[2]).toHaveTextContent("Up next");
   expect(rows[2]).toHaveTextContent("Your True Crew");
   expect(rows[3]).not.toHaveTextContent("completed");
+});
+
+it("counts the sessions done in each set", async () => {
+  vi.stubEnv("STUDIES_ENABLED", "1");
+  done = "session-01.session-02";
+  await home();
+  done = undefined;
+  expect(screen.getByText("2 of 4 done")).toBeInTheDocument();
+  expect(screen.getByText("0 of 3 done", { selector: "#set-2 *" })).toBeInTheDocument();
 });
