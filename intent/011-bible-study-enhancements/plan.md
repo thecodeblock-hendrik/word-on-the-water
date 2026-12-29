@@ -17,6 +17,7 @@ All in `apps/web`. No API, database, content or dependency change.
 | `src/components/study/view-switch.tsx` | Steps / One page and the Bible button in one control |
 | `src/components/study/step-buttons.tsx` | Hold the control above Back and Next |
 | `src/app/studies/[slug]/[session]/page.tsx` | Place the control in the floating block; pass the passage |
+| `src/app/globals.css` | Room below a focused control, so the floating block never hides it |
 | `tests/unit/*`, `tests/e2e/studies.spec.ts`, `tests/e2e/footer.spec.ts` | Tests for R1 to R15 |
 
 ## Order of work

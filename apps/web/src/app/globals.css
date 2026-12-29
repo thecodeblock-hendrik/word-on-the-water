@@ -32,6 +32,12 @@
   }
 }
 
+/* A study session's floating controls cover the foot of the screen: a focused control is scrolled
+   clear of them (WCAG 2.2, focus not obscured). */
+html:has([data-floating-controls]) {
+  scroll-padding-bottom: 12rem;
+}
+
 html {
   scroll-padding-top: 5rem;
   scroll-behavior: smooth;

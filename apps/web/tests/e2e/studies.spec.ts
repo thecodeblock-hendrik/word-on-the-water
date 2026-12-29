@@ -413,3 +413,20 @@ test("the one-page view has no serious axe problem, in light and dark", async ({
     ).toEqual([]);
   }
 });
+
+test("a focused link is never hidden behind the floating control", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const link = page.getByRole("link", { name: "www.esv.org" });
+  /** Whether the link is what you would touch at its own centre. */
+  const onTop = () =>
+    link.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    });
+  // Each step puts the link at a different height, some of them behind the floating block.
+  for (const step of ["the-lineup", "read-it", "conditions", "look-closer", "pray"]) {
+    await page.goto(`${SESSION}?step=${step}`);
+    await link.focus();
+    await expect.poll(onTop, step).toBe(true);
+  }
+});

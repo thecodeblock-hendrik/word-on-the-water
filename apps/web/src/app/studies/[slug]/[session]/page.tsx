@@ -249,7 +249,10 @@ export default async function SessionPage(props: Props) {
       <EsvNotice />
       {view === "page" && (
         // At hand while reading, so switching can start from the section on screen.
-        <div className="pointer-events-none sticky bottom-0 z-30 grid justify-center pb-[max(.75rem,env(safe-area-inset-bottom))] *:pointer-events-auto *:shadow-menu">
+        <div
+          data-floating-controls
+          className="pointer-events-none sticky bottom-0 z-30 grid justify-center pb-[max(.75rem,env(safe-area-inset-bottom))] *:pointer-events-auto *:shadow-menu"
+        >
           {switcher}
         </div>
       )}

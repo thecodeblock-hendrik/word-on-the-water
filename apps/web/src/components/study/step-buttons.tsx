@@ -41,7 +41,10 @@ export function StepButtons({
         ? `Next: ${STEPS[next.step].name}`
         : "Amen · finish";
   return (
-    <div className="sticky bottom-0 z-30 grid gap-1 border-t border-line bg-bg pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3">
+    <div
+      data-floating-controls
+      className="sticky bottom-0 z-30 grid gap-1 border-t border-line bg-bg pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3"
+    >
       {control}
       {place && STEPS[place.step].id === "look-closer" && next && (
         <p className="text-center font-ui text-sm text-muted">
