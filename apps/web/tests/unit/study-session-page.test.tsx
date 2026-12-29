@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import SessionPage, { generateMetadata } from "@/app/studies/[slug]/[session]/page";
@@ -251,4 +251,37 @@ it("offers Copy my answers once on the completion screen, also on an iPhone", as
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   localStorage.clear();
+});
+
+describe("the Bible button", () => {
+  const base = "/studies/who-then-is-this/session-01";
+  const button = () => screen.queryByRole("link", { name: "Bible: read Mark 1" });
+
+  it.each([
+    ["one page", "page", {}],
+    ["the intro", undefined, {}],
+    ["a step", undefined, { step: "conditions" }],
+  ])("sits with Steps and One page on %s", async (_, chosen, search) => {
+    view = chosen;
+    await show("session-01", search);
+    expect(button()).toHaveAttribute("href", "/bible/bsb/mark/1");
+    expect(screen.getAllByRole("form", { name: "How to read" })).toHaveLength(1);
+  });
+
+  it.each([
+    [{}, base],
+    [{ step: "look-closer", q: "2" }, `${base}?step=look-closer&q=2`],
+  ])("remembers the way back from %o", async (search, back) => {
+    view = undefined;
+    await show("session-01", search);
+    fireEvent.click(button()!);
+    expect(sessionStorage.getItem("wotw-study-return")).toBe(back);
+  });
+
+  it("is not offered while the Bible reader is off", async () => {
+    vi.stubEnv("BIBLE_ENABLED", "0");
+    await show("session-01");
+    expect(button()).toBeNull();
+    expect(screen.getByRole("form", { name: "How to read" })).toBeInTheDocument();
+  });
 });

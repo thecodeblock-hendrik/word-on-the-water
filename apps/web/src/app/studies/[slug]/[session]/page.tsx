@@ -100,7 +100,16 @@ export default async function SessionPage(props: Props) {
   const related =
     meta.relatedDevotional &&
     published(loadContent().devotionals, today()).find((d) => d.slug === meta.relatedDevotional);
-  const switcher = <ViewSwitch path={path} view={view} at={stepId} />;
+  const short = study.meta.sessions.find((s) => s.id === meta.id)!.passage;
+  const switcher = (
+    <ViewSwitch
+      path={path}
+      view={view}
+      at={stepId}
+      from={place ? `${path}${stepQuery(place)}` : path}
+      bible={isBibleEnabled() ? { href: readItHref(version, meta), passage: short } : undefined}
+    />
+  );
 
   return (
     <div data-own-credit className={shell}>
@@ -108,15 +117,12 @@ export default async function SessionPage(props: Props) {
       {place ? (
         <header className="grid gap-3 pt-3">
           <h1 className="sr-only">{meta.title}</h1>
-          <div className="flex items-center justify-between gap-3">
-            <Link
-              href={path}
-              className="inline-flex min-h-11 items-center font-ui text-sm underline"
-            >
-              Close
-            </Link>
-            {switcher}
-          </div>
+          <Link
+            href={path}
+            className="inline-flex min-h-11 items-center justify-self-start font-ui text-sm underline"
+          >
+            Close
+          </Link>
           <p className="font-ui text-[13px] font-semibold text-muted">
             {STEPS[place.step].name} · {place.step + 1} of {STEPS.length}
           </p>
@@ -151,7 +157,6 @@ export default async function SessionPage(props: Props) {
               {meta.keyVerse.ref} ({study.meta.translation})
             </figcaption>
           </figure>
-          {intro && switcher}
         </header>
       )}
       {view === "page" && (
@@ -207,7 +212,7 @@ export default async function SessionPage(props: Props) {
                 }
               >
                 {/* study.yml has the short form: "Mark 16", not the note about its ending. */}
-                Read {study.meta.sessions.find((s) => s.id === meta.id)!.passage}
+                Read {short}
               </ReadItLink>
               {version === "bsb" && (
                 <p className="font-ui text-sm text-muted">
@@ -255,6 +260,7 @@ export default async function SessionPage(props: Props) {
           place={place}
           questions={questions}
           again={done}
+          control={switcher}
         />
       )}
     </div>

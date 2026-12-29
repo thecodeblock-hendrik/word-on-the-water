@@ -342,3 +342,45 @@ test("the study list and study home keep only the legal text of the footer", asy
     await expect(footer.getByRole("link", { name: "Privacy policy" }), url).toBeVisible();
   }
 });
+
+const bibleButton = (page: Page) => page.getByRole("link", { name: "Bible: read Mark 1" });
+
+test("the Bible button leads back to the same step, with the answer kept", async ({ page }) => {
+  const step = `${SESSION}?step=look-closer&q=2`;
+  await page.goto(step);
+  await page.getByRole("textbox").first().fill("They left their nets");
+  await expect(bibleButton(page)).toBeInViewport();
+  await bibleButton(page).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await page.getByRole("link", { name: "Your study" }).click();
+  await expect(page).toHaveURL(step);
+  await expect(page.getByRole("textbox").first()).toHaveValue("They left their nets");
+});
+
+test("the Bible button leads back to the section being read on one page", async ({ page }) => {
+  await page.goto(`${SESSION}?step=the-word`);
+  await page.getByRole("button", { name: "One page" }).click();
+  // The heading is there in both views: wait for the one-page address before going on.
+  await expect(page).toHaveURL(`${SESSION}#the-word`);
+  await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+  await bibleButton(page).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await page.getByRole("link", { name: "Your study" }).click();
+  await expect(page).toHaveURL(`${SESSION}#the-word`);
+  await expect(page.getByRole("heading", { name: "The Word" })).toBeInViewport();
+});
+
+test("the Bible button works without JavaScript and fits at 320px", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 640 },
+  });
+  const page = await context.newPage();
+  await page.goto(`${SESSION}?step=conditions`);
+  const box = (await bibleButton(page).boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.x + box.width).toBeLessThanOrEqual(320);
+  await bibleButton(page).click();
+  await expect(page).toHaveURL(`${ON}/bible/esv/mark/1`);
+  await context.close();
+});
