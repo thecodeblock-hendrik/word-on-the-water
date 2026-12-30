@@ -29,7 +29,7 @@ import { findStudy } from "@/lib/studies/find";
 import { studyBlocks } from "@/lib/studies/blocks";
 import { questionGroups, sessionQuestions } from "@/lib/studies/questions";
 import { readItHref } from "@/lib/studies/read-it";
-import { savedProgress } from "@/lib/studies/saved-progress";
+import { savedPlace, savedProgress } from "@/lib/studies/saved-progress";
 import { placeAt, sectionId, STEPS, stepQuery } from "@/lib/studies/steps";
 import { parseView, STUDY_VIEW_COOKIE } from "@/lib/studies/view";
 
@@ -92,6 +92,16 @@ export default async function SessionPage(props: Props) {
   const place = view === "steps" ? placeAt(step, q, questions) : null;
   const stepId = place ? STEPS[place.step].id : "";
   const intro = view === "steps" && !place;
+  const saved = intro ? await savedPlace(study) : null;
+  // Go Deeper is shown under Pray in the step view.
+  const resume =
+    saved?.session === meta.id
+      ? placeAt(
+          saved.section === "go-deeper" ? "pray" : saved.section,
+          String(saved.q + 1),
+          questions,
+        )!
+      : undefined;
 
   /** The step view shows one section; Go Deeper comes with Pray. */
   const hidden = (id: string) =>
@@ -196,7 +206,7 @@ export default async function SessionPage(props: Props) {
               groups={questionGroups(study)}
             />
           )}
-          <StepList />
+          <StepList resume={resume && { step: resume.step, href: `${path}${stepQuery(resume)}` }} />
         </>
       )}
       {shown.map(({ heading, markdown }) => (
@@ -271,6 +281,7 @@ export default async function SessionPage(props: Props) {
           place={place}
           questions={questions}
           again={done}
+          resume={resume}
           control={switcher}
         />
       )}

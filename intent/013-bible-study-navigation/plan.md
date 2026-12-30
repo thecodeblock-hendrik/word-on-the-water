@@ -15,6 +15,7 @@ Paths are under `apps/web` unless they start with `docs/`.
 | `src/components/study/save-place.tsx` (new) | Client component: writes the place on a step, or on scroll in one page |
 | `src/components/study/view-switch.tsx` | Use the moved function |
 | `src/app/studies/[slug]/[session]/page.tsx` | Save the place; "In progress" on the intro; pass "You are here" |
+| `src/components/study/step-list.tsx` | The step in progress marked and linked |
 | `src/components/study/step-buttons.tsx` | "Continue: <step>" and "Start again" on the intro |
 | `src/components/study/session-section.tsx` | "You are here" mark |
 | `src/lib/actions/study-done.ts` | Remove the place when that session is marked done |
@@ -51,17 +52,18 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Failing tests: "In progress" label and address in each view; no "Up next"; unchanged with no place
 - [x] Change `set-path.tsx` and the study page
 - [x] Tests pass; commit
-- [ ] You try it: stop part way through a session, open the outline and carry on
+- [x] You try it: stop part way through a session, open the outline and carry on
 
 ### Step 5: List of studies (R6, R7)
 - [ ] Failing tests: "Continue study" with a place or some sessions done; "Open the study" with none or all done
 - [ ] Change the list page
 - [ ] Tests pass; commit
 
-### Step 6: Session intro (R12)
-- [ ] Failing tests: "Continue: <step>" and "Start again" only for the session in progress
-- [ ] Change `step-buttons.tsx` and the session page
-- [ ] Tests pass; commit
+### Step 6: Session intro (R12), done before step 5 after trying step 4
+- [x] Failing tests: the marked step, "Continue: <step>" and "Start again" only for the session in progress
+- [x] Change `step-list.tsx`, `step-buttons.tsx` and the session page
+- [x] Tests pass; commit
+- [ ] You try it: Close, then carry on from the list of steps
 
 ### Step 7: One-page view (R2, R13, R14)
 - [ ] Failing tests: nothing saved above the first section, the section saved on scroll, "You are here" on the saved one

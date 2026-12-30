@@ -17,6 +17,7 @@ export function StepButtons({
   place,
   questions,
   again,
+  resume,
   control,
 }: {
   control?: ReactNode;
@@ -27,14 +28,18 @@ export function StepButtons({
   again: boolean;
   /** Null on the intro, which has one button. */
   place: Place | null;
+  /** On the intro of the session in progress: where the reader stopped. */
+  resume?: Place;
   questions: number;
 }) {
   const previous = place && previousPlace(place, questions);
-  const next = place ? nextPlace(place, questions) : { step: 0, q: 0 };
+  const next = place ? nextPlace(place, questions) : (resume ?? { step: 0, q: 0 });
   const sameStep = next?.step === place?.step;
-  // With no place this is the intro, whose button is Paddle out unless the session is done.
+  // With no place this is the intro: Continue, Paddle out, or going through a done session again.
   const label = !place
-    ? words.reopened.again
+    ? resume
+      ? `Continue: ${STEPS[resume.step].name}`
+      : words.reopened.again
     : sameStep
       ? "Next question"
       : next
@@ -67,7 +72,15 @@ export function StepButtons({
             <span aria-hidden="true">←</span>
           </Link>
         )}
-        {next && !place && !again ? (
+        {resume && (
+          <Link
+            href={`${path}${stepQuery({ step: 0, q: 0 })}`}
+            className="inline-flex min-h-12 flex-none items-center rounded-full border border-line px-4 font-ui font-semibold"
+          >
+            Start again
+          </Link>
+        )}
+        {next && !place && !again && !resume ? (
           <PaddleOut href={`${path}${stepQuery(next)}`} className={main} />
         ) : next ? (
           <Link href={`${path}${stepQuery(next)}`} className={main}>

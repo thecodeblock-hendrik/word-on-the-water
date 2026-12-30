@@ -1,15 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import SessionPage, { generateMetadata } from "@/app/studies/[slug]/[session]/page";
 
 let view: string | undefined;
 let done: string | undefined;
+let place: string | undefined;
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) => {
-      const value = name === "study-view" ? view : done;
+      const value = name === "study-view" ? view : name.startsWith("study-place") ? place : done;
       return value ? { value } : undefined;
     },
   }),
@@ -25,6 +26,7 @@ beforeEach(() => {
   // The step 3 tests are about the whole session on one page.
   view = "page";
   done = undefined;
+  place = undefined;
   vi.stubEnv("STUDIES_ENABLED", "1");
   vi.stubEnv("BIBLE_ENABLED", "1");
   vi.stubEnv("ESV_ENABLED", "0");
@@ -333,5 +335,49 @@ describe("saving the place in the step view", () => {
     done = "session-01";
     await show("session-01", { step: "conditions" });
     expect(saved()).toBeUndefined();
+  });
+});
+
+describe("the intro of the session in progress", () => {
+  const path = "/studies/who-then-is-this/session-01";
+  const steps = () => screen.getByRole("list", { name: "The seven steps" });
+  const link = (name: string | RegExp) => screen.queryByRole("link", { name });
+
+  beforeEach(() => {
+    view = "steps";
+    place = "session-01.look-closer.2";
+  });
+
+  it("marks the saved step in the list and leads back to it", async () => {
+    await show("session-01");
+    const row = within(steps()).getByRole("link");
+    expect(row).toHaveTextContent("In progress");
+    expect(row).toHaveTextContent("Look Closer");
+    expect(row).toHaveAttribute("href", `${path}?step=look-closer&q=2`);
+  });
+
+  it("offers Continue and Start again in place of Paddle out", async () => {
+    await show("session-01");
+    expect(link("Continue: Look Closer")).toHaveAttribute("href", `${path}?step=look-closer&q=2`);
+    expect(link("Start again")).toHaveAttribute("href", `${path}?step=the-lineup`);
+    expect(link("Paddle out")).toBeNull();
+  });
+
+  it("shows Pray for a place in Go Deeper", async () => {
+    place = "session-01.go-deeper.1";
+    await show("session-01");
+    expect(within(steps()).getByRole("link")).toHaveTextContent("Pray");
+  });
+
+  it.each([
+    ["another session", "session-02.pray.1", undefined],
+    ["a finished session", "session-01.pray.1", "session-01"],
+  ])("is not marked for %s", async (_, saved, finished) => {
+    place = saved;
+    done = finished;
+    await show("session-01");
+    expect(within(steps()).queryByRole("link")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(link("Start again")).toBeNull();
   });
 });
