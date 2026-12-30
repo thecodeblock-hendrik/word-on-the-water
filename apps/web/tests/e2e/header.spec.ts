@@ -80,3 +80,31 @@ test.describe("the header on every width", () => {
     });
   }
 });
+
+// 20px and 24px stand for a reader who has set a larger font in the browser.
+test.describe("the header with a larger font", () => {
+  for (const font of [20, 24]) {
+    for (const width of [320, 375, 412, 1024, 1280]) {
+      test(`fits ${width}px at ${font}px`, async ({ browser }) => {
+        // A plain window: a mobile profile widens its layout to fit, which would hide the fault.
+        const context = await browser.newContext({ viewport: { width, height: 800 } });
+        const page = await context.newPage();
+        await page.goto("/");
+        await page.locator("html").evaluate((el, px) => (el.style.fontSize = `${px}px`), font);
+        const banner = page.getByRole("banner");
+        const right = await banner
+          .locator("a:visible, button:visible")
+          .evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().right)));
+        expect(right).toBeLessThanOrEqual(width);
+        await expect(banner.getByRole("link", { name: "Word on the Water" })).toBeVisible();
+        const follow = banner.getByRole("link", { name: "Follow on Instagram" });
+        const { width: across, height: down } = (await follow.boundingBox())!;
+        // Never squashed: as an icon alone it stays round.
+        expect(across).toBeGreaterThanOrEqual(down - 1);
+        // No taller than the room left above a section jumped to (scroll-padding-top: 5rem).
+        expect((await banner.boundingBox())!.height).toBeLessThanOrEqual(5 * font);
+        await context.close();
+      });
+    }
+  }
+});

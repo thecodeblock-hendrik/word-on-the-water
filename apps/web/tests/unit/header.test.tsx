@@ -44,7 +44,9 @@ describe("theme toggle", () => {
   it("is shown only from lg in the bar, and has a second copy in the open menu", async () => {
     render(<Header />);
     const [barToggle] = screen.getAllByRole("button", { name });
-    expect(barToggle.parentElement?.className).toMatch(/\bhidden\b.*\blg:block\b/);
+    expect(barToggle.parentElement?.className).toMatch(
+      /\bhidden\b.*\blg:@min-\[60rem\]:block(\s|$)/,
+    );
     await userEvent.setup().click(screen.getByRole("button", { name: /menu/i }));
     expect(within(screen.getByTestId("mobile-menu")).getByRole("button", { name })).toBeVisible();
   });
