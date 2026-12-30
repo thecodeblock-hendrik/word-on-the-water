@@ -555,16 +555,21 @@ test.describe("carrying on where you left off", () => {
       // The page is drawn and at its section, but no script has run yet.
       await page.goto(`${SECOND}#pray`, { waitUntil: "commit" });
       const pray = page.locator("#pray");
-      const top = () => pray.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      // From the top of the visible screen: on a page wider than the phone (at 24px the header
+      // still is), the screen sits part way down the layout.
+      const top = () =>
+        pray.evaluate((el) =>
+          Math.round(el.getBoundingClientRect().top - window.visualViewport!.offsetTop),
+        );
       // The browser's own smooth jump can stop short while the page is still laying out, so scroll
-      // until the section is in the top part of the screen and stays there. (At 24px the page is
-      // wider than a Pixel 7, which then rests it lower. Not reducedMotion: see the axe test below.)
+      // until the section is near the top of the screen and stays there. (Not reducedMotion: see the
+      // axe test below.)
       await expect
         .poll(async () => {
           await pray.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
           const first = await top();
           await page.waitForTimeout(250);
-          return first < 400 && first === (await top());
+          return first < 200 && first === (await top());
         })
         .toBe(true);
       // Some browsers correct the scroll when a section grows, so check that none does.
