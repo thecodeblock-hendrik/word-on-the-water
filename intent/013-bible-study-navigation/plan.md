@@ -24,7 +24,6 @@ Paths are under `apps/web` unless they start with `docs/`.
 | `src/app/studies/page.tsx` | "In progress" and "Continue study"; reads cookies, so becomes async |
 | `src/components/study/fresh-place.tsx` (new) | Added in step 9: fetch a page again when Back shows one drawn with an older place |
 | `src/components/study/answer-box.tsx` | Added after CI: holds the box's room before the script runs |
-| `src/content/study.ts` | The new words |
 | `src/content/privacy.ts`, `docs/privacy.md` | The `study-place-...` cookie |
 | `docs/threat-model.md`, `docs/adr/0015-bible-study-on-device.md` | The new cookie, beside the done ticks |
 | `tests/unit/*`, `tests/e2e/studies.spec.ts` | Tests for R1 to R19 |
@@ -103,6 +102,8 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - "You are here" comes from the place read when the page was made.
 
 ## Found while building
+- The new words are written in the components, not in `src/content/study.ts` as first planned.
+- Review of PR #230: switching views lost the Look Closer question and, from the intro, the saved section; the held room for an answer box was a fixed 98px, too small with a larger browser font. Fixed on `fix/study-place-review`. Not fixed: a tab left open from before a session was marked done can save that session again.
 - In CI, WebKit saved Paddle Out over Pray: answer boxes appeared after the jump to the section and pushed it past the reading line. The box's room is now held from the start; a browser test delays the scripts to prove it.
 - The global reduced-motion rule gives every style a 0.01ms transition, so WebKit can be measured with initial values (black text, 16px). The new tests do not switch reduced motion on.
 - Back showed the old label and link: Next reuses pages on Back, and `refresh` is what drops them (bundled docs, `refresh.md`). The browser writes the place without telling Next, so the list, study, intro and one-page screens compare the place they were drawn with against the cookie and refresh only when it differs.
