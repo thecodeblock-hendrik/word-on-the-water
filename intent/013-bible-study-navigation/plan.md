@@ -1,0 +1,118 @@
+# Plan: Bible study navigation (from intent.md 2026-12-30)
+Status: approved
+
+All in `apps/web`, plus documents. No API, database, content or dependency change.
+Source: [spec.md](spec.md).
+
+## Files that change
+Paths are under `apps/web` unless they start with `docs/`.
+
+| File | Change |
+|---|---|
+| `src/lib/studies/place.ts` (new) | The place: cookie name, parse against the study, address of a saved place, save from the browser |
+| `src/lib/studies/saved-progress.ts` | Read the place on the server; none for a finished session |
+| `src/lib/studies/reading.ts` (new) | "Section on screen", moved out of the view switch so both can use it |
+| `src/components/study/save-place.tsx` (new) | Client component: writes the place on a step, or on scroll in one page |
+| `src/components/study/view-switch.tsx` | Use the moved function |
+| `src/app/studies/[slug]/[session]/page.tsx` | Save the place; "In progress" on the intro; pass "You are here" |
+| `src/components/study/step-buttons.tsx` | "Continue: <step>" and "Start again" on the intro |
+| `src/components/study/session-section.tsx` | "You are here" mark |
+| `src/lib/actions/study-done.ts` | Remove the place when that session is marked done |
+| `src/components/study/set-path.tsx` | "In progress" row and its link |
+| `src/app/studies/[slug]/page.tsx` | Read the place and pass it on |
+| `src/app/studies/page.tsx` | "In progress" and "Continue study"; reads cookies, so becomes async |
+| `src/content/study.ts` | The new words |
+| `src/content/privacy.ts`, `docs/privacy.md` | The `study-place-...` cookie |
+| `docs/threat-model.md`, `docs/adr/0015-bible-study-on-device.md` | The new cookie, beside the done ticks |
+| `tests/unit/*`, `tests/e2e/studies.spec.ts` | Tests for R1 to R19 |
+
+## Order of work
+Each step: write the test, see it fail for the right reason, write the code, run `pnpm vitest run`,
+tick the boxes, commit. Stop after each step so it can be checked.
+
+### Step 1: The place (R15, R16)
+- [ ] Failing unit tests for parsing: valid value, unknown session or section, bad question, empty
+- [ ] Failing unit tests for the address: step view with question, one page, Go Deeper under Pray
+- [ ] `place.ts`
+- [ ] Server read in `saved-progress.ts`, with a test that a finished session gives no place (R5)
+- [ ] Tests pass; commit
+
+### Step 2: Save the place in the step view (R1, R3, R4)
+- [ ] Failing tests: a step saves it, the intro and a finished session do not
+- [ ] `save-place.tsx` and its use on the session page
+- [ ] Tests pass; commit
+
+### Step 3: Remove the place when a session is done (R5)
+- [ ] Failing test: marking the session in progress removes it; marking another keeps it
+- [ ] Change `study-done.ts`
+- [ ] Tests pass; commit
+
+### Step 4: Study outline (R8 to R11)
+- [ ] Failing tests: "In progress" label and address in each view; no "Up next"; unchanged with no place
+- [ ] Change `set-path.tsx` and the study page
+- [ ] Tests pass; commit
+- [ ] You try it: stop part way through a session, open the outline and carry on
+
+### Step 5: List of studies (R6, R7)
+- [ ] Failing tests: "Continue study" with a place or some sessions done; "Open the study" with none or all done
+- [ ] Change the list page
+- [ ] Tests pass; commit
+
+### Step 6: Session intro (R12)
+- [ ] Failing tests: "Continue: <step>" and "Start again" only for the session in progress
+- [ ] Change `step-buttons.tsx` and the session page
+- [ ] Tests pass; commit
+
+### Step 7: One-page view (R2, R13, R14)
+- [ ] Failing tests: nothing saved above the first section, the section saved on scroll, "You are here" on the saved one
+- [ ] Move "section on screen" to `reading.ts`
+- [ ] Scroll saving and the mark
+- [ ] Tests pass; commit
+- [ ] You try it: scroll, leave, carry on; then switch views
+
+### Step 8: Privacy and documents (R18)
+- [ ] Failing privacy content test for `study-place-...`
+- [ ] Privacy page, `docs/privacy.md`, `docs/threat-model.md`, ADR 0015
+- [ ] Tests pass; commit
+
+### Step 9: Browser tests and checks (R17, R19)
+- [ ] E2E: leave a step and carry on from the list and the outline (`STUDIES_ENABLED` server)
+- [ ] E2E: the same on one page, including the last section, Pray
+- [ ] E2E: the browser's and the site's Back show the current label, not an old one
+- [ ] E2E: without JavaScript the pages work and no place is saved
+- [ ] E2E: the place is not in any request body, and holds no answer text
+- [ ] Axe in light and dark, no sideways scroll at 375px
+- [ ] `make lint typecheck test e2e`
+- [ ] Screenshots at 375px, 768px and desktop, light and dark, against the mockup
+- [ ] Commit
+
+### Step 10: Release
+- [ ] Push and open the PR, with your approval
+- [ ] Review against `REVIEW.md` in a fresh session
+- [ ] Merge when every check is green, with your approval
+- [ ] Promote production by hand, with your approval
+
+## Decisions within the spec
+- The place is one value: `<session>.<section>.<question>`. A study sets one cookie.
+- A finished session is filtered out when the place is read, as well as not saved.
+- The one-page view saves only on scroll, so opening a page does not overwrite the place.
+- "You are here" comes from the place read when the page was made.
+
+## Risks
+- Next may reuse a cached outline after Back, showing an old label. Step 9 tests it; if it does, find the cause before changing anything.
+- A short last section may not reach the reading line. Step 9 tests Pray.
+- Jumping with the section links scrolls, so it moves the place. That matches "the last section you were on".
+- The list of studies becomes a page that reads cookies. It is already made per request (CSP nonce).
+- `apps/web/AGENTS.md` has an uncommitted change from before this feature. It stays out of these commits.
+
+## Proof
+- [ ] R1, R3, R4: unit (step 2), e2e
+- [ ] R2, R13, R14: unit (step 7), e2e
+- [ ] R5: unit (steps 1 and 3)
+- [ ] R6, R7: unit (step 5), e2e
+- [ ] R8 to R11: unit (step 4), e2e
+- [ ] R12: unit (step 6)
+- [ ] R15, R16: unit (step 1), e2e request check
+- [ ] R17: e2e without JavaScript
+- [ ] R18: privacy content test
+- [ ] R19: axe, 375px scroll test, screenshots
