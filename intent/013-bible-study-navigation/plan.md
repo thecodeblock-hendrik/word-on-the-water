@@ -22,6 +22,7 @@ Paths are under `apps/web` unless they start with `docs/`.
 | `src/components/study/set-path.tsx` | "In progress" row and its link |
 | `src/app/studies/[slug]/page.tsx` | Read the place and pass it on |
 | `src/app/studies/page.tsx` | "In progress" and "Continue study"; reads cookies, so becomes async |
+| `src/components/study/fresh-place.tsx` (new) | Added in step 9: fetch a page again when Back shows one drawn with an older place |
 | `src/content/study.ts` | The new words |
 | `src/content/privacy.ts`, `docs/privacy.md` | The `study-place-...` cookie |
 | `docs/threat-model.md`, `docs/adr/0015-bible-study-on-device.md` | The new cookie, beside the done ticks |
@@ -78,12 +79,12 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Tests pass; commit
 
 ### Step 9: Browser tests and checks (R17, R19)
-- [ ] E2E: leave a step and carry on from the list and the outline (`STUDIES_ENABLED` server)
-- [ ] E2E: the same on one page, including the last section, Pray
-- [ ] E2E: the browser's and the site's Back show the current label, not an old one
-- [ ] E2E: without JavaScript the pages work and no place is saved
-- [ ] E2E: the place is not in any request body, and holds no answer text
-- [ ] Axe in light and dark, no sideways scroll at 375px
+- [x] E2E: leave a step and carry on from the list and the outline (`STUDIES_ENABLED` server)
+- [x] E2E: the same on one page, including the last section, Pray
+- [x] E2E: the browser's and the site's Back show the current label, not an old one
+- [x] E2E: without JavaScript the pages work and no place is saved
+- [x] E2E: the place is not in any request body, and holds no answer text
+- [x] Axe in light and dark, no sideways scroll at 375px
 - [ ] `make lint typecheck test e2e`
 - [ ] Screenshots at 375px, 768px and desktop, light and dark, against the mockup
 - [ ] Commit
@@ -99,6 +100,9 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - A finished session is filtered out when the place is read, as well as not saved.
 - The one-page view saves only on scroll, so opening a page does not overwrite the place.
 - "You are here" comes from the place read when the page was made.
+
+## Found while building
+- Back showed the old label and link: Next reuses pages on Back, and `refresh` is what drops them (bundled docs, `refresh.md`). The browser writes the place without telling Next, so the list, study, intro and one-page screens compare the place they were drawn with against the cookie and refresh only when it differs.
 
 ## Risks
 - Next may reuse a cached outline after Back, showing an old label. Step 9 tests it; if it does, find the cause before changing anything.

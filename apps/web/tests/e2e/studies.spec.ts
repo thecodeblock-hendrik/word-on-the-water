@@ -467,3 +467,128 @@ test("on a short screen the controls scroll with the page", async ({ page }) => 
   await expect(page).toHaveURL(`${SESSION}#look-closer`);
   await expect(block).toHaveCSS("position", "static");
 });
+
+test.describe("carrying on where you left off", () => {
+  const SECOND = `${HOME}/session-02`;
+  const card = (page: Page) => page.getByRole("link", { name: /Who Then Is This\?/ });
+  const row = (page: Page) => page.getByRole("link", { name: /In progress/ });
+  const place = async (page: Page) =>
+    (await page.context().cookies()).find((c) => c.name === "study-place-who-then-is-this")?.value;
+  const onePage = (page: Page) =>
+    page.context().addCookies([{ name: "study-view", value: "page", url: ON }]);
+  const scrollTo = (page: Page, id: string) =>
+    page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+
+  test("from a step, through the list, the study and the intro", async ({ page }) => {
+    await page.goto(`${SECOND}?step=look-closer&q=2`);
+    await expect.poll(() => place(page)).toBe("session-02.look-closer.2");
+
+    await page.goto(`${ON}/studies`);
+    await expect(card(page)).toContainText("Continue study");
+    await card(page).click();
+    // The list's card says "In progress" too: wait for the study before looking for the session.
+    await expect(page).toHaveURL(HOME);
+    await row(page).click();
+    await expect(page).toHaveURL(`${SECOND}?step=look-closer&q=2`);
+
+    await page.getByRole("link", { name: "Close", exact: true }).click();
+    await expect(row(page)).toContainText("Look Closer");
+    await page.getByRole("link", { name: "Continue: Look Closer" }).click();
+    await expect(page).toHaveURL(`${SECOND}?step=look-closer&q=2`);
+  });
+
+  test("on one page, down to the last sections", async ({ page }) => {
+    await onePage(page);
+    for (const id of ["pray", "go-deeper"]) {
+      await page.goto(SECOND);
+      await scrollTo(page, id);
+      await expect.poll(() => place(page)).toBe(`session-02.${id}.1`);
+    }
+    await page.goto(HOME);
+    await row(page).click();
+    await expect(page).toHaveURL(`${SECOND}#go-deeper`);
+    await expect(page.locator("#go-deeper")).toContainText("You are here");
+    await expect(page.locator("#go-deeper")).toBeInViewport();
+  });
+
+  test("going back shows the newest place, not the page as it was", async ({ page }) => {
+    await page.goto(`${SECOND}?step=read-it`);
+    await expect.poll(() => place(page)).toBe("session-02.read-it.1");
+    await page.goto(`${ON}/studies`);
+    await card(page).click();
+    await expect(row(page)).toHaveAttribute("href", /step=read-it$/);
+    await row(page).click();
+    await page.getByRole("link", { name: "Next: Conditions" }).click();
+    await expect.poll(() => place(page)).toBe("session-02.conditions.1");
+    // Jump straight back past the step before, so only the study page is shown again.
+    await page.evaluate(() => history.go(-2));
+    await expect(page).toHaveURL(HOME);
+    await expect(row(page)).toHaveAttribute("href", /step=conditions$/);
+  });
+
+  test("going back to the list of studies offers to continue", async ({ page }) => {
+    await page.goto(`${ON}/studies`);
+    await expect(card(page)).toContainText("Open the study");
+    await card(page).click();
+    await page.getByRole("link", { name: /Not for the Strong Swimmers/ }).click();
+    await page.getByRole("link", { name: "Paddle out" }).click();
+    await expect.poll(() => place(page)).toBe("session-02.the-lineup.1");
+    await page.evaluate(() => history.go(-3));
+    await expect(page).toHaveURL(`${ON}/studies`);
+    await expect(card(page)).toContainText("Continue study");
+  });
+
+  test("without JavaScript the pages work and nothing is saved", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(SECOND);
+    await page.getByRole("link", { name: "Paddle out" }).click();
+    await page.getByRole("link", { name: "Next: Read It" }).click();
+    await expect(page.getByRole("heading", { name: "Read It" })).toBeVisible();
+    expect(await place(page)).toBeUndefined();
+    await page.goto(`${ON}/studies`);
+    await expect(card(page)).toContainText("Open the study");
+    await context.close();
+  });
+
+  test("the place holds no answer and is in no request body", async ({ page }) => {
+    const bodies: string[] = [];
+    page.on("request", (r) => bodies.push(r.postData() ?? ""));
+    await page.goto(`${SECOND}?step=look-closer`);
+    await page.getByRole("textbox").first().fill("A private thought");
+    await page.getByRole("link", { name: "Next question" }).click();
+    await expect.poll(() => place(page)).toBe("session-02.look-closer.2");
+    await page.goto(HOME);
+    expect(bodies.join(" ")).not.toContain("session-02.look-closer");
+    expect(await place(page)).not.toContain("private");
+  });
+
+  test("the marked screens pass axe and fit a phone, in light and dark", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(`${SECOND}?step=conditions`);
+    await expect.poll(() => place(page)).toBe("session-02.conditions.1");
+    const check = async (url: string, mark: string) => {
+      for (const scheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+        await page.goto(url);
+        // An address that differs only after # does not load the page again by itself.
+        await page.reload();
+        await expect(page.getByText(mark).first()).toBeVisible();
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        expect(
+          violations
+            .filter((v) => v.impact === "serious" || v.impact === "critical")
+            .map((v) => `${v.id} ${v.nodes[0]?.target}`),
+          `${scheme} ${url}`,
+        ).toEqual([]);
+        const width = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(width, url).toBeLessThanOrEqual(375);
+      }
+    };
+    await check(`${ON}/studies`, "In progress");
+    await check(HOME, "In progress");
+    await check(SECOND, "In progress");
+    await onePage(page);
+    await check(`${SECOND}#conditions`, "You are here");
+  });
+});

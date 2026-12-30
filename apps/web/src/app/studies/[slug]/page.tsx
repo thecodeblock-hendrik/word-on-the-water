@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
 import { DeleteAnswers } from "@/components/study/delete-answers";
+import { FreshPlace } from "@/components/study/fresh-place";
 import { GuideLinks } from "@/components/study/guide-links";
 import { HomeScreenAdvice } from "@/components/study/home-screen-advice";
 import { ProgressRing } from "@/components/study/progress-ring";
@@ -11,7 +12,7 @@ import { study as words } from "@/content/study";
 import { findStudy } from "@/lib/studies/find";
 import { placeHref } from "@/lib/studies/place";
 import { questionGroups } from "@/lib/studies/questions";
-import { savedPlace, savedProgress } from "@/lib/studies/saved-progress";
+import { placeValue, savedPlace, savedProgress } from "@/lib/studies/saved-progress";
 import { parseView, STUDY_VIEW_COOKIE } from "@/lib/studies/view";
 import { STARTED_COOKIE } from "@/lib/studies/welcomed";
 
@@ -43,6 +44,7 @@ export default async function StudyPage({ params }: Props) {
       data-legal-footer
       className="mx-auto grid max-w-[640px] gap-6 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[22px]"
     >
+      <FreshPlace study={meta.slug} seen={await placeValue(study)} />
       <header className="flex items-center justify-between gap-3">
         <div className="grid gap-1">
           <p className="font-ui text-[11px] font-bold uppercase tracking-[.16em] text-accent-ink">

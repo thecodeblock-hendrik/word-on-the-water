@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { FreshPlace } from "@/components/study/fresh-place";
 import { card, cardBand, cardBody } from "@/components/study/study-card";
 import { isStudiesEnabled } from "@/lib/studies/flag";
 import { loadStudies, type Study } from "@/lib/studies/load";
-import { savedPlace, savedProgress } from "@/lib/studies/saved-progress";
+import { placeValue, savedPlace, savedProgress } from "@/lib/studies/saved-progress";
 
 export function generateMetadata(): Metadata {
   if (!isStudiesEnabled()) notFound();
@@ -26,7 +27,11 @@ async function inProgress(study: Study): Promise<boolean> {
 export default async function StudiesPage() {
   if (!isStudiesEnabled()) notFound();
   const studies = await Promise.all(
-    loadStudies().map(async (study) => ({ ...study, started: await inProgress(study) })),
+    loadStudies().map(async (study) => ({
+      ...study,
+      started: await inProgress(study),
+      seen: await placeValue(study),
+    })),
   );
   return (
     <div
@@ -40,6 +45,9 @@ export default async function StudiesPage() {
         Bible study
       </h1>
       <p className="text-muted">Short studies to do at your own pace.</p>
+      {studies.map(({ meta, seen }) => (
+        <FreshPlace key={meta.slug} study={meta.slug} seen={seen} />
+      ))}
       {studies.map(({ meta, sessions, started }) => (
         <Link key={meta.slug} href={`/studies/${meta.slug}`} className={card}>
           <div className={cardBand}>

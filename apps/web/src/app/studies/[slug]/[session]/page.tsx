@@ -11,6 +11,7 @@ import { SavedAnswers } from "@/components/study/saved-answers";
 import { DeleteAnswers } from "@/components/study/delete-answers";
 import { EsvNotice } from "@/components/study/esv-notice";
 import { FocusHeading } from "@/components/study/focus-heading";
+import { FreshPlace } from "@/components/study/fresh-place";
 import { GuideLinks } from "@/components/study/guide-links";
 import { ReadItLink } from "@/components/study/read-it-link";
 import { SavePlace, SaveScrolledPlace } from "@/components/study/save-place";
@@ -29,7 +30,7 @@ import { findStudy } from "@/lib/studies/find";
 import { studyBlocks } from "@/lib/studies/blocks";
 import { questionGroups, sessionQuestions } from "@/lib/studies/questions";
 import { readItHref } from "@/lib/studies/read-it";
-import { savedPlace, savedProgress } from "@/lib/studies/saved-progress";
+import { placeValue, savedPlace, savedProgress } from "@/lib/studies/saved-progress";
 import { placeAt, sectionId, STEPS, stepQuery } from "@/lib/studies/steps";
 import { parseView, STUDY_VIEW_COOKIE } from "@/lib/studies/view";
 
@@ -126,6 +127,8 @@ export default async function SessionPage(props: Props) {
   return (
     <div data-own-credit className={shell}>
       <ClearStudyReturn />
+      {/* A step saves its own place; the intro and one page only show the one saved. */}
+      {!place && <FreshPlace study={study.meta.slug} seen={await placeValue(study)} />}
       {place && !done && (
         <SavePlace study={study.meta.slug} session={meta.id} section={stepId} q={place.q} />
       )}

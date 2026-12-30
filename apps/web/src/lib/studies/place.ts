@@ -33,3 +33,11 @@ export function savePlace(study: string, { session, section, q }: SavedPlace): v
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${placeCookie(study)}=${session}.${section}.${q + 1}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
 }
+
+/** The saved value as the browser holds it now. */
+export function readPlace(study: string): string | undefined {
+  return document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${placeCookie(study)}=`))
+    ?.split("=")[1];
+}
