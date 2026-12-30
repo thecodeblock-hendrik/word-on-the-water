@@ -300,3 +300,38 @@ describe("section cards", () => {
     expect(card("Go Deeper")).toHaveTextContent(/^Go Deeper/);
   });
 });
+
+describe("saving the place in the step view", () => {
+  const saved = () => document.cookie.match(/study-place-who-then-is-this=([^;]*)/)?.[1];
+
+  beforeEach(() => {
+    view = "steps";
+    document.cookie = "study-place-who-then-is-this=; Max-Age=0; Path=/";
+  });
+
+  it("saves the step shown", async () => {
+    await show("session-01", { step: "conditions" });
+    expect(saved()).toBe("session-01.conditions.1");
+  });
+
+  it("saves the Look Closer question, and a later step or session replaces it", async () => {
+    await show("session-01", { step: "look-closer", q: "2" });
+    expect(saved()).toBe("session-01.look-closer.2");
+    cleanup();
+    await show("session-02", { step: "pray" });
+    expect(saved()).toBe("session-02.pray.1");
+  });
+
+  it("saves nothing on the intro or the completion screen", async () => {
+    await show("session-01");
+    cleanup();
+    await show("session-01", { step: "done" });
+    expect(saved()).toBeUndefined();
+  });
+
+  it("saves nothing while a finished session is gone through again", async () => {
+    done = "session-01";
+    await show("session-01", { step: "conditions" });
+    expect(saved()).toBeUndefined();
+  });
+});

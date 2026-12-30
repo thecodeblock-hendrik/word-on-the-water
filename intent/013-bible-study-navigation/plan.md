@@ -38,9 +38,9 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Tests pass; commit
 
 ### Step 2: Save the place in the step view (R1, R3, R4)
-- [ ] Failing tests: a step saves it, the intro and a finished session do not
-- [ ] `save-place.tsx` and its use on the session page
-- [ ] Tests pass; commit
+- [x] Failing tests: a step saves it, the intro and a finished session do not
+- [x] `save-place.tsx` and its use on the session page
+- [x] Tests pass; commit
 
 ### Step 3: Remove the place when a session is done (R5)
 - [ ] Failing test: marking the session in progress removes it; marking another keeps it

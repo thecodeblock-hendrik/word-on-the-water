@@ -13,6 +13,7 @@ import { EsvNotice } from "@/components/study/esv-notice";
 import { FocusHeading } from "@/components/study/focus-heading";
 import { GuideLinks } from "@/components/study/guide-links";
 import { ReadItLink } from "@/components/study/read-it-link";
+import { SavePlace } from "@/components/study/save-place";
 import { SessionLinks } from "@/components/study/session-links";
 import { SessionSection } from "@/components/study/session-section";
 import { StepButtons } from "@/components/study/step-buttons";
@@ -114,6 +115,9 @@ export default async function SessionPage(props: Props) {
   return (
     <div data-own-credit className={shell}>
       <ClearStudyReturn />
+      {place && !done && (
+        <SavePlace study={study.meta.slug} session={meta.id} section={stepId} q={place.q} />
+      )}
       {place ? (
         <header className="grid gap-3 pt-3">
           <h1 className="sr-only">{meta.title}</h1>

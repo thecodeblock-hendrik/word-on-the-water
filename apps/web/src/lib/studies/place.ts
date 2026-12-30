@@ -27,3 +27,9 @@ export function placeHref(study: string, { session, section, q }: SavedPlace, vi
   const step = STEPS.findIndex((s) => s.id === (section === "go-deeper" ? "pray" : section));
   return `${path}${stepQuery({ step, q })}`;
 }
+
+/** Called in the browser, so no request is made. */
+export function savePlace(study: string, { session, section, q }: SavedPlace): void {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${placeCookie(study)}=${session}.${section}.${q + 1}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
+}
