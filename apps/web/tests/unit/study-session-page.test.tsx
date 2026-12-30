@@ -381,3 +381,71 @@ describe("the intro of the session in progress", () => {
     expect(link("Start again")).toBeNull();
   });
 });
+
+describe("the place on one page", () => {
+  const saved = () => document.cookie.match(/study-place-who-then-is-this=([^;]*)/)?.[1];
+  const marked = () => screen.queryByText("You are here")?.closest("section")?.id;
+
+  /** Put a section at the top of the screen (-1 is above the first) and scroll. */
+  const scrollTo = (index: number) => {
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      const at = [...document.querySelectorAll("section[id]")].indexOf(this);
+      return { top: at <= index ? 0 : 500 } as DOMRect;
+    });
+    fireEvent.scroll(window);
+  };
+
+  beforeEach(() => {
+    view = "page";
+    document.cookie = "study-place-who-then-is-this=; Max-Age=0; Path=/";
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("saves nothing on opening, or above the first section", async () => {
+    await show("session-01");
+    scrollTo(-1);
+    expect(saved()).toBeUndefined();
+  });
+
+  it("saves the section scrolled to", async () => {
+    await show("session-01");
+    scrollTo(2);
+    expect(saved()).toBe("session-01.conditions.1");
+    scrollTo(7);
+    expect(saved()).toBe("session-01.go-deeper.1");
+  });
+
+  it("keeps the Look Closer question saved in the step view", async () => {
+    place = "session-01.look-closer.3";
+    await show("session-01");
+    scrollTo(3);
+    expect(saved()).toBe("session-01.look-closer.3");
+  });
+
+  it("saves nothing while a finished session is read again", async () => {
+    done = "session-01";
+    await show("session-01");
+    scrollTo(2);
+    expect(saved()).toBeUndefined();
+  });
+
+  it("marks the saved section", async () => {
+    place = "session-01.conditions.1";
+    await show("session-01");
+    expect(marked()).toBe("conditions");
+    expect(screen.getAllByText("You are here")).toHaveLength(1);
+  });
+
+  it.each([
+    ["no place", undefined, undefined],
+    ["another session's place", "session-02.pray.1", undefined],
+    ["a finished session", "session-01.pray.1", "session-01"],
+  ])("marks nothing with %s", async (_, value, finished) => {
+    place = value;
+    done = finished;
+    await show("session-01");
+    expect(marked()).toBeUndefined();
+  });
+});

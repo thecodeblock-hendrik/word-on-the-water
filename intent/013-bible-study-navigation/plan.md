@@ -63,13 +63,13 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Failing tests: the marked step, "Continue: <step>" and "Start again" only for the session in progress
 - [x] Change `step-list.tsx`, `step-buttons.tsx` and the session page
 - [x] Tests pass; commit
-- [ ] You try it: Close, then carry on from the list of steps
+- [x] You try it: Close, then carry on from the list of steps
 
 ### Step 7: One-page view (R2, R13, R14)
-- [ ] Failing tests: nothing saved above the first section, the section saved on scroll, "You are here" on the saved one
-- [ ] Move "section on screen" to `reading.ts`
-- [ ] Scroll saving and the mark
-- [ ] Tests pass; commit
+- [x] Failing tests: nothing saved above the first section, the section saved on scroll, "You are here" on the saved one
+- [x] Move "section on screen" to `reading.ts`
+- [x] Scroll saving and the mark
+- [x] Tests pass; commit
 - [ ] You try it: scroll, leave, carry on; then switch views
 
 ### Step 8: Privacy and documents (R18)

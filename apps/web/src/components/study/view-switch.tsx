@@ -4,18 +4,8 @@ import { useRef } from "react";
 
 import { BibleButton, type BibleLink } from "@/components/study/bible-button";
 import { setStudyView } from "@/lib/actions/study-view";
+import { sectionOnScreen } from "@/lib/studies/reading";
 import type { StudyView } from "@/lib/studies/view";
-
-/** How far down the page a section's top may be and still count as the one being read. */
-const READING_LINE = 160;
-
-/** The section being read on the one-page view, or "" above the first. */
-function sectionOnScreen(): string {
-  const passed = [...document.querySelectorAll("section[id]:not([hidden])")].filter(
-    (section) => section.getBoundingClientRect().top <= READING_LINE,
-  );
-  return passed.at(-1)?.id ?? "";
-}
 
 const options = [
   { view: "steps", label: "Steps" },

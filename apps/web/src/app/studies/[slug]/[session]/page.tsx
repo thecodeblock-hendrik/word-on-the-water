@@ -13,7 +13,7 @@ import { EsvNotice } from "@/components/study/esv-notice";
 import { FocusHeading } from "@/components/study/focus-heading";
 import { GuideLinks } from "@/components/study/guide-links";
 import { ReadItLink } from "@/components/study/read-it-link";
-import { SavePlace } from "@/components/study/save-place";
+import { SavePlace, SaveScrolledPlace } from "@/components/study/save-place";
 import { SessionLinks } from "@/components/study/session-links";
 import { SessionSection } from "@/components/study/session-section";
 import { StepButtons } from "@/components/study/step-buttons";
@@ -92,10 +92,11 @@ export default async function SessionPage(props: Props) {
   const place = view === "steps" ? placeAt(step, q, questions) : null;
   const stepId = place ? STEPS[place.step].id : "";
   const intro = view === "steps" && !place;
-  const saved = intro ? await savedPlace(study) : null;
+  const found = await savedPlace(study);
+  const saved = found?.session === meta.id ? found : null;
   // Go Deeper is shown under Pray in the step view.
   const resume =
-    saved?.session === meta.id
+    intro && saved
       ? placeAt(
           saved.section === "go-deeper" ? "pray" : saved.section,
           String(saved.q + 1),
@@ -209,6 +210,12 @@ export default async function SessionPage(props: Props) {
           <StepList resume={resume && { step: resume.step, href: `${path}${stepQuery(resume)}` }} />
         </>
       )}
+      {view === "page" && !done && (
+        <SaveScrolledPlace
+          study={study.meta.slug}
+          saved={saved ?? { session: meta.id, section: "", q: 0 }}
+        />
+      )}
       {shown.map(({ heading, markdown }) => (
         <SessionSection
           key={heading}
@@ -217,6 +224,7 @@ export default async function SessionPage(props: Props) {
           heading={heading}
           markdown={markdown}
           hidden={hidden(sectionId(heading))}
+          here={view === "page" && saved?.section === sectionId(heading)}
           question={place && heading === "Look Closer" ? place.q : undefined}
         >
           {heading === "Read It" && isBibleEnabled() && (

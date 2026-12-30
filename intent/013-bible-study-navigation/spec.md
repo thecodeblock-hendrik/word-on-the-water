@@ -27,7 +27,7 @@ Study outline
 
 Session page
 - R12: In the step view, the intro of the session in progress (reached by "Close") highlights the saved step in the list of steps, labels it "In progress" and makes it a link to that step. In place of "Paddle out" it offers "Start again", which opens the first step, and "Continue: <step name>", side by side.
-- R13: In the one-page view, the saved section is marked "You are here". The mark shows where the reader left off and does not move while reading.
+- R13: In the one-page view, the saved section is marked "You are here", with a thicker accent border, a stronger header band and a filled number. The mark shows where the reader left off and does not move while reading.
 - R14: Both views share the place. A step and a section with the same name are the same place; Go Deeper is shown under Pray in the step view.
 
 General
