@@ -43,9 +43,9 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Tests pass; commit
 
 ### Step 3: Remove the place when a session is done (R5)
-- [ ] Failing test: marking the session in progress removes it; marking another keeps it
-- [ ] Change `study-done.ts`
-- [ ] Tests pass; commit
+- [x] Failing test: marking the session in progress removes it; marking another keeps it
+- [x] Change `study-done.ts`
+- [x] Tests pass; commit
 
 ### Step 4: Study outline (R8 to R11)
 - [ ] Failing tests: "In progress" label and address in each view; no "Up next"; unchanged with no place

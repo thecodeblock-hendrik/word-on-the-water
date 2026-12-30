@@ -6,9 +6,18 @@ import { parseProgress, progressCookie, upNext } from "@/lib/studies/progress";
 const ids = ["session-01", "session-02", "session-03"];
 
 let saved: string | undefined;
+let place: string | undefined;
 const set = vi.fn();
+const remove = vi.fn();
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ set, get: () => (saved ? { value: saved } : undefined) }),
+  cookies: async () => ({
+    set,
+    delete: remove,
+    get: (name: string) => {
+      const value = name.startsWith("study-place") ? place : saved;
+      return value ? { value } : undefined;
+    },
+  }),
   headers: async () => new Headers(),
 }));
 vi.mock("next/navigation", () => ({
@@ -22,7 +31,9 @@ vi.mock("next/navigation", () => ({
 
 beforeEach(() => {
   saved = undefined;
+  place = undefined;
   set.mockClear();
+  remove.mockClear();
   vi.stubEnv("STUDIES_ENABLED", "1");
 });
 
@@ -59,6 +70,18 @@ describe("marking a session done", () => {
       "session-01.session-02",
       expect.objectContaining({ path: "/", sameSite: "lax" }),
     );
+  });
+
+  it("removes the saved place when it is the session in progress", async () => {
+    place = "session-02.pray.1";
+    await expect(done(slug, "session-02")).rejects.toThrow("step=done");
+    expect(remove).toHaveBeenCalledWith(`study-place-${slug}`);
+  });
+
+  it("keeps the saved place of another session", async () => {
+    place = "session-03.conditions.1";
+    await expect(done(slug, "session-02")).rejects.toThrow("step=done");
+    expect(remove).not.toHaveBeenCalled();
   });
 
   it("does nothing for a session or study that does not exist", async () => {
