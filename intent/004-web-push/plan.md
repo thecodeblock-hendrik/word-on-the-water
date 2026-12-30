@@ -2,7 +2,7 @@
 Status: approved. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
 
 ## Steps
-- [ ] 1. Spike: send one push with `pywebpush` from a Vercel preview; check size, cold start and redirect refusal; accept ADR 0011 with the new scope (R17)
+- [x] 1. Spike: real push from a local machine; load, size and cold start on a Vercel preview; `pywebpush` encrypts and `httpx` sends, because the library follows redirects; ADR 0011 accepted (R17)
 - [ ] 2. Offline page: `public/sw.js`, `offline.html`, registration, headers, proxy exclusion; measure the landing JavaScript against 165 KB (R15, R16)
 - [ ] 3. Data: migration and models; encryption helper for ADR 0006 (not written yet) with its own push key; retention rules (R5)
 - [ ] 4. Subscribe API: validation, host allow-list, rate limit, `WEB_PUSH_ENABLED`; regenerate types (R4, R17, R18, R19)

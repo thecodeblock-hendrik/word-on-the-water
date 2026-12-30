@@ -1,6 +1,6 @@
-# 0011. Web Push for the weekly devotional
+# 0011. Web Push notifications
 
-Status: proposed 2026-11-16. The design was decided by Hendrik on 2026-11-16 (see [web_push.md](../web_push.md), section 12). This ADR becomes **accepted** when spike W1 confirms the library choice. Nothing is built.
+Status: accepted 2026-12-30, after spike W1. Proposed 2026-11-16; the scope was widened on 2026-12-30 ([intent](../../intent/004-web-push/intent.md), [spec](../../intent/004-web-push/spec.md)).
 
 ## Context
 The site is moving to an installable PWA ([PWA_checklist.md](../archive/PWA_checklist.md)). Hendrik wants a notification when a new devotional is out, from our own code and with no paid service. [CLAUDE.md](../../CLAUDE.md) listed Web Push as a Phase 2 gate decision; it is now planned after the PWA.
@@ -9,14 +9,20 @@ A push notification needs data we do not hold today (a push subscription: an end
 
 ## Decision
 - **Standard Web Push** (RFC 8030, 8291, 8292) with **our own VAPID keys**. No push platform, no Firebase SDK, no vendor account.
-- **Sent from FastAPI**, with Next as the BFF for subscribe and unsubscribe (ADR 0001). The Python library is `pywebpush` (2.5.0), subject to spike W1 proving that it installs and runs inside the Vercel Python function; the fallback is the smaller `webpush` package or a small implementation on `cryptography`.
+- **Sent from FastAPI**, with Next as the BFF for subscribe and unsubscribe (ADR 0001). `pywebpush` (2.5.0) encrypts and `py-vapid` signs; **we POST with `httpx`**, because the library's own sender follows redirects (see Spike results).
 - **Two Postgres tables** (`push_subscriptions`, `push_broadcasts`). Subscriptions are **anonymous**: no link to the Kit subscriber or an email address. The subscription keys (`p256dh`, `auth`) are encrypted at rest with the scheme of ADR 0006. A broadcast keeps counts, never recipients.
-- **Scope:** one notification for a newly published devotional, nothing else. One fixed send time for everyone (about 05:00 South African time automatic, about 08:00 when sent by hand), manual for the first month, then automatic behind `PUSH_AUTO_SEND`.
+- **Scope:** a Friday reminder of the coming devotion, new app features, and new reels and Instagram posts. Every message is typed and sent by hand, at most 10 in any 7 days. Nothing is sent automatically for now.
 - **One service worker** (`public/sw.js`), shared with the PWA's offline decision, served with `Cache-Control: no-cache` and its own CSP.
 - **Consent:** a button the visitor taps, shown after value (`/thank-you`, the end of a devotional, a menu row); never a prompt on page load. On iPhone the button appears only in an installed home screen app, because that is the only place iOS allows push.
 - **Controls against the new risks:** the endpoint must be HTTPS and on a reviewed allowlist of push service hosts, with no redirects and no private addresses, checked again at send time (SSRF); the VAPID private key is a Sensitive variable on the API project only; no personal data in a payload; no endpoint, key or payload in logs or Sentry.
 - **Retention:** delete a subscription on a 404 or 410, after 5 failures in a row, and after 90 days without a successful delivery.
-- **Kill switches:** `WEB_PUSH_ENABLED` (feature) and `PUSH_AUTO_SEND` (automatic send).
+- **Kill switch:** `WEB_PUSH_ENABLED`.
+
+## Spike results (2026-12-30)
+- A real push sent from a local machine (encrypt, sign, `httpx`) was answered 201 by Google's push service and appeared in Chrome.
+- Against a local server answering 307, `webpush_async` followed the redirect; `httpx` did not.
+- On a Vercel preview the libraries load and run: import 57 ms once, encrypt and sign under 10 ms. The function is 49.83 MB against 45.24 MB in production. The first request took 2.4 s including the app's cold start, later ones 0.5 s.
+- Not tried: a send from Vercel itself, and other push services. Both are covered by the preview proof (plan step 10).
 
 ## Alternatives rejected
 - **Firebase Cloud Messaging, OneSignal, Novu and similar:** a third party would hold subscriber data, and paid tiers appear as volume grows; you asked for no paid services.
