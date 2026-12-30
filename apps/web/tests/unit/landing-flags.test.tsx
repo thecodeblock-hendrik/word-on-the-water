@@ -64,16 +64,22 @@ describe("the landing page with the study on", () => {
       "href",
       "/studies",
     );
-    expect(nav.className).toMatch(/\bxl:flex\b/);
-    expect(nav.className).not.toMatch(/\blg:flex\b/);
-    expect(screen.getByRole("button", { name: "Menu" }).className).toMatch(/\bxl:hidden\b/);
+    expect(nav.className).toMatch(/\bxl:@min-\[75rem\]:flex\b/);
+    expect(nav.className).not.toMatch(/\blg:@min/);
+    expect(screen.getByRole("button", { name: "Menu" }).className).toMatch(
+      /\bxl:@min-\[75rem\]:hidden(\s|$)/,
+    );
   });
 });
 
 describe("the header with the study off", () => {
   it("shows its full row from lg, as before", () => {
     render(<Header />);
-    expect(screen.getByRole("navigation", { name: "Main" }).className).toMatch(/\blg:flex\b/);
-    expect(screen.getByRole("button", { name: "Menu" }).className).toMatch(/\blg:hidden\b/);
+    expect(screen.getByRole("navigation", { name: "Main" }).className).toMatch(
+      /\blg:@min-\[60rem\]:flex\b/,
+    );
+    expect(screen.getByRole("button", { name: "Menu" }).className).toMatch(
+      /\blg:@min-\[60rem\]:hidden(\s|$)/,
+    );
   });
 });

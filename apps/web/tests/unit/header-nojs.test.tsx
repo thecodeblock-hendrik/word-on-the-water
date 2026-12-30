@@ -13,7 +13,7 @@ describe("header without JavaScript", () => {
 
   it("shows every link in a noscript nav below lg", () => {
     const noscript = /<noscript>([\s\S]*?)<\/noscript>/.exec(serverHtml)?.[1] ?? "";
-    expect(noscript).toMatch(/lg:hidden/);
+    expect(noscript).toMatch(/lg:@min-\[60rem\]:hidden/);
     for (const link of NAV_LINKS) expect(noscript).toContain(`href="${link.href}"`);
     for (const link of NAV_LINKS) expect(noscript).toContain(link.label);
   });
