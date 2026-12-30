@@ -555,12 +555,7 @@ test.describe("carrying on where you left off", () => {
       // The page is drawn and at its section, but no script has run yet.
       await page.goto(`${SECOND}#pray`, { waitUntil: "commit" });
       const pray = page.locator("#pray");
-      // From the top of the visible screen: on a page wider than the phone (at 24px the header
-      // still is), the screen sits part way down the layout.
-      const top = () =>
-        pray.evaluate((el) =>
-          Math.round(el.getBoundingClientRect().top - window.visualViewport!.offsetTop),
-        );
+      const top = () => pray.evaluate((el) => Math.round(el.getBoundingClientRect().top));
       // The browser's own smooth jump can stop short while the page is still laying out, so scroll
       // until the section is near the top of the screen and stays there. (Not reducedMotion: see the
       // axe test below.)
