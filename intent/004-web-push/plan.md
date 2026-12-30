@@ -1,30 +1,29 @@
-# Plan: Web Push (from intent.md 2026-12-28)
-Status: draft
+# Plan: Web Push (from intent.md 2026-12-30)
+Status: approved. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
 
-The checklist is [web_push.md](../../docs/web_push.md) section 11 (W0 to W9).
+## Steps
+- [ ] 1. Spike: send one push with `pywebpush` from a Vercel preview; check size, cold start and redirect refusal; accept ADR 0011 with the new scope (R17)
+- [ ] 2. Offline page: `public/sw.js`, `offline.html`, registration, headers, proxy exclusion; measure the landing JavaScript against 165 KB (R15, R16)
+- [ ] 3. Data: migration and models; encryption helper for ADR 0006 (not written yet) with its own push key; retention rules (R5)
+- [ ] 4. Subscribe API: validation, host allow-list, rate limit, `WEB_PUSH_ENABLED`; regenerate types (R4, R17, R18, R19)
+- [ ] 5. Send API: dry run, 24-hour duplicate check, 10 in 7 days, 48-hour expiry, resume, daily `/cron/push-drain` (R8 to R12, R14)
+- [ ] 6. Command: `pnpm push:send` (R7, R8)
+- [ ] 7. Service worker push: show, tap, replaced subscription (R6, R13)
+- [ ] 8. Opt-in control: question and states on `/thank-you`, devotional end and menu; screenshots at 375px first (R1 to R3)
+- [ ] 9. Docs: privacy page, `privacy.md`, threat model, runbook, `web_push.md` (R20)
+- [ ] 10. Preview proof: Android, desktop Chrome, Firefox, Safari, and iPhone installed and not installed
+- [ ] 11. Hendrik: add Production keys, apply the migration, promote, turn on `WEB_PUSH_ENABLED`
 
 ## Files that change
-`apps/api`: models, migration, endpoints, send job, retention. `apps/web`: `public/sw.js`, `NotifyButton`, cron route, send command. Docs: privacy, threat model, runbook.
-
-## Order of work
-1. Spike the sending library on Vercel; accept ADR 0011 (W1).
-2. Data (W2).
-3. Subscribe API (W3).
-4. Sending (W4).
-5. Service worker and client (W5, W6).
-6. Trigger (W7).
-7. Docs and proof on real devices (W8, W9).
+- `apps/api`: `models/`, `alembic/versions/`, `routers/`, `services/`, `schemas/`, `jobs/retention.py`, `vercel.json`
+- `apps/web`: `public/`, `src/components/`, `src/lib/actions/`, `src/proxy.ts`, `scripts/push-send.mts`
+- `packages/api-types`, `.env.example`, `scripts/` env setup, `docs/`
 
 ## Risks
-- The library may not fit the Vercel Python function.
-- One PR for the whole feature (decided 2026-12-28), so review it in commit-sized steps.
+- The library may not fit Vercel; fall back to the `webpush` package.
+- Little room in the landing JavaScript budget; load the control only when needed.
+- A faulty service worker stays on visitors' devices; serve it uncached and test updates.
 
 ## Proof
-- [ ] R1: e2e for the button states
-- [ ] R2: integration tests
-- [ ] R3: unit tests with attack addresses
-- [ ] R4: send tests against a local fake push service
-- [ ] R5: command and cron tests
-- [ ] R6: flag-off tests
-- [ ] R7: log capture test
-- [ ] R8: service worker click test
+- Integration tests with real Postgres and a local fake push service: R4, R5, R8 to R12, R14, R17 to R19
+- Playwright: R1 to R3, R6, R13, R15, R16; by hand on devices in step 10; R7 and R20 by command test and page test
