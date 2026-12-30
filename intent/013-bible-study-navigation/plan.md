@@ -31,11 +31,11 @@ Each step: write the test, see it fail for the right reason, write the code, run
 tick the boxes, commit. Stop after each step so it can be checked.
 
 ### Step 1: The place (R15, R16)
-- [ ] Failing unit tests for parsing: valid value, unknown session or section, bad question, empty
-- [ ] Failing unit tests for the address: step view with question, one page, Go Deeper under Pray
-- [ ] `place.ts`
-- [ ] Server read in `saved-progress.ts`, with a test that a finished session gives no place (R5)
-- [ ] Tests pass; commit
+- [x] Failing unit tests for parsing: valid value, unknown session or section, bad question, empty
+- [x] Failing unit tests for the address: step view with question, one page, Go Deeper under Pray
+- [x] `place.ts`
+- [x] Server read in `saved-progress.ts`, with a test that a finished session gives no place (R5)
+- [x] Tests pass; commit
 
 ### Step 2: Save the place in the step view (R1, R3, R4)
 - [ ] Failing tests: a step saves it, the intro and a finished session do not
