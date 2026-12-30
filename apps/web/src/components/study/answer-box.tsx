@@ -7,6 +7,7 @@ import { readAnswers, saveAnswer, subscribeAnswers } from "@/lib/studies/answers
 import { markStarted } from "@/lib/studies/welcomed";
 
 const notYet = () => null;
+const DEVICE_ONLY = "Saved on this device only";
 
 const field = "w-full rounded-[14px] border border-muted bg-bg p-3 font-ui text-base not-italic";
 const caption = "flex justify-between gap-3 font-ui text-xs text-muted";
@@ -37,8 +38,13 @@ export function AnswerBox({
           aria-hidden="true"
           className="invisible hidden gap-1.5 [@media(scripting:enabled)]:grid"
         >
-          <div className={`${field} h-[98px]`} />
-          <p className={caption}>&nbsp;</p>
+          {/* Three rows, the padding and the border: in rem, to grow with the reader's font. */}
+          <div className={`${field} h-[calc(6rem+2px)]`} />
+          {/* The same two parts as the real caption, so that it wraps the same way. */}
+          <p className={caption}>
+            <span>{DEVICE_ONLY}</span>
+            <span />
+          </p>
         </div>
       </div>
     );
@@ -61,7 +67,7 @@ export function AnswerBox({
         className={`${field} text-ink placeholder:text-muted`}
       />
       <p className={caption}>
-        <span>Saved on this device only</span>
+        <span>{DEVICE_ONLY}</span>
         <span role="status">
           {unsaved !== null
             ? "Not saved: this browser is blocking storage. Copy your words before you leave."

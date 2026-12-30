@@ -513,39 +513,75 @@ test.describe("carrying on where you left off", () => {
     await expect(page.locator("#go-deeper")).toBeInViewport();
   });
 
-  test("a slow load does not move the saved section or the place", async ({ page }) => {
-    await onePage(page);
-    await page
-      .context()
-      .addCookies([{ name: "study-place-who-then-is-this", value: "session-02.pray.1", url: ON }]);
-    let release = () => {};
-    const held = new Promise<void>((resolve) => (release = resolve));
-    // Late web fonts re-wrap the text, which is not what this test is about: leave them out.
-    await page.route(/\.woff2$/, (route) => route.abort());
-    await page.route(/_next\/static\/.*\.js/, async (route) => {
-      await held;
-      await route.continue();
-    });
-    // The page is drawn and at its section, but no script has run yet.
-    await page.goto(`${SECOND}#pray`, { waitUntil: "commit" });
-    const pray = page.locator("#pray");
-    const top = () => pray.evaluate((el) => Math.round(el.getBoundingClientRect().top));
-    // The jump to the section scrolls smoothly: wait for it to come to rest above the reading
-    // line. (Not reducedMotion: see the axe test below.)
-    await expect
-      .poll(async () => {
-        const first = await top();
-        await page.waitForTimeout(250);
-        return first < 160 && first === (await top());
-      })
-      .toBe(true);
-    const before = await top();
-    release();
-    await expect(page.getByRole("textbox").first()).toBeAttached();
-    // Positions are rounded, so a pixel either way is the same place.
-    expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
-    expect(await place(page)).toBe("session-02.pray.1");
+  test("the Look Closer question is kept through both views", async ({ page }) => {
+    await page.goto(`${SECOND}?step=look-closer&q=3`);
+    await expect.poll(() => place(page)).toBe("session-02.look-closer.3");
+    await page.getByRole("button", { name: "One page" }).click();
+    await expect(page).toHaveURL(`${SECOND}#look-closer`);
+    await expect.poll(() => place(page)).toBe("session-02.look-closer.3");
+    await page.getByRole("button", { name: "Steps" }).click();
+    await expect(page).toHaveURL(`${SECOND}?step=look-closer&q=3`);
   });
+
+  // 24px stands for a reader who has set a larger font in the browser.
+  for (const font of [16, 24]) {
+    test(`a slow load does not move the saved section or the place, ${font}px font`, async ({
+      page,
+    }) => {
+      await onePage(page);
+      await page
+        .context()
+        .addCookies([
+          { name: "study-place-who-then-is-this", value: "session-02.pray.1", url: ON },
+        ]);
+      let release = () => {};
+      const held = new Promise<void>((resolve) => (release = resolve));
+      // Late web fonts re-wrap the text, which is not what this test is about: leave them out.
+      await page.route(/\.woff2$/, (route) => route.abort());
+      await page.route(/_next\/static\/.*\.js/, async (route) => {
+        await held;
+        await route.continue();
+      });
+      // The font is set before the page is drawn, as a browser's own setting would be.
+      await page.addInitScript((px) => {
+        const apply = () => (document.documentElement.style.fontSize = `${px}px`);
+        if (document.documentElement) return apply();
+        new MutationObserver((_, observer) => {
+          if (!document.documentElement) return;
+          apply();
+          observer.disconnect();
+        }).observe(document, { childList: true });
+      }, font);
+      // The page is drawn and at its section, but no script has run yet.
+      await page.goto(`${SECOND}#pray`, { waitUntil: "commit" });
+      const pray = page.locator("#pray");
+      const top = () => pray.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      // The browser's own smooth jump can stop short while the page is still laying out, so scroll
+      // until the section is near the top of the screen and stays there. (Not reducedMotion: see the
+      // axe test below.)
+      await expect
+        .poll(async () => {
+          await pray.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+          const first = await top();
+          await page.waitForTimeout(250);
+          return first < 200 && first === (await top());
+        })
+        .toBe(true);
+      // Some browsers correct the scroll when a section grows, so check that none does.
+      const height = () =>
+        page
+          .locator("#look-closer")
+          .evaluate((el) => Math.round(el.getBoundingClientRect().height));
+      const room = await height();
+      const before = await top();
+      release();
+      await expect(page.getByRole("textbox").first()).toBeAttached();
+      // Positions are rounded, so a pixel either way is the same place.
+      expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
+      expect(Math.abs((await height()) - room)).toBeLessThanOrEqual(1);
+      expect(await place(page)).toBe("session-02.pray.1");
+    });
+  }
 
   test("going back shows the newest place, not the page as it was", async ({ page }) => {
     await page.goto(`${SECOND}?step=read-it`);
