@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study navigation: carry on where you left off</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+.screen{--bg:#0f2233;--surface:#152c40;--ink:#f4f1ea;--muted:#a9b7c2;--line:#28425a;--accent:#4fa9a6;--on-accent:#06151c;--accent-ink:#6fc0bc;--tint:#1b374f;--shadow:0 6px 18px rgb(0 0 0/.25);}.screen.light{--bg:#fbf3e8;--surface:#fffaf3;--ink:#2b2d42;--muted:#5c5e70;--line:#e9dccb;--accent:#d9703a;--on-accent:#1d1e2e;--accent-ink:#a9501f;--tint:#f6e7d6;--shadow:0 6px 18px rgb(43 45 66/.08);}
+*{box-sizing:border-box}
+body{margin:0;background:#666a70;font:16px/1.5 Barlow,Arial,sans-serif;color:#fff}
+.tools{position:sticky;top:0;z-index:9;background:#111;padding:10px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tools h1{font-size:15px;margin:0 8px 0 0}
+.tools button{font:600 13px Barlow,Arial;border:1px solid #555;background:none;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
+.tools button[aria-pressed=true]{background:#fff;color:#111}
+.note{max-width:720px;margin:12px auto;padding:0 16px;font-size:14px}
+.screen{container-type:inline-size;width:375px;max-width:100%;height:760px;margin:12px auto 32px;background:var(--bg);color:var(--ink);border-radius:18px;overflow:auto;position:relative;box-shadow:0 20px 50px rgb(0 0 0/.35)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font:700 14px "Barlow Condensed",Arial;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px;display:grid;gap:16px}
+h2,h3,.disp{font-family:"Barlow Condensed",Arial;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;margin:0}
+.title{font-size:clamp(2.2rem,9cqw,3.4rem)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin:0}
+.muted{color:var(--muted);font-size:14px;margin:0}
+.serif,.body{font-family:Lora,Georgia,serif}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px;min-width:0}
+.quote{font-style:italic;border-left:4px solid var(--accent);padding-left:14px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-weight:700;border:0;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips span{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:76px;padding:10px 12px;color:var(--muted);font:14px/1.4 Barlow,Arial}
+.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--tint);color:var(--accent-ink);font:700 16px "Barlow Condensed",Arial}
+.head{display:flex;gap:12px;align-items:center}
+.head>div{flex:1}
+.head h3{font-size:1.25rem;letter-spacing:.14em;color:var(--accent-ink)}
+.legal{border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted);display:grid;gap:10px}
+.legal u{color:var(--ink)}
+.dock{position:sticky;bottom:12px;display:flex;justify-content:center;z-index:5;pointer-events:none}
+.switch{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--surface);box-shadow:0 10px 24px rgb(0 0 0/.3);font-size:14px}
+.switch span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;white-space:nowrap}
+.switch .on{background:var(--ink);color:var(--bg);font-weight:600}
+.switch i{width:1px;height:26px;background:var(--line);margin:0 4px}
+.switch .bible{color:var(--accent-ink);font-weight:700}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:sticky;bottom:12px;margin:0 16px;display:flex;border:1px solid var(--line);border-radius:99px;background:var(--surface);height:64px;box-shadow:0 10px 24px rgb(0 0 0/.3)}
+.nav span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.pill{justify-self:start;border:1px solid var(--accent);color:var(--accent-ink);border-radius:99px;padding:2px 10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.ghost{background:none;border:1px solid var(--line);color:var(--ink)}.band{background:var(--tint);padding:14px 18px;display:grid;gap:4px}.body2{padding:18px;display:grid;gap:12px}.flush{padding:0;gap:0;overflow:hidden}.row{min-height:56px;padding:8px 10px;border-radius:14px;border:1.5px solid transparent}.row.now{border-color:var(--accent);background:var(--tint)}.cap{max-width:375px;margin:24px auto 0;font-weight:700}
+</style></head><body>
+<div class="tools"><h1>Carry on where you left off</h1><span data-group="w"><button data-v="375" aria-pressed="true">Phone 375</button> <button data-v="768">Tablet 768</button> <button data-v="1180">Desktop</button></span><span data-group="t"><button data-v="dark" aria-pressed="true">Dark</button> <button data-v="light">Light</button></span></div>
+<p class="note">A reader has finished session 1 and stopped at Conditions in session 2. New: the "In progress" labels, "Continue study", "Continue" and "Start again" on the intro, and "You are here".</p>
+<p class="cap">1. List of studies</p><div class="screen"><div class="top"><span>Word on the Water</span><span>&#9776;</span></div><div class="wrap"><h2 class="title">Bible study</h2><p class="muted">Short studies to do at your own pace.</p><div class="card flush"><div class="band"><p class="eyebrow">Mark &middot; 17 sessions</p><h3 style="font-size:2rem">Who Then Is This?</h3><span class="pill">In progress</span></div><div class="body2"><p class="muted">Seventeen short sessions through the fastest Gospel, one chapter at a time.</p><span class="btn">Continue study</span></div></div></div></div>
+<p class="cap">2. Study outline: In progress opens the saved place</p><div class="screen"><div class="top"><span>Word on the Water</span><span>&#9776;</span></div><div class="wrap"><p class="eyebrow">Bible study &middot; Mark</p><h2 class="title">Who Then Is This?</h2><p class="muted">17 sessions &middot; 1 done</p><section class="card"><div class="head"><div><p class="eyebrow">Set 1</p><h3 style="font-size:1.5rem">By the Lake</h3></div><span class="muted">1 of 4 done</span></div><div class="head row"><span class="num" style="background:var(--accent);color:var(--on-accent)">&#10003;</span><div><b>Called from the Water's Edge</b><p class="muted">Mark 1 &middot; completed</p></div><span class="muted">&rsaquo;</span></div><div class="head row now"><span class="num" style="background:var(--accent);color:var(--on-accent)">2</span><div><p class="eyebrow">In progress</p><b>Not for the Strong Swimmers</b><p class="muted">Mark 2</p></div><span class="muted">&rsaquo;</span></div><div class="head row"><span class="num">3</span><div><b>Your True Crew</b><p class="muted">Mark 3</p></div><span class="muted">&rsaquo;</span></div><div class="head row"><span class="num">4</span><div><b>Reading the Conditions</b><p class="muted">Mark 4</p></div><span class="muted">&rsaquo;</span></div></section></div></div>
+<p class="cap">3. Session intro, after Close (step view)</p><div class="screen"><div class="top"><span>Word on the Water</span><span>&#9776;</span></div><div class="wrap"><p class="muted"><u>Who Then Is This?</u></p><p class="eyebrow">Session 2 &middot; Mark 2:1&ndash;28</p><h2 class="title">Not for the Strong Swimmers</h2><span class="pill">In progress</span><p class="serif quote">[Key verse, unchanged]</p><p class="muted">[List of the seven steps, unchanged]</p><span class="btn">Continue: Conditions</span><span class="btn ghost">Start again</span></div></div>
+<p class="cap">4. One-page view</p><div class="screen"><div class="top"><span>Word on the Water</span><span>&#9776;</span></div><div class="wrap"><p class="eyebrow">Session 2 &middot; Mark 2:1&ndash;28</p><h2 class="title">Not for the Strong Swimmers</h2><p class="muted">[Opens scrolled to the saved section]</p><section class="card flush"><div class="band"><div class="head"><span class="num" style="background:var(--surface)">2</span><div><h3>Read It</h3><p class="muted">Read the chapter</p></div></div></div><div class="body2"><p class="body">Read Mark 2 (about 5 minutes).</p></div></section><section class="card flush" style="border-color:var(--accent);border-width:2px"><div class="band"><div class="head"><span class="num" style="background:var(--surface)">3</span><div><h3>Conditions</h3><p class="muted">The background</p></div><span class="pill">You are here</span></div></div><div class="body2"><p class="body">[Section text, unchanged]</p></div></section><section class="card flush"><div class="band"><div class="head"><span class="num" style="background:var(--surface)">4</span><div><h3>Look Closer</h3><p class="muted">What does it say?</p></div></div></div><div class="body2"><p class="body">[Questions and answer boxes, unchanged]</p></div></section></div></div>
+<script>
+document.querySelectorAll("[data-group] button").forEach(b=>b.onclick=()=>{
+  const g=b.parentElement.dataset.group,v=b.dataset.v;
+  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  if(g==="w")document.querySelectorAll(".screen").forEach(s=>s.style.width=v+"px");
+  else if(g==="t")document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("light",v==="light"));
+  else document.querySelectorAll("[data-"+g+"]:not([data-group])").forEach(s=>s.hidden=s.getAttribute("data-"+g)!==v);
+});
+</script></body></html>

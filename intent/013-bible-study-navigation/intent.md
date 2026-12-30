@@ -14,7 +14,7 @@ A reader who leaves the Bible study cannot pick up where they stopped.
 A reader can leave a study at any point, come back later on the same device, and carry on from there.
 
 1. When a study has been started, the list of studies shows it as in progress and its button says "Continue study" instead of "Open the study".
-2. In the step view, the session and step reached are saved (including the Look Closer question). "Continue study" leads back to that session.
+2. In the step view, the session and step reached are saved (including the Look Closer question). "Continue study" opens the study outline, where that session is marked.
 3. In the one-page view, the section the reader has reached is saved too, and the page shows where they are.
 4. On the study outline, the session the reader was last in, if unfinished, is labelled "In progress". Selecting it opens the saved step or section.
 5. A session that has not been started still opens at its intro with "Paddle out".
