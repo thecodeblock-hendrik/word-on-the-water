@@ -70,12 +70,12 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Move "section on screen" to `reading.ts`
 - [x] Scroll saving and the mark
 - [x] Tests pass; commit
-- [ ] You try it: scroll, leave, carry on; then switch views
+- [x] You try it: scroll, leave, carry on; then switch views
 
 ### Step 8: Privacy and documents (R18)
-- [ ] Failing privacy content test for `study-place-...`
-- [ ] Privacy page, `docs/privacy.md`, `docs/threat-model.md`, ADR 0015
-- [ ] Tests pass; commit
+- [x] Failing privacy content test for `study-place-...`
+- [x] Privacy page, `docs/privacy.md`, `docs/threat-model.md`, ADR 0015
+- [x] Tests pass; commit
 
 ### Step 9: Browser tests and checks (R17, R19)
 - [ ] E2E: leave a step and carry on from the list and the outline (`STUDIES_ENABLED` server)
