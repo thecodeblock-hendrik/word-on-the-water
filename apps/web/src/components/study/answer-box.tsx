@@ -8,6 +8,9 @@ import { markStarted } from "@/lib/studies/welcomed";
 
 const notYet = () => null;
 
+const field = "w-full rounded-[14px] border border-muted bg-bg p-3 font-ui text-base not-italic";
+const caption = "flex justify-between gap-3 font-ui text-xs text-muted";
+
 /**
  * A question and the reader's answer to it, saved as they type. Without JavaScript nothing could
  * be saved, so only the question shows. The box has no name and is in no form: nothing sends it.
@@ -25,7 +28,21 @@ export function AnswerBox({
   // Words that could not be saved stay on the screen.
   const [unsaved, setUnsaved] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-  if (stored === null) return <div>{children}</div>;
+  if (stored === null) {
+    return (
+      <div className="grid gap-1.5">
+        <div>{children}</div>
+        {/* Holds the box's room until the script runs, or the page jumps under the reader. */}
+        <div
+          aria-hidden="true"
+          className="invisible hidden gap-1.5 [@media(scripting:enabled)]:grid"
+        >
+          <div className={`${field} h-[98px]`} />
+          <p className={caption}>&nbsp;</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="grid gap-1.5">
       <label htmlFor={id}>{children}</label>
@@ -41,9 +58,9 @@ export function AnswerBox({
           setSaved(kept);
           if (text.trim()) markStarted();
         }}
-        className="w-full rounded-[14px] border border-muted bg-bg p-3 font-ui text-base not-italic text-ink placeholder:text-muted"
+        className={`${field} text-ink placeholder:text-muted`}
       />
-      <p className="flex justify-between gap-3 font-ui text-xs text-muted">
+      <p className={caption}>
         <span>Saved on this device only</span>
         <span role="status">
           {unsaved !== null

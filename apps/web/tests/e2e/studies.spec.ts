@@ -501,6 +501,8 @@ test.describe("carrying on where you left off", () => {
     await onePage(page);
     for (const id of ["pray", "go-deeper"]) {
       await page.goto(SECOND);
+      // Scrolling is only seen once the page's script is running, as its answer boxes show.
+      await expect(page.getByRole("textbox").first()).toBeAttached();
       await scrollTo(page, id);
       await expect.poll(() => place(page)).toBe(`session-02.${id}.1`);
     }
@@ -509,6 +511,40 @@ test.describe("carrying on where you left off", () => {
     await expect(page).toHaveURL(`${SECOND}#go-deeper`);
     await expect(page.locator("#go-deeper")).toContainText("You are here");
     await expect(page.locator("#go-deeper")).toBeInViewport();
+  });
+
+  test("a slow load does not move the saved section or the place", async ({ page }) => {
+    await onePage(page);
+    await page
+      .context()
+      .addCookies([{ name: "study-place-who-then-is-this", value: "session-02.pray.1", url: ON }]);
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    // Late web fonts re-wrap the text, which is not what this test is about: leave them out.
+    await page.route(/\.woff2$/, (route) => route.abort());
+    await page.route(/_next\/static\/.*\.js/, async (route) => {
+      await held;
+      await route.continue();
+    });
+    // The page is drawn and at its section, but no script has run yet.
+    await page.goto(`${SECOND}#pray`, { waitUntil: "commit" });
+    const pray = page.locator("#pray");
+    const top = () => pray.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    // The jump to the section scrolls smoothly: wait for it to come to rest above the reading
+    // line. (Not reducedMotion: see the axe test below.)
+    await expect
+      .poll(async () => {
+        const first = await top();
+        await page.waitForTimeout(250);
+        return first < 160 && first === (await top());
+      })
+      .toBe(true);
+    const before = await top();
+    release();
+    await expect(page.getByRole("textbox").first()).toBeAttached();
+    // Positions are rounded, so a pixel either way is the same place.
+    expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
+    expect(await place(page)).toBe("session-02.pray.1");
   });
 
   test("going back shows the newest place, not the page as it was", async ({ page }) => {
@@ -569,7 +605,8 @@ test.describe("carrying on where you left off", () => {
     await expect.poll(() => place(page)).toBe("session-02.conditions.1");
     const check = async (url: string, mark: string) => {
       for (const scheme of ["light", "dark"] as const) {
-        await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+        // Not reducedMotion: its near-zero transitions let WebKit be read with colours half set.
+        await page.emulateMedia({ colorScheme: scheme });
         await page.goto(url);
         // An address that differs only after # does not load the page again by itself.
         await page.reload();
