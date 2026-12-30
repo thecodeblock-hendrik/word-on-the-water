@@ -9,8 +9,10 @@ import { SetPath } from "@/components/study/set-path";
 import { Welcome } from "@/components/study/welcome";
 import { study as words } from "@/content/study";
 import { findStudy } from "@/lib/studies/find";
+import { placeHref } from "@/lib/studies/place";
 import { questionGroups } from "@/lib/studies/questions";
-import { savedProgress } from "@/lib/studies/saved-progress";
+import { savedPlace, savedProgress } from "@/lib/studies/saved-progress";
+import { parseView, STUDY_VIEW_COOKIE } from "@/lib/studies/view";
 import { STARTED_COOKIE } from "@/lib/studies/welcomed";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,7 +31,13 @@ export default async function StudyPage({ params }: Props) {
   const study = findStudy((await params).slug);
   const { meta, sessions } = study;
   const done = await savedProgress(study);
-  const welcome = done.length === 0 && !(await cookies()).has(STARTED_COOKIE);
+  const place = await savedPlace(study);
+  const jar = await cookies();
+  const view = parseView(jar.get(STUDY_VIEW_COOKIE)?.value) ?? "steps";
+  const resume = place
+    ? { session: place.session, href: placeHref(meta.slug, place, view) }
+    : undefined;
+  const welcome = done.length === 0 && !place && !jar.has(STARTED_COOKIE);
   return (
     <div
       data-legal-footer
@@ -58,7 +66,7 @@ export default async function StudyPage({ params }: Props) {
         </figcaption>
       </figure>
       <HomeScreenAdvice study={meta.slug} place="card" groups={questionGroups(study)} />
-      <SetPath study={study} done={done} />
+      <SetPath study={study} done={done} resume={resume} />
       {/* The welcome says the same, so only one of the two shows. */}
       {!welcome && (
         <details className="rounded-[14px] border border-line bg-surface px-4">

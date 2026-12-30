@@ -48,9 +48,9 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] Tests pass; commit
 
 ### Step 4: Study outline (R8 to R11)
-- [ ] Failing tests: "In progress" label and address in each view; no "Up next"; unchanged with no place
-- [ ] Change `set-path.tsx` and the study page
-- [ ] Tests pass; commit
+- [x] Failing tests: "In progress" label and address in each view; no "Up next"; unchanged with no place
+- [x] Change `set-path.tsx` and the study page
+- [x] Tests pass; commit
 - [ ] You try it: stop part way through a session, open the outline and carry on
 
 ### Step 5: List of studies (R6, R7)

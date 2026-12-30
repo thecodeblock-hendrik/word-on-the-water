@@ -1,17 +1,26 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import StudiesPage, { generateMetadata as listMetadata } from "@/app/studies/page";
 import StudyPage, { generateMetadata } from "@/app/studies/[slug]/page";
 import { isStudiesEnabled } from "@/lib/studies/flag";
 
 let done: string | undefined;
+let place: string | undefined;
+let view: string | undefined;
+let started = true;
 vi.mock("next/headers", () => ({
   cookies: async () => ({
-    has: () => true,
-    get: (name: string) =>
-      name.startsWith("study-progress") && done ? { value: done } : undefined,
+    has: () => started,
+    get: (name: string) => {
+      const value = name.startsWith("study-progress")
+        ? done
+        : name.startsWith("study-place")
+          ? place
+          : view;
+      return value ? { value } : undefined;
+    },
   }),
 }));
 
@@ -126,4 +135,60 @@ it("counts the sessions done in each set", async () => {
   done = undefined;
   expect(screen.getByText("2 of 4 done")).toBeInTheDocument();
   expect(screen.getByText("0 of 3 done", { selector: "#set-2 *" })).toBeInTheDocument();
+});
+
+describe("a session in progress on the study home", () => {
+  beforeEach(() => {
+    vi.stubEnv("STUDIES_ENABLED", "1");
+    done = "session-01";
+    place = "session-02.look-closer.2";
+    view = undefined;
+    started = true;
+  });
+  afterEach(() => {
+    done = place = view = undefined;
+    started = true;
+  });
+
+  const row = () => screen.getByRole("link", { name: /In progress/ });
+
+  it("is labelled and opens at the saved step and question", async () => {
+    await home();
+    expect(row()).toHaveTextContent("Not for the Strong Swimmers");
+    expect(row()).toHaveAttribute(
+      "href",
+      "/studies/who-then-is-this/session-02?step=look-closer&q=2",
+    );
+    expect(screen.queryByText(/Up next|Start here/)).toBeNull();
+  });
+
+  it("opens at the saved section for a reader on one page", async () => {
+    view = "page";
+    await home();
+    expect(row()).toHaveAttribute("href", "/studies/who-then-is-this/session-02#look-closer");
+  });
+
+  it("can be any unfinished session, not only the next one", async () => {
+    place = "session-05.conditions.1";
+    await home();
+    expect(row()).toHaveAttribute("href", "/studies/who-then-is-this/session-05?step=conditions");
+    expect(screen.queryByText("Up next")).toBeNull();
+  });
+
+  it("leaves the list as it was without a saved place", async () => {
+    place = undefined;
+    await home();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.getByRole("link", { name: /Up next/ })).toHaveAttribute(
+      "href",
+      "/studies/who-then-is-this/session-02",
+    );
+  });
+
+  it("does not welcome a reader who has a place", async () => {
+    done = undefined;
+    started = false;
+    await home();
+    expect(screen.queryByRole("link", { name: "Start session 1" })).toBeNull();
+  });
 });
