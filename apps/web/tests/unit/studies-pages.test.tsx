@@ -47,7 +47,7 @@ it("is off unless STUDIES_ENABLED is 1", () => {
 describe("with studies off", () => {
   it("has no study list or study home, and no metadata for them", async () => {
     vi.stubEnv("STUDIES_ENABLED", "0");
-    expect(() => StudiesPage()).toThrow("not found");
+    await expect(StudiesPage()).rejects.toThrow("not found");
     expect(() => listMetadata()).toThrow("not found");
     await expect(home()).rejects.toThrow("not found");
     await expect(generateMetadata(params("who-then-is-this"))).rejects.toThrow("not found");
@@ -57,9 +57,9 @@ describe("with studies off", () => {
 describe("with studies on", () => {
   const on = () => vi.stubEnv("STUDIES_ENABLED", "1");
 
-  it("lists the study with a link to it", () => {
+  it("lists the study with a link to it", async () => {
     on();
-    render(StudiesPage());
+    render(await StudiesPage());
     expect(screen.getByRole("link", { name: /Who Then Is This\?/ })).toHaveAttribute(
       "href",
       "/studies/who-then-is-this",
@@ -190,5 +190,43 @@ describe("a session in progress on the study home", () => {
     started = false;
     await home();
     expect(screen.queryByRole("link", { name: "Start session 1" })).toBeNull();
+  });
+});
+
+describe("the list of studies", () => {
+  const all = [...Array(13).keys()]
+    .map((i) => `session-${String(i + 1).padStart(2, "0")}`)
+    .concat("session-14a", "session-14b", "session-15", "session-16")
+    .join(".");
+  const card = async () => {
+    render(await StudiesPage());
+    return screen.getByRole("link", { name: /Who Then Is This\?/ });
+  };
+
+  beforeEach(() => vi.stubEnv("STUDIES_ENABLED", "1"));
+  afterEach(() => {
+    done = place = undefined;
+  });
+
+  it.each([
+    ["a saved place", undefined, "session-01.conditions.1"],
+    ["some sessions done", "session-01", undefined],
+  ])("offers to continue a study with %s", async (_, finished, saved) => {
+    done = finished;
+    place = saved;
+    const link = await card();
+    expect(link).toHaveTextContent("In progress");
+    expect(link).toHaveTextContent("Continue study");
+    expect(link).toHaveAttribute("href", "/studies/who-then-is-this");
+  });
+
+  it.each([
+    ["not started", undefined],
+    ["finished", all],
+  ])("offers to open a study that is %s", async (_, finished) => {
+    done = finished;
+    const link = await card();
+    expect(link).toHaveTextContent("Open the study");
+    expect(link).not.toHaveTextContent("In progress");
   });
 });

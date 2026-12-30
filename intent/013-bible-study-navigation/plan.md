@@ -55,9 +55,9 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] You try it: stop part way through a session, open the outline and carry on
 
 ### Step 5: List of studies (R6, R7)
-- [ ] Failing tests: "Continue study" with a place or some sessions done; "Open the study" with none or all done
-- [ ] Change the list page
-- [ ] Tests pass; commit
+- [x] Failing tests: "Continue study" with a place or some sessions done; "Open the study" with none or all done
+- [x] Change the list page
+- [x] Tests pass; commit
 
 ### Step 6: Session intro (R12), done before step 5 after trying step 4
 - [x] Failing tests: the marked step, "Continue: <step>" and "Start again" only for the session in progress
