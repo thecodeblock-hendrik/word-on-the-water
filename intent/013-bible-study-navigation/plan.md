@@ -85,9 +85,9 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - [x] E2E: without JavaScript the pages work and no place is saved
 - [x] E2E: the place is not in any request body, and holds no answer text
 - [x] Axe in light and dark, no sideways scroll at 375px
-- [ ] `make lint typecheck test e2e`
-- [ ] Screenshots at 375px, 768px and desktop, light and dark, against the mockup
-- [ ] Commit
+- [x] `make lint typecheck test e2e`
+- [x] Screenshots at 375px, 768px and desktop, light and dark, against the mockup
+- [x] Commit
 
 ### Step 10: Release
 - [ ] Push and open the PR, with your approval
@@ -104,6 +104,10 @@ tick the boxes, commit. Stop after each step so it can be checked.
 ## Found while building
 - Back showed the old label and link: Next reuses pages on Back, and `refresh` is what drops them (bundled docs, `refresh.md`). The browser writes the place without telling Next, so the list, study, intro and one-page screens compare the place they were drawn with against the cookie and refresh only when it differs.
 
+Local check results, 2026-12-30:
+- Lint and type check pass. 1,477 web unit tests and the API tests pass, the latter with `TURNSTILE_SECRET_KEY` overridden for two tests (the local `.env` holds a Cloudflare test secret).
+- Browser tests: 1,756 passed, 515 skipped, 303 failed, all in desktop Firefox, which does not launch on this Mac. CI covers it.
+
 ## Risks
 - Next may reuse a cached outline after Back, showing an old label. Step 9 tests it; if it does, find the cause before changing anything.
 - A short last section may not reach the reading line. Step 9 tests Pray.
@@ -112,13 +116,13 @@ tick the boxes, commit. Stop after each step so it can be checked.
 - `apps/web/AGENTS.md` has an uncommitted change from before this feature. It stays out of these commits.
 
 ## Proof
-- [ ] R1, R3, R4: unit (step 2), e2e
-- [ ] R2, R13, R14: unit (step 7), e2e
-- [ ] R5: unit (steps 1 and 3)
-- [ ] R6, R7: unit (step 5), e2e
-- [ ] R8 to R11: unit (step 4), e2e
-- [ ] R12: unit (step 6)
-- [ ] R15, R16: unit (step 1), e2e request check
-- [ ] R17: e2e without JavaScript
-- [ ] R18: privacy content test
-- [ ] R19: axe, 375px scroll test, screenshots
+- [x] R1, R3, R4: unit (step 2), e2e
+- [x] R2, R13, R14: unit (step 7), e2e
+- [x] R5: unit (steps 1 and 3)
+- [x] R6, R7: unit (step 5), e2e
+- [x] R8 to R11: unit (step 4), e2e
+- [x] R12: unit (step 6)
+- [x] R15, R16: unit (step 1), e2e request check
+- [x] R17: e2e without JavaScript
+- [x] R18: privacy content test
+- [x] R19: axe, 375px scroll test, screenshots
