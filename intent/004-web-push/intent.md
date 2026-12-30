@@ -22,7 +22,7 @@ Visitors on web, desktop and the installed app (iPhone and iPad only from the in
 - Asked only after a tap, never on page load or the landing hero.
 - The question is "Would you like to hear from Word on the Water? We'll send you a few short notifications.", with one on/off switch for everything. The privacy page lists what is sent.
 - Every notification is typed and sent by hand.
-- At most 5 notifications a week.
+- At most 10 notifications a week.
 - The Friday reminder is the only devotion notification; none on Saturday.
 
 ## Out of scope

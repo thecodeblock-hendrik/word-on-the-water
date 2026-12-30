@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Push mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 15px/1.4 system-ui, sans-serif; background: #f4f1ea; color: #0f2233; padding: 24px 16px; }
+  main { max-width: 390px; margin: 0 auto; display: grid; gap: 12px; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin-top: 16px; }
+  p.note { font-size: 13px; color: #4a5866; }
+  .phone { background: linear-gradient(#1b4056, #0f2233); border-radius: 28px; padding: 20px 12px; display: grid; gap: 10px; }
+  .card { display: grid; grid-template-columns: 40px 1fr; gap: 12px; border-radius: 16px; padding: 12px; }
+  .card img { width: 40px; height: 40px; border-radius: 9px; }
+  .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: .7; }
+  .card strong { display: block; }
+  .ios { background: rgba(245, 245, 247, .92); }
+  .android { background: #fff; border-radius: 24px; }
+  .desktop { background: #fff; border: 1px solid #d5d0c4; border-radius: 10px; box-shadow: 0 8px 24px rgba(15, 34, 51, .18); }
+  .optin { background: #fff; border: 1px solid #d5d0c4; border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+  button { font: inherit; font-weight: 600; min-height: 44px; border: 0; border-radius: 999px; background: #0f2233; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Web Push mockup</h1>
+  <p class="note">Sample wording only. Each device draws notifications in its own style; we control the icon, title, message and where a tap goes.</p>
+
+  <h2>The question</h2>
+  <div class="optin">
+    <p>Would you like to hear from Word on the Water? We'll send you a few short notifications.</p>
+    <button type="button">Turn on notifications</button>
+  </div>
+
+  <h2>iPhone (installed app): Friday reminder</h2>
+  <div class="phone">
+    <div class="card ios">
+      <img src="../../../apps/web/public/icons/icon-192.png" alt="">
+      <div>
+        <div class="meta"><span>WotW</span><span>now</span></div>
+        <strong>A new series starts tomorrow</strong>
+        Join us for this week's devotion, Be Still in the Swell.
+      </div>
+    </div>
+  </div>
+
+  <h2>Android: new feature</h2>
+  <div class="phone">
+    <div class="card android">
+      <img src="../../../apps/web/public/icons/icon-192.png" alt="">
+      <div>
+        <div class="meta"><span>Word on the Water</span><span>now</span></div>
+        <strong>New in the app</strong>
+        Carry on where you left off in the Bible study.
+      </div>
+    </div>
+  </div>
+
+  <h2>Desktop: new reel</h2>
+  <div class="card desktop">
+    <img src="../../../apps/web/public/icons/icon-192.png" alt="">
+    <div>
+      <strong>A new reel is up</strong>
+      A minute on the water for your week.
+      <div class="meta"><span>wordonthewater.net</span></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
