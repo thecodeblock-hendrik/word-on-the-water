@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from "../lib/site.ts";
 
 /** The day the policy was last changed. Change it whenever the text below changes. */
-export const PRIVACY_UPDATED = "2026-12-28";
+export const PRIVACY_UPDATED = "2026-12-30";
 
 export type PolicyItem = { term: string; text: string };
 export type PolicySection = {
@@ -157,6 +157,10 @@ export function privacyPolicy({
                 {
                   term: "study-progress-...",
                   text: "Which sessions of a study you have finished, so that they show as done. It holds only session numbers, and lasts a year.",
+                },
+                {
+                  term: "study-place-...",
+                  text: "Where you stopped in a study session you have not finished, so that you can carry on from there. It holds only the session number, the section name and the question number, never what you write, and lasts a year. It is removed when you mark that session done.",
                 },
               ]
             : []),

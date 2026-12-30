@@ -11,6 +11,7 @@ A new feature's mockups go in a folder named after the feature.
 | `bible-study/` | Bible study flow concepts and prototype |
 | `011-bible-study-enhancements/` | Study footer, section cards and the Bible button |
 | `012-main-page-ui/` | Main page sections on phones, the swell chart and the footer Study link |
+| `013-bible-study-navigation/` | Carry on where you left off in the Bible study |
 | `bible-reader/` | Bible reader and version picker |
 | `chat/` | Ask the Word chat |
 | `videos/` | Video pages, Advent banner, consent banner |

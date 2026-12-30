@@ -9,6 +9,7 @@ The Bible study asks personal questions. The answers can reveal religious belief
 - No login. The study is open to everyone.
 - Answers are kept in `localStorage` and never sent to any server.
 - Done ticks are a first-party cookie set by a Server Action.
+- The place reached in an unfinished session is a first-party cookie written by the browser, so the server can draw "In progress" and the link back (added 2026-12-30, feature 013). It holds no answer text.
 - Session content is markdown and YAML in the repository, like devotionals. No API or database change.
 
 ## Alternatives rejected

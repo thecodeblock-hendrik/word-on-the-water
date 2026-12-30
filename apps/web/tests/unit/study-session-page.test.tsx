@@ -1,21 +1,23 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import SessionPage, { generateMetadata } from "@/app/studies/[slug]/[session]/page";
 
 let view: string | undefined;
 let done: string | undefined;
+let place: string | undefined;
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) => {
-      const value = name === "study-view" ? view : done;
+      const value = name === "study-view" ? view : name.startsWith("study-place") ? place : done;
       return value ? { value } : undefined;
     },
   }),
 }));
 
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
   notFound: () => {
     throw new Error("not found");
   },
@@ -25,6 +27,7 @@ beforeEach(() => {
   // The step 3 tests are about the whole session on one page.
   view = "page";
   done = undefined;
+  place = undefined;
   vi.stubEnv("STUDIES_ENABLED", "1");
   vi.stubEnv("BIBLE_ENABLED", "1");
   vi.stubEnv("ESV_ENABLED", "0");
@@ -298,5 +301,152 @@ describe("section cards", () => {
   it("leave Go Deeper without a number, as it is not one of the steps", async () => {
     await show("session-01");
     expect(card("Go Deeper")).toHaveTextContent(/^Go Deeper/);
+  });
+});
+
+describe("saving the place in the step view", () => {
+  const saved = () => document.cookie.match(/study-place-who-then-is-this=([^;]*)/)?.[1];
+
+  beforeEach(() => {
+    view = "steps";
+    document.cookie = "study-place-who-then-is-this=; Max-Age=0; Path=/";
+  });
+
+  it("saves the step shown", async () => {
+    await show("session-01", { step: "conditions" });
+    expect(saved()).toBe("session-01.conditions.1");
+  });
+
+  it("saves the Look Closer question, and a later step or session replaces it", async () => {
+    await show("session-01", { step: "look-closer", q: "2" });
+    expect(saved()).toBe("session-01.look-closer.2");
+    cleanup();
+    await show("session-02", { step: "pray" });
+    expect(saved()).toBe("session-02.pray.1");
+  });
+
+  it("saves nothing on the intro or the completion screen", async () => {
+    await show("session-01");
+    cleanup();
+    await show("session-01", { step: "done" });
+    expect(saved()).toBeUndefined();
+  });
+
+  it("saves nothing while a finished session is gone through again", async () => {
+    done = "session-01";
+    await show("session-01", { step: "conditions" });
+    expect(saved()).toBeUndefined();
+  });
+});
+
+describe("the intro of the session in progress", () => {
+  const path = "/studies/who-then-is-this/session-01";
+  const steps = () => screen.getByRole("list", { name: "The seven steps" });
+  const link = (name: string | RegExp) => screen.queryByRole("link", { name });
+
+  beforeEach(() => {
+    view = "steps";
+    place = "session-01.look-closer.2";
+  });
+
+  it("marks the saved step in the list and leads back to it", async () => {
+    await show("session-01");
+    const row = within(steps()).getByRole("link");
+    expect(row).toHaveTextContent("In progress");
+    expect(row).toHaveTextContent("Look Closer");
+    expect(row).toHaveAttribute("href", `${path}?step=look-closer&q=2`);
+  });
+
+  it("offers Continue and Start again in place of Paddle out", async () => {
+    await show("session-01");
+    expect(link("Continue: Look Closer")).toHaveAttribute("href", `${path}?step=look-closer&q=2`);
+    expect(link("Start again")).toHaveAttribute("href", `${path}?step=the-lineup`);
+    expect(link("Paddle out")).toBeNull();
+  });
+
+  it("shows Pray for a place in Go Deeper", async () => {
+    place = "session-01.go-deeper.1";
+    await show("session-01");
+    expect(within(steps()).getByRole("link")).toHaveTextContent("Pray");
+  });
+
+  it.each([
+    ["another session", "session-02.pray.1", undefined],
+    ["a finished session", "session-01.pray.1", "session-01"],
+  ])("is not marked for %s", async (_, saved, finished) => {
+    place = saved;
+    done = finished;
+    await show("session-01");
+    expect(within(steps()).queryByRole("link")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(link("Start again")).toBeNull();
+  });
+});
+
+describe("the place on one page", () => {
+  const saved = () => document.cookie.match(/study-place-who-then-is-this=([^;]*)/)?.[1];
+  const marked = () => screen.queryByText("You are here")?.closest("section")?.id;
+
+  /** Put a section at the top of the screen (-1 is above the first) and scroll. */
+  const scrollTo = (index: number) => {
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      const at = [...document.querySelectorAll("section[id]")].indexOf(this);
+      return { top: at <= index ? 0 : 500 } as DOMRect;
+    });
+    fireEvent.scroll(window);
+  };
+
+  beforeEach(() => {
+    view = "page";
+    document.cookie = "study-place-who-then-is-this=; Max-Age=0; Path=/";
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("saves nothing on opening, or above the first section", async () => {
+    await show("session-01");
+    scrollTo(-1);
+    expect(saved()).toBeUndefined();
+  });
+
+  it("saves the section scrolled to", async () => {
+    await show("session-01");
+    scrollTo(2);
+    expect(saved()).toBe("session-01.conditions.1");
+    scrollTo(7);
+    expect(saved()).toBe("session-01.go-deeper.1");
+  });
+
+  it("keeps the Look Closer question saved in the step view", async () => {
+    place = "session-01.look-closer.3";
+    await show("session-01");
+    scrollTo(3);
+    expect(saved()).toBe("session-01.look-closer.3");
+  });
+
+  it("saves nothing while a finished session is read again", async () => {
+    done = "session-01";
+    await show("session-01");
+    scrollTo(2);
+    expect(saved()).toBeUndefined();
+  });
+
+  it("marks the saved section", async () => {
+    place = "session-01.conditions.1";
+    await show("session-01");
+    expect(marked()).toBe("conditions");
+    expect(screen.getAllByText("You are here")).toHaveLength(1);
+  });
+
+  it.each([
+    ["no place", undefined, undefined],
+    ["another session's place", "session-02.pray.1", undefined],
+    ["a finished session", "session-01.pray.1", "session-01"],
+  ])("marks nothing with %s", async (_, value, finished) => {
+    place = value;
+    done = finished;
+    await show("session-01");
+    expect(marked()).toBeUndefined();
   });
 });

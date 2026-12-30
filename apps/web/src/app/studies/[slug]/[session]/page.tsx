@@ -11,8 +11,10 @@ import { SavedAnswers } from "@/components/study/saved-answers";
 import { DeleteAnswers } from "@/components/study/delete-answers";
 import { EsvNotice } from "@/components/study/esv-notice";
 import { FocusHeading } from "@/components/study/focus-heading";
+import { FreshPlace } from "@/components/study/fresh-place";
 import { GuideLinks } from "@/components/study/guide-links";
 import { ReadItLink } from "@/components/study/read-it-link";
+import { SavePlace, SaveScrolledPlace } from "@/components/study/save-place";
 import { SessionLinks } from "@/components/study/session-links";
 import { SessionSection } from "@/components/study/session-section";
 import { StepButtons } from "@/components/study/step-buttons";
@@ -28,7 +30,7 @@ import { findStudy } from "@/lib/studies/find";
 import { studyBlocks } from "@/lib/studies/blocks";
 import { questionGroups, sessionQuestions } from "@/lib/studies/questions";
 import { readItHref } from "@/lib/studies/read-it";
-import { savedProgress } from "@/lib/studies/saved-progress";
+import { placeValue, savedPlace, savedProgress } from "@/lib/studies/saved-progress";
 import { placeAt, sectionId, STEPS, stepQuery } from "@/lib/studies/steps";
 import { parseView, STUDY_VIEW_COOKIE } from "@/lib/studies/view";
 
@@ -91,6 +93,17 @@ export default async function SessionPage(props: Props) {
   const place = view === "steps" ? placeAt(step, q, questions) : null;
   const stepId = place ? STEPS[place.step].id : "";
   const intro = view === "steps" && !place;
+  const found = await savedPlace(study);
+  const saved = found?.session === meta.id ? found : null;
+  // Go Deeper is shown under Pray in the step view.
+  const resume =
+    intro && saved
+      ? placeAt(
+          saved.section === "go-deeper" ? "pray" : saved.section,
+          String(saved.q + 1),
+          questions,
+        )!
+      : undefined;
 
   /** The step view shows one section; Go Deeper comes with Pray. */
   const hidden = (id: string) =>
@@ -114,6 +127,11 @@ export default async function SessionPage(props: Props) {
   return (
     <div data-own-credit className={shell}>
       <ClearStudyReturn />
+      {/* A step saves its own place; the intro and one page only show the one saved. */}
+      {!place && <FreshPlace study={study.meta.slug} seen={await placeValue(study)} />}
+      {place && !done && (
+        <SavePlace study={study.meta.slug} session={meta.id} section={stepId} q={place.q} />
+      )}
       {place ? (
         <header className="grid gap-3 pt-3">
           <h1 className="sr-only">{meta.title}</h1>
@@ -192,8 +210,14 @@ export default async function SessionPage(props: Props) {
               groups={questionGroups(study)}
             />
           )}
-          <StepList />
+          <StepList resume={resume && { step: resume.step, href: `${path}${stepQuery(resume)}` }} />
         </>
+      )}
+      {view === "page" && !done && (
+        <SaveScrolledPlace
+          study={study.meta.slug}
+          saved={saved ?? { session: meta.id, section: "", q: 0 }}
+        />
       )}
       {shown.map(({ heading, markdown }) => (
         <SessionSection
@@ -203,6 +227,7 @@ export default async function SessionPage(props: Props) {
           heading={heading}
           markdown={markdown}
           hidden={hidden(sectionId(heading))}
+          here={view === "page" && saved?.section === sectionId(heading)}
           question={place && heading === "Look Closer" ? place.q : undefined}
         >
           {heading === "Read It" && isBibleEnabled() && (
@@ -267,6 +292,7 @@ export default async function SessionPage(props: Props) {
           place={place}
           questions={questions}
           again={done}
+          resume={resume}
           control={switcher}
         />
       )}

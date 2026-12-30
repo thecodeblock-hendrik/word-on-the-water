@@ -150,8 +150,8 @@ describe("the videos in the policy", () => {
     expect(text).toContain("Hosts the site and our reels");
   });
 
-  it("is dated 28 December 2026", () => {
-    expect(PRIVACY_UPDATED).toBe("2026-12-28");
+  it("is dated 30 December 2026", () => {
+    expect(PRIVACY_UPDATED).toBe("2026-12-30");
   });
 
   it("changes nothing in the text while videos are off", () => {
@@ -243,7 +243,7 @@ describe("the Bible study in the privacy policy", () => {
     const cookies = privacyPolicy({ bibleEnabled: false, studiesEnabled: true }).sections.find(
       (s) => s.id === "cookies",
     )!.items!;
-    for (const term of ["study-started", "study-view", "study-progress-..."]) {
+    for (const term of ["study-started", "study-view", "study-progress-...", "study-place-..."]) {
       expect(cookies.find((c) => c.term === term)!.text).toMatch(/a year/);
     }
     expect(cookies.map((c) => c.term)).not.toContain("study-later");
