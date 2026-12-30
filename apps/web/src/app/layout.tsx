@@ -14,6 +14,7 @@ import { HideBarOnScroll } from "@/components/layout/hide-bar-on-scroll";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SkipLink } from "@/components/layout/skip-link";
+import { ServiceWorker } from "@/components/pwa/service-worker";
 import { currentDevotionalHref, loadContent } from "@/lib/devotionals/load";
 import { today } from "@/lib/devotionals/format";
 import { isBibleEnabled } from "@/lib/bible/flag";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col has-[[data-chapter-nav]]:pb-[calc(4.5rem+max(.875rem,env(safe-area-inset-bottom)))] lg:has-[[data-chapter-nav]]:pb-0 [&:has([data-chapter-nav])>footer]:hidden [&:has([data-own-credit])>footer]:hidden has-[[data-bottom-nav]]:pb-[calc(4.5rem+max(.875rem,env(safe-area-inset-bottom)))] lg:has-[[data-bottom-nav]]:pb-0">
         <CspNonce />
+        <ServiceWorker />
         <LogoSprite />
         <SkipLink />
         <Header />

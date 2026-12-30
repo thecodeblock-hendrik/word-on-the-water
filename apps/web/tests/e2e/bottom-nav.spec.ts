@@ -755,6 +755,8 @@ test.describe("into the Bible on a slow connection", () => {
       await watchBars(page);
       await bar(page).getByRole("link", { name: "Bible" }).click();
       await expect(chapterBar(page)).toBeVisible();
+      // The bars are noted once a frame, which can trail the check above.
+      await expect.poll(async () => (await barsSeen(page)).length).toBeGreaterThan(1);
       const seen = await barsSeen(page);
       expect(seen).toHaveLength(2);
       expect(seen[0]).toBe(`${left}|Bible|Ask the Word`);

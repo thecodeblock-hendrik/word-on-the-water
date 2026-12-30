@@ -34,7 +34,7 @@ export const config = {
   matcher: [
     {
       // Skip API routes and static assets; skip prefetches so they are not given a nonce.
-      source: "/((?!api/|_next/static/|_next/image|favicon.ico).*)",
+      source: "/((?!api/|_next/static/|_next/image|favicon.ico|sw.js|offline.html).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },
