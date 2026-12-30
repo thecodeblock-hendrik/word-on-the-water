@@ -17,20 +17,32 @@ import { isVideosEnabled } from "@/lib/videos/flag";
 export function Header() {
   const studies = isStudiesEnabled();
   const links = navLinks(isBibleEnabled(), isVideosEnabled(), studies);
-  // With Bible study there are nine links, too many for 1024px: the menu stays until xl.
+  // With Bible study there are nine links, too many for 1024px: the menu stays until xl. The second
+  // condition is the header's width in rem, so a reader with a larger font keeps the menu.
   const fit = studies
-    ? { row: "xl:flex", bar: "xl:block", menu: "xl:hidden", follow: "xl:ml-0" as const }
-    : { row: "lg:flex", bar: "lg:block", menu: "lg:hidden", follow: "lg:ml-0" as const };
+    ? {
+        row: "xl:@min-[75rem]:flex",
+        bar: "xl:@min-[75rem]:block",
+        menu: "xl:@min-[75rem]:hidden",
+        follow: "xl:@min-[75rem]:ml-0" as const,
+      }
+    : {
+        row: "lg:@min-[60rem]:flex",
+        bar: "lg:@min-[60rem]:block",
+        menu: "lg:@min-[60rem]:hidden",
+        follow: "lg:@min-[60rem]:ml-0" as const,
+      };
   const chatEnabled = isChatEnabled();
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
+    <header className="@container sticky top-0 z-40 border-b border-line bg-bg pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex max-w-[1120px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] py-3 min-[420px]:gap-3 min-[520px]:gap-5 lg:gap-4 xl:gap-5">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-[.875rem] font-bold uppercase tracking-[.06em] text-ink min-[420px]:text-[1.1rem] min-[420px]:tracking-[.12em]"
+          className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap @max-[23.4375rem]:whitespace-normal @max-[23.4375rem]:min-w-0 @max-[23.4375rem]:leading-tight font-display text-[.875rem] font-bold uppercase tracking-[.06em] text-ink min-[420px]:text-[1.1rem] min-[420px]:tracking-[.12em]"
         >
           <Logo className="size-10 flex-none" />
-          <span>Word on the Water</span>
+          {/* Too narrow for the words at this font size: the logo stands for them. */}
+          <span className="@max-[17rem]:sr-only">Word on the Water</span>
         </Link>
         <nav
           aria-label="Main"

@@ -670,3 +670,25 @@ test.describe("carrying on where you left off", () => {
     await check(`${SECOND}#conditions`, "You are here");
   });
 });
+
+test("with the study on, nine links give way to the menu at a larger font", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  await page.goto(`${ON}/`);
+  await page.locator("html").evaluate((el) => (el.style.fontSize = "20px"));
+  await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
+  const over = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(over).toBeLessThanOrEqual(0);
+  await context.close();
+});
+
+test("with every link showing, none runs over the site name", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${ON}/`);
+  const banner = page.getByRole("banner");
+  const name = (await banner.getByText("Word on the Water").boundingBox())!;
+  const first = (await banner.getByRole("link", { name: "About" }).boundingBox())!;
+  expect(first.x).toBeGreaterThanOrEqual(name.x + name.width);
+});
