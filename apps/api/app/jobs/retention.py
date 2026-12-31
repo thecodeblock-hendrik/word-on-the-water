@@ -8,10 +8,17 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, cast
 
-from sqlalchemy import CursorResult, Delete, and_, delete, or_
+from sqlalchemy import CursorResult, Delete, and_, delete, func, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditLog, ContactMessage, EmailOutbox, PrayerRequest, Subscriber
+from app.models import (
+    AuditLog,
+    ContactMessage,
+    EmailOutbox,
+    PrayerRequest,
+    PushSubscription,
+    Subscriber,
+)
 from app.models.email_outbox import OutboxStatus
 from app.models.subscriber import SubscriberStatus
 
@@ -21,6 +28,9 @@ AUDIT_LOG_AFTER = timedelta(days=365)
 # cleared; a failed one is kept longer so that someone can look at why it failed.
 SENT_OUTBOX_AFTER = timedelta(days=7)
 FAILED_OUTBOX_AFTER = timedelta(days=30)
+# A push subscription the push service no longer answers for.
+PUSH_MAX_FAILURES = 5
+PUSH_UNREACHED_AFTER = timedelta(days=90)
 
 
 @dataclass
@@ -30,6 +40,7 @@ class RetentionResult:
     prayer_requests: int = 0
     contact_messages: int = 0
     audit_log: int = 0
+    push_subscriptions: int = 0
 
 
 async def _delete(session: AsyncSession, statement: Delete) -> int:
@@ -73,6 +84,16 @@ async def run_retention(session: AsyncSession, now: datetime | None = None) -> R
         ),
         audit_log=await _delete(
             session, delete(AuditLog).where(AuditLog.created_at < now - AUDIT_LOG_AFTER)
+        ),
+        push_subscriptions=await _delete(
+            session,
+            delete(PushSubscription).where(
+                or_(
+                    PushSubscription.failure_count >= PUSH_MAX_FAILURES,
+                    func.coalesce(PushSubscription.last_success_at, PushSubscription.created_at)
+                    < now - PUSH_UNREACHED_AFTER,
+                )
+            ),
         ),
     )
     await session.commit()

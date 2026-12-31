@@ -41,6 +41,8 @@ class Settings(BaseSettings):
     smtp_port: int = 1025
     postmark_server_token: SecretStr | None = None
     sentry_dsn: SecretStr | None = None
+    push_encryption_key: SecretStr | None = None
+    push_encryption_key_id: str | None = None
     neon_pghost: str | None = None
     neon_pghost_unpooled: str | None = None
     neon_pgdatabase: str | None = None
