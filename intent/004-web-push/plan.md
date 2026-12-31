@@ -5,7 +5,7 @@ Status: approved. One branch and PR (`feature/004-web-push`), tests first, a com
 - [x] 1. Spike: real push from a local machine; load, size and cold start on a Vercel preview; `pywebpush` encrypts and `httpx` sends, because the library follows redirects; ADR 0011 accepted (R17)
 - [x] 2. Offline page: `public/sw.js`, `offline.html`, registration, headers, proxy exclusion; landing JavaScript 168,732 of 168,960 bytes, 228 spare (R15, R16)
 - [x] 3. Data: migration and models; envelope encryption helper (ADR 0006) with its own push key; retention rules. Unlike `web_push.md`: no `status` column (dead rows are deleted) and one encrypted column for both keys (R5)
-- [ ] 4. Subscribe API: validation, host allow-list, rate limit, `WEB_PUSH_ENABLED`; regenerate types (R4, R17, R18, R19)
+- [x] 4. Subscribe API: validation, host allow-list, rate limit, `WEB_PUSH_ENABLED`, types. The private-address check is made when sending (step 5), where the address is called; the row cap in `web_push.md` section 7 is not built (R4, R17, R18, R19)
 - [ ] 5. Send API: dry run, 24-hour duplicate check, 10 in 7 days, 48-hour expiry, resume, daily `/cron/push-drain` (R8 to R12, R14)
 - [ ] 6. Command: `pnpm push:send` (R7, R8)
 - [ ] 7. Service worker push: show, tap, replaced subscription (R6, R13)

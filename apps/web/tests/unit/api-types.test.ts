@@ -25,6 +25,7 @@ describe("generated API types", () => {
       | "/health/ready"
       | "/v1/chat/messages"
       | "/v1/ping"
+      | "/v1/push/subscriptions"
       | "/v1/subscribers"
       | "/v1/webhooks/kit"
     >();
