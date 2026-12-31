@@ -25,6 +25,7 @@ SECRET_NAMES = [
     "TURNSTILE_SECRET",
     "PRAYER_ENCRYPTION_KEY",
     "PUSH_ENCRYPTION_KEY",
+    "VAPID_PRIVATE_KEY",
 ]
 NAME_PATTERN = re.compile(
     rb"\b(?:" + b"|".join(n.encode() for n in SECRET_NAMES) + rb"|NEON_\w+|UPSTASH_\w+)\b"

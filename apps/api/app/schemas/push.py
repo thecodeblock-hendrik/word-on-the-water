@@ -5,7 +5,7 @@ import binascii
 from typing import Annotated, Literal
 
 from cryptography.hazmat.primitives.asymmetric import ec
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
 from app.services.push_hosts import is_allowed_endpoint
 
@@ -72,3 +72,27 @@ class PushUnsubscribeRequest(BaseModel):
 
 class PushSubscribeResponse(BaseModel):
     status: Literal["ok"] = "ok"
+
+
+def _site_path(value: str) -> str:
+    """A path on this site: one leading slash, nothing a browser would read as another host."""
+    plain = value.isascii() and value.isprintable() and not any(c in value for c in " \\")
+    if not plain or not value.startswith("/") or value.startswith("//"):
+        raise ValueError("not a path on this site")
+    return value
+
+
+class PushBroadcastRequest(BaseModel):
+    """A notification typed by hand. Without `send` it is a dry run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    body: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
+    url: Annotated[str, Field(max_length=200), AfterValidator(_site_path)] = "/"
+    send: bool = False
+
+
+class PushBroadcastResponse(BaseModel):
+    status: Literal["dry_run", "sending", "duplicate"]
+    recipients: int

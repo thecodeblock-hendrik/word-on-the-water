@@ -6,7 +6,7 @@ Status: approved. One branch and PR (`feature/004-web-push`), tests first, a com
 - [x] 2. Offline page: `public/sw.js`, `offline.html`, registration, headers, proxy exclusion; landing JavaScript 168,732 of 168,960 bytes, 228 spare (R15, R16)
 - [x] 3. Data: migration and models; envelope encryption helper (ADR 0006) with its own push key; retention rules. Unlike `web_push.md`: no `status` column (dead rows are deleted) and one encrypted column for both keys (R5)
 - [x] 4. Subscribe API: validation, host allow-list, rate limit, `WEB_PUSH_ENABLED`, types. The private-address check is made when sending (step 5), where the address is called; the row cap in `web_push.md` section 7 is not built (R4, R17, R18, R19)
-- [ ] 5. Send API: dry run, 24-hour duplicate check, 10 in 7 days, 48-hour expiry, resume, daily `/cron/push-drain` (R8 to R12, R14)
+- [x] 5. Send API: dry run, 24-hour duplicate check, 10 in 7 days, 48-hour expiry, resume, daily `/cron/push-drain`. The tests' fake push service is an in-process transport, so no code allows localhost. Unlike `web_push.md`: a refusal (400, 401, 403, 413) stops the run only if nothing in the batch was delivered, so one bad subscription cannot block everyone; `Retry-After` is not read, as the next run is a day later (R8 to R12, R14)
 - [ ] 6. Command: `pnpm push:send` (R7, R8)
 - [ ] 7. Service worker push: show, tap, replaced subscription (R6, R13)
 - [ ] 8. Opt-in control: question and states on `/thank-you`, devotional end and menu; screenshots at 375px first (R1 to R3)

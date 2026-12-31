@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     web_push_enabled: bool = False
     push_encryption_key: SecretStr | None = None
     push_encryption_key_id: str | None = None
+    vapid_private_key: SecretStr | None = None
     neon_pghost: str | None = None
     neon_pghost_unpooled: str | None = None
     neon_pgdatabase: str | None = None

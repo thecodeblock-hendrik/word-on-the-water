@@ -298,6 +298,64 @@
         "title": "Option",
         "type": "object"
       },
+      "PushBroadcastRequest": {
+        "additionalProperties": false,
+        "description": "A notification typed by hand. Without `send` it is a dry run.",
+        "properties": {
+          "body": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          },
+          "send": {
+            "default": false,
+            "title": "Send",
+            "type": "boolean"
+          },
+          "title": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "default": "/",
+            "maxLength": 200,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ],
+        "title": "PushBroadcastRequest",
+        "type": "object"
+      },
+      "PushBroadcastResponse": {
+        "properties": {
+          "recipients": {
+            "title": "Recipients",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "dry_run",
+              "sending",
+              "duplicate"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "recipients"
+        ],
+        "title": "PushBroadcastResponse",
+        "type": "object"
+      },
       "PushKeys": {
         "additionalProperties": false,
         "properties": {
@@ -606,6 +664,60 @@
         ]
       }
     },
+    "/cron/push-drain": {
+      "get": {
+        "description": "Finish an interrupted or failed send. It never creates a notification. Counts only.",
+        "operationId": "push_drain_cron_push_drain_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Push Drain Cron Push Drain Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Push Drain",
+        "tags": [
+          "cron"
+        ]
+      }
+    },
     "/cron/retention": {
       "get": {
         "description": "Delete data past its retention period (docs/privacy.md). Logs counts, never rows.",
@@ -875,6 +987,66 @@
         "summary": "Ping",
         "tags": [
           "v1"
+        ]
+      }
+    },
+    "/v1/push/broadcasts": {
+      "post": {
+        "description": "Dry run, or store the notification and start sending once the answer has gone.\n\nRepeating a message within a day sends nothing new, but carries on an unfinished send.",
+        "operationId": "broadcast_v1_push_broadcasts_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushBroadcastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushBroadcastResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Broadcast",
+        "tags": [
+          "push"
         ]
       }
     },

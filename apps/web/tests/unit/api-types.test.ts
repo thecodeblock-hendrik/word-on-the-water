@@ -19,12 +19,14 @@ describe("generated API types", () => {
   it("know which paths exist", () => {
     expectTypeOf<keyof paths>().toEqualTypeOf<
       | "/cron/drain-outbox"
+      | "/cron/push-drain"
       | "/cron/retention"
       | "/cron/sync-kit"
       | "/health/live"
       | "/health/ready"
       | "/v1/chat/messages"
       | "/v1/ping"
+      | "/v1/push/broadcasts"
       | "/v1/push/subscriptions"
       | "/v1/subscribers"
       | "/v1/webhooks/kit"

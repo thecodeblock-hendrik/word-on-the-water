@@ -21,6 +21,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cron/push-drain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Push Drain
+         * @description Finish an interrupted or failed send. It never creates a notification. Counts only.
+         */
+        get: operations["push_drain_cron_push_drain_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/cron/retention": {
         parameters: {
             query?: never;
@@ -129,6 +149,28 @@ export interface paths {
         get: operations["ping_v1_ping_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/push/broadcasts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Broadcast
+         * @description Dry run, or store the notification and start sending once the answer has gone.
+         *
+         *     Repeating a message within a day sends nothing new, but carries on an unfinished send.
+         */
+        post: operations["broadcast_v1_push_broadcasts_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -319,6 +361,36 @@ export interface components {
             /** Question */
             question: string;
         };
+        /**
+         * PushBroadcastRequest
+         * @description A notification typed by hand. Without `send` it is a dry run.
+         */
+        PushBroadcastRequest: {
+            /** Body */
+            body: string;
+            /**
+             * Send
+             * @default false
+             */
+            send: boolean;
+            /** Title */
+            title: string;
+            /**
+             * Url
+             * @default /
+             */
+            url: string;
+        };
+        /** PushBroadcastResponse */
+        PushBroadcastResponse: {
+            /** Recipients */
+            recipients: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "dry_run" | "sending" | "duplicate";
+        };
         /** PushKeys */
         PushKeys: {
             /** Auth */
@@ -433,6 +505,39 @@ export interface components {
 export type $defs = Record<string, never>;
 export interface operations {
     drain_cron_drain_outbox_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    push_drain_cron_push_drain_get: {
         parameters: {
             query?: never;
             header?: {
@@ -630,6 +735,41 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    broadcast_v1_push_broadcasts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushBroadcastRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushBroadcastResponse"];
                 };
             };
             /** @description Validation Error */
