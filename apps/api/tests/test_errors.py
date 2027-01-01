@@ -93,7 +93,8 @@ def _header_app() -> FastAPI:
 def test_405_keeps_the_allow_header() -> None:
     response = TestClient(_header_app()).post("/only-get")
     assert response.status_code == 405
-    assert response.headers["allow"] == "GET"
+    # FastAPI answers HEAD on every GET route (0.170).
+    assert response.headers["allow"] == "GET, HEAD"
 
 
 def test_http_exception_keeps_its_headers() -> None:
