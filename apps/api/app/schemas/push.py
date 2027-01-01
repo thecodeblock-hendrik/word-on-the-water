@@ -59,7 +59,7 @@ class PushSubscribeRequest(BaseModel):
     keys: PushKeys
     platform: Literal["desktop", "android", "ios", "other"]
     consent_text_version: Annotated[str, Field(min_length=1, max_length=20)]
-    source: Literal["thank_you", "devotional", "menu", "resubscribe"]
+    source: Literal["thank_you", "devotional", "menu", "notifications", "resubscribe"]
 
 
 class PushUnsubscribeRequest(BaseModel):

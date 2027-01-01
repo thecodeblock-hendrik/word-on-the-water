@@ -14,15 +14,17 @@ const CHANGED = "push-changed";
 type State = "ios" | "blocked" | "off" | "on";
 
 type Props = PushControl & {
-  source: "thank_you" | "devotional" | "menu";
+  source: "thank_you" | "devotional" | "menu" | "notifications";
   className?: string;
+  /** Told whether notifications are on, once that is known and on every change. */
+  onState?: (on: boolean) => void;
 };
 
 /**
  * The notification question and its one on/off button. Renders nothing until the browser has said
  * what it can do, and nothing where push is not supported.
  */
-export function NotifyControl({ publicKey, save, remove, source, className = "" }: Props) {
+export function NotifyControl({ publicKey, save, remove, source, className = "", onState }: Props) {
   const [state, setState] = useState<State>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -47,6 +49,8 @@ export function NotifyControl({ publicKey, save, remove, source, className = "" 
     addEventListener(CHANGED, read);
     return () => removeEventListener(CHANGED, read);
   }, []);
+
+  useEffect(() => onState?.(state === "on"), [state, onState]);
 
   /** False when the subscription could not be saved. */
   async function turnOn(pushManager: PushManager) {

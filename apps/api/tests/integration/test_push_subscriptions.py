@@ -185,3 +185,9 @@ def test_no_endpoint_or_key_is_logged() -> None:
     written = str(logs)
     for secret in ("device-one", "secret-path", b64(POINT), b64(SECRET)):
         assert secret not in written
+
+
+def test_it_records_being_turned_on_from_the_notifications_page(client: TestClient) -> None:
+    response = client.post(URL, json=body(source="notifications"), headers=AUTH)
+    assert response.status_code == 200
+    assert [row["source"] for row in rows()] == ["notifications"]

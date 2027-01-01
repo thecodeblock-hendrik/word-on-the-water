@@ -108,6 +108,40 @@ test("with notifications switched off, nothing asks", async ({ page }) => {
   }
 });
 
+test("with notifications switched off, there is no notifications page", async ({ page }) => {
+  expect((await page.goto("/notifications"))!.status()).toBe(404);
+});
+
+test("the notifications page lists what this device received", async ({ page }) => {
+  await page.goto(`${ON}/notifications`);
+  await expect(page.getByRole("heading", { level: 1, name: "Notifications" })).toBeVisible();
+  await expect(page.getByText("Nothing here yet.")).toBeVisible();
+
+  await page.evaluate(async () => {
+    const notice = (id: string, title: string, read: boolean) => ({
+      id,
+      title,
+      body: `${title} body`,
+      url: "/series",
+      at: Date.UTC(2027, 0, 1, 12),
+      read,
+    });
+    const list = [notice("two", "A new reel is up", false), notice("one", "New in the app", true)];
+    const cache = await caches.open("notices-v1");
+    await cache.put("/notices.json", new Response(JSON.stringify(list)));
+  });
+  await page.reload();
+
+  const items = page.getByRole("main").getByRole("listitem");
+  await expect(items).toHaveCount(2);
+  await expect(items.first()).toContainText("A new reel is up");
+  await expect(items.first()).toContainText("Fri 1 Jan");
+  await expect(items.first()).toContainText("Unread");
+  await expect(items.last()).not.toContainText("Unread");
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+});
+
 test.describe("turning notifications on", () => {
   test.beforeEach(async ({ page }) => fakePush(page));
 

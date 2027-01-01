@@ -414,7 +414,7 @@ export interface components {
              * Source
              * @enum {string}
              */
-            source: "thank_you" | "devotional" | "menu" | "resubscribe";
+            source: "thank_you" | "devotional" | "menu" | "notifications" | "resubscribe";
         };
         /** PushSubscribeResponse */
         PushSubscribeResponse: {

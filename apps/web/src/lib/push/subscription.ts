@@ -13,7 +13,7 @@ const schema = z.object({
   keys: z.object({ p256dh: z.string().max(100), auth: z.string().max(30) }),
 });
 
-export type Source = "thank_you" | "devotional" | "menu" | "resubscribe";
+export type Source = "thank_you" | "devotional" | "menu" | "notifications" | "resubscribe";
 
 export function platformOf(userAgent: string | null): "desktop" | "android" | "ios" | "other" {
   if (!userAgent) return "other";

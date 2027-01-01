@@ -13,4 +13,8 @@ export const push = {
   showHow: "Show me how",
   blocked:
     "Notifications are blocked for this site. To get them, allow notifications in your browser or phone settings, then come back.",
+  page: "Notifications",
+  nothing: "Nothing here yet.",
+  willShow: "New notifications will show here.",
+  unread: "Unread",
 };

@@ -91,6 +91,14 @@ describe("NotifyControl", () => {
     expect(actions.remove).toHaveBeenCalledWith(subscription.endpoint);
   });
 
+  it("tells the page whether they are on", async () => {
+    browser();
+    const onState = vi.fn();
+    render(<NotifyControl publicKey="public" {...actions} source="menu" onState={onState} />);
+    await userEvent.click(await button("Turn on notifications"));
+    await waitFor(() => expect(onState).toHaveBeenLastCalledWith(true));
+  });
+
   it("keeps two copies on one page in step", async () => {
     browser();
     render(

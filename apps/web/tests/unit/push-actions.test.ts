@@ -33,6 +33,10 @@ describe("savePush", () => {
     });
   });
 
+  it("knows the notifications page as a place", async () => {
+    expect(await savePush(subscription, "notifications")).toBe(true);
+  });
+
   it("says when the API refuses", async () => {
     apiFetch.mockResolvedValue(new Response(null, { status: 429 }));
     expect(await savePush(subscription, "menu")).toBe(false);
