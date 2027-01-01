@@ -6,10 +6,11 @@ import type { paths } from "@wotw/api-types";
 type Path = paths["/v1/push/broadcasts"]["post"];
 export type PushMessage = Required<Path["requestBody"]["content"]["application/json"]>;
 type Result = Path["responses"]["200"]["content"]["application/json"];
-export type PushTarget = { apiUrl: string; token: string; bypass?: string };
+export type PushTarget = { apiUrl: string; siteUrl: string; token: string; bypass?: string };
 type Env = Record<string, string | undefined>;
 
 const LIVE_API = "https://wotw-api.vercel.app";
+const LIVE_SITE = "https://wordonthewater.net";
 const LIMITS = "A title is at most 80 characters, a body 160, and the path starts with one /.";
 
 export function pushArgs(argv: string[]): { message: PushMessage; live: boolean } {
@@ -39,11 +40,23 @@ export function pushTarget(env: Env, live: boolean): PushTarget {
     return value;
   };
   const apiUrl = live ? (env.LIVE_API_BASE_URL ?? LIVE_API) : need("API_BASE_URL");
+  const siteUrl = live ? LIVE_SITE : env.SITE_URL || "http://localhost:3000";
   return {
     apiUrl: apiUrl.replace(/\/+$/, ""),
+    siteUrl: siteUrl.replace(/\/+$/, ""),
     token: need(live ? "LIVE_SERVICE_TOKEN" : "SERVICE_TOKEN"),
     bypass: live ? undefined : env.API_BYPASS_SECRET,
   };
+}
+
+/** A mistyped path would send every visitor to "Page not found", so the page is opened first. */
+async function checkPage(url: string, fetchImpl: typeof fetch) {
+  const response = await fetchImpl(url, { signal: AbortSignal.timeout(30_000) }).catch(() => {
+    throw new Error(`Could not reach ${url}, so nothing was sent.`);
+  });
+  if (!response.ok) {
+    throw new Error(`${url} answered ${response.status}, so nothing was sent.`);
+  }
 }
 
 export async function runPush(
@@ -51,6 +64,8 @@ export async function runPush(
   target: PushTarget,
   fetchImpl: typeof fetch = fetch,
 ): Promise<string[]> {
+  // Any other path is left for the API to refuse: it must not reach another host from here.
+  if (message.url.startsWith("/")) await checkPage(target.siteUrl + message.url, fetchImpl);
   const response = await fetchImpl(`${target.apiUrl}/v1/push/broadcasts`, {
     method: "POST",
     headers: {

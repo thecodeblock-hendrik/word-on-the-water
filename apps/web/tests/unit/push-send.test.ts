@@ -3,10 +3,18 @@ import { describe, expect, it, vi } from "vitest";
 import { pushArgs, pushTarget, runPush } from "@/lib/push/send";
 
 const BASE = ["--title", "Friday", "--body", "A new devotion"];
-const TARGET = { apiUrl: "http://localhost:8000", token: "service-token" };
+const TARGET = {
+  apiUrl: "http://localhost:8000",
+  siteUrl: "http://localhost:3000",
+  token: "service-token",
+};
 
-const answer = (status: number, body: unknown) =>
-  vi.fn<typeof fetch>().mockResolvedValue(Response.json(body, { status }));
+/** The site has the page (unless told otherwise), then the API answers. */
+const answer = (status: number, body: unknown, page = 200) =>
+  vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response(null, { status: page }))
+    .mockResolvedValue(Response.json(body, { status }));
 
 describe("pushArgs", () => {
   it("is a dry run unless --send is given", () => {
@@ -44,12 +52,20 @@ describe("pushTarget", () => {
   it("is the local API by default and the production one with --live", () => {
     expect(pushTarget(env, false)).toMatchObject({
       apiUrl: "http://localhost:8000",
+      siteUrl: "http://localhost:3000",
       token: "local",
     });
     expect(pushTarget(env, true)).toMatchObject({
       apiUrl: "https://wotw-api.vercel.app",
+      siteUrl: "https://wordonthewater.net",
       token: "live",
     });
+  });
+
+  it("looks for the page on the production site with --live, whatever SITE_URL says", () => {
+    const local = { ...env, SITE_URL: "http://localhost:3005/" };
+    expect(pushTarget(local, false).siteUrl).toBe("http://localhost:3005");
+    expect(pushTarget(local, true).siteUrl).toBe("https://wordonthewater.net");
   });
 
   it("names the missing setting", () => {
@@ -66,7 +82,7 @@ describe("runPush", () => {
 
     const lines = await runPush(message, TARGET, fetchImpl);
 
-    const [url, init] = fetchImpl.mock.calls[0];
+    const [url, init] = fetchImpl.mock.calls[1];
     expect(url).toBe("http://localhost:8000/v1/push/broadcasts");
     expect(new Headers(init?.headers).get("authorization")).toBe("Bearer service-token");
     expect(JSON.parse(init?.body as string)).toEqual(message);
@@ -88,5 +104,37 @@ describe("runPush", () => {
     [503, { error: { message: "Notifications are not available right now." } }, "not available"],
   ])("fails with a reason on %i", async (status, body, expected) => {
     await expect(runPush(message, TARGET, answer(status, body))).rejects.toThrow(expected);
+  });
+
+  it("opens the page before anything is sent", async () => {
+    const fetchImpl = answer(200, { status: "sending", recipients: 1 });
+    await runPush({ ...message, url: "/series", send: true }, TARGET, fetchImpl);
+    expect(fetchImpl.mock.calls[0][0]).toBe("http://localhost:3000/series");
+  });
+
+  it.each([true, false])("stops at a page that is not there (send: %s)", async (send) => {
+    const fetchImpl = answer(200, {}, 404);
+    await expect(
+      runPush({ ...message, url: "/devotionals", send }, TARGET, fetchImpl),
+    ).rejects.toThrow("http://localhost:3000/devotionals answered 404, so nothing was sent.");
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("names the site it cannot reach", async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockRejectedValue(new TypeError("fetch failed"));
+    await expect(runPush(message, TARGET, fetchImpl)).rejects.toThrow(
+      "Could not reach http://localhost:3000/, so nothing was sent.",
+    );
+  });
+
+  // Added to the site's address, such a path would reach another host; the API refuses it.
+  it("opens nothing for a path that does not start with a slash", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json({ error: { message: "Invalid." } }, { status: 422 }));
+    await expect(
+      runPush({ ...message, url: ".elsewhere.test" }, TARGET, fetchImpl),
+    ).rejects.toThrow("422");
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });
