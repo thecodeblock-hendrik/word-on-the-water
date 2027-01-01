@@ -114,7 +114,7 @@ createServer((request, response) => {
     if (request.url === "/v1/chat/messages" && request.method === "POST") {
       return send(200, chatReply(JSON.parse(Buffer.concat(chunks).toString() || "{}")));
     }
-    if (request.url === "/v1/push/subscriptions" && request.method === "POST") {
+    if (request.url === "/v1/push/subscriptions") {
       return send(200, { status: "ok" });
     }
     if (request.url === "/v1/subscribers" && request.method === "POST") {

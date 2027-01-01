@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { platformOf, resubscribe } from "@/lib/push/resubscribe";
+import { resubscribe } from "@/lib/push/resubscribe";
+import { platformOf } from "@/lib/push/subscription";
 
 const subscription = {
   endpoint: "https://fcm.googleapis.com/fcm/send/abc",

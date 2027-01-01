@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+// The server with notifications switched on.
+const ON = "http://localhost:3102";
+const QUESTION = /Would you like to hear from Word on the Water/;
+const DEVOTIONAL = "/devotionals/advent-01-more-than-watchmen";
 
 const MESSAGE = { title: "Friday", body: "A new devotion", url: "/devotionals", tag: "e2e" };
 
@@ -46,4 +52,82 @@ test("a replaced subscription reaches the API through our server", async ({ requ
     },
   });
   expect(response.status()).toBe(200);
+});
+
+/** Stands in for the browser's push service, which a test cannot subscribe with. */
+async function fakePush(page: Page) {
+  await page.addInitScript(() => {
+    let current: unknown = null;
+    let permission = "default";
+    const target = window as unknown as Record<string, unknown>;
+    target.Notification ??= class {};
+    target.PushManager ??= class {};
+    Object.defineProperty(target.Notification, "permission", { get: () => permission });
+    const manager = {
+      getSubscription: async () => current,
+      subscribe: async () => {
+        permission = "granted";
+        const endpoint = "https://fcm.googleapis.com/fcm/send/e2e";
+        current = {
+          endpoint,
+          toJSON: () => ({ endpoint, keys: { p256dh: "public", auth: "secret" } }),
+          unsubscribe: async () => !(current = null),
+        };
+        return current;
+      },
+    };
+    Object.defineProperty(ServiceWorkerRegistration.prototype, "pushManager", {
+      get: () => manager,
+    });
+  });
+}
+
+test("with notifications switched off, nothing asks", async ({ page }) => {
+  await fakePush(page);
+  for (const path of ["/thank-you", DEVOTIONAL]) {
+    await page.goto(path);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await expect(page.getByText(QUESTION)).toHaveCount(0);
+  }
+});
+
+test.describe("turning notifications on", () => {
+  test.beforeEach(async ({ page }) => fakePush(page));
+
+  test("iPhone outside the installed app is told how to install", async ({ page, isMobile }) => {
+    const agent = await page.evaluate(() => navigator.userAgent);
+    test.skip(!isMobile || !agent.includes("iPhone"), "iPhone only");
+    await page.goto(`${ON}/thank-you`);
+    await expect(page.getByText(/add Word on the Water to your Home Screen/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Turn on notifications" })).toHaveCount(0);
+  });
+
+  test("the thank-you page turns them on and off", async ({ page }) => {
+    const agent = await page.evaluate(() => navigator.userAgent);
+    test.skip(agent.includes("iPhone"), "shows how to install instead");
+    await page.goto(`${ON}/thank-you`);
+    await page.getByRole("button", { name: "Turn on notifications" }).click();
+    await expect(page.getByRole("status").getByText("Notifications are on.")).toBeVisible();
+    await page.getByRole("button", { name: "Turn off notifications" }).click();
+    await expect(page.getByRole("button", { name: "Turn on notifications" })).toBeVisible();
+  });
+
+  test("a devotional and the menu ask too, with no axe problem", async ({ page, viewport }) => {
+    const agent = await page.evaluate(() => navigator.userAgent);
+    test.skip(agent.includes("iPhone"), "shows how to install instead");
+    await page.goto(`${ON}${DEVOTIONAL}`);
+    await expect(page.getByRole("article").getByText(QUESTION)).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+
+    // A wide screen shows the links in the header and has no menu.
+    if (viewport!.width >= 1024) return;
+    await page.getByRole("button", { name: "Menu" }).click();
+    const menu = page.getByTestId("mobile-menu");
+    await menu.getByRole("button", { name: "Turn on notifications" }).click();
+    await expect(menu.getByText("Notifications are on.")).toBeVisible();
+    await expect(
+      page.getByRole("article").getByRole("button", { name: "Turn off notifications" }),
+    ).toBeVisible();
+  });
 });

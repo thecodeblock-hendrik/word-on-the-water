@@ -1,12 +1,16 @@
 "use client";
 
 import { Dialog } from "radix-ui";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { lazy, Suspense, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 
 import { NavLink } from "@/components/layout/nav-link";
 import type { NavItem } from "@/components/layout/nav-links";
+import type { PushControl } from "@/lib/push/control";
+
+// Fetched only when the menu is first opened, so the landing page does not carry it.
+const MenuNotify = lazy(() => import("@/components/push/menu-notify"));
 
 const subscribe = () => () => {};
 
@@ -30,12 +34,14 @@ export function MobileMenu({
   chat = false,
   themeToggle,
   hideAt,
+  push,
 }: {
   links: readonly NavItem[];
   /** Add Ask the Word after the links. */
   chat?: boolean;
   themeToggle: ReactNode;
   hideAt: string;
+  push?: PushControl;
 }) {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
@@ -97,6 +103,11 @@ export function MobileMenu({
           <span>Theme</span>
           {themeToggle}
         </div>
+        {push && (
+          <Suspense>
+            <MenuNotify {...push} />
+          </Suspense>
+        )}
       </Dialog.Content>
     </Dialog.Root>
   );
