@@ -1,5 +1,5 @@
 # Plan: Web Push (from intent.md 2026-12-30 and its additions of 2027-01-01)
-Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) approved that day, being built. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
+Status: all 20 steps done; released 2027-01-01. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
 
 ## Steps
 - [x] 1. Spike: real push from a local machine; load, size and cold start on a Vercel preview; `pywebpush` encrypts and `httpx` sends, because the library follows redirects; ADR 0011 accepted (R17)
@@ -33,7 +33,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
   - [x] iPhone in Safari: instructions and "Show me how"
   - [x] iPhone installed: card, receive, tap, list, delete
 - [x] 19. Pull request, every check green, squash merge (#236, 2027-01-01)
-- [ ] 20. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone
+- [x] 20. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone (done 2027-01-01; the test arrived. The send needed a fix for the API's login protection, #242)
 
 ## Files that change
 - `apps/api`: `models/`, `alembic/versions/`, `routers/`, `services/`, `schemas/`, `jobs/retention.py`, `vercel.json`
