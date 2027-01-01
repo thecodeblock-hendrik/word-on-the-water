@@ -10,7 +10,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 6. Command: `pnpm push:send` (dry run unless `--send`; `--live` reaches production with `LIVE_SERVICE_TOKEN`). Added after trying it: the command opens the page first and stops if it is not there, as a wrong path was sent by mistake (R7, R8)
 - [x] 7. Service worker push: show, tap, replaced subscription. A worker cannot call a Server Action, so a replaced subscription goes to a new route, `/api/push/resubscribe`. Playwright proves a push reaches the worker and the browser accepts its notification (full Chromium; the headless one refuses permission); a tap and a replaced subscription cannot be caused in a browser test, so unit tests run `sw.js` for them (R6, R13)
 - [x] 8. Opt-in control: question and states on `/thank-you`, devotional end and menu; screenshots in `docs/design/004-web-push/opt-in-screens.png`. The menu loads it only when opened, and the Server Actions are passed in as props: importing them split a landing chunk and broke the budget (now 168,784 of 168,960 bytes, 176 spare). The web project needs `WEB_PUSH_ENABLED` and `NEXT_PUBLIC_VAPID_PUBLIC_KEY`; `make setup` derives the latter. Wide screens have no menu, so they are asked on the two pages (R1 to R3)
-- [x] 9. Docs: privacy page (shown only while the flag is on; wording approved 2027-01-01), `privacy.md`, threat model, new runbook `runbooks/web_push.md`, and `web_push.md` rewritten for what was built. `PRIVACY_UPDATED` is set at launch (step 19) (R20)
+- [x] 9. Docs: privacy page (shown only while the flag is on; wording approved 2027-01-01), `privacy.md`, threat model, new runbook `runbooks/web_push.md`, and `web_push.md` rewritten for what was built. `PRIVACY_UPDATED` is set at launch (step 20) (R20)
 ### Added 2027-01-01 (mockups: `docs/design/004-web-push/notifications-section.html`)
 - [x] 10. Question above the buttons on `/thank-you`; "Show me how" link to `/install` on iPhone and iPad (R1, R3)
 - [x] 11. Device store: the service worker saves each notification on the device (cache storage, which the page can read too), keeps the newest 20, and a tap on it marks it read (R23, R25, R27)
@@ -20,16 +20,20 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 15. Prompt card in the installed app only, after scrolling; "Not now" hides it for 7 days (30 in the first draft; Hendrik changed it on 2027-01-01). Measure again (R2, R21, R22). Hendrik raised the landing page budget to 166 KB for it (ADR 0010); the API learned one more `source`, `card`
 - [x] 16. Docs: privacy page says the list stays on the device (wording approved 2027-01-01), `privacy.md`, threat model, `web_push.md`, runbook (R20)
 
+### Count on the app icon (approved 2027-01-01; mockup: `docs/design/004-web-push/icon-count.png`)
+- [ ] 17. The service worker sets the icon's number when a notification arrives or is tapped, and the page when the list changes or is opened (`setAppBadge`, only where it exists). Measure the landing page JavaScript; if over budget, stop for Hendrik's decision. Docs (R29)
+
 ### Proof and release
-- [ ] 17. All checks and the full browser suite, push, then by hand on the preview (an earlier build passed desktop Chrome on 2027-01-01; all are repeated):
+- [ ] 18. All checks and the full browser suite, push, then by hand on the preview (an earlier build passed desktop Chrome on 2027-01-01; all are repeated):
   - [ ] Desktop Chrome: turn on, receive, click, list
   - [ ] Desktop Firefox
   - [ ] Desktop Safari
   - [ ] Android, in the browser and installed (card)
+  - [ ] Icon count on the installed iPhone app and installed desktop app
   - [ ] iPhone in Safari: instructions and "Show me how"
   - [x] iPhone installed: card, receive, tap, list, delete
-- [ ] 18. Pull request, every check green, squash merge
-- [ ] 19. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone
+- [ ] 19. Pull request, every check green, squash merge
+- [ ] 20. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone
 
 ## Files that change
 - `apps/api`: `models/`, `alembic/versions/`, `routers/`, `services/`, `schemas/`, `jobs/retention.py`, `vercel.json`

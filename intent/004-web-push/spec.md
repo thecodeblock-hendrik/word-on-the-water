@@ -1,5 +1,5 @@
 # Spec: Web Push
-Source: intent.md (2026-12-30)   Status: approved (changes of 2027-01-01 approved that day)   Skills applied: [none]
+Source: intent.md (2026-12-30)   Status: approved (changes of 2027-01-01 approved that day), and R29   Skills applied: [none]
 
 ## Requirements
 
@@ -69,6 +69,9 @@ Source: intent.md (2026-12-30)   Status: approved (changes of 2027-01-01 approve
 
 ## Open questions from the intent
 None.
+
+### Count on the app icon (added 2027-01-01)
+- R29: Where the device allows it, the installed app's icon shows the number of unread notifications (the same number as the menu row). It changes when one arrives, even with the app closed, and when one is tapped, marked read or unread, or deleted; opening the app does not clear it. With none unread there is no number. Where a device cannot show a number, nothing else changes: Android shows its own mark while a notification sits unread.
 
 ## Decided for the 2027-01-01 changes (Hendrik)
 - The list holds what this device received, not everything we ever sent: no new server data, but someone who just turned notifications on starts with an empty list.
