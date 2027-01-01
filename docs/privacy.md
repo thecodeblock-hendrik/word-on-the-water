@@ -103,7 +103,7 @@ The public policy describes the videos only while the flag is on. Its "Last upda
 
 ## Notifications (behind `WEB_PUSH_ENABLED`, feature 004, ADR 0011)
 
-Not yet released. The public policy describes them only while the flag is on; set `PRIVACY_UPDATED` to the release date when it is turned on.
+Released 1 January 2027 (`PRIVACY_UPDATED`). The public policy describes them only while the flag is on.
 
 - **Withdraw:** "Turn off notifications" deletes the row at once; the list on the device stays until the reader deletes it. Blocking in the browser or phone leaves the row until the next send finds the address gone.
 - **Access and deletion:** a row holds no name or email, so a request by email cannot be matched to it. Turning notifications off is the way to delete it, and the policy says so.
