@@ -7,11 +7,13 @@ import { ArticleHead } from "@/components/devotional/article-head";
 import { CopyLink } from "@/components/devotional/copy-link";
 import { mediaUrl } from "@/components/devotional/media";
 import { SeriesNav } from "@/components/devotional/series-nav";
+import { NotifyControl } from "@/components/push/notify-control";
 import { SeriesList, SurfReport } from "@/components/devotional/side-panel";
 import { SubscribeBand } from "@/components/devotional/subscribe-band";
 import { VerseShare } from "@/components/devotional/verse-share";
 import { today } from "@/lib/devotionals/format";
 import { isViewable, loadContent } from "@/lib/devotionals/load";
+import { pushControl } from "@/lib/push/server-control";
 import { seriesView } from "@/lib/devotionals/series-view";
 import { articleJsonLd, OPEN_GRAPH_BASE } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -60,6 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DevotionalPage({ params }: Props) {
   const { devotionals, devotional, series } = find((await params).slug);
   const { items, previous, next } = seriesView(devotional, series, devotionals, today());
+  const push = pushControl();
   return (
     <>
       <JsonLd
@@ -79,6 +82,9 @@ export default async function DevotionalPage({ params }: Props) {
             <VerseShare devotional={devotional} />
             <CopyLink prompt={devotional.meta.sharePrompt ?? "Know a mate who needs this?"} />
             <SeriesNav previous={previous} next={next} />
+            {push && (
+              <NotifyControl {...push} source="devotional" className="border-t border-line pt-6" />
+            )}
           </article>
           {/* On a phone the two panels join the grid above and below the article; on a wide screen they stack in a sticky column. */}
           <div className="contents lg:sticky lg:top-20 lg:grid lg:gap-5">

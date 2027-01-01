@@ -41,6 +41,7 @@ async def test_cron_runs_retention_and_reports_counts(session: AsyncSession) -> 
         "prayer_requests": 0,
         "contact_messages": 0,
         "audit_log": 0,
+        "push_subscriptions": 0,
     }
     left = await session.scalar(select(func.count()).select_from(Subscriber))
     assert left == 1

@@ -1,12 +1,26 @@
 "use client";
 
 import { Dialog } from "radix-ui";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 
 import { NavLink } from "@/components/layout/nav-link";
 import type { NavItem } from "@/components/layout/nav-links";
+import type { PushControl } from "@/lib/push/control";
+import { watchUnread } from "@/lib/push/unread";
+
+// Fetched only when the menu is first opened, so the landing page does not carry it.
+const MenuNotify = lazy(() => import("@/components/push/menu-notify"));
+const MenuNotices = lazy(() => import("@/components/push/menu-notices"));
 
 const subscribe = () => () => {};
 
@@ -30,22 +44,26 @@ export function MobileMenu({
   chat = false,
   themeToggle,
   hideAt,
+  push,
 }: {
   links: readonly NavItem[];
   /** Add Ask the Word after the links. */
   chat?: boolean;
   themeToggle: ReactNode;
   hideAt: string;
+  push?: PushControl;
 }) {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const notices = Boolean(push);
+  useEffect(() => (notices ? watchUnread() : undefined), [notices]);
   return (
     <Dialog.Root modal={false} open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
         ref={trigger}
         aria-label="Menu"
-        className={`inline-flex size-11 flex-none items-center justify-center rounded-sm border-[1.5px] border-line text-ink ${hideAt} ${hydrated ? "" : "invisible"}`}
+        className={`relative inline-flex size-11 flex-none items-center justify-center rounded-sm border-[1.5px] border-line text-ink ${hideAt} ${hydrated ? "" : "invisible"}`}
       >
         <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
           <path
@@ -56,6 +74,12 @@ export function MobileMenu({
             fill="none"
           />
         </svg>
+        {push && (
+          <span
+            data-testid="unread-dot"
+            className="absolute top-1.5 right-1.5 hidden size-2.5 rounded-full bg-accent [html[data-unread]_&]:block"
+          />
+        )}
       </Dialog.Trigger>
       <Dialog.Content
         data-testid="mobile-menu"
@@ -82,6 +106,11 @@ export function MobileMenu({
               </NavLink>
             </Dialog.Close>
           ))}
+          {push && (
+            <Suspense>
+              <MenuNotices onNavigate={() => setOpen(false)} />
+            </Suspense>
+          )}
           {chat && (
             <ChatLauncher
               returnFocusTo={trigger}
@@ -97,6 +126,13 @@ export function MobileMenu({
           <span>Theme</span>
           {themeToggle}
         </div>
+        {push && (
+          <div onClick={(event) => (event.target as Element).closest("a") && setOpen(false)}>
+            <Suspense>
+              <MenuNotify {...push} />
+            </Suspense>
+          </div>
+        )}
       </Dialog.Content>
     </Dialog.Root>
   );

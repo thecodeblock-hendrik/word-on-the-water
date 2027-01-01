@@ -12,7 +12,14 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.jobs.retention import RetentionResult, run_retention
-from app.models import AuditLog, ContactMessage, EmailOutbox, PrayerRequest, Subscriber
+from app.models import (
+    AuditLog,
+    ContactMessage,
+    EmailOutbox,
+    PrayerRequest,
+    PushSubscription,
+    Subscriber,
+)
 from app.models.email_outbox import OutboxStatus
 from app.models.subscriber import SubscriberStatus
 
@@ -30,12 +37,12 @@ def later(**period: int) -> datetime:
 @pytest.fixture
 async def db(session: AsyncSession) -> AsyncIterator[AsyncSession]:
     """The shared session (clean outbox and subscribers), also clean of the other three tables."""
-    for model in (PrayerRequest, ContactMessage, AuditLog):
+    for model in (PrayerRequest, ContactMessage, AuditLog, PushSubscription):
         await session.execute(delete(model))
     await session.commit()
     yield session
     await session.rollback()
-    for model in (PrayerRequest, ContactMessage, AuditLog):
+    for model in (PrayerRequest, ContactMessage, AuditLog, PushSubscription):
         await session.execute(delete(model))
     await session.commit()
 
@@ -223,3 +230,44 @@ async def test_it_uses_the_real_clock_when_not_given_one(db: AsyncSession) -> No
     result = await run_retention(db)
 
     assert (result.subscribers, result.prayer_requests) == (1, 1)
+
+
+def push(
+    name: str, age: timedelta, failures: int = 0, success: datetime | None = None
+) -> PushSubscription:
+    return PushSubscription(
+        endpoint_hash=name,
+        endpoint=f"https://push.example.com/{name}",
+        keys_ciphertext=b"sealed",
+        key_id="local-1",
+        platform="other",
+        consent_text_version="v1",
+        consent_at=NOW - age,
+        source="menu",
+        created_at=NOW - age,
+        failure_count=failures,
+        last_success_at=success,
+    )
+
+
+class TestPushSubscriptions:
+    async def test_five_failures_in_a_row_or_90_days_without_a_delivery(
+        self, db: AsyncSession
+    ) -> None:
+        db.add_all(
+            [
+                push("four-failures", timedelta(days=1), failures=4),
+                push("five-failures", timedelta(days=1), failures=5),
+                push("new-89-days", timedelta(days=89)),
+                push("never-reached", timedelta(days=91)),
+                push("old-but-reached", timedelta(days=200), success=ago(days=89)),
+                push("reached-long-ago", timedelta(days=200), success=ago(days=91)),
+            ]
+        )
+        await db.commit()
+
+        result = await run_retention(db, NOW)
+
+        kept = set(await db.scalars(select(PushSubscription.endpoint_hash)))
+        assert kept == {"four-failures", "new-89-days", "old-but-reached"}
+        assert result.push_subscriptions == 3

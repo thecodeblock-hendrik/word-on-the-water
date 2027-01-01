@@ -11,6 +11,7 @@ import { chat } from "@/content/chat";
 import { setTheme } from "@/lib/actions/theme";
 import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
+import { pushControl } from "@/lib/push/server-control";
 import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 
@@ -72,6 +73,7 @@ export function Header() {
           hideAt={fit.menu}
           chat={chatEnabled}
           themeToggle={<ThemeToggle saveTheme={setTheme} />}
+          push={pushControl()}
         />
       </div>
       <noscript>

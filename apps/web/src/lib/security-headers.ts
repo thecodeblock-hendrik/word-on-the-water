@@ -11,3 +11,20 @@ export const securityHeaders = [
       .join(", "),
   },
 ];
+
+/** The service worker and its offline page skip the proxy, so they carry their own policies. */
+export const offlineHeaders = [
+  {
+    source: "/sw.js",
+    headers: [
+      { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+      { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+    ],
+  },
+  {
+    source: "/offline.html",
+    headers: [
+      { key: "Content-Security-Policy", value: "default-src 'none'; style-src 'unsafe-inline'" },
+    ],
+  },
+];

@@ -23,6 +23,7 @@
     "build:chat-topics": "NODE_NO_WARNINGS=1 node scripts/build-chat-topics.mts",
     "build:bible": "NODE_NO_WARNINGS=1 node scripts/build-bible.mts",
     "broadcast:devotional": "NODE_NO_WARNINGS=1 node --env-file-if-exists=../../.env scripts/broadcast-devotional.mts",
+    "push:send": "NODE_NO_WARNINGS=1 node --env-file-if-exists=../../.env scripts/push-send.mts",
     "lighthouse": "lhci autorun"
   },
   "dependencies": {

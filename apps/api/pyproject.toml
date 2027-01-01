@@ -16,6 +16,7 @@ dependencies = [
     "sqlalchemy[asyncio]>=2.1.10",
     "structlog>=26.1.0",
     "uvicorn[standard]>=0.58.0",
+    "pywebpush>=2.5.0",
 ]
 
 [dependency-groups]
@@ -45,6 +46,11 @@ select = ["E", "F", "I", "UP", "B", "S", "ASYNC", "SIM"]
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
+
+# The Web Push libraries ship no type information.
+[[tool.mypy.overrides]]
+module = ["pywebpush", "py_vapid", "http_ece"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

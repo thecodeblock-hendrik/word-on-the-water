@@ -490,7 +490,7 @@ Public accounts and sessions arrive earlier with the prayer crew (1.12); this st
 
 ### 2.5 Mobile app decision gate
 - [ ] Revisit the native app (`docs/FLUTTER.md`, option B: keep this Next.js site and add a Flutter app for iOS and Android on the same FastAPI) once devotionals exist **(Hendrik)**
-- [ ] Web Push for the weekly devotional is **planned after the PWA** (decided 2026-11-16): the design, the decisions and the steps W0 to W9 are in [web_push.md](web_push.md). It shares one service worker with the PWA's offline decision; iOS only works for sites added to the home screen (iOS 16.4 or later)
+- [ ] Web Push, now feature 004: notifications sent by hand and an offline page. Progress in [intent/004-web-push/plan.md](../intent/004-web-push/plan.md), design in [web_push.md](web_push.md). iOS only works for sites added to the home screen (iOS 16.4 or later)
 
 **Exit gate Phase 2**
 - [ ] Editor publishes a devotional and it goes out by email; prayer team reviews requests with a full audit trail

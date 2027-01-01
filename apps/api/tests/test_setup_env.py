@@ -2,6 +2,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+from py_vapid import Vapid02, b64urlencode
+
+from app.core.crypto import load_key
+
 SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "setup_env.py"
 EXAMPLE = """# comment kept
 DATABASE_URL=
@@ -10,9 +15,13 @@ SERVICE_TOKEN=
 CRON_SECRET=
 IP_HASH_SALT=
 SMTP_PORT=
+PUSH_ENCRYPTION_KEY_ID=
+PUSH_ENCRYPTION_KEY=
 POSTMARK_SERVER_TOKEN=
 TURNSTILE_SECRET_KEY=
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+VAPID_PRIVATE_KEY=
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=
 """
 
 
@@ -63,3 +72,17 @@ def test_two_runs_generate_different_secrets(tmp_path: Path) -> None:
     first = run(tmp_path / "a")["SERVICE_TOKEN"]
     second = run(tmp_path / "b")["SERVICE_TOKEN"]
     assert first != second
+
+
+def test_generates_a_usable_push_encryption_key(tmp_path: Path) -> None:
+    env = run(tmp_path)
+    assert env["PUSH_ENCRYPTION_KEY_ID"] == "local-1"
+    assert len(load_key(env["PUSH_ENCRYPTION_KEY"])) == 32
+
+
+def test_derives_the_public_push_key_from_the_private_one(tmp_path: Path) -> None:
+    env = run(tmp_path)
+    public = Vapid02.from_string(env["VAPID_PRIVATE_KEY"]).public_key
+    assert env["NEXT_PUBLIC_VAPID_PUBLIC_KEY"] == b64urlencode(
+        public.public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)
+    )

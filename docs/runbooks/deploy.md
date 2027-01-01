@@ -94,6 +94,7 @@ Set for **Preview and Production only**. Development is empty: local work uses t
 | `ESV_ENABLED` and `ESV_API_KEY` | web, Production only; the key is Sensitive | the ESV in the Bible reader | both are needed; **on since 2026-12-13**, with a Firewall rate limit on `/bible/esv/*` ([esv_build.md](../archive/esv_build.md)) |
 | `CHAT_ENABLED` | web and api | Ask the Word | [chat.md](chat.md) |
 | `VIDEOS_ENABLED` | web | the videos pages, their links, the cookie banner, the video part of the privacy policy and YouTube in `frame-src` | **on in Production** (released; confirmed 4 December), so keep it set there. Open checks are in [bibleproject.md](../archive/bibleproject.md). Unset it, redeploy and promote at once if BibleProject asks |
+| `WEB_PUSH_ENABLED` (keys in [web_push.md](web_push.md)) | web and api | the notification control, its part of the privacy policy, and the push API | not yet released |
 
 `DB_MIGRATOR_PASSWORD` is never given to the deployed API: the runtime has no DDL credentials.
 
@@ -124,12 +125,13 @@ ENVIRONMENT=production uv run alembic upgrade head
 
 ## Cron
 
-Three crons in `apps/api/vercel.json`, all sent with `Authorization: Bearer $CRON_SECRET`:
+Four crons in `apps/api/vercel.json`, all sent with `Authorization: Bearer $CRON_SECRET`:
 
 | Path | When | What |
 |---|---|---|
 | `/cron/sync-kit` | daily 03:00 UTC | Reads every subscriber's state from Kit and updates our mirror (stands in for the Kit webhook, which needs a paid plan); runs before retention so confirmed people are active and survive it; logs counts only (`kit_synced`) |
 | `/cron/retention` | daily 03:30 UTC | Deletes data past its retention period (docs/privacy.md); logs counts only |
+| `/cron/push-drain` | daily 04:00 UTC | Finishes an interrupted notification send; logs counts only (`push_drained`, [web_push.md](web_push.md)) |
 | `/cron/drain-outbox` | daily 05:00 UTC | Sends queued emails and retries Kit calls; a message that fails for good logs `outbox_messages_failed` and sends Sentry one message |
 
 The drain runs once a day at 05:00 UTC (changed back from every 5 minutes on 2026-12-04: the team is on Hobby again, and on Hobby a cron may run only once a day, a more frequent one fails every deploy, and the run may land anywhere in that hour). The immediate best-effort send after each request still delivers email promptly; the daily run only retries what it missed, so a failed email or Kit call now waits up to a day. Go back to `*/5 * * * *` (and its test) if the team returns to Pro. Each project may have 100 crons on every plan. **Crons run only on the Production deployment**, never on previews. To try one on a preview, call it by hand with the cron secret and the Deployment Protection bypass (`curl -H "Authorization: Bearer $CRON_SECRET" -H "x-vercel-protection-bypass: $BYPASS" https://wotw-api-git-<branch>-thecodeblock.vercel.app/cron/retention`); the preview database is its own Neon branch, so this is safe. `tests/test_vercel_config.py` checks that each cron calls a route that exists and refuses an unauthenticated call.

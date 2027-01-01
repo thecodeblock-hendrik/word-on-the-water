@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Push: prompt card and notifications section</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Lora&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#8a8a8a;font:15px/1.45 Barlow,'Helvetica Neue',Arial,sans-serif;color:#2b2d42;padding:24px}
+h1{color:#fff;font-size:22px;margin-bottom:4px}.intro{color:#fff;margin-bottom:20px}
+.grid{display:flex;flex-wrap:wrap;gap:24px}
+figcaption{color:#fff;margin-bottom:6px;width:375px;min-height:42px}figcaption b{display:block}
+.phone{width:375px;height:700px;background:#fbf3e8;position:relative;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e9dccb}
+header img{width:40px;height:40px;border-radius:50%}
+header b{font:700 13px/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;flex:1}
+.follow{background:#d9703a;border-radius:999px;padding:10px 18px;font-weight:600}
+.menu{position:relative;width:44px;height:44px;border:1.5px solid #e9dccb;border-radius:4px;display:grid;place-items:center}
+.dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#d9703a}
+main{padding:20px 16px;display:grid;gap:14px;align-content:start}
+h2{font:600 34px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.serif{font-family:Lora,Georgia,serif;color:#5c5e70;font-size:16px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;border-radius:4px;padding:10px 18px;border:1.5px solid transparent;background:none;color:inherit;justify-self:start}
+.primary{background:#a9501f;border-color:#a9501f;color:#fbf3e8}.outline{border-color:#e9dccb}
+.text{text-decoration:underline;color:#5c5e70;padding-left:0;padding-right:8px}.danger{color:#a9501f}
+.ask{display:grid;gap:10px;border-block:1px solid #e9dccb;padding:16px 0}.ask.below{border-bottom:0}
+.art{height:260px;background:#2b2d42;color:#c4c3cf;display:grid;place-items:center;border-radius:6px}
+.bar{position:absolute;inset:auto 16px 14px;height:62px;border-radius:999px;background:#fffaf3;box-shadow:0 8px 28px rgba(43,45,66,.22);display:flex;justify-content:space-around;align-items:center;font-size:12px;font-weight:600}
+.card{position:absolute;inset:auto 12px 88px;background:#fffaf3;border:1px solid #e9dccb;border-radius:6px;box-shadow:0 12px 24px rgba(0,0,0,.14);padding:12px;display:grid;gap:8px}
+.card p{font-size:14px;color:#5c5e70}.x{font-size:24px;line-height:1;color:#5c5e70}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.row small{color:#5c5e70;white-space:nowrap;font-size:13px}
+.inline{display:flex;gap:10px;align-items:center}
+.list{gap:0}.list a{padding:14px 0;border-bottom:1px solid #e9dccb;font-size:17px;font-weight:500}
+.with{display:flex;justify-content:space-between;align-items:center}
+em{font-style:normal;background:#a9501f;color:#fbf3e8;border-radius:999px;min-width:24px;text-align:center;font-size:14px;font-weight:600;padding:1px 7px}
+ul{list-style:none;display:grid;gap:10px}
+li{background:#fffaf3;border:1px solid #e9dccb;border-left:4px solid #e9dccb;border-radius:6px;padding:10px 12px 0}
+li.unread{border-left-color:#d9703a}li p{color:#5c5e70;font-size:14px}li strong{font-weight:500}li.unread strong{font-weight:700}
+.actions,.tools{display:flex;gap:12px}.tools{justify-content:space-between}
+.faded{opacity:.35}
+.sheet{position:absolute;inset:auto 0 0;background:#fffaf3;box-shadow:0 -8px 28px rgba(43,45,66,.22);padding:20px 16px 24px;display:grid;gap:10px}
+.sheet .primary,.sheet .outline{justify-self:stretch}
+</style>
+</head>
+<body>
+<h1>Web Push: changes of 2027-01-01 (awaiting approval)</h1>
+<p class="intro">Phone width, light theme. Sample wording and dates. Nothing here is built.</p>
+<div class="grid">
+<figure><figcaption><b>1. Prompt card</b>Installed app only, after scrolling</figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;</span></header><main><div class="art">Home page</div><h2>Start here</h2><p class="serif">Read this week's devotional, then open the Bible where you left off.</p></main><aside class="card"><div class="row"><strong>Turn on notifications</strong><span class="x">&times;</span></div><p>Would you like to hear from Word on the Water? We'll send you a few short notifications.</p><div class="inline"><button class="primary">Turn on notifications</button><button class="text">Not now</button></div></aside><nav class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></nav></div></figure>
+<figure><figcaption><b>2. Thank-you page</b>Question moved above the buttons</figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;</span></header><main><h2>You're in</h2><p class="serif">Your email is confirmed. The weekly devotional lands in your inbox every Saturday at dawn.</p><section class="ask"><p>Would you like to hear from Word on the Water? We'll send you a few short notifications.</p><button class="primary">Turn on notifications</button></section><button class="primary">Read the latest devotional</button><button class="outline">Back to the home page</button></main><nav class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></nav></div></figure>
+<figure><figcaption><b>3. iPhone in Safari</b>New button, opens /install</figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;</span></header><main><h2>You're in</h2><p class="serif">Your email is confirmed. The weekly devotional lands in your inbox every Saturday at dawn.</p><section class="ask"><p>To get notifications on iPhone or iPad, add Word on the Water to your Home Screen, and open it from there.</p><button class="outline">Show me how</button></section><button class="primary">Read the latest devotional</button><button class="outline">Back to the home page</button></main><nav class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></nav></div></figure>
+<figure><figcaption><b>4. Menu</b>New row with the unread count; dot on the menu button</figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;<i class="dot"></i></span></header><main class="list"><a>About</a><a>Devotionals</a><a>Bible</a><a>Series</a><a>Start here</a><a class="with">Notifications<em>2</em></a><a>Ask the Word</a><a class="with">Theme<span class="menu">&#9680;</span></a></main></div></figure>
+<figure><figcaption><b>5. Notifications</b>Unread have the orange edge; tap one to open it</figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;<i class="dot"></i></span></header><main><h2>Notifications</h2><div class="tools"><button class="text">Mark all as read</button><button class="text danger">Delete all</button></div><ul><li class="unread"><div class="row"><strong>A new series starts tomorrow</strong><small>Fri 1 Jan</small></div><p>Join us for this week's devotion, Be Still in the Swell.</p><div class="actions"><button class="text">Mark as read</button><button class="text danger">Delete</button></div></li><li class="unread"><div class="row"><strong>New in the app</strong><small>Tue 29 Dec</small></div><p>Carry on where you left off in the Bible study.</p><div class="actions"><button class="text">Mark as read</button><button class="text danger">Delete</button></div></li><li class=""><div class="row"><strong>A new reel is up</strong><small>Sun 27 Dec</small></div><p>A minute on the water for your week.</p><div class="actions"><button class="text">Mark as unread</button><button class="text danger">Delete</button></div></li></ul><section class="ask below"><p><b>Notifications are on.</b></p><button class="outline">Turn off notifications</button></section></main><nav class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></nav></div></figure>
+<figure><figcaption><b>6. Delete all</b>Asks first</figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;<i class="dot"></i></span></header><main class="faded"><h2>Notifications</h2><div class="tools"><button class="text">Mark all as read</button><button class="text danger">Delete all</button></div><ul><li class="unread"><div class="row"><strong>A new series starts tomorrow</strong><small>Fri 1 Jan</small></div><p>Join us for this week's devotion, Be Still in the Swell.</p><div class="actions"><button class="text">Mark as read</button><button class="text danger">Delete</button></div></li><li class="unread"><div class="row"><strong>New in the app</strong><small>Tue 29 Dec</small></div><p>Carry on where you left off in the Bible study.</p><div class="actions"><button class="text">Mark as read</button><button class="text danger">Delete</button></div></li><li class=""><div class="row"><strong>A new reel is up</strong><small>Sun 27 Dec</small></div><p>A minute on the water for your week.</p><div class="actions"><button class="text">Mark as unread</button><button class="text danger">Delete</button></div></li></ul></main><div class="sheet"><strong>Delete all notifications?</strong><p>This removes them from this device.</p><button class="primary">Delete all</button><button class="outline">Keep them</button></div></div></figure>
+<figure><figcaption><b>7. Nothing yet, on</b></figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;</span></header><main><h2>Notifications</h2><p class="serif">Nothing here yet. New notifications will show here.</p><section class="ask below"><p><b>Notifications are on.</b></p><button class="outline">Turn off notifications</button></section></main><nav class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></nav></div></figure>
+<figure><figcaption><b>8. Nothing yet, off</b></figcaption><div class="phone"><header><img src="../../../apps/web/public/icons/icon-192.png" alt=""><b>Word on<br>the Water</b><span class="follow">Follow</span><span class="menu">&#9776;</span></header><main><h2>Notifications</h2><p class="serif">Nothing here yet.</p><section class="ask"><p>Would you like to hear from Word on the Water? We'll send you a few short notifications.</p><button class="primary">Turn on notifications</button></section></main><nav class="bar"><span>Devotional</span><span>Bible</span><span>Ask the Word</span></nav></div></figure>
+</div>
+</body>
+</html>

@@ -2,7 +2,7 @@ import { loadEnvConfig } from "@next/env";
 import type { NextConfig } from "next";
 import path from "node:path";
 
-import { securityHeaders } from "./src/lib/security-headers";
+import { offlineHeaders, securityHeaders } from "./src/lib/security-headers";
 
 // The API and web share one .env at the repository root (created by `make setup`).
 // forceReload: Next has already loaded env for apps/web, and @next/env returns that cached result otherwise.
@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [{ source: "/:path*", headers: securityHeaders }, ...offlineHeaders];
   },
 };
 

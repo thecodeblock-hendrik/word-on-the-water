@@ -258,3 +258,71 @@ describe("the Bible study in the privacy policy", () => {
     expect(item.text).toMatch(/delete/i);
   });
 });
+
+describe("notifications in the privacy policy", () => {
+  const on = privacyPolicy({ bibleEnabled: false, pushEnabled: true });
+  const part = (id: string) => on.sections.find((s) => s.id === id)!;
+  const item = (id: string, term: string) => part(id).items!.find((i) => i.term === term)!;
+  const collected = () => item("what-we-collect", "Notifications").text;
+
+  it("says nothing about them while they are off", () => {
+    expect(privacyPolicy({ bibleEnabled: false, pushEnabled: false })).toEqual(policy());
+    expect(everything()).not.toMatch(/notification/i);
+  });
+
+  it("lists what is sent, typed by hand and at most 10 a week", () => {
+    const text = collected();
+    for (const sent of [/Friday/, /new features/, /reels and Instagram posts/]) {
+      expect(text).toMatch(sent);
+    }
+    expect(text).toMatch(/by hand/);
+    expect(text).toMatch(/no more than 10 in any 7 days/);
+  });
+
+  it("lists what is stored, and what is not", () => {
+    const text = collected();
+    expect(text).toMatch(/address your browser gives us/);
+    expect(text).toMatch(/keys .*stored encrypted/);
+    expect(text).toMatch(/kind of device/);
+    expect(text).toMatch(/which wording you agreed to/);
+    expect(text).toMatch(/no name or email address/);
+  });
+
+  it("says the list and the put-off card stay on the device", () => {
+    const text = collected();
+    expect(text).toMatch(/newest 20/);
+    expect(text).toMatch(/only on your device/);
+    expect(text).toMatch(/never sent to us/);
+    expect(text).toMatch(/7 days/);
+  });
+
+  it("says how to stop", () => {
+    const text = collected();
+    expect(text).toMatch(/on the Notifications page/);
+    expect(text).toMatch(/Turn off notifications/);
+    expect(text).toMatch(/browser or phone settings/);
+  });
+
+  it("says how long the details are kept, as the retention job does it", () => {
+    const text = item("how-long", "Notification details").text;
+    expect(text).toMatch(/until you turn notifications off/i);
+    expect(text).toMatch(/5 failed deliveries in a row/);
+    expect(text).toMatch(/90 days/);
+  });
+
+  it("names the browser maker's push service, which does not act only for us", () => {
+    const who = part("who-else");
+    expect(who.items!.at(-1)!.term).toBe("Your browser's push service");
+    expect(who.items!.at(-1)!.text).toMatch(/Google, Mozilla, Apple or Microsoft/);
+    expect(who.items!.at(-1)!.text).toMatch(/cannot read/);
+    expect(who.paragraphs!.join(" ")).toMatch(/only for us, except your browser's push service/);
+    const both = privacyPolicy({ bibleEnabled: false, pushEnabled: true, videosEnabled: true });
+    expect(both.sections.find((s) => s.id === "who-else")!.paragraphs![0]).toMatch(
+      /except YouTube and your browser's push service/,
+    );
+  });
+
+  it("has no draft placeholders", () => {
+    expect(findPlaceholders(on)).toEqual([]);
+  });
+});

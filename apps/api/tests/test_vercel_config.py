@@ -39,3 +39,7 @@ def test_kit_is_synced_daily_before_retention_deletes_pending_rows() -> None:
     minute, hour = (int(part) for part in sync.split()[:2])
     retention_minute, retention_hour = (int(part) for part in retention.split()[:2])
     assert (hour, minute) < (retention_hour, retention_minute)
+
+
+def test_the_push_drain_runs_once_a_day() -> None:
+    assert re.fullmatch(r"\d{1,2} \d{1,2} \* \* \*", CRONS["/cron/push-drain"])
