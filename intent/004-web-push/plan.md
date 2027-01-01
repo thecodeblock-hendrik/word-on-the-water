@@ -1,5 +1,5 @@
-# Plan: Web Push (from intent.md 2026-12-30)
-Status: approved. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
+# Plan: Web Push (from intent.md 2026-12-30 and its additions of 2027-01-01)
+Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) approved that day, not started. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
 
 ## Steps
 - [x] 1. Spike: real push from a local machine; load, size and cold start on a Vercel preview; `pywebpush` encrypts and `httpx` sends, because the library follows redirects; ADR 0011 accepted (R17)
@@ -11,19 +11,40 @@ Status: approved. One branch and PR (`feature/004-web-push`), tests first, a com
 - [x] 7. Service worker push: show, tap, replaced subscription. A worker cannot call a Server Action, so a replaced subscription goes to a new route, `/api/push/resubscribe`. Playwright proves a push reaches the worker and the browser accepts its notification (full Chromium; the headless one refuses permission); a tap and a replaced subscription cannot be caused in a browser test, so unit tests run `sw.js` for them (R6, R13)
 - [x] 8. Opt-in control: question and states on `/thank-you`, devotional end and menu; screenshots in `docs/design/004-web-push/opt-in-screens.png`. The menu loads it only when opened, and the Server Actions are passed in as props: importing them split a landing chunk and broke the budget (now 168,784 of 168,960 bytes, 176 spare). The web project needs `WEB_PUSH_ENABLED` and `NEXT_PUBLIC_VAPID_PUBLIC_KEY`; `make setup` derives the latter. Wide screens have no menu, so they are asked on the two pages (R1 to R3)
 - [x] 9. Docs: privacy page (shown only while the flag is on; wording approved 2027-01-01), `privacy.md`, threat model, new runbook `runbooks/web_push.md`, and `web_push.md` rewritten for what was built. `PRIVACY_UPDATED` is set at launch (step 11) (R20)
-- [ ] 10. Preview proof: Android, desktop Chrome, Firefox, Safari, and iPhone installed and not installed
-- [ ] 11. Hendrik: add Production keys, apply the migration, promote, turn on `WEB_PUSH_ENABLED`
+### Added 2027-01-01 (mockups: `docs/design/004-web-push/notifications-section.html`)
+- [ ] 10. Question above the buttons on `/thank-you`; "Show me how" link to `/install` on iPhone and iPad (R1, R3)
+- [ ] 11. Device store: the service worker saves each notification on the device, keeps the newest 20, and a tap on it marks it read (R23, R25, R27)
+- [ ] 12. `/notifications` page: list with unread marked, the two empty states, the on/off control, not found while the flag is off (R1, R23, R28)
+- [ ] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)
+- [ ] 14. Menu row with the unread count, dot on the menu button, footer link for wide screens. Measure the landing page JavaScript; if over budget, stop for Hendrik's decision (R26)
+- [ ] 15. Prompt card in the installed app only, after scrolling; "Not now" hides it for 30 days. Measure again (R2, R21, R22)
+- [ ] 16. Docs: privacy page says the list stays on the device (wording for Hendrik to approve), `privacy.md`, threat model, `web_push.md`, runbook (R20)
+
+### Proof and release
+- [ ] 17. All checks and the full browser suite, push, then by hand on the preview (an earlier build passed desktop Chrome on 2027-01-01; all are repeated):
+  - [ ] Desktop Chrome: turn on, receive, click, list
+  - [ ] Desktop Firefox
+  - [ ] Desktop Safari
+  - [ ] Android, in the browser and installed (card)
+  - [ ] iPhone in Safari: instructions and "Show me how"
+  - [ ] iPhone installed: card, receive, tap, list, delete
+- [ ] 18. Pull request, every check green, squash merge
+- [ ] 19. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone
 
 ## Files that change
 - `apps/api`: `models/`, `alembic/versions/`, `routers/`, `services/`, `schemas/`, `jobs/retention.py`, `vercel.json`
-- `apps/web`: `public/`, `src/components/`, `src/lib/actions/`, `src/proxy.ts`, `scripts/push-send.mts`
+- `apps/web`: `public/`, `src/app/` (`thank-you`, `notifications`, `privacy`), `src/components/`, `src/lib/`, `src/proxy.ts`, `scripts/push-send.mts`
+- Steps 10 to 16 change no API, database or settings
 - `packages/api-types`, `.env.example`, `scripts/` env setup, `docs/`
 
 ## Risks
+- The landing page has 176 bytes of JavaScript budget spare; steps 14 and 15 may not fit.
+- The service worker and the page both use the device store, so one description of it must serve both.
 - The library may not fit Vercel; fall back to the `webpush` package.
 - Little room in the landing JavaScript budget; load the control only when needed.
 - A faulty service worker stays on visitors' devices; serve it uncached and test updates.
 
 ## Proof
+- Steps 10 to 15: tests first; unit tests for the store, worker, page and card; Playwright for R1, R3, R21 to R24, R26 and R28
 - Integration tests with real Postgres and a local fake push service: R4, R5, R8 to R12, R14, R17 to R19
 - Playwright: R1 to R3, R15, R16 and a shown push; unit tests of `sw.js`: R6, R13; by hand on devices in step 10; R7 and R20 by command test and page test

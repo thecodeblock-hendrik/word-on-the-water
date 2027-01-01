@@ -1,5 +1,5 @@
 # Intent: Web Push notifications
-Author: Hendrik Oosthuizen   Date: 2026-12-30   Status: accepted
+Author: Hendrik Oosthuizen   Date: 2026-12-30   Status: accepted (additions accepted 2027-01-01)
 
 ## Problem
 The focus is now the devotional on the installed app, web and desktop, but the only way to hear about anything new is email, Instagram or visiting the site.
@@ -14,6 +14,12 @@ A tap opens a page on this site.
 
 The installed app shows our own "You're offline" page, not the browser's error, when there is no connection.
 
+### Added 2027-01-01, after trying it on a preview
+The question was too easy to miss, and a notification was gone once it was swiped away.
+- The installed app invites people to turn notifications on, with a card they can put off.
+- The question sits where it is seen without scrolling, and iPhone visitors are shown the steps to add the site.
+- A notifications section lists the notifications received, where they can be opened, marked as read and deleted.
+
 ## Affected users and systems
 Visitors on web, desktop and the installed app (iPhone and iPad only from the installed app); `apps/web`, `apps/api`, the database, browser push services.
 
@@ -24,9 +30,11 @@ Visitors on web, desktop and the installed app (iPhone and iPad only from the in
 - Every notification is typed and sent by hand.
 - At most 10 notifications a week.
 - The Friday reminder is the only devotion notification; none on Saturday.
+- Added 2027-01-01: the card appears only in the installed app, never in a browser tab.
+- Added 2027-01-01: the list and what was read or deleted stay on the device; none of it reaches us.
 
 ## Out of scope
-Automatic sending (later), choosing kinds of notification, opening Instagram from a notification, per-person timing, accounts, native app, reading new posts from Instagram, offline reading (008).
+Automatic sending (later), choosing kinds of notification, opening Instagram from a notification, per-person timing, accounts, native app, reading new posts from Instagram, offline reading (008), and (added 2027-01-01) keeping the list in step between devices, notifications from before turning them on, and a count on the app icon.
 
 ## Open questions
 None.
