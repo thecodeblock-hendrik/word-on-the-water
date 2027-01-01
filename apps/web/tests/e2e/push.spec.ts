@@ -107,6 +107,27 @@ test.describe("turning notifications on", () => {
     await page.goto(`${ON}/thank-you`);
     await expect(page.getByText(/add Word on the Water to your Home Screen/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Turn on notifications" })).toHaveCount(0);
+    await page.getByRole("link", { name: "Show me how" }).click();
+    await expect(page).toHaveURL(/\/install$/);
+  });
+
+  test("choosing Show me how in the menu closes it", async ({ page }) => {
+    const agent = await page.evaluate(() => navigator.userAgent);
+    test.skip(!agent.includes("iPhone"), "iPhone only");
+    await page.goto(`${ON}/thank-you`);
+    await page.getByRole("button", { name: "Menu" }).click();
+    const menu = page.getByTestId("mobile-menu");
+    await menu.getByRole("link", { name: "Show me how" }).click();
+    await expect(page).toHaveURL(/\/install$/);
+    await expect(menu).toBeHidden();
+  });
+
+  test("the thank-you page asks above its buttons", async ({ page }) => {
+    await page.goto(`${ON}/thank-you`);
+    const ask = page.getByText(/Would you like to hear|add Word on the Water to your Home Screen/);
+    await expect(ask).toBeVisible();
+    const next = page.getByRole("link", { name: "Read the latest devotional" });
+    expect((await ask.boundingBox())!.y).toBeLessThan((await next.boundingBox())!.y);
   });
 
   test("the thank-you page turns them on and off", async ({ page }) => {

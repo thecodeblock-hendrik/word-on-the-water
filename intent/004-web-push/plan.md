@@ -1,5 +1,5 @@
 # Plan: Web Push (from intent.md 2026-12-30 and its additions of 2027-01-01)
-Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) approved that day, not started. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
+Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) approved that day, being built. One branch and PR (`feature/004-web-push`), tests first, a commit per step, `make lint typecheck test` after each.
 
 ## Steps
 - [x] 1. Spike: real push from a local machine; load, size and cold start on a Vercel preview; `pywebpush` encrypts and `httpx` sends, because the library follows redirects; ADR 0011 accepted (R17)
@@ -12,7 +12,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 8. Opt-in control: question and states on `/thank-you`, devotional end and menu; screenshots in `docs/design/004-web-push/opt-in-screens.png`. The menu loads it only when opened, and the Server Actions are passed in as props: importing them split a landing chunk and broke the budget (now 168,784 of 168,960 bytes, 176 spare). The web project needs `WEB_PUSH_ENABLED` and `NEXT_PUBLIC_VAPID_PUBLIC_KEY`; `make setup` derives the latter. Wide screens have no menu, so they are asked on the two pages (R1 to R3)
 - [x] 9. Docs: privacy page (shown only while the flag is on; wording approved 2027-01-01), `privacy.md`, threat model, new runbook `runbooks/web_push.md`, and `web_push.md` rewritten for what was built. `PRIVACY_UPDATED` is set at launch (step 11) (R20)
 ### Added 2027-01-01 (mockups: `docs/design/004-web-push/notifications-section.html`)
-- [ ] 10. Question above the buttons on `/thank-you`; "Show me how" link to `/install` on iPhone and iPad (R1, R3)
+- [x] 10. Question above the buttons on `/thank-you`; "Show me how" link to `/install` on iPhone and iPad (R1, R3)
 - [ ] 11. Device store: the service worker saves each notification on the device, keeps the newest 20, and a tap on it marks it read (R23, R25, R27)
 - [ ] 12. `/notifications` page: list with unread marked, the two empty states, the on/off control, not found while the flag is off (R1, R23, R28)
 - [ ] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)

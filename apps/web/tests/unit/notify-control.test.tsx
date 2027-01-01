@@ -142,6 +142,7 @@ describe("NotifyControl", () => {
     control();
     expect(await screen.findByText(/add Word on the Water to your Home Screen/)).toBeVisible();
     expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByRole("link", { name: "Show me how" })).toHaveAttribute("href", "/install");
   });
 
   it("shows nothing where push is not supported", async () => {

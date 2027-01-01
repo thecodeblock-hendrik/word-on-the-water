@@ -104,9 +104,11 @@ export function MobileMenu({
           {themeToggle}
         </div>
         {push && (
-          <Suspense>
-            <MenuNotify {...push} />
-          </Suspense>
+          <div onClick={(event) => (event.target as Element).closest("a") && setOpen(false)}>
+            <Suspense>
+              <MenuNotify {...push} />
+            </Suspense>
+          </div>
         )}
       </Dialog.Content>
     </Dialog.Root>

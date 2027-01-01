@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { push } from "@/content/push";
 import { isIos } from "@/lib/install/notice";
 import type { PushControl } from "@/lib/push/control";
@@ -85,7 +86,16 @@ export function NotifyControl({ publicKey, save, remove, source, className = "" 
 
   if (!state) return null;
   if (state === "ios" || state === "blocked") {
-    return <p className={`max-w-[46ch] font-ui text-[15px] ${className}`}>{push[state]}</p>;
+    return (
+      <div className={`grid justify-items-start gap-3 font-ui text-[15px] ${className}`}>
+        <p className="max-w-[46ch]">{push[state]}</p>
+        {state === "ios" && (
+          <Link href="/install" className={buttonClasses("outline")}>
+            {push.showHow}
+          </Link>
+        )}
+      </div>
+    );
   }
   return (
     <div className={`grid justify-items-start gap-3 font-ui text-[15px] ${className}`}>

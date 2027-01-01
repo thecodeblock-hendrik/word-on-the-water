@@ -23,6 +23,9 @@ export default function ThankYou() {
         {thankYou.heading}
       </h1>
       <p className="mt-4 max-w-[62ch] text-muted">{thankYou.body}</p>
+      {push && (
+        <NotifyControl {...push} source="thank_you" className="mt-8 border-y border-line py-6" />
+      )}
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href={latestHref} className={buttonClasses("primary")}>
           Read the latest devotional
@@ -31,9 +34,6 @@ export default function ThankYou() {
           Back to the home page
         </Link>
       </div>
-      {push && (
-        <NotifyControl {...push} source="thank_you" className="mt-10 border-t border-line pt-8" />
-      )}
     </section>
   );
 }
