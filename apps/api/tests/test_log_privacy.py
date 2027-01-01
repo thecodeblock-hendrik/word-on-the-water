@@ -1,10 +1,13 @@
 """No request body, token, email or prayer text may reach the log stream."""
 
 import json
+import logging
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core.logging import configure_logging
 from app.main import create_app
 
 PRAYER = "Please pray for my mother, she has cancer"
@@ -38,3 +41,15 @@ def test_logs_hold_no_personal_data_or_secrets(capfd: pytest.CaptureFixture[str]
     assert "unhandled_error" in events
     for secret in (EMAIL, PRAYER, SECRET_HEADER, "203.0.113.9", "not-a-real-token"):
         assert secret not in output
+
+
+def test_outgoing_requests_do_not_log_their_address(caplog: pytest.LogCaptureFixture) -> None:
+    """A push address identifies a device (spec R19), and the HTTP library logs every URL."""
+    caplog.set_level(logging.INFO)
+    configure_logging()
+    transport = httpx.MockTransport(lambda request: httpx.Response(201))
+
+    with httpx.Client(transport=transport) as client:
+        client.post("https://web.push.apple.com/device-address")
+
+    assert "device-address" not in caplog.text

@@ -7,6 +7,8 @@ import structlog
 
 def configure_logging() -> None:
     logging.basicConfig(format="%(message)s", level=logging.INFO)
+    # httpx logs each URL it calls, and a push address identifies a device.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     structlog.configure(
         processors=[
             structlog.contextvars.merge_contextvars,
