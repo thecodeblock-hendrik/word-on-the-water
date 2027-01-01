@@ -29,7 +29,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
   - [ ] Desktop Firefox
   - [ ] Desktop Safari
   - [ ] Android, in the browser and installed (card)
-  - [ ] Icon count on the installed iPhone app and installed desktop app
+  - [ ] Icon count on the installed iPhone app (passed 2027-01-01) and installed desktop app
   - [ ] iPhone in Safari: instructions and "Show me how"
   - [x] iPhone installed: card, receive, tap, list, delete
 - [ ] 19. Pull request, every check green, squash merge
