@@ -1,8 +1,10 @@
 // The service worker: our offline page when a page cannot be fetched, and push notifications.
-// It caches nothing but the offline page.
+// The only page it caches is the offline one. The notifications received are kept on the device too.
 const CACHE = "offline-v1";
 const OFFLINE = "/offline.html";
 const NAME = "Word on the Water";
+// The page reads the list from here: src/lib/push/notices.ts describes it.
+const NOTICES = { cache: "notices-v1", key: "/notices.json", max: 20 };
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -29,10 +31,35 @@ function messageOf(data) {
   }
 }
 
+// One change at a time, so two pushes arriving together are both kept.
+function changeNotices(change) {
+  return self.navigator.locks.request(NOTICES.cache, async () => {
+    const cache = await caches.open(NOTICES.cache);
+    const saved = await cache.match(NOTICES.key);
+    const notices = change(saved ? await saved.json() : []);
+    await cache.put(NOTICES.key, new Response(JSON.stringify(notices)));
+  });
+}
+
+function keep(notice) {
+  return changeNotices((notices) =>
+    [notice, ...notices.filter(({ id }) => id !== notice.id)].slice(0, NOTICES.max),
+  );
+}
+
+function markRead(id) {
+  return changeNotices((notices) =>
+    notices.map((notice) => (notice.id === id ? { ...notice, read: true } : notice)),
+  );
+}
+
 self.addEventListener("push", (event) => {
-  const { title = NAME, body = "Something new is on the site.", tag, url } = messageOf(event.data);
-  const options = { body, tag, icon: "/icons/icon-192.png", data: { url } };
-  event.waitUntil(self.registration.showNotification(title, options));
+  const message = messageOf(event.data);
+  const { title = NAME, body = "Something new is on the site.", tag, url } = message;
+  const options = { body, tag, icon: "/icons/icon-192.png", data: { url, id: tag } };
+  const shown = self.registration.showNotification(title, options);
+  const kept = message.title && keep({ id: tag, title, body, url, at: Date.now(), read: false });
+  event.waitUntil(Promise.all([shown, kept]));
 });
 
 // A path on this site; anything else is the home page.
@@ -49,7 +76,8 @@ async function open(page) {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  event.waitUntil(open(pageFor(event.notification.data?.url)));
+  const { url, id } = event.notification.data ?? {};
+  event.waitUntil(Promise.all([open(pageFor(url)), id && markRead(id)]));
 });
 
 // The browser replaced the subscription: save the new one, through our own server.

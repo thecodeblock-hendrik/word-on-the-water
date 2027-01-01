@@ -13,7 +13,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 9. Docs: privacy page (shown only while the flag is on; wording approved 2027-01-01), `privacy.md`, threat model, new runbook `runbooks/web_push.md`, and `web_push.md` rewritten for what was built. `PRIVACY_UPDATED` is set at launch (step 19) (R20)
 ### Added 2027-01-01 (mockups: `docs/design/004-web-push/notifications-section.html`)
 - [x] 10. Question above the buttons on `/thank-you`; "Show me how" link to `/install` on iPhone and iPad (R1, R3)
-- [ ] 11. Device store: the service worker saves each notification on the device, keeps the newest 20, and a tap on it marks it read (R23, R25, R27)
+- [x] 11. Device store: the service worker saves each notification on the device (cache storage, which the page can read too), keeps the newest 20, and a tap on it marks it read (R23, R25, R27)
 - [ ] 12. `/notifications` page: list with unread marked, the two empty states, the on/off control, not found while the flag is off (R1, R23, R28)
 - [ ] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)
 - [ ] 14. Menu row with the unread count, dot on the menu button, footer link for wide screens. Measure the landing page JavaScript; if over budget, stop for Hendrik's decision (R26)

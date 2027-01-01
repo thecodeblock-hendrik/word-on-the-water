@@ -2,15 +2,38 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { readNotices } from "@/lib/push/notices";
+
 const ORIGIN = "https://site.test";
 const source = readFileSync(path.resolve(__dirname, "../../public/sw.js"), "utf8");
 
 const subscription = (endpoint: string) => ({ toJSON: () => ({ endpoint }) });
 
+/** The browser's cache storage, which the worker writes the list to and the page reads. */
+function fakeCaches() {
+  const stored = new Map<string, string>();
+  const cache = {
+    match: async (key: string) => (stored.has(key) ? new Response(stored.get(key)) : undefined),
+    put: async (key: string, response: Response) => void stored.set(key, await response.text()),
+  };
+  return { open: vi.fn(async () => cache) };
+}
+
+/** One holder at a time, in the order asked, as the Web Locks API does. */
+function fakeLocks() {
+  let last: Promise<unknown> = Promise.resolve();
+  return {
+    request: (_name: string, task: () => Promise<unknown>) => (last = last.then(task, task)),
+  };
+}
+
 /** Runs sw.js against a stand-in worker scope, and hands it events. */
 function startWorker() {
   const listeners = new Map<string, (event: unknown) => void>();
+  const caches = fakeCaches();
+  vi.stubGlobal("caches", caches);
   const scope = {
+    navigator: { locks: fakeLocks() },
     location: { origin: ORIGIN },
     addEventListener: (name: string, listener: (event: unknown) => void) =>
       listeners.set(name, listener),
@@ -27,14 +50,14 @@ function startWorker() {
     },
   };
   const send = vi.fn(async () => new Response(null, { status: 200 }));
-  new Function("self", "caches", "fetch", source)(scope, {}, send);
+  new Function("self", "caches", "fetch", source)(scope, caches, send);
 
   async function dispatch(name: string, event: object) {
     const waiting: Promise<unknown>[] = [];
     listeners.get(name)!({ ...event, waitUntil: (p: Promise<unknown>) => waiting.push(p) });
     await Promise.all(waiting);
   }
-  return { scope, send, dispatch };
+  return { scope, caches, send, dispatch };
 }
 
 let worker: ReturnType<typeof startWorker>;
@@ -52,7 +75,7 @@ describe("a push", () => {
       body: "A new devotion",
       tag: "abc",
       icon: "/icons/icon-192.png",
-      data: { url: "/devotionals" },
+      data: { url: "/devotionals", id: "abc" },
     });
   });
 
@@ -97,6 +120,83 @@ describe("a tap", () => {
     await tap("/devotionals");
     expect(focus).toHaveBeenCalled();
     expect(worker.scope.clients.openWindow).not.toHaveBeenCalled();
+  });
+});
+
+describe("the list of notifications", () => {
+  const push = (tag: string, title = `Title ${tag}`) => {
+    const message = { title, body: "Body", url: "/series", tag };
+    return worker.dispatch("push", { data: { json: () => message } });
+  };
+  const tap = (id?: string) =>
+    worker.dispatch("notificationclick", {
+      notification: { close: vi.fn(), data: { url: "/series", id } },
+    });
+  const ids = async () => (await readNotices()).map((notice) => notice.id);
+
+  it("starts empty", async () => {
+    expect(await readNotices()).toEqual([]);
+  });
+
+  it("keeps what arrived, newest first and unread", async () => {
+    vi.useFakeTimers({ now: new Date("2027-01-01T06:00:00Z"), toFake: ["Date"] });
+    await push("one");
+    await push("two");
+    vi.useRealTimers();
+    expect(await readNotices()).toEqual(
+      ["two", "one"].map((id) => ({
+        id,
+        title: `Title ${id}`,
+        body: "Body",
+        url: "/series",
+        at: Date.parse("2027-01-01T06:00:00Z"),
+        read: false,
+      })),
+    );
+  });
+
+  it("keeps the newest 20", async () => {
+    for (let n = 1; n <= 21; n++) await push(String(n));
+    const kept = await ids();
+    expect(kept).toHaveLength(20);
+    expect([kept[0], kept[19]]).toEqual(["21", "2"]);
+  });
+
+  it("lists a message sent again once", async () => {
+    await push("one");
+    await push("one", "Again");
+    expect((await readNotices()).map((notice) => notice.title)).toEqual(["Again"]);
+  });
+
+  it("keeps both of two that arrive together", async () => {
+    await Promise.all([push("one"), push("two")]);
+    expect(await ids()).toHaveLength(2);
+  });
+
+  it("leaves out a push it cannot read", async () => {
+    await worker.dispatch("push", {});
+    expect(await readNotices()).toEqual([]);
+  });
+
+  it("still shows the notification when it cannot be kept", async () => {
+    worker.caches.open.mockRejectedValueOnce(new Error("full"));
+    await expect(push("one")).rejects.toThrow("full");
+    expect(worker.scope.registration.showNotification).toHaveBeenCalled();
+  });
+
+  it("marks the one tapped as read", async () => {
+    await push("one");
+    await push("two");
+    await tap("one");
+    expect((await readNotices()).map((notice) => [notice.id, notice.read])).toEqual([
+      ["two", false],
+      ["one", true],
+    ]);
+  });
+
+  it("opens the page for one that is not listed", async () => {
+    await tap();
+    expect(worker.scope.clients.openWindow).toHaveBeenCalledWith(`${ORIGIN}/series`);
   });
 });
 

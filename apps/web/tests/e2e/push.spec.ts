@@ -49,6 +49,16 @@ test("a push shows a notification", async ({ page, context, browserName, baseURL
   await expect
     .poll(() => worker.evaluate(() => (self as unknown as { shown: unknown[] }).shown))
     .toEqual([MESSAGE]);
+
+  // Kept on the device, where the page can read it.
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const hit = await (await caches.open("notices-v1")).match("/notices.json");
+        return hit ? ((await hit.json()) as { id: string }[]).map((notice) => notice.id) : [];
+      }),
+    )
+    .toEqual([MESSAGE.tag]);
 });
 
 test("a replaced subscription reaches the API through our server", async ({ request }) => {
