@@ -21,6 +21,7 @@ import { isBibleEnabled } from "@/lib/bible/flag";
 import { isChatEnabled } from "@/lib/chat/flag";
 import { siteMetadata } from "@/lib/seo";
 import { THEME_COOKIE, parseTheme, themeColor } from "@/lib/theme";
+import { pushControl } from "@/lib/push/server-control";
 
 import "./globals.css";
 
@@ -86,7 +87,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             devotionalHref={bottomNav ? devotionalHref : undefined}
           />
         )}
-        <InstallHost />
+        <InstallHost push={pushControl()} />
         <Analytics />
         <SpeedInsights />
       </body>

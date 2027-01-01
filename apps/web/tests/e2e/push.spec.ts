@@ -202,6 +202,69 @@ test("with notifications switched off, nothing leads to the list", async ({ page
   await expect(page.getByTestId("mobile-menu").getByText("Notifications")).toHaveCount(0);
 });
 
+/** Says the site is running as an installed app, which a test browser cannot otherwise do. */
+async function installed(page: Page) {
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query) =>
+      query === "(display-mode: standalone)"
+        ? ({
+            matches: true,
+            media: query,
+            addEventListener: () => {},
+            removeEventListener: () => {},
+          } as unknown as MediaQueryList)
+        : real(query);
+  });
+}
+
+/** Opens a page and scrolls it, which is when the card may appear. */
+async function read(page: Page, url: string) {
+  await page.goto(url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.evaluate(() => window.scrollTo(0, 600));
+}
+
+test.describe("the prompt card", () => {
+  const CARD = { name: "Turn on notifications" };
+
+  test.beforeEach(async ({ page }) => fakePush(page));
+
+  test("invites the installed app to turn them on", async ({ page }) => {
+    await installed(page);
+    await read(page, `${ON}/`);
+    const card = page.getByRole("complementary", CARD);
+    await expect(card.getByText(QUESTION)).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include("aside").analyze();
+    expect(violations).toEqual([]);
+
+    await card.getByRole("button", { name: "Turn on notifications" }).click();
+    await expect(card).toBeHidden();
+  });
+
+  test("stays away after Not now", async ({ page }) => {
+    await installed(page);
+    await read(page, `${ON}/`);
+    const card = page.getByRole("complementary", CARD);
+    await card.getByRole("button", { name: "Not now" }).click();
+    await expect(card).toHaveCount(0);
+    await read(page, `${ON}/`);
+    // Nothing to wait for when it stays away: give it the time it took to appear.
+    await page.waitForTimeout(1000);
+    await expect(card).toHaveCount(0);
+  });
+
+  test("never appears in a browser tab, or while switched off", async ({ page }) => {
+    await read(page, `${ON}/`);
+    await page.waitForTimeout(1000);
+    await expect(page.getByRole("complementary", CARD)).toHaveCount(0);
+    await installed(page);
+    await read(page, "/");
+    await page.waitForTimeout(1000);
+    await expect(page.getByRole("complementary", CARD)).toHaveCount(0);
+  });
+});
+
 test.describe("turning notifications on", () => {
   test.beforeEach(async ({ page }) => fakePush(page));
 

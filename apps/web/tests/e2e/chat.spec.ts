@@ -445,9 +445,9 @@ test.describe("landing page JavaScript", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "measured once, in Chromium");
 
   // The landing page already ships about 157 KB gzipped (Next and React), above the old 100 KB
-  // target; ADR 0010 sets the budget at 165 KB. This ceiling enforces it and stops the chat adding to it:
+  // target; ADR 0010 sets the budget at 166 KB. This ceiling enforces it and stops the chat adding to it:
   // its panel is a separate chunk (see "the chat code loads only after the click").
-  const CEILING = 165 * 1024;
+  const CEILING = 166 * 1024;
 
   for (const [name, base] of [
     ["off", undefined],

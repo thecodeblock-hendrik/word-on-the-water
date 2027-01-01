@@ -25,4 +25,5 @@ export const push = {
   askDeleteAll: "Delete all notifications?",
   deleteWarning: "This removes them from this device.",
   keep: "Keep them",
+  notNow: "Not now",
 };

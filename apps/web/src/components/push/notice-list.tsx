@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { DeleteAll } from "@/components/push/delete-all";
 import { NoticeItem, textButton } from "@/components/push/notice-item";
-import { NotifyControl } from "@/components/push/notify-control";
+import { NotifyControl, type PushState } from "@/components/push/notify-control";
 import { push } from "@/content/push";
 import type { PushControl } from "@/lib/push/control";
 import {
@@ -19,7 +19,7 @@ import {
 /** The notifications this device received, then the on/off control. */
 export function NoticeList(control: PushControl) {
   const [notices, setNotices] = useState<Notice[]>();
-  const [on, setOn] = useState(false);
+  const [state, setState] = useState<PushState>();
 
   useEffect(() => {
     // A browser that will not keep a list (a private window) has nothing to show.
@@ -61,13 +61,13 @@ export function NoticeList(control: PushControl) {
         </>
       ) : (
         <p className="font-serif text-muted">
-          {on ? `${push.nothing} ${push.willShow}` : push.nothing}
+          {state === "on" ? `${push.nothing} ${push.willShow}` : push.nothing}
         </p>
       )}
       <NotifyControl
         {...control}
         source="notifications"
-        onState={setOn}
+        onState={setState}
         className="mt-6 border-t border-line pt-5"
       />
     </div>

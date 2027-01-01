@@ -35,7 +35,7 @@ Source: intent.md (2026-12-30)   Status: approved (changes of 2027-01-01 approve
 
 ### Prompt card, installed app only (added 2027-01-01)
 - R21: In the installed app, where notifications are supported and off, a card with the question, "Turn on notifications" and "Not now" appears above the bottom bar once the reader scrolls. It never appears in a browser tab, on a study session or `/notifications`, or while permission is blocked.
-- R22: "Not now" or closing the card keeps it away for 30 days on that device. Turning notifications on removes it. The permission prompt still appears only after a tap (R2).
+- R22: "Not now" or closing the card keeps it away for 7 days on that device. Turning notifications on removes it. The permission prompt still appears only after a tap (R2).
 
 ### Notifications page (added 2027-01-01)
 - R23: `/notifications` lists the notifications received on this device, newest first, each with its title, message and date, unread ones marked.
@@ -72,7 +72,7 @@ None.
 
 ## Decided for the 2027-01-01 changes (Hendrik)
 - The list holds what this device received, not everything we ever sent: no new server data, but someone who just turned notifications on starts with an empty list.
-- "Not now" lasts 30 days, not for ever.
+- "Not now" lasts 7 days (Hendrik, 2027-01-01).
 - The list keeps the newest 20.
 
 ## Areas of concern

@@ -33,8 +33,8 @@ describe("savePush", () => {
     });
   });
 
-  it("knows the notifications page as a place", async () => {
-    expect(await savePush(subscription, "notifications")).toBe(true);
+  it.each(["notifications", "card"] as const)("knows %s as a place", async (place) => {
+    expect(await savePush(subscription, place)).toBe(true);
   });
 
   it("says when the API refuses", async () => {

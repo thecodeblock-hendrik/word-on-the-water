@@ -1,6 +1,6 @@
 # 0010. Landing page JavaScript budget: 165 KB gzipped
 
-Status: accepted 2026-11-15. Replaces the "JS shipped on landing page < 100 KB gzipped" line in CLAUDE.md section 5.
+Status: accepted 2026-11-15, raised to 166 KB on 2027-01-01 (see the amendment below). Replaces the "JS shipped on landing page < 100 KB gzipped" line in CLAUDE.md section 5.
 
 ## Context
 The 100 KB budget was set before the stack was measured. On 2026-11-15 a production build was measured (Next.js 16.4.6, React 19.3.1, chat off): the landing page loads about 161 KB of JavaScript gzipped, counting every script a modern browser downloads and leaving out the `noModule` polyfill chunk (39 KB), which only legacy browsers fetch.
@@ -22,3 +22,6 @@ React and Next alone use about 115 to 120 KB, so 100 KB cannot be met without dr
 - The byte budget is realistic and still catches regressions. The scores and Core Web Vitals remain the real test; if they fail on a preview, trimming JavaScript (starting with the 20 KB chat code that runs on every page, and the unidentified 10 KB chunk) is the first lever.
 - Option not taken for now: trimming the chat so only the launcher button loads up front. It is a possible later saving of up to about 13 KB.
 - A change to Next or React that moves the total past 165 KB needs this ADR revisited, with a new measurement.
+
+## Amendment, 2027-01-01: 166 KB
+Web push (intent/004) put a dot on the menu button and a prompt card in the installed app. Before the card, the landing page measured 168,950 of 168,960 bytes, and the card's host does not fit in what was left. Hendrik chose to raise the ceiling by 1 KB, to **166 KB gzipped** (169,984 bytes), over looking for savings elsewhere or dropping the card. The user-facing budgets above do not change, and the rule that a further rise needs this record revisited still applies.

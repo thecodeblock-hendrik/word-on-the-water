@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button, buttonClasses } from "@/components/ui/button";
 import { push } from "@/content/push";
@@ -11,21 +11,31 @@ import type { PushControl } from "@/lib/push/control";
 /** Every copy of the control on a page hears when one of them changes the subscription. */
 const CHANGED = "push-changed";
 
-type State = "ios" | "blocked" | "off" | "on";
+export type PushState = "ios" | "blocked" | "off" | "on";
 
 type Props = PushControl & {
-  source: "thank_you" | "devotional" | "menu" | "notifications";
+  source: "thank_you" | "devotional" | "menu" | "notifications" | "card";
   className?: string;
-  /** Told whether notifications are on, once that is known and on every change. */
-  onState?: (on: boolean) => void;
+  /** Told how things stand, once that is known and on every change. */
+  onState?: (state?: PushState) => void;
+  /** Shown beside the button. */
+  aside?: ReactNode;
 };
 
 /**
  * The notification question and its one on/off button. Renders nothing until the browser has said
  * what it can do, and nothing where push is not supported.
  */
-export function NotifyControl({ publicKey, save, remove, source, className = "", onState }: Props) {
-  const [state, setState] = useState<State>();
+export function NotifyControl({
+  publicKey,
+  save,
+  remove,
+  source,
+  className = "",
+  onState,
+  aside,
+}: Props) {
+  const [state, setState] = useState<PushState>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   // Kept so the tap can subscribe at once: Safari only prompts straight from a tap.
@@ -50,7 +60,7 @@ export function NotifyControl({ publicKey, save, remove, source, className = "",
     return () => removeEventListener(CHANGED, read);
   }, []);
 
-  useEffect(() => onState?.(state === "on"), [state, onState]);
+  useEffect(() => onState?.(state), [state, onState]);
 
   /** False when the subscription could not be saved. */
   async function turnOn(pushManager: PushManager) {
@@ -107,9 +117,12 @@ export function NotifyControl({ publicKey, save, remove, source, className = "",
       <p role="status" className="font-semibold empty:hidden">
         {state === "on" && push.on}
       </p>
-      <Button variant={state === "on" ? "outline" : "primary"} busy={busy} onClick={toggle}>
-        {state === "on" ? push.turnOff : push.turnOn}
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant={state === "on" ? "outline" : "primary"} busy={busy} onClick={toggle}>
+          {state === "on" ? push.turnOff : push.turnOn}
+        </Button>
+        {aside}
+      </div>
       {failed && <p role="alert">{push.failed}</p>}
     </div>
   );

@@ -17,7 +17,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 12. `/notifications` page: list with unread marked, the two empty states, the on/off control, not found while the flag is off (R1, R23, R28). The API learned one more `source`, `notifications`
 - [x] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)
 - [x] 14. Menu row with the unread count, dot on the menu button, footer link for wide screens. Measure the landing page JavaScript; if over budget, stop for Hendrik's decision (R26). It fits by 10 bytes (168,950 of 168,960): the dot reads the list itself in `lib/push/unread.ts`
-- [ ] 15. Prompt card in the installed app only, after scrolling; "Not now" hides it for 30 days. Measure again (R2, R21, R22)
+- [x] 15. Prompt card in the installed app only, after scrolling; "Not now" hides it for 7 days (30 in the first draft; Hendrik changed it on 2027-01-01). Measure again (R2, R21, R22). Hendrik raised the landing page budget to 166 KB for it (ADR 0010); the API learned one more `source`, `card`
 - [ ] 16. Docs: privacy page says the list stays on the device (wording for Hendrik to approve), `privacy.md`, threat model, `web_push.md`, runbook (R20)
 
 ### Proof and release
@@ -34,7 +34,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 ## Files that change
 - `apps/api`: `models/`, `alembic/versions/`, `routers/`, `services/`, `schemas/`, `jobs/retention.py`, `vercel.json`
 - `apps/web`: `public/`, `src/app/` (`thank-you`, `notifications`, `privacy`), `src/components/`, `src/lib/`, `src/proxy.ts`, `scripts/push-send.mts`
-- Steps 10 to 16 change no database or settings; the only API change is the `notifications` source (step 12)
+- Steps 10 to 16 change no database or settings; the only API changes are the `notifications` and `card` sources (steps 12 and 15)
 - `packages/api-types`, `.env.example`, `scripts/` env setup, `docs/`
 
 ## Risks

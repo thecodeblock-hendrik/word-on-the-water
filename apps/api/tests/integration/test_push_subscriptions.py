@@ -187,7 +187,8 @@ def test_no_endpoint_or_key_is_logged() -> None:
         assert secret not in written
 
 
-def test_it_records_being_turned_on_from_the_notifications_page(client: TestClient) -> None:
-    response = client.post(URL, json=body(source="notifications"), headers=AUTH)
+@pytest.mark.parametrize("source", ["notifications", "card"])
+def test_it_records_where_it_was_turned_on(client: TestClient, source: str) -> None:
+    response = client.post(URL, json=body(source=source), headers=AUTH)
     assert response.status_code == 200
-    assert [row["source"] for row in rows()] == ["notifications"]
+    assert [row["source"] for row in rows()] == [source]

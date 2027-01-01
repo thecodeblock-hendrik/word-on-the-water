@@ -187,7 +187,7 @@ Layering rule for the API: `routers → services → models/db`. Routers handle 
 | LCP (mobile, 4G) | < 2.0 s |
 | CLS | < 0.05 |
 | INP | < 200 ms |
-| JS shipped on landing page | < 165 KB gzipped (ADR 0010; React and Next alone are about 120 KB) |
+| JS shipped on landing page | < 166 KB gzipped (ADR 0010; React and Next alone are about 120 KB) |
 | Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 95 / 100 / 100 / 100 |
 
 ### Accessibility

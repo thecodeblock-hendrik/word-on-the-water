@@ -21,8 +21,8 @@ const control = vi.hoisted(() => ({ on: false }));
 vi.mock("@/components/push/notify-control", async () => {
   const { useEffect } = await import("react");
   return {
-    NotifyControl: ({ onState }: { onState: (on: boolean) => void }) => {
-      useEffect(() => onState(control.on), [onState]);
+    NotifyControl: ({ onState }: { onState: (state: string) => void }) => {
+      useEffect(() => onState(control.on ? "on" : "off"), [onState]);
       return <p>the control</p>;
     },
   };

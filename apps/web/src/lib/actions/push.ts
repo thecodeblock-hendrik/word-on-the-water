@@ -6,7 +6,7 @@ import { z } from "zod";
 import { apiFetch } from "@/lib/api-client";
 import { removeSubscription, saveSubscription } from "@/lib/push/subscription";
 
-const places = z.enum(["thank_you", "devotional", "menu", "notifications"]);
+const places = z.enum(["thank_you", "devotional", "menu", "notifications", "card"]);
 
 /** Turns notifications on. A Server Action's arguments are checked, as anyone can send them. */
 export async function savePush(subscription: unknown, source: z.infer<typeof places>) {
