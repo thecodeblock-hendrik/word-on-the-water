@@ -27,7 +27,7 @@ const POSTAL = "PO Box 6055, Port Elizabeth, Eastern Cape 6001";
  * The public privacy policy, written from docs/privacy.md (keep the two in step). It says only what
  * is true today: the weekly email sign-up, and email you send us. The Bible cookies are listed only
  * while the Bible reader is switched on, and the ESV, the Ask the Word chat and the videos are
- * described only while they are, as is the Bible study. The videos wording carries what YouTube's developer policies (III.A) ask for.
+ * described only while they are, as are the Bible study and notifications. The videos wording carries what YouTube's developer policies (III.A) ask for.
  */
 export function privacyPolicy({
   bibleEnabled,
@@ -35,13 +35,20 @@ export function privacyPolicy({
   videosEnabled = false,
   esvEnabled = false,
   studiesEnabled = false,
+  pushEnabled = false,
 }: {
   bibleEnabled: boolean;
   chatEnabled?: boolean;
   videosEnabled?: boolean;
   esvEnabled?: boolean;
   studiesEnabled?: boolean;
+  pushEnabled?: boolean;
 }): PrivacyPolicy {
+  // Who gets data from us and also uses it for themselves.
+  const notOnlyForUs = [
+    ...(videosEnabled ? ["YouTube"] : []),
+    ...(pushEnabled ? ["your browser's push service"] : []),
+  ].join(" and ");
   return {
     title: "Privacy policy",
     description:
@@ -114,6 +121,14 @@ export function privacyPolicy({
                 {
                   term: "Your Bible study answers",
                   text: "What you write in a study is saved only on your device, in your browser's storage. It is never sent to us, so we cannot read it or get it back for you. You can copy it, or delete it from the study's page. Clearing your browser's data deletes it too, and a shared device shows it to whoever uses it next.",
+                },
+              ]
+            : []),
+          ...(pushEnabled
+            ? [
+                {
+                  term: "Notifications",
+                  text: "If you turn notifications on, we keep the address your browser gives us for reaching your device and the keys for encrypting what we send (the keys are stored encrypted), the kind of device, and when, where and which wording you agreed to. We keep no name or email address with it, and it is not linked to the weekly email. We type and send each notification by hand: the Friday reminder of the devotion or series, new features, and new reels and Instagram posts, no more than 10 in any 7 days. To stop, press Turn off notifications where you turned them on, which deletes these details, or block notifications for this site in your browser or phone settings. As they carry no name or email, we cannot find them from your email address.",
                 },
               ]
             : []),
@@ -202,6 +217,14 @@ export function privacyPolicy({
             term: "Hosting logs",
             text: "A short time, set by our host, Vercel.",
           },
+          ...(pushEnabled
+            ? [
+                {
+                  term: "Notification details",
+                  text: "Until you turn notifications off. We also delete them when your browser's push service says the address is gone, after 5 failed deliveries in a row, and after 90 days without a successful delivery.",
+                },
+              ]
+            : []),
           {
             term: "Backups",
             text: "Our database is backed up every night. Each backup is encrypted and deleted after 30 days, so anything you ask us to delete is gone from the backups within 30 days.",
@@ -216,8 +239,8 @@ export function privacyPolicy({
         id: "who-else",
         heading: "Who else handles your details",
         paragraphs: [
-          videosEnabled
-            ? "We use these services to run the site. They handle your details only for us, except YouTube, as noted below:"
+          notOnlyForUs
+            ? `We use these services to run the site. They handle your details only for us, except ${notOnlyForUs}, as noted below:`
             : "We use these services to run the site. They handle your details only for us:",
         ],
         items: [
@@ -243,6 +266,14 @@ export function privacyPolicy({
                 {
                   term: "YouTube (Google)",
                   text: "Plays our videos, only if you accept it and press play. Google uses the data it receives under its own privacy policy, not only for us.",
+                },
+              ]
+            : []),
+          ...(pushEnabled
+            ? [
+                {
+                  term: "Your browser's push service",
+                  text: "Only if you turn notifications on. It is run by the maker of your browser (Google, Mozilla, Apple or Microsoft) and delivers each notification. It sees the address for your device and when we send, but cannot read the message, which is encrypted.",
                 },
               ]
             : []),

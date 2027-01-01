@@ -27,6 +27,8 @@ Designed to comply with the **GDPR** and **POPIA** by default: collect the minim
 | Bible study answers (behind `STUDIES_ENABLED`, [ADR 0015](adr/0015-bible-study-on-device.md)) | Let a reader write and keep answers to study questions. They may show religious belief and personal matters | `localStorage` (`wotw-study-answers:<study>`) on the reader's device only, until they delete them or clear the browser; never in any request, log or error report (a browser test checks requests) | Not collected by us; strictly necessary for a feature the visitor asked for |
 | Bible study progress and choices (behind `STUDIES_ENABLED`) | Show finished sessions, carry on where the reader stopped, the chosen view, and the welcome until the study is started | Four first-party cookies, a year each: `study-progress-<study>` (session numbers), `study-place-<study>` (session number, section name and question number of an unfinished session, written by the browser and removed when that session is marked done), `study-view` (steps or one page) and `study-started` (Paddle out pressed or an answer written). They reach our server with page requests and are not stored there | Strictly necessary for features the visitor asked for |
 | Bible study device notes (behind `STUDIES_ENABLED`) | Keep the home screen advice away after Not now; lead back to a session after reading a chapter | `study-install-later` in `localStorage` (a time, ignored after 7 days); `wotw-study-return` in `sessionStorage` (a page path); never sent to us | Strictly necessary for a choice the visitor made |
+| Push subscription (behind `WEB_PUSH_ENABLED`): the push service address, its two keys, the kind of device, when, where and which wording was agreed to, failure count and last delivery | Send the notifications the visitor turned on | Neon, with the keys encrypted in the application (ADR 0006, its own key) and a hash of the address for lookup. No name, email or link to the newsletter | Consent: a button the visitor taps, then the browser's own permission prompt |
+| Notifications sent (title, text, path, counts) | Avoid sending twice, keep to 10 in 7 days, resume an interrupted send | Neon. No personal data | Not personal data |
 | Bot check result | Block automated submissions | Cloudflare Turnstile, loaded only when a visitor reaches or uses the sign-up form (not on every page view); Cloudflare receives the visitor's IP address and browser signals to judge the check | Legitimate interest in security |
 | Error reports | Fix faults | Sentry with the collection of personal data switched off and scrubbing before sending (web and API) | Legitimate interest; no personal data is sent |
 
@@ -45,6 +47,7 @@ Enforced by a daily retention job (`/cron/retention`, 03:30 UTC, step 1.7). Pray
 | Audit log | 1 year | Deleted |
 | Email outbox (the queue of emails to send: it holds the recipient's address) | Sent: 7 days. Failed: 30 days, so the cause can be looked at | Deleted |
 | Rate-limit keys | The limit window (minutes to one hour) | Expire in Redis |
+| Push subscriptions | Until turned off | Deleted at once on turning off or when the push service answers 404 or 410; by the job after 5 failures in a row or 90 days without a delivery |
 | Neon point-in-time recovery | At least 7 days on the paid plan | Rolls off |
 | Nightly database dumps (encrypted) | 30 days from upload | Deleted by the bucket's lifecycle rule |
 
@@ -60,6 +63,7 @@ Enforced by a daily retention job (`/cron/retention`, 03:30 UTC, step 1.7). Pray
 | Postmark | Notification and transactional email in transit | Provider's locations |
 | Cloudflare | Turnstile bot check; R2 storage of the nightly database dumps, encrypted before upload so Cloudflare cannot read them | Turnstile global; R2 bucket in Western Europe (WEUR) |
 | Sentry | Scrubbed error reports | Provider's locations |
+| The browser maker's push service (Google, Mozilla, Apple, Microsoft) | While `WEB_PUSH_ENABLED` is on, and only for a visitor who turns notifications on: the push address, the time, and a message it cannot read. The browser chooses the service; we have no agreement with it to sign | Provider's locations |
 | Google (YouTube) | While `VIDEOS_ENABLED` is on, and only for a visitor who presses Play: the video player. Google decides how it uses this data (it does not act for us, and there is no DPA to sign for the embedded player) | Provider's locations |
 | Squarespace | DNS, and forwarding of `hello@` and `prayer@` to the owner's own mailbox | Provider's locations |
 | Google (Gmail), the owner's own mailbox | Mail forwarded from `hello@` (and later `prayer@`), including consented prayer text. A personal Gmail has no signable DPA; accepted for launch because forwarding carries only mail people send us. Revisit (Google Workspace) before the prayer form is built | Provider's locations (confirmed 2026-11-18) |
@@ -94,6 +98,15 @@ The public policy describes the videos only while the flag is on. Its "Last upda
 | Say what is collected, that third parties may serve content including ads, and that cookies or similar may be used | In the same item |
 | Require users to agree to the privacy policy **before** they can use the features | Beside Play: "By playing, you agree to the YouTube Terms and our Privacy policy", with both links (decided 2026-11-28). There is no separate tick or button. Whether this is enough is part of the qualified check |
 | Keep the policy easy to reach at all times | Linked in the footer of every page with a footer, and beside Play |
+
+## Notifications (behind `WEB_PUSH_ENABLED`, feature 004, ADR 0011)
+
+Not yet released. The public policy describes them only while the flag is on; set `PRIVACY_UPDATED` to the release date when it is turned on.
+
+- **Withdraw:** "Turn off notifications" deletes the row at once. Blocking in the browser or phone leaves the row until the next send finds the address gone.
+- **Access and deletion:** a row holds no name or email, so a request by email cannot be matched to it. Turning notifications off is the way to delete it, and the policy says so.
+- **Also on the device:** the service worker keeps one page, `offline.html`, in the browser's cache for every visitor, with or without notifications. It holds no personal data and nothing is sent.
+- **To check by a qualified person:** that a subscription can show an interest in religion, and that the consent question is clear enough for that.
 
 ## Prayer crew (proposed 2026-11-22, not built, ADR 0012)
 

@@ -178,7 +178,7 @@ Layering rule for the API: `routers → services → models/db`. Routers handle 
   - Icons: 192 and 512 px PNG, a 96 px icon for the shortcut, a 512 px maskable icon (logo inside the safe zone), `app/icon.svg`, and `app/apple-icon.png` (180 px) for iOS, all rendered from the one master `src/app/icon.svg` by `pnpm make:icons` (rerun it and commit the PNGs when the logo changes).
   - `export const viewport` with `themeColor` per colour scheme (light and dark media queries) and `viewport-fit=cover`; `metadata.appleWebApp` for the iOS home-screen launch.
   - The manifest and the icons cannot follow the light and dark theme, so there is one navy pair for both; the browser bar colour on the page itself still follows the scheme through `viewport.themeColor`.
-  - Offline reading (service worker) is Phase 3 and Web Push is planned after the PWA ([web_push.md](web_push.md)); they share one service worker, so they are decided together. Neither is Phase 1.
+  - One service worker (`public/sw.js`) shows an offline page and Web Push notifications ([web_push.md](web_push.md)); offline reading is still Phase 3 and would go in the same file. Neither is Phase 1.
 
 ### Performance budgets (enforced in CI with Lighthouse CI on a mobile profile)
 
@@ -251,6 +251,8 @@ Phase 1 endpoints:
 | POST | `/v1/contact` | Submit a general message (202) |
 | various | `/v1/auth/*`, `/v1/crews/*`, `/v1/crew-prayers/*` | Prayer crew (proposed, ADR 0012, [prayer_crew_checklist.md](prayer_crew_checklist.md)): magic-link sign-in and sign-out, crews, invites, accept and decline, leave, prayer requests and per-person sharing. Session cookie required, default deny |
 | POST | `/v1/chat/messages` | Ask the Word (built, behind `CHAT_ENABLED`, step 1.10): answer a question or follow-up from the local knowledge base. Stateless (the body carries `last_entry_id` and `seen_entry_ids`), rate limited, replies are `answer`, `clarify`, `no_answer`, `crisis`, `smalltalk` or `rejected`. Plan in [chat.md](archive/chat.md) |
+| POST, DELETE | `/v1/push/subscriptions` | Turn Web Push on or off (behind `WEB_PUSH_ENABLED`, [web_push.md](web_push.md)): the push address is validated against an allow-list; DELETE always answers 204; rate limited |
+| POST | `/v1/push/broadcasts` | Send a notification typed by hand (a dry run unless `send`); `GET /cron/push-drain` finishes an interrupted send |
 
 Settings via `pydantic-settings`, failing fast at startup if required secrets are missing. Blank environment values count as unset.
 

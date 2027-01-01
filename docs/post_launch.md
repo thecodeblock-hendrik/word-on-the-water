@@ -89,7 +89,7 @@ Plan and compliance checks: [bible_feature.md](archive/bible_feature.md).
 
 ## 8. Installable app, push messages and the next phases
 
-- [ ] **Web Push for the weekly devotional** (planned after the PWA, decided 2026-11-16): design and steps W1 to W-last in [web_push.md](web_push.md) and [ADR 0011](adr/0011-web-push.md) (proposed; accepted when the W1 spike confirms the library). One notification a week, anonymous subscriptions, manual send for the first month. It shares one service worker with the offline decision.
+- [ ] **Web Push notifications** (feature 004, built, release pending): [intent/004-web-push/plan.md](../intent/004-web-push/plan.md), runbook [web_push.md](runbooks/web_push.md)
 - [ ] **Offline reading** (Phase 3, or with Web Push): a service worker serving recent devotionals and the last Bible chapters; a minimal offline fallback page.
 - [ ] **Smaller PWA items** ([PWA_checklist.md](archive/PWA_checklist.md), section 10): iOS launch screens, a wide desktop screenshot, an "Install" button on Android. Repeat the desktop install and iPhone checks on the live domain.
 - [ ] **Phase 2, devotionals and admin**: admin login (passkey or magic link plus a second factor), roles, the prayer request admin view with an audit log (for the public form only; crew requests have no admin view, ADR 0012; public accounts come earlier with the prayer crew), devotional authoring in a built-in admin, weekly email as Kit broadcasts from published devotionals, an RSS feed, search (PLAN.md Phase 2).
