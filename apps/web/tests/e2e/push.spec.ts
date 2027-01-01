@@ -115,6 +115,10 @@ test("with notifications switched off, there is no notifications page", async ({
 test("the notifications page lists what this device received", async ({ page }) => {
   await page.goto(`${ON}/notifications`);
   await expect(page.getByRole("heading", { level: 1, name: "Notifications" })).toBeVisible();
+  // Only the legal part of the footer: its columns of links would swamp a short page.
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "Privacy policy" })).toBeVisible();
+  await expect(footer.getByRole("heading", { name: "Read" })).toBeHidden();
   await expect(page.getByText("Nothing here yet.")).toBeVisible();
 
   await page.evaluate(async () => {

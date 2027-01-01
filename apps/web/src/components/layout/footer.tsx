@@ -11,7 +11,8 @@ import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 import { ESV_LIMITS, ESV_NOTICE, ESV_URL, formatReference } from "@/lib/scripture";
 
-// The study list and study home mark themselves `data-legal-footer` and keep only the legal text.
+// Pages that mark themselves `data-legal-footer` (the study list and home, notifications) keep only the
+// legal text.
 const legalOnlyHidden = "[body:has([data-legal-footer])_&]:hidden";
 
 const linkClass = "inline-flex min-h-11 items-center text-on-deep-muted hover:text-on-deep";

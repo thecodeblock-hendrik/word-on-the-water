@@ -113,6 +113,17 @@ describe("NotifyControl", () => {
     expect(await button("Not now")).toBeVisible();
   });
 
+  it("can leave the question out once they are on", async () => {
+    browser();
+    render(<NotifyControl publicKey="public" {...actions} source="notifications" quietWhenOn />);
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    await userEvent.click(await button("Turn on notifications"));
+    expect(await screen.findByText("Notifications are on.")).toBeVisible();
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    await userEvent.click(await button("Turn off notifications"));
+    expect(await screen.findByText(QUESTION)).toBeVisible();
+  });
+
   it("keeps two copies on one page in step", async () => {
     browser();
     render(

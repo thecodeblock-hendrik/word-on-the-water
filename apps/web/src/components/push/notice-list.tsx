@@ -67,6 +67,7 @@ export function NoticeList(control: PushControl) {
       <NotifyControl
         {...control}
         source="notifications"
+        quietWhenOn
         onState={setState}
         className="mt-6 border-t border-line pt-5"
       />

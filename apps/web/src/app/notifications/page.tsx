@@ -15,7 +15,10 @@ export default function Notifications() {
   const control = pushControl();
   if (!control) notFound();
   return (
-    <section className="mx-auto max-w-[680px] py-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
+    <section
+      data-legal-footer
+      className="mx-auto max-w-[680px] py-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
+    >
       <h1 className="font-display text-[clamp(2.2rem,7vw,3.4rem)] font-semibold uppercase leading-[1.05] tracking-[.03em]">
         {push.page}
       </h1>

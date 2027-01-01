@@ -18,6 +18,8 @@ type Props = PushControl & {
   className?: string;
   /** Told how things stand, once that is known and on every change. */
   onState?: (state?: PushState) => void;
+  /** Leave the question out once they are on. */
+  quietWhenOn?: boolean;
   /** Shown beside the button. */
   aside?: ReactNode;
 };
@@ -34,6 +36,7 @@ export function NotifyControl({
   className = "",
   onState,
   aside,
+  quietWhenOn,
 }: Props) {
   const [state, setState] = useState<PushState>();
   const [busy, setBusy] = useState(false);
@@ -113,7 +116,7 @@ export function NotifyControl({
   }
   return (
     <div className={`grid justify-items-start gap-3 font-ui text-[15px] ${className}`}>
-      <p className="max-w-[46ch]">{push.question}</p>
+      {!(quietWhenOn && state === "on") && <p className="max-w-[46ch]">{push.question}</p>}
       <p role="status" className="font-semibold empty:hidden">
         {state === "on" && push.on}
       </p>
