@@ -24,13 +24,13 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 17. The service worker sets the icon's number when a notification arrives or is tapped, and the page when the list changes or is opened (`setAppBadge`, only where it exists). Measure the landing page JavaScript; if over budget, stop for Hendrik's decision. Docs (R29)
 
 ### Proof and release
-- [ ] 18. All checks and the full browser suite, push, then by hand on the preview (an earlier build passed desktop Chrome on 2027-01-01; all are repeated):
-  - [ ] Desktop Chrome: turn on, receive, click, list
-  - [ ] Desktop Firefox
-  - [ ] Desktop Safari
-  - [ ] Android, in the browser and installed (card)
-  - [ ] Icon count on the installed iPhone app (passed 2027-01-01) and installed desktop app
-  - [ ] iPhone in Safari: instructions and "Show me how"
+- [x] 18. All checks and the full browser suite, push, then by hand on the preview (all checked by Hendrik, 2027-01-01):
+  - [x] Desktop Chrome: turn on, receive, click, list
+  - [x] Desktop Firefox
+  - [x] Desktop Safari
+  - [x] Android, in the browser and installed (card)
+  - [x] Icon count on the installed iPhone app and installed desktop app
+  - [x] iPhone in Safari: instructions and "Show me how"
   - [x] iPhone installed: card, receive, tap, list, delete
 - [ ] 19. Pull request, every check green, squash merge
 - [ ] 20. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone
