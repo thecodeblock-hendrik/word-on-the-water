@@ -150,8 +150,8 @@ describe("the videos in the policy", () => {
     expect(text).toContain("Hosts the site and our reels");
   });
 
-  it("is dated 30 December 2026", () => {
-    expect(PRIVACY_UPDATED).toBe("2026-12-30");
+  it("is dated 1 January 2027", () => {
+    expect(PRIVACY_UPDATED).toBe("2027-01-01");
   });
 
   it("changes nothing in the text while videos are off", () => {

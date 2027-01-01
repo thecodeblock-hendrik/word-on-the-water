@@ -32,7 +32,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
   - [x] Icon count on the installed iPhone app and installed desktop app
   - [x] iPhone in Safari: instructions and "Show me how"
   - [x] iPhone installed: card, receive, tap, list, delete
-- [ ] 19. Pull request, every check green, squash merge
+- [x] 19. Pull request, every check green, squash merge (#236, 2027-01-01)
 - [ ] 20. Hendrik: add Production keys, apply the migration, set `PRIVACY_UPDATED`, promote, turn on `WEB_PUSH_ENABLED`, send a test to your own phone
 
 ## Files that change
