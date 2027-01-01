@@ -17,4 +17,12 @@ export const push = {
   nothing: "Nothing here yet.",
   willShow: "New notifications will show here.",
   unread: "Unread",
+  markRead: "Mark as read",
+  markUnread: "Mark as unread",
+  markAll: "Mark all as read",
+  delete: "Delete",
+  deleteAll: "Delete all",
+  askDeleteAll: "Delete all notifications?",
+  deleteWarning: "This removes them from this device.",
+  keep: "Keep them",
 };

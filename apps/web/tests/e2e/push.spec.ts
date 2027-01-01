@@ -140,6 +140,31 @@ test("the notifications page lists what this device received", async ({ page }) 
   await expect(items.last()).not.toContainText("Unread");
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+
+  const main = page.getByRole("main");
+  await items.first().getByRole("button", { name: "Mark as read" }).click();
+  await expect(items.first()).not.toContainText("Unread");
+  await items.last().getByRole("button", { name: "Delete" }).click();
+  await expect(items).toHaveCount(1);
+  await page.reload();
+  await expect(items).toHaveCount(1);
+  await expect(items.first()).not.toContainText("Unread");
+
+  await items.first().getByRole("button", { name: "Mark as unread" }).click();
+  await items
+    .first()
+    .getByRole("link", { name: /A new reel is up/ })
+    .click();
+  await expect(page).toHaveURL(/\/series$/);
+  await page.goBack();
+  await expect(items.first()).not.toContainText("Unread");
+
+  await main.getByRole("button", { name: "Delete all" }).click();
+  const dialog = page.getByRole("alertdialog");
+  const open = await new AxeBuilder({ page }).include('[role="alertdialog"]').analyze();
+  expect(open.violations).toEqual([]);
+  await dialog.getByRole("button", { name: "Delete all" }).click();
+  await expect(page.getByText("Nothing here yet.")).toBeVisible();
 });
 
 test.describe("turning notifications on", () => {

@@ -1,12 +1,21 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { NoticeList } from "@/components/push/notice-list";
 import type { Notice } from "@/lib/push/notices";
 
-const readNotices = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/push/notices", () => ({ readNotices }));
+const store = vi.hoisted(() => ({
+  readNotices: vi.fn(),
+  markNotice: vi.fn(),
+  markAllRead: vi.fn(),
+  deleteNotice: vi.fn(),
+  deleteAll: vi.fn(),
+  pathOf: () => "/series",
+}));
+vi.mock("@/lib/push/notices", () => store);
+const { readNotices } = store;
 
 const control = vi.hoisted(() => ({ on: false }));
 vi.mock("@/components/push/notify-control", async () => {
@@ -72,6 +81,66 @@ describe("NoticeList", () => {
   it("is empty where the browser will not keep a list", async () => {
     readNotices.mockRejectedValue(new Error("SecurityError"));
     list();
+    expect(await screen.findByText("Nothing here yet.")).toBeVisible();
+  });
+});
+
+describe("managing the list", () => {
+  const button = (name: string) => screen.findByRole("button", { name });
+
+  beforeEach(() => {
+    readNotices.mockResolvedValue([notice("one")]);
+  });
+
+  it("links each to its page, and marks it read on the way", async () => {
+    store.markNotice.mockResolvedValue([notice("one", true)]);
+    list();
+    const link = await screen.findByRole("link", { name: /Title one/ });
+    expect(link).toHaveAttribute("href", "/series");
+    await userEvent.click(link);
+    expect(store.markNotice).toHaveBeenCalledWith("one", true);
+  });
+
+  it("marks one read and unread", async () => {
+    store.markNotice
+      .mockResolvedValueOnce([notice("one", true)])
+      .mockResolvedValueOnce([notice("one")]);
+    list();
+    await userEvent.click(await button("Mark as read"));
+    expect(store.markNotice).toHaveBeenLastCalledWith("one", true);
+    await userEvent.click(await button("Mark as unread"));
+    expect(store.markNotice).toHaveBeenLastCalledWith("one", false);
+    expect(await button("Mark as read")).toBeVisible();
+  });
+
+  it("marks them all read", async () => {
+    store.markAllRead.mockResolvedValue([notice("one", true)]);
+    list();
+    await userEvent.click(await button("Mark all as read"));
+    expect(await button("Mark as unread")).toBeVisible();
+  });
+
+  it("deletes one", async () => {
+    store.deleteNotice.mockResolvedValue([]);
+    list();
+    await userEvent.click(await button("Delete"));
+    expect(store.deleteNotice).toHaveBeenCalledWith("one");
+    expect(await screen.findByText("Nothing here yet.")).toBeVisible();
+  });
+
+  it("asks before deleting them all", async () => {
+    store.deleteAll.mockResolvedValue([]);
+    list();
+    await userEvent.click(await button("Delete all"));
+    const dialog = screen.getByRole("alertdialog", { name: "Delete all notifications?" });
+    await userEvent.click(within(dialog).getByRole("button", { name: "Keep them" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(store.deleteAll).not.toHaveBeenCalled();
+
+    await userEvent.click(await button("Delete all"));
+    await userEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete all" }),
+    );
     expect(await screen.findByText("Nothing here yet.")).toBeVisible();
   });
 });

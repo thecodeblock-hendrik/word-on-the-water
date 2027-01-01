@@ -15,7 +15,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 10. Question above the buttons on `/thank-you`; "Show me how" link to `/install` on iPhone and iPad (R1, R3)
 - [x] 11. Device store: the service worker saves each notification on the device (cache storage, which the page can read too), keeps the newest 20, and a tap on it marks it read (R23, R25, R27)
 - [x] 12. `/notifications` page: list with unread marked, the two empty states, the on/off control, not found while the flag is off (R1, R23, R28). The API learned one more `source`, `notifications`
-- [ ] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)
+- [x] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)
 - [ ] 14. Menu row with the unread count, dot on the menu button, footer link for wide screens. Measure the landing page JavaScript; if over budget, stop for Hendrik's decision (R26)
 - [ ] 15. Prompt card in the installed app only, after scrolling; "Not now" hides it for 30 days. Measure again (R2, R21, R22)
 - [ ] 16. Docs: privacy page says the list stays on the device (wording for Hendrik to approve), `privacy.md`, threat model, `web_push.md`, runbook (R20)
