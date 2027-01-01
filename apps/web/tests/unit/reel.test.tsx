@@ -9,7 +9,12 @@ import type { Devotional } from "@/lib/devotionals/parse";
 afterEach(cleanup);
 
 const { devotionals, series } = loadContent();
-const devotional = devotionals.find((d) => d.slug === "wind-and-sea-01-who-then-is-this")!;
+const published = devotionals.find((d) => d.slug === "wind-and-sea-01-who-then-is-this")!;
+// Each case adds the reel it needs, so the week's own one is left out.
+const devotional = {
+  ...published,
+  meta: { ...published.meta, reelVideo: undefined, reelPoster: undefined, reelWords: undefined },
+};
 const windAndSea = series.find((s) => s.slug === "wind-and-sea")!;
 const show = (d: Devotional) => render(<Reel devotional={d} series={windAndSea} />);
 const watch = () => screen.getByRole("link", { name: "Watch on Instagram" });
