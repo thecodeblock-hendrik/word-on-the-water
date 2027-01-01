@@ -11,6 +11,7 @@ Notifications typed and sent by hand (feature 004, [ADR 0011](../adr/0011-web-pu
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | `wotw-web` | Its public half |
 | `PUSH_ENCRYPTION_KEY`, `PUSH_ENCRYPTION_KEY_ID` | `wotw-api`, the key Sensitive | Encrypts the stored subscription keys. The id is a short name such as `prod-1` |
 | `LIVE_SERVICE_TOKEN` | the owner's root `.env` only | The production API's `SERVICE_TOKEN`, for `--live` |
+| `LIVE_API_BYPASS_SECRET` | the owner's root `.env` only | For `--live`: the `wotw-api` project's automation bypass secret (Settings, Deployment Protection), the same value `wotw-web` holds as `API_BYPASS_SECRET` |
 
 Preview and Production each get their own keys.
 

@@ -47,6 +47,8 @@ describe("pushTarget", () => {
     API_BASE_URL: "http://localhost:8000/",
     SERVICE_TOKEN: "local",
     LIVE_SERVICE_TOKEN: "live",
+    API_BYPASS_SECRET: "preview-bypass",
+    LIVE_API_BYPASS_SECRET: "live-bypass",
   };
 
   it("is the local API by default and the production one with --live", () => {
@@ -66,6 +68,15 @@ describe("pushTarget", () => {
     const local = { ...env, SITE_URL: "http://localhost:3005/" };
     expect(pushTarget(local, false).siteUrl).toBe("http://localhost:3005");
     expect(pushTarget(local, true).siteUrl).toBe("https://wordonthewater.net");
+  });
+
+  // The production API is behind Vercel's login wall, which only its bypass secret passes.
+  it("passes the production API's protection with its own secret", () => {
+    expect(pushTarget(env, true).bypass).toBe("live-bypass");
+    expect(pushTarget(env, false).bypass).toBe("preview-bypass");
+    expect(() => pushTarget({ LIVE_SERVICE_TOKEN: "live" }, true)).toThrow(
+      "LIVE_API_BYPASS_SECRET",
+    );
   });
 
   it("names the missing setting", () => {

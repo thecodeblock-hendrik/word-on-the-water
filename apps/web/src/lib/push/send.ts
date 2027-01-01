@@ -45,7 +45,7 @@ export function pushTarget(env: Env, live: boolean): PushTarget {
     apiUrl: apiUrl.replace(/\/+$/, ""),
     siteUrl: siteUrl.replace(/\/+$/, ""),
     token: need(live ? "LIVE_SERVICE_TOKEN" : "SERVICE_TOKEN"),
-    bypass: live ? undefined : env.API_BYPASS_SECRET,
+    bypass: live ? need("LIVE_API_BYPASS_SECRET") : env.API_BYPASS_SECRET,
   };
 }
 
