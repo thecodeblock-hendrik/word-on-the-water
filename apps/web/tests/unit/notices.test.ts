@@ -12,6 +12,8 @@ import {
 
 const notice = (id: string): Notice => ({ id, title: id, body: "", at: 0, read: false });
 
+const announce = vi.fn();
+
 beforeEach(async () => {
   const stored = new Map<string, string>([
     ["/notices.json", JSON.stringify([notice("two"), notice("one")])],
@@ -27,6 +29,7 @@ beforeEach(async () => {
     locks: { request: (_: string, task: () => unknown) => (last = last.then(task, task)) },
   });
   vi.stubGlobal("location", { origin: "https://site.test" });
+  vi.stubGlobal("dispatchEvent", announce);
 });
 
 const state = async () => (await readNotices()).map(({ id, read }) => [id, read]);
@@ -52,6 +55,12 @@ describe("changing the list", () => {
   it("deletes one", async () => {
     await deleteNotice("two");
     expect(await state()).toEqual([["one", false]]);
+  });
+
+  it("says so, for the menu's dot", async () => {
+    announce.mockClear();
+    await markAllRead();
+    expect(announce).toHaveBeenCalledWith(expect.objectContaining({ type: "notices-changed" }));
   });
 
   it("deletes them all", async () => {

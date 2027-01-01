@@ -10,6 +10,8 @@ export type Notice = {
 // Written by public/sw.js, which must use the same names. Nothing here is sent to us.
 const CACHE = "notices-v1";
 const KEY = "/notices.json";
+/** Announced when the page edits the list. */
+export const CHANGED = "notices-changed";
 
 /** The notifications this device received, newest first. */
 export async function readNotices(): Promise<Notice[]> {
@@ -22,6 +24,7 @@ async function change(edit: (notices: Notice[]) => Notice[]): Promise<Notice[]> 
   return navigator.locks.request(CACHE, async () => {
     const notices = edit(await readNotices());
     await (await caches.open(CACHE)).put(KEY, new Response(JSON.stringify(notices)));
+    dispatchEvent(new Event(CHANGED));
     return notices;
   });
 }

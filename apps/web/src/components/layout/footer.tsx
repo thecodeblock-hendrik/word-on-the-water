@@ -4,7 +4,9 @@ import { NavLink } from "@/components/layout/nav-link";
 import { Logo } from "@/components/logo";
 import { CookieSettings } from "@/components/videos/cookie-settings";
 import { footer, hero } from "@/content/landing";
+import { push } from "@/content/push";
 import { isBibleEnabled } from "@/lib/bible/flag";
+import { pushPublicKey } from "@/lib/push/flag";
 import { isStudiesEnabled } from "@/lib/studies/flag";
 import { isVideosEnabled } from "@/lib/videos/flag";
 import { ESV_LIMITS, ESV_NOTICE, ESV_URL, formatReference } from "@/lib/scripture";
@@ -35,15 +37,23 @@ function withBible(group: FooterGroup): FooterGroup {
   };
 }
 
+/** The list of notifications ends the Read group: the way to it on a screen with no menu. */
+function withNotifications(group: FooterGroup): FooterGroup {
+  if (group.title !== "Read") return group;
+  const link = { label: push.page, href: "/notifications", prefetch: false };
+  return { ...group, links: [...group.links, link] };
+}
+
 export function Footer({ year = new Date().getFullYear(), privacyHref = "/privacy" }: Props) {
   const follow = [
     ...footer.social.flatMap((s) => (s.href ? [{ label: s.label, href: s.href }] : [])),
     footer.email,
   ];
   const studies = isStudiesEnabled();
-  const [read, ...rest] = footer.groups.map((group) =>
-    isBibleEnabled() ? withBible(group) : group,
-  );
+  const notices = Boolean(pushPublicKey());
+  const [read, ...rest] = footer.groups
+    .map((group) => (isBibleEnabled() ? withBible(group) : group))
+    .map((group) => (notices ? withNotifications(group) : group));
   const groups: FooterGroup[] = [
     read,
     ...(studies ? [footer.study] : []),

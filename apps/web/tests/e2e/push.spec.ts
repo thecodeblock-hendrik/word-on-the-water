@@ -167,6 +167,41 @@ test("the notifications page lists what this device received", async ({ page }) 
   await expect(page.getByText("Nothing here yet.")).toBeVisible();
 });
 
+test("the menu, or the footer on a wide screen, leads to the list", async ({ page, viewport }) => {
+  await page.goto(`${ON}/notifications`);
+  await page.evaluate(async () => {
+    const notice = { id: "one", title: "New", body: "", at: 0, read: false };
+    const cache = await caches.open("notices-v1");
+    await cache.put("/notices.json", new Response(JSON.stringify([notice])));
+  });
+  await page.goto(`${ON}/`);
+
+  if (viewport!.width >= 1024) {
+    const footer = page.getByRole("contentinfo");
+    await footer.getByRole("link", { name: "Notifications" }).click();
+    await expect(page).toHaveURL(/\/notifications$/);
+    return;
+  }
+  const button = page.getByRole("button", { name: "Menu" });
+  const dot = button.getByTestId("unread-dot");
+  await expect(dot).toBeVisible();
+  await button.click();
+  const menu = page.getByTestId("mobile-menu");
+  await menu.getByRole("link", { name: "Notifications 1 unread" }).click();
+  await expect(page).toHaveURL(/\/notifications$/);
+  await expect(menu).toBeHidden();
+  await page.getByRole("button", { name: "Mark all as read" }).click();
+  await expect(dot).toBeHidden();
+});
+
+test("with notifications switched off, nothing leads to the list", async ({ page, viewport }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="/notifications"]')).toHaveCount(0);
+  if (viewport!.width >= 1024) return;
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByTestId("mobile-menu").getByText("Notifications")).toHaveCount(0);
+});
+
 test.describe("turning notifications on", () => {
   test.beforeEach(async ({ page }) => fakePush(page));
 
