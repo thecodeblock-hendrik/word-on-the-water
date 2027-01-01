@@ -47,9 +47,10 @@ updates:
         versions: ["1.65.x"]
       # radix-ui 1.9.x adds about 2.3 KB gzipped to the landing page (measured 2026-12-26: 168,608
       # bytes with 1.8.4, 170,875 with 1.9.1) and the budget leaves 346 bytes (ADR 0010, the
-      # "landing page JavaScript" e2e test). Held at 1.8.4; revisit when the budget or Radix changes.
+      # "landing page JavaScript" e2e test). 1.10.1 adds about 4.9 KB (2027-01-01: 168,689 with
+      # 1.8.4, 173,601 with 1.10.1). Held at 1.8.4; revisit when the budget or Radix changes.
       - dependency-name: "radix-ui"
-        versions: ["1.9.x"]
+        versions: ["1.9.x", "1.10.x"]
 
   - package-ecosystem: docker-compose
     directory: /
