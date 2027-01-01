@@ -12,6 +12,15 @@ conditions:
   - text: "^35^On that day, when evening had come, he said to them, “Let us go across to the other side.” ^36^And leaving the crowd, they took him with them in the boat, just as he was. And other boats were with him. ^37^And a great windstorm arose, and the waves were breaking into the boat, so that the boat was already filling. ^38^But he was in the stern, asleep on the cushion. And they woke him and said to him, “Teacher, do you not care that we are perishing?” ^39^And he awoke and rebuked the wind and said to the sea, “Peace! Be still!” And the wind ceased, and there was a great calm. ^40^He said to them, “Why are you so afraid? Have you still no faith?” ^41^And they were filled with great fear and said to one another, “Who then is this, that even the wind and the sea obey him?”"
     ref: "Mark 4:35–41 (ESV)"
 reportConditions: Big swell, storm warning
+reelVideo: https://zy3sifqxdzsnerx1.public.blob.vercel-storage.com/who-then-is-this-reel-web.mp4
+reelPoster: reel-poster.jpg
+reelWords: >-
+  Huge waves crash. A wooden fishing boat sits in the surf, in black and white. The sea turns
+  calm, and the sun breaks through dark clouds. Wave after wave. Nowhere to go. One question
+  takes over: Am I going to be okay? The disciples asked it in a boat. He spoke. The sea went
+  still. The storm scared them. Jesus scared them more. "Who then is this, that even the wind
+  and the sea obey him?" Mark 4:41 (ESV). Who's in your boat? Word on the Water.
+  @word.onthewater
 keyVerse:
   text: "Who then is this, that even the wind and the sea obey him?"
   ref: "Mark 4:41 (ESV)"
