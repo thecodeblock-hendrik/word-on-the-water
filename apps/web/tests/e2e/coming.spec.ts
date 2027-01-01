@@ -23,6 +23,8 @@ async function choosesAWeek(page: Page) {
 }
 
 test("choosing a week changes the report and leaves the switcher where it is", async ({ page }) => {
+  // A smooth scroll to #coming still under way would carry on past where this test scrolls.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#coming");
   const label = page.locator("label[for=week-1]");
   // Where a reader first meets the switcher: low on the screen, above the bottom bar.
