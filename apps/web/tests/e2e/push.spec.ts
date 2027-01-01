@@ -14,6 +14,8 @@ test.use({
     provide(browserName === "chromium" ? "chromium" : undefined),
 });
 
+// The browser's own list of notifications is not checked: on macOS it drops some a moment after
+// accepting them. What our worker asks for, and that the browser accepts it, is.
 test("a push shows a notification", async ({ page, context, browserName, baseURL }) => {
   test.skip(browserName !== "chromium", "pushes can only be delivered by hand in Chromium");
   await context.grantPermissions(["notifications"]);
@@ -26,6 +28,17 @@ test("a push shows a notification", async ({ page, context, browserName, baseURL
   await devtools.send("ServiceWorker.enable");
   await page.goto("/");
   await page.evaluate(() => navigator.serviceWorker.ready);
+  const [worker] = context.serviceWorkers();
+  await worker.evaluate(() => {
+    const scope = self as unknown as { shown: unknown[]; registration: ServiceWorkerRegistration };
+    const show = scope.registration.showNotification.bind(scope.registration);
+    scope.shown = [];
+    scope.registration.showNotification = async (title, options) => {
+      await show(title, options);
+      const { body, tag, data } = options!;
+      scope.shown.push({ title, body, tag, url: data.url });
+    };
+  });
 
   await devtools.send("ServiceWorker.deliverPushMessage", {
     origin: baseURL!,
@@ -34,13 +47,7 @@ test("a push shows a notification", async ({ page, context, browserName, baseURL
   });
 
   await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const worker = await navigator.serviceWorker.ready;
-        const shown = await worker.getNotifications();
-        return shown.map((n) => ({ title: n.title, body: n.body, url: n.data.url, tag: n.tag }));
-      }),
-    )
+    .poll(() => worker.evaluate(() => (self as unknown as { shown: unknown[] }).shown))
     .toEqual([MESSAGE]);
 });
 
