@@ -21,7 +21,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 16. Docs: privacy page says the list stays on the device (wording approved 2027-01-01), `privacy.md`, threat model, `web_push.md`, runbook (R20)
 
 ### Count on the app icon (approved 2027-01-01; mockup: `docs/design/004-web-push/icon-count.png`)
-- [ ] 17. The service worker sets the icon's number when a notification arrives or is tapped, and the page when the list changes or is opened (`setAppBadge`, only where it exists). Measure the landing page JavaScript; if over budget, stop for Hendrik's decision. Docs (R29)
+- [x] 17. The service worker sets the icon's number when a notification arrives or is tapped, and the page when the list changes or is opened (`setAppBadge`, only where it exists). Measure the landing page JavaScript; if over budget, stop for Hendrik's decision. Docs (R29)
 
 ### Proof and release
 - [ ] 18. All checks and the full browser suite, push, then by hand on the preview (an earlier build passed desktop Chrome on 2027-01-01; all are repeated):

@@ -31,6 +31,22 @@ describe("watchUnread", () => {
     stop();
   });
 
+  it("puts the number unread on the app icon, where the device has one", async () => {
+    const setAppBadge = vi.fn(async () => {});
+    Object.assign(navigator, { setAppBadge });
+    match.mockImplementation(
+      async () => new Response(JSON.stringify([{ read: false }, { read: true }, { read: false }])),
+    );
+    const stop = watchUnread();
+    await vi.waitFor(() => expect(setAppBadge).toHaveBeenLastCalledWith(2));
+
+    holds(true);
+    dispatchEvent(new Event("notices-changed"));
+    await vi.waitFor(() => expect(setAppBadge).toHaveBeenLastCalledWith(0));
+    stop();
+    Reflect.deleteProperty(navigator, "setAppBadge");
+  });
+
   it("marks nothing before anything has arrived", async () => {
     match.mockResolvedValue(undefined);
     watchUnread()();

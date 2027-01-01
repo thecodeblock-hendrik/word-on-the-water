@@ -30,9 +30,15 @@ test("a push shows a notification", async ({ page, context, browserName, baseURL
   await page.evaluate(() => navigator.serviceWorker.ready);
   const [worker] = context.serviceWorkers();
   await worker.evaluate(() => {
-    const scope = self as unknown as { shown: unknown[]; registration: ServiceWorkerRegistration };
+    const scope = self as unknown as {
+      shown: unknown[];
+      badges: number[];
+      registration: ServiceWorkerRegistration;
+    };
     const show = scope.registration.showNotification.bind(scope.registration);
     scope.shown = [];
+    scope.badges = [];
+    self.navigator.setAppBadge = async (count) => void scope.badges.push(count!);
     scope.registration.showNotification = async (title, options) => {
       await show(title, options);
       const { body, tag, data } = options!;
@@ -49,6 +55,11 @@ test("a push shows a notification", async ({ page, context, browserName, baseURL
   await expect
     .poll(() => worker.evaluate(() => (self as unknown as { shown: unknown[] }).shown))
     .toEqual([MESSAGE]);
+
+  // The app icon's number, which only the device can draw.
+  await expect
+    .poll(() => worker.evaluate(() => (self as unknown as { badges: number[] }).badges))
+    .toEqual([1]);
 
   // Kept on the device, where the page can read it.
   await expect
@@ -112,6 +123,13 @@ test("with notifications switched off, there is no notifications page", async ({
   expect((await page.goto("/notifications"))!.status()).toBe(404);
 });
 
+/**
+ * Waits for the worker to be installed before a test writes the list: WebKit can lose what was saved
+ * when the page is left while it is still installing. A real list only exists once it is installed.
+ */
+const workerReady = (page: Page) =>
+  page.evaluate(() => navigator.serviceWorker.ready.then(() => {}));
+
 test("the notifications page lists what this device received", async ({ page }) => {
   await page.goto(`${ON}/notifications`);
   await expect(page.getByRole("heading", { level: 1, name: "Notifications" })).toBeVisible();
@@ -121,6 +139,7 @@ test("the notifications page lists what this device received", async ({ page }) 
   await expect(footer.getByRole("heading", { name: "Read" })).toBeHidden();
   await expect(page.getByText("Nothing here yet.")).toBeVisible();
 
+  await workerReady(page);
   await page.evaluate(async () => {
     const notice = (id: string, title: string, read: boolean) => ({
       id,
@@ -173,6 +192,7 @@ test("the notifications page lists what this device received", async ({ page }) 
 
 test("the menu, or the footer on a wide screen, leads to the list", async ({ page, viewport }) => {
   await page.goto(`${ON}/notifications`);
+  await workerReady(page);
   await page.evaluate(async () => {
     const notice = { id: "one", title: "New", body: "", at: 0, read: false };
     const cache = await caches.open("notices-v1");

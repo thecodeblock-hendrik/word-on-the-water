@@ -33,7 +33,7 @@ function startWorker() {
   const caches = fakeCaches();
   vi.stubGlobal("caches", caches);
   const scope = {
-    navigator: { locks: fakeLocks() },
+    navigator: { locks: fakeLocks(), setAppBadge: vi.fn(async () => {}) as unknown },
     location: { origin: ORIGIN },
     addEventListener: (name: string, listener: (event: unknown) => void) =>
       listeners.set(name, listener),
@@ -197,6 +197,35 @@ describe("the list of notifications", () => {
   it("opens the page for one that is not listed", async () => {
     await tap();
     expect(worker.scope.clients.openWindow).toHaveBeenCalledWith(`${ORIGIN}/series`);
+  });
+});
+
+describe("the number on the app icon", () => {
+  const push = (tag: string) => {
+    const message = { title: "Title", body: "Body", url: "/series", tag };
+    return worker.dispatch("push", { data: { json: () => message } });
+  };
+  const badge = () => worker.scope.navigator.setAppBadge as ReturnType<typeof vi.fn>;
+
+  it("counts the unread as they arrive, and drops one that is tapped", async () => {
+    await push("one");
+    await push("two");
+    expect(badge()).toHaveBeenLastCalledWith(2);
+    await worker.dispatch("notificationclick", {
+      notification: { close: vi.fn(), data: { url: "/series", id: "one" } },
+    });
+    expect(badge()).toHaveBeenLastCalledWith(1);
+  });
+
+  it("is left alone where a device cannot show one", async () => {
+    worker.scope.navigator.setAppBadge = undefined;
+    await push("one");
+    expect(await readNotices()).toHaveLength(1);
+  });
+
+  it("does not fail the push when the device refuses", async () => {
+    badge().mockRejectedValue(new Error("NotAllowedError"));
+    await expect(push("one")).resolves.toBeUndefined();
   });
 });
 

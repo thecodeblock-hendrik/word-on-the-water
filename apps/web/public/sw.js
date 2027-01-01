@@ -38,6 +38,9 @@ function changeNotices(change) {
     const saved = await cache.match(NOTICES.key);
     const notices = change(saved ? await saved.json() : []);
     await cache.put(NOTICES.key, new Response(JSON.stringify(notices)));
+    // The number on the app icon, where the device has one; refusing it changes nothing else.
+    const unread = notices.filter(({ read }) => !read).length;
+    await self.navigator.setAppBadge?.(unread)?.catch(() => {});
   });
 }
 
