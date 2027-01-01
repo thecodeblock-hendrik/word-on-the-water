@@ -8,7 +8,7 @@ Status: approved. One branch and PR (`feature/004-web-push`), tests first, a com
 - [x] 4. Subscribe API: validation, host allow-list, rate limit, `WEB_PUSH_ENABLED`, types. The private-address check is made when sending (step 5), where the address is called; the row cap in `web_push.md` section 7 is not built (R4, R17, R18, R19)
 - [x] 5. Send API: dry run, 24-hour duplicate check, 10 in 7 days, 48-hour expiry, resume, daily `/cron/push-drain`. The tests' fake push service is an in-process transport, so no code allows localhost. Unlike `web_push.md`: a refusal (400, 401, 403, 413) stops the run only if nothing in the batch was delivered, so one bad subscription cannot block everyone; `Retry-After` is not read, as the next run is a day later (R8 to R12, R14)
 - [x] 6. Command: `pnpm push:send` (dry run unless `--send`; `--live` reaches production with `LIVE_SERVICE_TOKEN`) (R7, R8)
-- [ ] 7. Service worker push: show, tap, replaced subscription (R6, R13)
+- [x] 7. Service worker push: show, tap, replaced subscription. A worker cannot call a Server Action, so a replaced subscription goes to a new route, `/api/push/resubscribe`. Playwright proves a push shows (full Chromium; the headless one refuses permission); a tap and a replaced subscription cannot be caused in a browser test, so unit tests run `sw.js` for them (R6, R13)
 - [ ] 8. Opt-in control: question and states on `/thank-you`, devotional end and menu; screenshots at 375px first (R1 to R3)
 - [ ] 9. Docs: privacy page, `privacy.md`, threat model, runbook, `web_push.md` (R20)
 - [ ] 10. Preview proof: Android, desktop Chrome, Firefox, Safari, and iPhone installed and not installed
@@ -26,4 +26,4 @@ Status: approved. One branch and PR (`feature/004-web-push`), tests first, a com
 
 ## Proof
 - Integration tests with real Postgres and a local fake push service: R4, R5, R8 to R12, R14, R17 to R19
-- Playwright: R1 to R3, R6, R13, R15, R16; by hand on devices in step 10; R7 and R20 by command test and page test
+- Playwright: R1 to R3, R15, R16 and a shown push; unit tests of `sw.js`: R6, R13; by hand on devices in step 10; R7 and R20 by command test and page test
