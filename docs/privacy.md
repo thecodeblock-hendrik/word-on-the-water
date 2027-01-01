@@ -29,6 +29,8 @@ Designed to comply with the **GDPR** and **POPIA** by default: collect the minim
 | Bible study device notes (behind `STUDIES_ENABLED`) | Keep the home screen advice away after Not now; lead back to a session after reading a chapter | `study-install-later` in `localStorage` (a time, ignored after 7 days); `wotw-study-return` in `sessionStorage` (a page path); never sent to us | Strictly necessary for a choice the visitor made |
 | Push subscription (behind `WEB_PUSH_ENABLED`): the push service address, its two keys, the kind of device, when, where and which wording was agreed to, failure count and last delivery | Send the notifications the visitor turned on | Neon, with the keys encrypted in the application (ADR 0006, its own key) and a hash of the address for lookup. No name, email or link to the newsletter | Consent: a button the visitor taps, then the browser's own permission prompt |
 | Notifications sent (title, text, path, counts) | Avoid sending twice, keep to 10 in 7 days, resume an interrupted send | Neon. No personal data | Not personal data |
+| List of notifications received (behind `WEB_PUSH_ENABLED`): title, text, path, time, read or not | Let the reader find a notification again, and mark or delete it | Cache storage (`notices-v1`) on the reader's device only, newest 20, until they delete them or clear the browser; never sent to us | Not collected by us; strictly necessary for a feature the visitor asked for |
+| Prompt card put off (installed app) | Keep the invitation away for 7 days after Not now or closing it | `push-card` in `localStorage` (a time) on the device; never sent to us | Strictly necessary for a choice the visitor made |
 | Bot check result | Block automated submissions | Cloudflare Turnstile, loaded only when a visitor reaches or uses the sign-up form (not on every page view); Cloudflare receives the visitor's IP address and browser signals to judge the check | Legitimate interest in security |
 | Error reports | Fix faults | Sentry with the collection of personal data switched off and scrubbing before sending (web and API) | Legitimate interest; no personal data is sent |
 
@@ -103,9 +105,9 @@ The public policy describes the videos only while the flag is on. Its "Last upda
 
 Not yet released. The public policy describes them only while the flag is on; set `PRIVACY_UPDATED` to the release date when it is turned on.
 
-- **Withdraw:** "Turn off notifications" deletes the row at once. Blocking in the browser or phone leaves the row until the next send finds the address gone.
+- **Withdraw:** "Turn off notifications" deletes the row at once; the list on the device stays until the reader deletes it. Blocking in the browser or phone leaves the row until the next send finds the address gone.
 - **Access and deletion:** a row holds no name or email, so a request by email cannot be matched to it. Turning notifications off is the way to delete it, and the policy says so.
-- **Also on the device:** the service worker keeps one page, `offline.html`, in the browser's cache for every visitor, with or without notifications. It holds no personal data and nothing is sent.
+- **Also on the device:** the service worker keeps one page, `offline.html`, in the browser's cache for every visitor, with or without notifications. It holds no personal data and nothing is sent. Where notifications are on, it also keeps the list above there; it holds only messages we sent to everyone.
 - **To check by a qualified person:** that a subscription can show an interest in religion, and that the consent question is clear enough for that.
 
 ## Prayer crew (proposed 2026-11-22, not built, ADR 0012)

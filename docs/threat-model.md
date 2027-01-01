@@ -184,9 +184,11 @@ Our web server asks Crossway's API for a chapter when a visitor opens it. No vis
 | W4 | The subscription list leaks from the database | Keys encrypted (ADR 0006) under a push key that is not in the database; no name or email | Done. Proof: `test_crypto.py`, `test_push_models.py` |
 | W5 | Someone removes or probes another visitor's subscription | Needs the long random address; unsubscribe always answers 204; subscribe answers the same for new and repeated | Done. Proof: `test_push_subscriptions.py` |
 | W6 | Address, keys or message reach logs or Sentry | Logs carry counts and reasons only | Done. Proof: `test_push_send.py`, `test_push_subscriptions.py` |
-| W7 | A faulty or hostile service worker stays on visitors' devices or opens another site | One small file from our origin, served uncached with its own policy; caches only the offline page; a tap opens only a path on this site | Done. Proof: `offline.spec.ts`, `service-worker-push.test.ts` |
+| W7 | A faulty or hostile service worker stays on visitors' devices or opens another site | One small file from our origin, served uncached with its own policy; the only page it caches is the offline one; a tap opens only a path on this site | Done. Proof: `offline.spec.ts`, `service-worker-push.test.ts` |
 | W8 | Another site saves a subscription through `/api/push/resubscribe` | Only a JSON body is read, which another origin cannot post without a preflight we do not answer; the API validates and rate limits | Done. Proof: `push-resubscribe.test.ts` |
 | W9 | A mistaken send (wrong page, wrong words) reaches everyone | A dry run unless `--send`; production needs `--live` and its own token; the page is opened first; repeats and an eleventh are refused. A sent notification cannot be recalled | Accepted |
+| W10 | Someone else using the same browser reads the list of notifications | It holds only messages sent to everyone, newest 20, and can be deleted; it is never sent to us | Accepted |
+| W11 | A link in the stored list leads off the site | The page keeps only a path on this site, anything else opens `/`, as the system notification does | Done. Proof: `notices.test.ts` |
 
 ### Denial of service
 

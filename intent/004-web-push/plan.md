@@ -18,7 +18,7 @@ Status: steps 1 to 9 approved and built; steps 10 to 19 (added 2027-01-01) appro
 - [x] 13. Managing: open, mark read or unread, delete, "Mark all as read", "Delete all" with its question (R24)
 - [x] 14. Menu row with the unread count, dot on the menu button, footer link for wide screens. Measure the landing page JavaScript; if over budget, stop for Hendrik's decision (R26). It fits by 10 bytes (168,950 of 168,960): the dot reads the list itself in `lib/push/unread.ts`
 - [x] 15. Prompt card in the installed app only, after scrolling; "Not now" hides it for 7 days (30 in the first draft; Hendrik changed it on 2027-01-01). Measure again (R2, R21, R22). Hendrik raised the landing page budget to 166 KB for it (ADR 0010); the API learned one more `source`, `card`
-- [ ] 16. Docs: privacy page says the list stays on the device (wording for Hendrik to approve), `privacy.md`, threat model, `web_push.md`, runbook (R20)
+- [x] 16. Docs: privacy page says the list stays on the device (wording for Hendrik to approve), `privacy.md`, threat model, `web_push.md`, runbook (R20)
 
 ### Proof and release
 - [ ] 17. All checks and the full browser suite, push, then by hand on the preview (an earlier build passed desktop Chrome on 2027-01-01; all are repeated):

@@ -49,7 +49,7 @@ pnpm push:send --title "..." --body "..." --url /series --live --send
 
 - Title up to 80 characters, body 160, a path on this site. The page is opened first and nothing is sent if it is missing.
 - The same title, body and path within 24 hours sends nothing new; an eleventh notification in 7 days is refused.
-- The dry run gives the number of recipients. A sent notification cannot be recalled.
+- The dry run gives the number of recipients. A sent notification cannot be recalled, and it stays in each device's list of notifications until the reader deletes it or 20 newer ones arrive.
 
 ## When it goes wrong
 

@@ -288,8 +288,17 @@ describe("notifications in the privacy policy", () => {
     expect(text).toMatch(/no name or email address/);
   });
 
+  it("says the list and the put-off card stay on the device", () => {
+    const text = collected();
+    expect(text).toMatch(/newest 20/);
+    expect(text).toMatch(/only on your device/);
+    expect(text).toMatch(/never sent to us/);
+    expect(text).toMatch(/7 days/);
+  });
+
   it("says how to stop", () => {
     const text = collected();
+    expect(text).toMatch(/on the Notifications page/);
     expect(text).toMatch(/Turn off notifications/);
     expect(text).toMatch(/browser or phone settings/);
   });
