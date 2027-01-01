@@ -9,6 +9,9 @@ allowBuilds:
 overrides:
   basic-ftp: ">=6.2.4"
   cross-spawn@7: "^7.1.0"
+  # Two glob advisories have no fix in 14; used only by Sentry's build plugin.
+  glob@14: "^15.0.14"
+  js-yaml@4: "^4.3.3"
   minimatch@10: "^11.0.25"
   minimatch@11: "^11.0.25"
   semver@6: "^6.3.2"
